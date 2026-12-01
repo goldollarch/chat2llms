@@ -1002,7 +1002,7 @@ Ex\ Post\ Judgment \Rightarrow Ex\ Ante\ Knowledge
 
 ---
 
-## 刑法中的认知状态模型: “知识（Knowledge）—信念（Belief）—怀疑（Doubt）”三分结构
+## 刑法认知状态模型: “知识—信念—怀疑”三分结构
 
 本模型旨在解决现代刑法中一个越来越重要的问题：
 
