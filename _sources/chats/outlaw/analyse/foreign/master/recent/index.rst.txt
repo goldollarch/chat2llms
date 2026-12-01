@@ -128,6 +128,11 @@
  .. toctree::
     :maxdepth: 1
 
+    frege/index
+
+ .. toctree::
+    :maxdepth: 1
+
     whitehead/index
 
  .. toctree::
@@ -149,8 +154,3 @@
     :maxdepth: 1
 
     dewey/index
-
- .. toctree::
-    :maxdepth: 1
-
-    frege/index
