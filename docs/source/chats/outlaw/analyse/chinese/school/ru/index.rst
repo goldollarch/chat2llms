@@ -94,6 +94,7 @@
     chatgpt
     deepseek
     qwen
+    QA/index
 
 -------------------
 
