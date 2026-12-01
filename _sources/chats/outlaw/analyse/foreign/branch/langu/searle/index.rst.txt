@@ -151,12 +151,12 @@ Video Overview
 
 - `title <https>`_ 
 - `语言的罪与罚 <https://youtu.be/Ls7Rny4WC7A>`_ 
-- `The Case of Dr.Chen Jingyuan <https://youtu.be/-oTxWawixrk>`_ 
 - `A Manufactured Reality <https://youtu.be/oQSidOZBTmE>`_ 
+- `The Case of Dr.Chen Jingyuan <https://youtu.be/-oTxWawixrk>`_ 
 - `语言、权力与法律：一场哲学解构 <https://youtu.be/J6hLgcAOShM>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `基于约翰·塞尔哲学的陈京元案解码 <https://youtu.be/Y0r7qWdLwLs>`_ 
+- `The Judicial Chinese Room <https://youtu.be/KS8towsJQm4>`_ 
+- `符号与物理现实的断裂 <https://youtu.be/fXsn_HXsH78>`_ 
+- `Why Words Cannot Touch Reality <https://youtu.be/AtF4e7_jdqo>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
