@@ -86,8 +86,8 @@
   --- 摘引自《汉书·艺文志·诸子略序》
 
 
-[:doc:`孟子批墨 </chats/outlaw/analyse/chinese/school/mo/mz>`]
-[:doc:`庄子批墨 </chats/outlaw/analyse/chinese/school/mo/zz>`]
+【:doc:`孟子批墨 </chats/outlaw/analyse/chinese/school/mo/mz>`】
+【:doc:`庄子批墨 </chats/outlaw/analyse/chinese/school/mo/zz>`】
 
 
 ---------------------------
