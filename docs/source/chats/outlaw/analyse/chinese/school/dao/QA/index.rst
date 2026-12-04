@@ -37,3 +37,5 @@ Q&A
     note28
     note29
     note30
+    note31
+    note32
