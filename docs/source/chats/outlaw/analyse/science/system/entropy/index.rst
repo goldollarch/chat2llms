@@ -16,6 +16,7 @@ Entropy
     chatgpt
     deepseek
     qwen
+    QA/index
 
 ---------------------------
 
