@@ -1,20 +1,25 @@
 系统
 =========
 
-有关系统科学、数学等。
+有关数学、计算机等其它学科。
 
 ---------------------
 
  .. toctree::
     :maxdepth: 1
 
-    cmplx/index
+    godel/index
 
  .. toctree::
     :maxdepth: 1
 
-    godel/index
+    CAP/index
 
+ .. toctree::
+    :maxdepth: 1
+
+    entropy/index   
+   
  .. toctree::
     :maxdepth: 1
 
