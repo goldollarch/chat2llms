@@ -1,4 +1,4 @@
-CAP
+CAP定理
 ======
 
 陈京元在其 :doc:`【狱中血书】</case/docus/defendent/letter>` 中，对检方指控其行为”造成公共秩序混乱”提出系统性反驳。
