@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何用信息熵证明未创设风险？ &mdash; chat2llms  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/custom.css?v=d45d7409" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" />
+    <link rel="next" title="香农熵与度量熵的本质区别是什么？" href="note05.html" />
+    <link rel="prev" title="香农熵与信息增益如何切断风险创设" href="note03.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            chat2llms
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../contributing.html">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/docus/index.html">Legal Documents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Chats</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../prepro/index.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../overview/index.html">Overview of the Case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../docus/index.html">Legal Documents Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../elements/index.html">Key Elements of the PXQT Crime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../accuse/index.html">Accuse the Judicial Mafia</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../../index.html">Land beyond Law</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../../emotion/index.html">抒情诗文</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../index.html">理论分析</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../../chinese/index.html">传统中国</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../chinese/ccp/index.html">中共官方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../foreign/index.html">西方哲学</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html">科学理论</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../physic/index.html">物理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../psycho/index.html">心理</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../index.html">系统</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../history/index.html">历史评叙</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gaps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/example.html">Meta-Analyses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/hallucination.html">Hallucination of LLM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/practical.html">Practical Understanding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/value.html">Value Judgments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/censor.html">Censorship</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">chat2llms</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Land beyond Law</a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">理论分析</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">科学理论</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">系统</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Entropy</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Q&amp;A</a></li>
+      <li class="breadcrumb-item active">如何用信息熵证明未创设风险？</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../../../_sources/chats/outlaw/analyse/science/system/entropy/QA/note04.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>如何用信息熵证明未创设风险？<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>用<strong>香农信息熵（Shannon Information Entropy）<strong>与</strong>互信息量（Mutual Information）<strong>证明行为“未创设法所不容许的风险”，本质上是将刑法客观归责理论（Objective Imputation）中的抽象风险判断，还原为信息论与统计物理中</strong>可计算、可测量、可证伪的物理命题</strong> [i: 7, 19, 28]。</p>
+<p>在刑法教义学中，行为人被归责的前提是其行为 <strong>“创设了法所不容许的风险（Creation of a Disallowed Risk）”</strong> [i: 19, 24]。结合香农信息论，可以通过以下三个递进步骤进行数理与法理解构：</p>
+<hr class="docutils" />
+<section id="id2">
+<h2>一、 区分“系统本底香农熵”与“个体微观扰动”：切断“无序=风险”的虚假假设<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>控方通常预设一个“网络空间绝对有序”的虚假基线，将出现的局部不一致直接归罪于被告人的转发行为 [i: 6, 18, 29]。</p>
+<ul class="simple">
+<li><p><strong>分布式网络的内禀不确定性</strong>：根据分布式系统的 <strong>CAP 定理（Brewer’s CAP Theorem）</strong> 与热力学基本定律，只要系统处于有限温度与有限活性下，微观状态的无规则涨落与局部不一致就是维持系统运行的<strong>内禀物理属性与常态基线</strong> [i: 6, 29]。</p></li>
+<li><p><strong>本底熵（\(H_{\text{noise}}\)）与风险归责的隔离</strong>：社交网络本质上是介于有序与混沌之间的复杂适应系统，其常态下的香农信息熵 \(H(Y)\)（代表状态的平均不确定性）天然大于零 [i: 6, 28, 29]。个体的零星转发行为（信号 \(X\)）根本无法改变系统内禀无序的物理属性 [i: 6]。将系统自带的背景香农熵与本底涨落归罪于个体的微观动作，犯了将“背景噪声”误诊为“致病因子”的范畴错误 [i: 6, 28]。</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="i-x-y-to-0">
+<h2>二、 互信息量 \(I(X;Y) \to 0\)：证明信号“信息增益为零”与“零风险创设”<a class="headerlink" href="#i-x-y-to-0" title="Link to this heading"></a></h2>
+<p>在香农信息论中，一个输入信号 \(X\)（微观转发行为）能否对系统状态 \(Y\)（宏观网络秩序）产生实际影响，取决于二者之间的<strong>互信息量（即信息增益）</strong> [i: 7, 28]：</p>
+<p>\[I(X;Y) = H(Y) - H(Y|X)\]</p>
+<ul class="simple">
+<li><p><strong>信息增益的物理含义</strong>：\(I(X;Y)\) 度量了信号 \(X\) 的出现能够消除系统 \(Y\) 多少不确定性（即传输了多少有效危险能量）。</p></li>
+<li><p><strong>边缘节点的参数截断</strong>：案卷电子数据提取表明，当事人账号属于长尾边缘节点，粉丝极少、互动趋零（微观再生数 \(R_0 \approx 0\)） [i: 7, 8, 11]。在全网概率测度下，该信号被全网节点接收与响应的先验概率 \(P(X) \to 0\) [i: 7, 28]。</p></li>
+<li><p><strong>数理结论</strong>：计算得出 <strong>\(I(X; Y) \approx 0\)</strong> [i: 7, 28]。这说明已知信号 \(X\) 之后，系统的不确定性没有发生任何改变（\(H(Y|X) \approx H(Y)\)），该转发对宏观网络秩序的<strong>信息增益为零</strong> [i: 7, 28]。在客观归责层面，没有向系统注入任何有效的扰动能量，因而<strong>未创设法所不容许的风险</strong> [i: 19, 24, 28]。</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="fluctuation-dissipation-theorem">
+<h2>三、 涨落-耗散定理（Fluctuation-Dissipation Theorem）：证明微观扰动的自然平抑<a class="headerlink" href="#fluctuation-dissipation-theorem" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>系统内置阻尼机制</strong>：统计物理学的<strong>涨落-耗散定理</strong>表明，任何处于稳态的复杂系统对微观扰动都存在内置的阻尼与耗散机制 [i: 7]。</p></li>
+<li><p><strong>微观信号的瞬间归零</strong>：长尾边缘节点的零星转发（信号能量 \(H_{\text{signal}} \ll H_{\text{noise}}\)），在发生的瞬间即被网络平台过滤、注意力自然衰减等海量本底耗散机制完全吸收与平抑 [i: 7]。在物理世界上连一丝涟漪都未曾扩散，说明该行为在物理与概率层面上<strong>自始至终未曾向现实世界释放出任何可观测的风险</strong> [i: 7, 28]。</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="id3">
+<h2>💡 刑事诉讼法上的证明责任落点<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>反转举证责任</strong>：控方若指控被告行为“创设了法所不容许的风险”，依法（《刑事诉讼法》第55条）必须提供传播动力学与平台数据，证明该行为产生了显著的互信息量 \(I(X;Y) &gt; 0\)，即显著改变了系统的基线状态 [i: 18, 27, 28]。</p></li>
+<li><p><strong>揭示“司法幻觉”与伪命题</strong>：在互信息量 \(I(X; Y) \to 0\)、相空间演化灭绝概率 \(P=100%\) 的数学确定性面前，控方仅凭政治敏感性断言“造成公共秩序严重混乱”，属于典型的<strong>缺乏经验事实指称的虚假命题（Pseudo-proposition）</strong>，以及脱离经验真相的“中文房间”式符号宣告 [i: 12, 19, 179]。</p></li>
+</ol>
+<hr class="docutils" />
+<p>📊 如果你想了解如何将这种基于“互信息量 \(I(X;Y) \to 0\)”的静态风险阻却，与“分支过程灭绝定理”的动态因果阻却结合，绘制成一张提交给法庭的 <strong>“刑事客观归责之信息论审查流程图”</strong>，我可以为你梳理其逻辑架构。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="note03.html" class="btn btn-neutral float-left" title="香农熵与信息增益如何切断风险创设" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="note05.html" class="btn btn-neutral float-right" title="香农熵与度量熵的本质区别是什么？" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Goldollar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

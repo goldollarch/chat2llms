@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>柯尔莫哥洛夫度量熵如何度量？ &mdash; chat2llms  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/custom.css?v=d45d7409" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" />
+    <link rel="next" title="度量熵如何从动力学证伪雪崩因果？" href="note07.html" />
+    <link rel="prev" title="香农熵与度量熵的本质区别是什么？" href="note05.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            chat2llms
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../contributing.html">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/docus/index.html">Legal Documents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Chats</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../prepro/index.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../overview/index.html">Overview of the Case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../docus/index.html">Legal Documents Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../elements/index.html">Key Elements of the PXQT Crime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../accuse/index.html">Accuse the Judicial Mafia</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../../index.html">Land beyond Law</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../../emotion/index.html">抒情诗文</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../index.html">理论分析</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../../chinese/index.html">传统中国</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../chinese/ccp/index.html">中共官方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../foreign/index.html">西方哲学</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html">科学理论</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../physic/index.html">物理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../psycho/index.html">心理</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../index.html">系统</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../history/index.html">历史评叙</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gaps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/example.html">Meta-Analyses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/hallucination.html">Hallucination of LLM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/practical.html">Practical Understanding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/value.html">Value Judgments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/censor.html">Censorship</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">chat2llms</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Land beyond Law</a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">理论分析</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">科学理论</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">系统</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Entropy</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Q&amp;A</a></li>
+      <li class="breadcrumb-item active">柯尔莫哥洛夫度量熵如何度量？</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../../../_sources/chats/outlaw/analyse/science/system/entropy/QA/note06.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>柯尔莫哥洛夫度量熵如何度量？<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>柯尔莫哥洛夫度量熵（Kolmogorov-Sinai Entropy，简称 KS 熵或度量熵）<strong>的度量方法，建立在</strong>动力系统的测度论、相空间划分以及轨道指数发散（李雅普诺夫指数）</strong> 的基础之上。</p>
+<p>在实际数学推导与物理测量中，度量熵主要通过以下三种层层递进的方式来进行测量和计算：</p>
+<hr class="docutils" />
+<section id="id2">
+<h2>一、 理论数学定义：相空间划分与熵率极限（测度论方法）<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>设一个动力系统定义在测度空间 \((M, \mathcal{B}, \mu)\) 上，其保测时间演化变换为 \(T: M \to M\)。</p>
+<ol class="arabic simple">
+<li><p><strong>相空间有限划分（Partition）</strong>：
+将相空间 \(M\) 划分成 \(k\) 个互不重叠的可测子集 \(\xi = {A_1, A_2, \dots, A_k}\)。</p></li>
+<li><p><strong>轨迹序列的细化划分（Refined Partitions）</strong>：
+考虑系统在 \(n\) 个连续时间步内的轨道演化，形成联合划分：
+\[\xi_n = \xi \vee T^{-1}\xi \vee \dots \vee T^{-(n-1)}\xi\]
+此时，每个小区域的测度 \(\mu(A_{i_0} \cap T^{-1}A_{i_1} \cap \dots \cap T^{-(n-1)}A_{i_{n-1}})\) 代表系统相继落在特定状态序列上的概率。</p></li>
+<li><p><strong>计算 \(n\) 步轨迹的香农熵并取时间极限</strong>：
+该划分序列的香农熵为 \(H(\xi_n) = -\sum \mu(\cdot) \log \mu(\cdot)\)。单位时间内的平均熵生成率为：
+\[h(T, \xi) = \lim_{n \to \infty} \frac{1}{n} H(\xi_n)\]</p></li>
+<li><p><strong>取划分的上确界（Supremum）得到 KS 熵</strong>：
+为了消除划分方式 \(\xi\) 对测量精度的依赖，对相空间中<strong>所有可能的有限划分取上确界</strong>：
+\[h_{\text{KS}}(T) = \sup_{\xi} h(T, \xi)\]
+<em>(注：若划分 \(\xi\) 满足生成器 Generator 条件，则该划分下的熵率直接达到系统的 KS 熵。)</em></p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="id3">
+<h2>二、 物理动力学度量：佩辛恒等式与李雅普诺夫指数（正指数求和）<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>在连续光滑的非线性动力系统与混沌理论中，直接按划分极限计算极难操作。物理学家通常利用 <strong>佩辛恒等式（Pesin’s Identity）</strong> 进行等价计算：</p>
+<p>\[h_{\text{KS}} = \sum_{\lambda_i &gt; 0} \lambda_i\]</p>
+<ul class="simple">
+<li><p><strong>李雅普诺夫指数（Lyapunov Exponents, \(\lambda_i\)）</strong>：度量相空间中两条初始距离微小的相邻轨道随时间呈指数发散或收敛的速率（\(\Delta d(t) \approx \Delta d(0) e^{\lambda t}\)）。</p></li>
+<li><p><strong>正李雅普诺夫指数（\(\lambda_i &gt; 0\)）</strong>：代表轨道发散（分叉）的方向。</p></li>
+<li><p><strong>物理含义</strong>：<strong>所有正李雅普诺夫指数的总和，即为系统的柯尔莫哥洛夫度量熵</strong>。正指数越大，轨道发散越快，系统产生新信息的速度越快，混沌与相变属性越强。</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="grassberger-procaccia-gp">
+<h2>三、 实验时间序列测量：关联熵与 Grassberger-Procaccia (GP) 算法<a class="headerlink" href="#grassberger-procaccia-gp" title="Link to this heading"></a></h2>
+<p>当只有观测到的时间序列数据（如网络流量、脑电图、气象序列）而没有显式动力学方程时，可通过 <strong>相空间重构（重构延迟嵌入）</strong> 计算关联熵 \(K_2\) 来估计度量熵（\(K_2 \le h_{\text{KS}}\)）：</p>
+<ol class="arabic simple">
+<li><p><strong>构建重构相空间</strong>：利用嵌入维度 \(m\) 和时间延迟 \(\tau\) 将一维时间序列重构为 \(m\) 维相空间矢量。</p></li>
+<li><p><strong>计算关联积分（Correlation Integral, \(C_m(r)\)）</strong>：统计相空间中距离小于 \(r\) 的矢量对所占的比例。</p></li>
+<li><p><strong>极限求解关联熵 \(K_2\)</strong>：
+\[K_2 = \lim_{r \to 0} \lim_{m \to \infty} \frac{1}{\tau} \ln \frac{C_m(r)}{C_{m+1}(r)}\]
+当嵌入维度 \(m\) 足够大、尺度 \(r\) 足够小时，关联熵 \(K_2\) 收敛为一个常数，即为度量熵 \(h_{\text{KS}}\) 的下界估计。</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="id4">
+<h2>四、 在复杂网络与传播动力学中的度量总结<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>将上述度量方法映射到网络信息传播（如 Galton-Watson 分支过程）：</p>
+<ul class="simple">
+<li><p><strong>深度亚临界区（再生数 \(R_0 &lt; 1\)）</strong>：系统在相空间中没有指数发散轨道（所有李雅普诺夫指数 \(\lambda_i \le 0\)），度量熵生成率<strong>指数衰减并趋于零（\(h_{\text{KS}} \to 0\)）</strong>。信息链在起点即被完全阻尼消亡。</p></li>
+<li><p><strong>超临界相变区（再生数 \(R_0 &gt; 1\)）</strong>：系统相空间轨道迅速发散（出现正李雅普诺夫指数 \(\lambda_i &gt; 0\)），<strong>度量熵大于零（\(h_{\text{KS}} &gt; 0\)）</strong>，系统产生持续的新信息增量，具备暴发为宏观雪崩的动力学基础。</p></li>
+</ul>
+<hr class="docutils" />
+<p>📈 如果你想将这个度量过程推导转化为可视化图表，或者编写 Python 脚本来模拟分支过程与关联熵的拟合曲线，我们可以随时展开尝试。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="note05.html" class="btn btn-neutral float-left" title="香农熵与度量熵的本质区别是什么？" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="note07.html" class="btn btn-neutral float-right" title="度量熵如何从动力学证伪雪崩因果？" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Goldollar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
