@@ -157,3 +157,25 @@ Michel Foucault
 **更准确的说法是：福柯是一位“后马克思主义者”或“后结构主义者”。** 他的伟大成就，在于 **将批判理论从经济决定论的单一框架中解放出来，开辟了以权力、知识、主体为核心的全新批判战场，从而为理解现代社会的复杂控制与反抗可能性，提供了比经典马克思主义更为精细、也更为冷峻的视角。**
 
 因此，称他为“后现代主义的马克思主义者”，实质是在说：他 **继承并彻底改造了马克思主义的批判精神，使其能够诊断一个不再仅仅由阶级剥削，而更由知识、规范和生命管理所控制的现代社会。**
+
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `学者、判决与国家 <https://youtu.be/_Dseqjr1Feo>`_ 
+- `博士转发获罪，语言即权力武器 <https://youtu.be/C6iqZAwdCCs>`_ 
+- `The State vs. Scholar Speech <https://youtu.be/zwAiOiYQi-4>`_ 
+- `Convicting a Scholar for Online Speech <https://youtu.be/AilnRgwDOsg>`_ 
+- `權力的文法：一樁數位異議者案件的剖析 <https://youtu.be/D9TYfxELTdY>`_ 
+- `一位学者，一个账号，以及权力的语法 <https://youtu.be/XfihQPNyU-g>`_ 
+- `The Grammar of Power <https://youtu.be/F2L3X3PPUyk>`_ 
+- `一位因转发推文而入狱的学者 <https://youtu.be/Ht_nYNIOD18>`_ 
+- `The Scholar, State & Retweet <https://youtu.be/um_DJwxGlxE>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 

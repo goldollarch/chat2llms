@@ -150,13 +150,16 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `语言的罪与罚 <https://youtu.be/Ls7Rny4WC7A>`_ 
-- `符号与物理现实的断裂 <https://youtu.be/fXsn_HXsH78>`_ 
 - `A Manufactured Reality <https://youtu.be/oQSidOZBTmE>`_ 
+- `The Judicial Chinese Room <https://youtu.be/KS8towsJQm4>`_ 
 - `The Case of Dr.Chen Jingyuan <https://youtu.be/-oTxWawixrk>`_ 
 - `Why Words Cannot Touch Reality <https://youtu.be/AtF4e7_jdqo>`_ 
+- `Why AI and Courts Hallucinate Reality <https://youtu.be/UOm4PrUYwAk>`_ 
+- `When Courts Hallucinate Crimes Like AI <https://youtu.be/H35uIsLTI3w>`_ 
+- `When Human Justice Becomes a Chinese Room <https://youtu.be/4TTzmDss0Ag>`_ 
+- `From AI Hallucinations to Bitcoin Thermodynamics <https://youtu.be/h0QUlPlRDm8>`_ 
+- `The Chinese Room in AI and Courtrooms <https://youtu.be/6pDX6Loe9ho>`_ 
 - `基于约翰·塞尔哲学的陈京元案解码 <https://youtu.be/Y0r7qWdLwLs>`_ 
 - `语言、权力与法律：一场哲学解构 <https://youtu.be/J6hLgcAOShM>`_ 
-- `The Judicial Chinese Room <https://youtu.be/KS8towsJQm4>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `符号与物理现实的断裂 <https://youtu.be/fXsn_HXsH78>`_ 
+- `语言的罪与罚 <https://youtu.be/Ls7Rny4WC7A>`_ 
