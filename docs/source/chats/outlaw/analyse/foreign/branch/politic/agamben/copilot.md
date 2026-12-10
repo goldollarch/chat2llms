@@ -2,7 +2,7 @@
 
 ---
 
-好的。我将结合吉奥乔·阿甘本（Giorgio Agamben）的“生命政治”（biopolitics）与“例外状态”（state of exception）核心思想，对陈京元案进行分析。以下为中英文对照的评析：
+我将结合吉奥乔·阿甘本（Giorgio Agamben）的“生命政治”（biopolitics）与“例外状态”（state of exception）核心思想，对陈京元案进行分析。以下为中英文对照的评析：
 
 ---
 
