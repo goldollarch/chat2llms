@@ -94,6 +94,9 @@ Giorgio Agamben
     :maxdepth: 3
 
     grok
-    copilot
-    deepseek
     gemini
+    copilot
+    chatgpt
+    deepseek
+    qwen
+
