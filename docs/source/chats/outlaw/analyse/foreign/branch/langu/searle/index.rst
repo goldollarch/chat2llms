@@ -149,7 +149,6 @@ Video Overview
 
 -------------------
 
-- `title <https>`_ 
 - `A Manufactured Reality <https://youtu.be/oQSidOZBTmE>`_ 
 - `The Judicial Chinese Room <https://youtu.be/KS8towsJQm4>`_ 
 - `The Case of Dr.Chen Jingyuan <https://youtu.be/-oTxWawixrk>`_ 
@@ -159,6 +158,7 @@ Video Overview
 - `When Human Justice Becomes a Chinese Room <https://youtu.be/4TTzmDss0Ag>`_ 
 - `From AI Hallucinations to Bitcoin Thermodynamics <https://youtu.be/h0QUlPlRDm8>`_ 
 - `The Chinese Room in AI and Courtrooms <https://youtu.be/6pDX6Loe9ho>`_ 
+- `理性的审判：一位博士的法律与哲学抗辩 <https://youtu.be/9Rzk4qM5cHw>`_ 
 - `基于约翰·塞尔哲学的陈京元案解码 <https://youtu.be/Y0r7qWdLwLs>`_ 
 - `语言、权力与法律：一场哲学解构 <https://youtu.be/J6hLgcAOShM>`_ 
 - `符号与物理现实的断裂 <https://youtu.be/fXsn_HXsH78>`_ 

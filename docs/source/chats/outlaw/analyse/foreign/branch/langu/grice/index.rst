@@ -117,6 +117,7 @@ Herbert Paul Grice
  .. toctree::
     :maxdepth: 3
 
+    QA/index
     grok
     gemini
     chatgpt

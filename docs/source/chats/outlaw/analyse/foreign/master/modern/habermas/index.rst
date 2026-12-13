@@ -104,3 +104,17 @@ Jürgen Habermas
 ---------------------------
 
 【:doc:`哈贝马斯VS阿佩尔 </chats/outlaw/analyse/foreign/master/today/apel/compare>`】
+
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `The Scholar's Tweets <https://youtu.be/zP9yDT42_0M>`_ 
+- `Habermas  & The Retweet Case <https://youtu.be/QO5is2ZW3YE>`_ 
+- `Why China Jailed a Physicist for Retweets <https://youtu.be/ktBQx7x_uv8>`_ 
+- `Fighting a Prison Sentence With Network Physics <https://youtu.be/am3xxbnYg-0>`_ 
+- `一场关于现代司法、国家权力与公共理性冲突的哲学解剖 <https://youtu.be/bBri6vlQ_Qw>`_ 
+- `学者与国家：解构陈京元博士案 <https://youtu.be/YmfQClw-Mt4>`_ 
