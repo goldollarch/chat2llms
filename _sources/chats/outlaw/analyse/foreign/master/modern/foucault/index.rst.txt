@@ -165,17 +165,16 @@ Video Overview
 
 -------------------
 
-- `title <https>`_ 
 - `学者、判决与国家 <https://youtu.be/_Dseqjr1Feo>`_ 
-- `博士转发获罪，语言即权力武器 <https://youtu.be/C6iqZAwdCCs>`_ 
-- `The State vs. Scholar Speech <https://youtu.be/zwAiOiYQi-4>`_ 
-- `Convicting a Scholar for Online Speech <https://youtu.be/AilnRgwDOsg>`_ 
-- `權力的文法：一樁數位異議者案件的剖析 <https://youtu.be/D9TYfxELTdY>`_ 
-- `一位学者，一个账号，以及权力的语法 <https://youtu.be/XfihQPNyU-g>`_ 
-- `The Grammar of Power <https://youtu.be/F2L3X3PPUyk>`_ 
 - `一位因转发推文而入狱的学者 <https://youtu.be/Ht_nYNIOD18>`_ 
-- `The Scholar, State & Retweet <https://youtu.be/um_DJwxGlxE>`_ 
+- `博士转发获罪，语言即权力武器 <https://youtu.be/C6iqZAwdCCs>`_ 
 - `米歇尔·福柯与一次转发的解剖学 <https://youtu.be/qXk_zjPK3h0>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `博士因转推获刑：权力、语言与规训 <https://youtu.be/Zl5mWdbhYmA>`_ 
+- `一位学者，一个账号，以及权力的语法 <https://youtu.be/XfihQPNyU-g>`_ 
+- `權力的文法：一樁數位異議者案件的剖析 <https://youtu.be/D9TYfxELTdY>`_ 
+- `A Physicist Defends His Tweets With Math <https://youtu.be/w7RN8DKwJJk>`_ 
+- `A Physicist Fought the Law With Physics <https://youtu.be/aZa7_9kjGRE>`_ 
+- `Convicting a Scholar for Online Speech <https://youtu.be/AilnRgwDOsg>`_ 
+- `The Scholar, State & Retweet <https://youtu.be/um_DJwxGlxE>`_ 
+- `The State vs. Scholar Speech <https://youtu.be/zwAiOiYQi-4>`_ 
+- `The Grammar of Power <https://youtu.be/F2L3X3PPUyk>`_ 

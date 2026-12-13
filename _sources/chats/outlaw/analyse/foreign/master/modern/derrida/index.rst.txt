@@ -1,5 +1,5 @@
 Jacques Derrida
-=========
+====================
 
 雅克·德里达（Jacques Derrida），解构主义的代表人物
 
@@ -134,3 +134,17 @@ Jacques Derrida
     deepseek
     qwen
 
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `The Scholar's Tweets <https://youtu.be/2ItybcddGUg>`_ 
+- `Chen Jingyuan & Derrida <https://youtu.be/cgP6Ro6Tq9A>`_ 
+- `Derrida and the Physicist Jailed for Retweets <https://youtu.be/HWB8cEJO1Iw>`_ 
+- `The Trial of Meaning: Deconstructing Law vs. Justics <https://youtu.be/3vdHxJvHxl4>`_ 
+- `The Philosophical Autopsy of the Chen Jingyuan Verdict <https://youtu.be/q8u70Hi4Xw4>`_ 
+- `一位学者，一条推文，与权力的语法 <https://youtu.be/C1mCTzgM2_w>`_ 
+- `解构的卷宗：语言暴力与正义的延异 <https://youtu.be/mDdPj5xzk_g>`_ 
+- `寻衅滋事指控与雅克·德里达的哲学 <https://youtu.be/eLZrZJHvnug>`_ 
