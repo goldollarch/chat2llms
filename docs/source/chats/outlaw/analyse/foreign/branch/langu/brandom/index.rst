@@ -106,6 +106,7 @@ Robert Brandom
  .. toctree::
     :maxdepth: 3
 
+    QA/index
     grok
     gemini
     chatgpt
