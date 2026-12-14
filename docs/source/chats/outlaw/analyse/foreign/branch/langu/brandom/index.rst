@@ -113,3 +113,19 @@ Robert Brandom
     deepseek
     qwen
 
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `数字学者的罪与罚：解析陈京元案 <https://youtu.be/kqpIA_tAzhg>`_ 
+- `The Scholar and The State <https://youtu.be/OSF5AXEPRCk>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
