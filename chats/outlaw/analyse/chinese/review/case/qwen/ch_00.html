@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>编制说明 &mdash; chat2llms  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/custom.css?v=d45d7409" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" />
+    <link rel="next" title="第一章 论证体系的整体架构" href="ch_01.html" />
+    <link rel="prev" title="Qwen" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            chat2llms
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../contributing.html">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../case/docus/index.html">Legal Documents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Chats</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../prepro/index.html">Preprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../overview/index.html">Overview of the Case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../docus/index.html">Legal Documents Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../elements/index.html">Key Elements of the PXQT Crime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../accuse/index.html">Accuse the Judicial Mafia</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../../index.html">Land beyond Law</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../../emotion/index.html">抒情诗文</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../index.html">理论分析</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html">传统中国</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../person/index.html">诸子</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../school/index.html">百家</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../main/index.html">主流</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../index.html">概况</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ccp/index.html">中共官方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../foreign/index.html">西方哲学</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../science/index.html">科学理论</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../history/index.html">历史评叙</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gaps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/example.html">Meta-Analyses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/hallucination.html">Hallucination of LLM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/practical.html">Practical Understanding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/value.html">Value Judgments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../gaps/censor.html">Censorship</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">chat2llms</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../../index.html">Land beyond Law</a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">理论分析</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">传统中国</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">概况</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">案例</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Qwen</a></li>
+      <li class="breadcrumb-item active">编制说明</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../../../_sources/chats/outlaw/analyse/chinese/review/case/qwen/ch_00.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>编制说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>一、报告对象与范围<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>本报告的分析对象是《陈京元博士案件综合分析档案》（源文件 <code class="docutils literal notranslate"><span class="pre">H:\works\ALL.pdf</span></code>，全书 10194 页）中的 <strong>china 板块</strong>，即”传统中国”专题集群，位于全书 <strong>第 3025 页至第 4038 页，共 1014 页</strong>，约占全书篇幅的 9.9%，是全书十四个一级板块中篇幅最大的板块之一。</p>
+<p>该板块以中国传统哲学为理论资源，对陈京元”寻衅滋事”一案进行了系统性的哲学评论。与档案中此前已被本报告系列梳理过的法律维度（legal 板块）、科学维度（physic 板块）、心理学维度（psycho 板块）并列，构成第四条相对独立的论证主线。</p>
+<p>本报告<strong>只处理该板块内容</strong>，不对档案中其他板块的论证作重复梳理；涉及案件事实的部分，一律沿用本报告系列前四份已交付成果所确立的事实基线与材料标识。</p>
+</section>
+<section id="id3">
+<h2>二、板块内部结构<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>经对源文件书签树（共 27486 条）的定向检索，china 板块的三级、四级结构如下：</p>
+<p><strong>一级：china（第 3025 页）｜二级：传统中国（第 3025 页）</strong></p>
+<section id="id4">
+<h3>（一）简史（第 3025–3026 页）<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以”人”为原点回应三大根本问题的总述，含核心脉络、主要发展阶段与代表性思想、思想特质、结语四节。</p>
+</section>
+<section id="id5">
+<h3>（二）特质（第 3027–3044 页）<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>四模型平行论述：Qwen（第 3027 页）、ChatGPT（第 3032 页）、DeepSeek（第 3038 页）、Gemini（第 3041 页）。核心是”中国哲学光谱”的四维度坐标（秩序／自然、入世／出世、人文／宇宙、性善／性恶）与中西思维模式对比。</p>
+</section>
+<section id="id6">
+<h3>（三）百家（第 3045–3233 页）：九大学派<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>学派</p></th>
+<th class="head"><p>起始页</p></th>
+<th class="head"><p>篇幅</p></th>
+<th class="head"><p>案件提及密度</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>儒家</p></td>
+<td><p>3045</p></td>
+<td><p>21 页</p></td>
+<td><p>33 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>道家</p></td>
+<td><p>3066</p></td>
+<td><p>18 页</p></td>
+<td><p>40 处</p></td>
+</tr>
+<tr class="row-even"><td><p>法家</p></td>
+<td><p>3084</p></td>
+<td><p>18 页</p></td>
+<td><p>36 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>墨家</p></td>
+<td><p>3102</p></td>
+<td><p>21 页</p></td>
+<td><p>50 处</p></td>
+</tr>
+<tr class="row-even"><td><p>阴阳</p></td>
+<td><p>3123</p></td>
+<td><p>21 页</p></td>
+<td><p>47 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>名家</p></td>
+<td><p>3144</p></td>
+<td><p>22 页</p></td>
+<td><p>44 处</p></td>
+</tr>
+<tr class="row-even"><td><p>兵家</p></td>
+<td><p>3166</p></td>
+<td><p>21 页</p></td>
+<td><p>48 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>纵横</p></td>
+<td><p>3187</p></td>
+<td><p>26 页</p></td>
+<td><p>59 处</p></td>
+</tr>
+<tr class="row-even"><td><p>杂家</p></td>
+<td><p>3213</p></td>
+<td><p>21 页</p></td>
+<td><p>31 处</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h3>（四）主流（第 3234–3473 页）：十大思想传统<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>传统</p></th>
+<th class="head"><p>起始页</p></th>
+<th class="head"><p>篇幅</p></th>
+<th class="head"><p>案件提及密度</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>经学</p></td>
+<td><p>3234</p></td>
+<td><p>19 页</p></td>
+<td><p>27 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>玄学</p></td>
+<td><p>3253</p></td>
+<td><p>20 页</p></td>
+<td><p>35 处</p></td>
+</tr>
+<tr class="row-even"><td><p>佛教</p></td>
+<td><p>3273</p></td>
+<td><p>26 页</p></td>
+<td><p>40 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>禅宗</p></td>
+<td><p>3299</p></td>
+<td><p>19 页</p></td>
+<td><p>27 处</p></td>
+</tr>
+<tr class="row-even"><td><p>景教</p></td>
+<td><p>3318</p></td>
+<td><p>21 页</p></td>
+<td><p>34 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>道教</p></td>
+<td><p>3339</p></td>
+<td><p>32 页</p></td>
+<td><p>33 处</p></td>
+</tr>
+<tr class="row-even"><td><p>理学</p></td>
+<td><p>3371</p></td>
+<td><p>16 页</p></td>
+<td><p>46 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>心学</p></td>
+<td><p>3387</p></td>
+<td><p>17 页</p></td>
+<td><p>54 处</p></td>
+</tr>
+<tr class="row-even"><td><p>朴学</p></td>
+<td><p>3404</p></td>
+<td><p>19 页</p></td>
+<td><p>26 处</p></td>
+</tr>
+<tr class="row-odd"><td><p>现儒</p></td>
+<td><p>3423</p></td>
+<td><p>51 页</p></td>
+<td><p>22 处</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h3>（五）诸子（第 3474–4038 页）：二十六位思想家专题<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>思想家</p></th>
+<th class="head"><p>起始页</p></th>
+<th class="head"><p>思想家</p></th>
+<th class="head"><p>起始页</p></th>
+<th class="head"><p>思想家</p></th>
+<th class="head"><p>起始页</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>老子</p></td>
+<td><p>3474</p></td>
+<td><p>孔子</p></td>
+<td><p>3492</p></td>
+<td><p>孟子</p></td>
+<td><p>3511</p></td>
+</tr>
+<tr class="row-odd"><td><p>庄子</p></td>
+<td><p>3530</p></td>
+<td><p>荀况</p></td>
+<td><p>3551</p></td>
+<td><p>韩非</p></td>
+<td><p>3571</p></td>
+</tr>
+<tr class="row-even"><td><p>董子</p></td>
+<td><p>3591</p></td>
+<td><p>韩愈</p></td>
+<td><p>3611</p></td>
+<td><p>周敦颐</p></td>
+<td><p>3631</p></td>
+</tr>
+<tr class="row-odd"><td><p>张载</p></td>
+<td><p>3650</p></td>
+<td><p>程颢</p></td>
+<td><p>3669</p></td>
+<td><p>程颐</p></td>
+<td><p>3685</p></td>
+</tr>
+<tr class="row-even"><td><p>陆九渊</p></td>
+<td><p>3705</p></td>
+<td><p>朱熹</p></td>
+<td><p>3723</p></td>
+<td><p>王阳明</p></td>
+<td><p>3742</p></td>
+</tr>
+<tr class="row-odd"><td><p>黄宗羲</p></td>
+<td><p>3760</p></td>
+<td><p>顾炎武</p></td>
+<td><p>3783</p></td>
+<td><p>王夫之</p></td>
+<td><p>3803</p></td>
+</tr>
+<tr class="row-even"><td><p>戴震</p></td>
+<td><p>3824</p></td>
+<td><p>章学诚</p></td>
+<td><p>3844</p></td>
+<td><p>龚自珍</p></td>
+<td><p>3864</p></td>
+</tr>
+<tr class="row-odd"><td><p>魏源</p></td>
+<td><p>3885</p></td>
+<td><p>康有为</p></td>
+<td><p>3903</p></td>
+<td><p>谭嗣同</p></td>
+<td><p>3924</p></td>
+</tr>
+<tr class="row-even"><td><p>孙中山</p></td>
+<td><p>3942</p></td>
+<td><p>胡适</p></td>
+<td><p>3959</p></td>
+<td><p>冯友兰</p></td>
+<td><p>3976</p></td>
+</tr>
+<tr class="row-odd"><td><p>牟宗三</p></td>
+<td><p>3997</p></td>
+<td><p>熊十力</p></td>
+<td><p>4018</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>全板块合计：51 个专题，正文中”陈京元”字样出现 1884 处</strong>【C】。这一密度指标表明，该板块并非泛泛的哲学知识汇编，而是每一个专题都实质性地将哲学资源应用于本案分析。</p>
+</section>
+</section>
+<section id="id9">
+<h2>三、体例说明<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>该板块沿用全书统一体例：每个专题先作<strong>知识阐述</strong>（思想家生平、核心概念、代表文本、思想史定位），随后设 <strong>Models 小节</strong>，由 Qwen、ChatGPT、Copilot、DeepSeek、Gemini、Grok 六个模型分别以该思想家的理论框架对本案作平行分析评论。部分专题附有<strong>拟古文创作</strong>（如仿《公车上书》体、仿名家辩体、仿庄子寓言体）。</p>
+</section>
+<section id="id10">
+<h2>四、材料标识体系<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>本报告严格沿用前四份成果的四级材料标识：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>标识</p></th>
+<th class="head"><p>含义</p></th>
+<th class="head"><p>本报告中的典型对象</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>【A】</strong></p></td>
+<td><p>生效裁判认定</p></td>
+<td><p>一审判决书、二审裁定书的认定内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>【B】</strong></p></td>
+<td><p>当事人单方陈述，或档案内 AI 分析表述</p></td>
+<td><p>上诉状、血书、辩护意见；六个模型的全部哲学评论</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>【C】</strong></p></td>
+<td><p>材料方推算估算</p></td>
+<td><p>关注度数据、互动量、提及密度统计</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>【D】</strong></p></td>
+<td><p>本报告推论</p></td>
+<td><p>价值评估、真伪核查、方法论判断</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>特别说明</strong>：china 板块中所有以”某思想家会认为””某学派视角下””某先生若观此案”等形式表述的内容，其性质一律为**【B】级——档案内 AI 分析表述**，即现代语言模型对该思想家理论的推演与模拟，<strong>不等于该思想家的真实观点</strong>，也不构成任何历史文献依据。本报告在转述时保留这一属性标注，不将其混同于【A】级事实。</p>
+</section>
+<section id="id11">
+<h2>五、前置声明与功能定位<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>本报告不构成法律意见，不对案件作任何事实认定。案件事实以司法机关生效裁判为准。</p></li>
+<li><p>中国哲学论证在本案材料体系中的功能定位是<strong>提供价值反思与文化正当性视角</strong>，其规范性、思辨性特质决定了它<strong>不能替代法律论证，也不直接产生证明力</strong>。这一判断贯穿本报告全文。</p></li>
+<li><p>对档案中古典文本的援引，本报告逐条作原典核查，区分”原典确证””原典近似””疑为拟作”三类，详见第十七章。</p></li>
+<li><p>本报告不对任何办案机关或办案人员作违法违纪认定；凡涉及办案人员言行的档案表述，一律标注【B】并采”若所述属实”的条件式。</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Qwen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch_01.html" class="btn btn-neutral float-right" title="第一章 论证体系的整体架构" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Goldollar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

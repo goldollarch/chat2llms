@@ -18,5 +18,5 @@
     gemini
     chatgpt
     deepseek
-    qwen
+    qwen/index
 
