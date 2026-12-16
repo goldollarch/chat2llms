@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>A Physicist, a Hundred Retweets, and a Twenty-Month Sentence — The Case of Dr. Chen Jingyuan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tag-claret {
+      color: var(--primary);
+    }
+
+    /* Masthead & Navigation */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hairline Columns & Key Figures */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.35rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value.is-claret { color: var(--primary); }
+    .fig-delta {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .columns-3 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .columns-3 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-3 > :last-child {
+      padding-right: 0;
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-2 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+    }
+    .columns-2 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-2 > :last-child {
+      padding-right: 0;
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      max-width: 52ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    button {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button:hover {
+      background: var(--surface-container-high);
+    }
+    button[aria-pressed="true"],
+    button.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Filled newsprint panel (rare, reserved for interactive apparatus) */
+    .apparatus-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Timeline Track */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .timeline-node {
+      border: 0;
+      border-left: var(--rule-column);
+      background: transparent;
+      text-align: left;
+      padding: var(--space-md) var(--space-sm);
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--on-surface);
+    }
+    .timeline-node:first-child { border-left: 0; }
+    .timeline-node:hover { background: var(--surface-container-low); }
+    .timeline-node.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-node .t-date {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .timeline-node.is-active .t-date { color: var(--on-primary); }
+    .timeline-node .t-short {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      margin-top: var(--space-xs);
+    }
+    .timeline-node.is-dimmed {
+      opacity: 0.35;
+    }
+
+    .detail-ledger {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .broadsheet-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    table.broadsheet-table tbody td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table .num {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+      padding-right: 0;
+    }
+
+    /* Simulator SVG containers */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .svg-box {
+      width: 100%;
+      min-height: 310px;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-sm);
+      background: var(--background);
+    }
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Collapsible Method Note */
+    details.method-drawer {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    details.method-drawer summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.method-drawer summary::before {
+      content: "+ ";
+      margin-right: var(--space-xs);
+    }
+    details.method-drawer[open] summary::before {
+      content: "− ";
+    }
+    details.method-drawer .drawer-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Status line / Evidentiary badge (bare text) */
+    .ev-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .ev-verified { color: var(--secondary); }
+    .ev-unverified { color: var(--primary); }
+    .ev-warning { color: var(--warning); }
+
+    /* Scorecard Bars */
+    .score-row {
+      display: grid;
+      grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 56px;
+      gap: var(--space-md);
+      align-items: center;
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      cursor: pointer;
+      background: transparent;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+      width: 100%;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      min-height: 48px;
+      padding-inline: var(--space-xs);
+    }
+    .score-row:hover { background: var(--surface-container-low); }
+    .score-row.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .score-track {
+      height: 12px;
+      background: var(--surface-container);
+      position: relative;
+      width: 100%;
+    }
+    .score-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .score-row.is-active .score-fill {
+      background: var(--on-primary-container);
+    }
+
+    /* Source Footer */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Fade-in reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > :nth-child(3) { border-left: 0; padding-left: 0; }
+      .timeline-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .timeline-node:nth-child(5) { border-left: 0; }
+      .timeline-node:nth-child(n+5) { border-top: var(--rule-column); }
+      .split-layout, .detail-ledger, .viz-grid { grid-template-columns: 1fr; }
+      .columns-3 { grid-template-columns: 1fr; }
+      .columns-3 > * { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-right: 0; }
+      .columns-3 > :first-child { border-top: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns > :first-child { border-top: 0; }
+      .columns-2 { grid-template-columns: 1fr; }
+      .columns-2 > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns-2 > :first-child { border-top: 0; }
+      .timeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-node:nth-child(odd) { border-left: 0; }
+      .timeline-node:nth-child(n+3) { border-top: var(--rule-column); }
+      .score-row { grid-template-columns: 1fr 48px; }
+      .score-track { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Case Study &amp; Evidentiary Audit · Criminal Law Art. 293</span>
+        <nav class="masthead-nav" aria-label="Case sections">
+          <a href="#chronology">I. Chronology</a>
+          <a href="#elements">II. Four Elements</a>
+          <a href="#physics">III. Cascade Physics</a>
+          <a href="#error-chain">IV. Error Chain</a>
+          <a href="#remedies">V. Remedies</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <span class="section-label">Yunnan Criminal Dossier · (2023) Yun 0112 Xing Chu No. 57 &amp; (2023) Yun 01 Xing Zhong No. 310</span>
+        <h1>A Physicist, a Hundred Retweets, and a Twenty-Month Sentence</h1>
+        <p class="lede">
+          How Dr. Chen Jingyuan—a Shanghai-registered PhD in nonlinear complex systems with fewer than a hundred Twitter followers—was convicted in Kunming of “picking quarrels and provoking trouble” for forwarding third-party posts, without a single identified rumor or documented disruption.
+        </p>
+        <div class="byline-row">
+          <span>Subject: Chen Jingyuan (b. 1976, PhD)</span>
+          <span>Jurisdiction: Xishan District &amp; Kunming Intermediate Court</span>
+          <span>Reference Date: December 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Key evidentiary metrics">
+      <div class="columns">
+        <div>
+          <div class="fig-label">Prison Sentence</div>
+          <div class="fig-value is-claret">20 Months</div>
+          <div class="fig-delta">608 days served (Sept 7, 2022 – May 6, 2024); computers, phones, and hard drives confiscated.</div>
+        </div>
+        <div>
+          <div class="fig-label">Account Reach</div>
+          <div class="fig-value">&lt; 100</div>
+          <div class="fig-delta">Followers (largely inactive accounts) and fewer than 100 total retweets across 20+ years online.</div>
+        </div>
+        <div>
+          <div class="fig-label">2013 Threshold</div>
+          <div class="fig-value">500 / 5,000</div>
+          <div class="fig-delta">Retweets / views benchmark under Art. 2 of the SPC/SPP Online Defamation Interpretation.</div>
+        </div>
+        <div>
+          <div class="fig-label">Verified Elements</div>
+          <div class="fig-value is-claret">0 of 4</div>
+          <div class="fig-delta">Falsity, conduct, severe disorder, and knowing intent lacked empirical proof in court rulings.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTORY FRAMING -->
+    <section class="split-layout reveal-section">
+      <div>
+        <span class="tag">Core Thesis</span>
+        <h2>When a “Pocket Crime” Meets Complex-Systems Science</h2>
+        <p style="margin-top: var(--space-md);">
+          Between July 2019 and April 2022, Dr. Chen Jingyuan—a physicist trained in turbulence, adaptive optics, and nonlinear complex systems—used circumvention software to browse Twitter and YouTube, occasionally forwarding third-party commentary, artwork, and historical records. On September 6, 2022, police in Kunming arrested him during a brief stay in the city.
+        </p>
+        <p>
+          Over the next eight months, prosecutors and two tiers of courts transformed those scattered retweets into a felony conviction under Article 293 of China’s Criminal Law and the 2013 Supreme People’s Court and Supreme People’s Procuratorate (SPC/SPP) Interpretation. Rather than proving that any post was false or triggered public chaos, the first-instance verdict reasoned that Chen’s <em>high educational attainment</em> meant he “ought to distinguish right from wrong” and therefore acted “knowingly.”
+        </p>
+      </div>
+      <div>
+        <blockquote class="pull-quote" style="margin-top: 0;">
+          “When power demands that citizens ‘knowingly’ treat an opinion as a rumor, it presupposes a world of complete knowledge and infallible judgment. Gödel showed us no such world exists; network physics shows an edge node cannot trigger an avalanche.”
+          <cite>Synthesis of Dr. Chen’s Prison Self-Defense &amp; Prefaces to Future Readers</cite>
+        </blockquote>
+        <details class="method-drawer">
+          <summary>Evidentiary Standard Used in This Dossier: Document Facts vs. Unverified Allegations</summary>
+          <div class="drawer-body">
+            <p>
+              Because the underlying police investigation file (appraisal reports, inspection records, and raw electronic data logs) is not publicly disclosed, rigorous legal review separates two categories of facts throughout this page:
+            </p>
+            <p>
+              <strong>Official Document Facts:</strong> Dates, charges, statutory citations, and verbatim reasoning appearing directly in the Indictment, First-Instance Verdict, and Second-Instance Ruling.
+            </p>
+            <p>
+              <strong>Unverified Party Allegations:</strong> Claims regarding warrantless forced entry, 24-hour coercive interrogation, a prosecutor’s private admission of instructions from superiors, and prison guards refusing to forward complaints—drawn solely from Chen’s prison filings and treated strictly as conditional allegations pending investigation.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION I: CHRONOLOGY -->
+    <section id="chronology" class="section-open reveal-section">
+      <div>
+        <span class="section-label">Part I · Procedural Timeline</span>
+        <h2>From Kunming Arrest to Expired Appeal Deadline: Eight Turning Points</h2>
+        <p style="margin-top: var(--space-sm);">
+          Select any milestone below—or filter by evidentiary status—to examine how a routine browsing history moved from detention to final judgment in eight months, and where the post-sentence procedural clock stands as of December 2026.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Filter timeline by evidentiary status">
+        <button type="button" id="tl-filter-all" class="is-active" onclick="filterTimeline('all')">All 8 Milestones</button>
+        <button type="button" id="tl-filter-doc" onclick="filterTimeline('document')">Official Document Facts</button>
+        <button type="button" id="tl-filter-alleged" onclick="filterTimeline('alleged')">Unverified Allegations</button>
+      </div>
+
+      <div class="timeline-strip" id="timeline-strip" role="tablist" aria-label="Case chronology">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="detail-ledger" id="timeline-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION II: STATUTORY ELEMENTS & POST TAXONOMY -->
+    <section id="elements" class="section-open reveal-section">
+      <div>
+        <span class="section-label">Part II · Substantive Law Audit</span>
+        <h2>All Four Required Elements of Online “Picking Quarrels” Failed Proof</h2>
+        <p style="margin-top: var(--space-sm);">
+          Under Criminal Law Art. 293(1)(4) and Art. 5(2) of the 2013 SPC/SPP Interpretation, criminal liability for spreading online rumors requires four cumulative elements. Select each element to compare the statutory threshold against the court’s reasoning and the evidentiary record.
+        </p>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Statutory elements of Art. 293">
+        <button type="button" role="tab" id="el-btn-0" class="is-active" onclick="selectElement(0)">01 · False Information</button>
+        <button type="button" role="tab" id="el-btn-1" onclick="selectElement(1)">02 · Stirring Up Trouble</button>
+        <button type="button" role="tab" id="el-btn-2" onclick="selectElement(2)">03 · Severe Public Disorder</button>
+        <button type="button" role="tab" id="el-btn-3" onclick="selectElement(3)">04 · “Knowingly” (Mens Rea)</button>
+      </div>
+
+      <div class="columns-3" id="element-comparison" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="margin-top: var(--space-md);">
+        <span class="tag">Evidentiary Taxonomy</span>
+        <h3 style="margin-top: var(--space-xs);">What Did Police Actually Extract? Four Categories of Cited Posts</h3>
+        <p style="margin-top: var(--space-xs);">
+          In his prison self-defense, Dr. Chen classified the materials cited against him into four distinct categories—demonstrating a “category error” in treating artistic works, personal feelings, and political commentary as falsifiable factual rumors.
+        </p>
+
+        <div class="btn-row" style="margin-top: var(--space-md);" role="tablist" aria-label="Categories of extracted posts">
+          <button type="button" role="tab" id="cat-btn-0" class="is-active" onclick="selectCategory(0)">Art &amp; Cartoons</button>
+          <button type="button" role="tab" id="cat-btn-1" onclick="selectCategory(1)">Subjective Emotion</button>
+          <button type="button" role="tab" id="cat-btn-2" onclick="selectCategory(2)">Policy &amp; Academic Debate</button>
+          <button type="button" role="tab" id="cat-btn-3" onclick="selectCategory(3)">Historical &amp; Factual Records</button>
+        </div>
+
+        <div class="apparatus-panel" style="margin-top: var(--space-md);" id="category-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: PHYSICS VS PROSECUTION -->
+    <section id="physics" class="section-open reveal-section">
+      <div>
+        <span class="section-label">Part III · Complex-Systems Rebuttal</span>
+        <h2>Why an Edge Node Cannot Trigger a Social Avalanche</h2>
+        <p style="margin-top: var(--space-sm);">
+          In his appeal and prison defense, Dr. Chen applied his professional specialization—statistical physics, scale-free network topology, and Per Bak’s self-organized criticality—to the prosecution’s claim that his retweets “caused severe confusion of public order.” Modeling online sharing as a <strong>Galton-Watson branching process</strong>, a cascade can sustain itself only when the mean branching factor exceeds one (<em>&mu;</em> &gt; 1). With fewer than 100 followers and near-zero engagement, Chen’s account operated in the <strong>deep subcritical regime</strong> (<em>&mu;</em> &ll; 1), where extinction probability approaches 100%.
+        </p>
+      </div>
+
+      <div class="apparatus-panel">
+        <div class="btn-row" role="group" aria-label="Cascade scenario presets">
+          <button type="button" id="preset-chen" class="is-active" onclick="applyPhysicsPreset('chen')">Chen’s Account (&mu; = 0.06, N₀ = 80)</button>
+          <button type="button" id="preset-moderate" onclick="applyPhysicsPreset('moderate')">Active User (&mu; = 0.55, N₀ = 350)</button>
+          <button type="button" id="preset-critical" onclick="applyPhysicsPreset('critical')">Critical Boundary (&mu; = 1.00, N₀ = 500)</button>
+          <button type="button" id="preset-viral" onclick="applyPhysicsPreset('viral')">Supercritical Hub (&mu; = 1.38, N₀ = 1,200)</button>
+          <button type="button" class="btn-primary" onclick="resimulateCascade()">Run New Stochastic Trial</button>
+        </div>
+
+        <div class="columns-2">
+          <div class="control-group">
+            <label class="control-label" for="slider-mu">
+              <span>Mean Branching Factor (&mu; = secondary shares per viewer)</span>
+              <span class="control-val" id="val-mu">0.06</span>
+            </label>
+            <input type="range" id="slider-mu" min="0.02" max="1.50" step="0.02" value="0.06" oninput="updateMuFromSlider(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="slider-n0">
+              <span>Initial Follower Exposure (N₀ = account degree)</span>
+              <span class="control-val" id="val-n0">80</span>
+            </label>
+            <input type="range" id="slider-n0" min="20" max="2000" step="20" value="80" oninput="updateN0FromSlider(this.value)">
+          </div>
+        </div>
+
+        <div class="viz-grid">
+          <div>
+            <div class="fig-label">Simulated Galton-Watson Branching Tree (Generations 0–4)</div>
+            <div class="svg-box" id="cascade-tree-box">
+              <svg id="cascade-tree-svg" viewBox="0 0 560 310" role="img" aria-label="Branching process tree visualization"></svg>
+            </div>
+            <p class="fig-delta" style="margin-top: var(--space-xs);" id="tree-caption"></p>
+          </div>
+          <div>
+            <div class="fig-label">Extinction Probability &amp; 2013 Legal Threshold Comparison</div>
+            <div class="svg-box" id="threshold-chart-box">
+              <svg id="threshold-chart-svg" viewBox="0 0 420 310" role="img" aria-label="Comparison against 500-retweet legal threshold"></svg>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-sm); border-top: var(--rule-column); padding-top: var(--space-sm);">
+              <div>
+                <div class="fig-label">Extinction Prob. (q)</div>
+                <div class="fig-value is-claret" style="font-size: 1.5rem;" id="readout-extinction">100.0%</div>
+              </div>
+              <div>
+                <div class="fig-label">Expected Total Shares</div>
+                <div class="fig-value" style="font-size: 1.5rem;" id="readout-expected">~1.1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns-2">
+        <div>
+          <h3>Fluctuation-Dissipation &amp; Scale-Free Robustness</h3>
+          <p style="margin-top: var(--space-xs);">
+            Drawing on the <strong>fluctuation-dissipation theorem</strong> and Cohen et al.’s percolation threshold for scale-free networks, Chen argued that finite social systems always exhibit background “thermal” disagreement. Isolated retweets from long-tail edge nodes are immediately absorbed by platform filtering and attention decay. Removing every edge node leaves network topology intact—meaning his posts could not be the causal agent of systemic collapse.
+          </p>
+        </div>
+        <div>
+          <h3>Criminal Law Art. 16 &amp; Reverse Causality</h3>
+          <p style="margin-top: var(--space-xs);">
+            Even if a network were already in an unstable “supercritical” state where one marginal share acted as a trigger, Criminal Law Art. 16 excludes liability for unforeseeable, irresistible systemic conditions. In Chen’s framing, it is judicial institutions—acting as high-degree <strong>hub nodes</strong>—that accumulate systemic instability when they substitute coercive prosecution for factual verification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: THE LEGAL ERROR CHAIN & SCORECARD -->
+    <section id="error-chain" class="section-open reveal-section">
+      <div>
+        <span class="section-label">Part IV · Institutional Audit</span>
+        <h2>An Unbroken Chain of Judicial Errors Across Three Rulings</h2>
+        <p style="margin-top: var(--space-sm);">
+          Legal evaluations across multiple analytical frameworks converge on a single structural diagnosis: the Indictment, First-Instance Verdict, and Second-Instance Ruling did not correct one another’s evidentiary gaps—each link institutionalized and compounded the flaw of the stage before it.
+        </p>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Three judicial documents">
+        <button type="button" role="tab" id="doc-btn-0" class="is-active" onclick="selectDocument(0)">1. Procuratorate Indictment (Jan 2023)</button>
+        <button type="button" role="tab" id="doc-btn-1" onclick="selectDocument(1)">2. First-Instance Verdict (Apr 2023)</button>
+        <button type="button" role="tab" id="doc-btn-2" onclick="selectDocument(2)">3. Final Appeal Ruling (May 2023)</button>
+      </div>
+
+      <div class="detail-ledger" id="document-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="split-layout" style="margin-top: var(--space-md);">
+        <div>
+          <span class="tag">Composite Score: 2.4 / 10</span>
+          <h3 style="margin-top: var(--space-xs);">Five-Dimension Rule-of-Law Scorecard</h3>
+          <p style="margin-top: var(--space-xs);">
+            Select any row to inspect the specific statutory and procedural breaches identified in the panoramic legal evaluation.
+          </p>
+          <div style="margin-top: var(--space-md);" id="scorecard-list" role="listbox" aria-label="Rule-of-law scorecard dimensions">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="apparatus-panel" id="scorecard-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: CONVERGENCE & POST-SENTENCE REMEDIES -->
+    <section id="remedies" class="section-open reveal-section">
+      <div>
+        <span class="section-label">Part V · Analytical Consensus &amp; Legal Remedies</span>
+        <h2>Six Analytical Lenses and the Path Forward After May 2026</h2>
+        <p style="margin-top: var(--space-sm);">
+          Chen’s prison sentence expired on May 6, 2024, and the standard two-year post-release petition window closed on May 6, 2026. Yet an independent Legal Opinion updated for late 2026 identifies active statutory mechanisms—bolstered by the Supreme People’s Procuratorate’s January 2026 guidance on online “picking quarrels” and the Supreme People’s Court’s 2026 reference case <em>Yin Moujie</em> (2026-04-1-269-001), which affirmed that “severe public disorder” requires proof of actual secondary harm and wide dissemination.
+        </p>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Post-sentence legal remedy channels">
+        <button type="button" role="tab" id="rem-btn-0" class="is-active" onclick="selectRemedy(0)">Channel 1 · 2-Year Exception</button>
+        <button type="button" role="tab" id="rem-btn-1" onclick="selectRemedy(1)">Channel 2 · Court Ex Officio Retrial</button>
+        <button type="button" role="tab" id="rem-btn-2" onclick="selectRemedy(2)">Channel 3 · Procuratorate Protest (Primary)</button>
+        <button type="button" role="tab" id="rem-btn-3" onclick="selectRemedy(3)">Channel 4 · Compensation &amp; Prison Law</button>
+      </div>
+
+      <div class="apparatus-panel" id="remedy-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="margin-top: var(--space-md);">
+        <span class="tag">Comparative Matrix</span>
+        <h3 style="margin-top: var(--space-xs);">Convergence Across Six Analytical Frameworks</h3>
+        <p style="margin-top: var(--space-xs);">
+          Independent evaluations generated across six distinct analytical models reached near-total alignment on substantive and procedural defects, though a subsequent legal audit cautioned that six reviews of the same source packet share a common evidentiary boundary where trial transcripts remain sealed.
+        </p>
+        <div class="broadsheet-table-wrap" style="margin-top: var(--space-md);">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Analytical Lens</th>
+                <th>Primary Diagnostic Focus</th>
+                <th>Key Statutory &amp; Conceptual Finding</th>
+                <th class="num">Conclusion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gemini</strong></td>
+                <td>Epistemology &amp; <em>mens rea</em></td>
+                <td>Demonstrates how Chen’s “knowing harmlessness” as a complex-systems scientist directly refutes the court’s inferred “knowing falsity.”</td>
+                <td class="num">Not Guilty</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT</strong></td>
+                <td>Systematic error chain &amp; discipline</td>
+                <td>Maps the step-by-step jump from “improper content” to “crime” and contrasts court reasoning with CPL Art. 55 proof standards.</td>
+                <td class="num">Insufficient Proof</td>
+              </tr>
+              <tr>
+                <td><strong>Grok</strong></td>
+                <td>Constitutional &amp; international rights</td>
+                <td>Evaluates the conviction against PRC Constitution Art. 35, UDHR Art. 19, and ICCPR Art. 19 standards on peaceful expression.</td>
+                <td class="num">Rights Breach</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek</strong></td>
+                <td>Technical &amp; policy alignment</td>
+                <td>Dissects the expansion of “false information” to value judgments and highlights evidentiary asymmetry regarding unprosecuted retweeters.</td>
+                <td class="num">Defective Ruling</td>
+              </tr>
+              <tr>
+                <td><strong>Qwen</strong></td>
+                <td>Litigation strategy &amp; retrial roadmap</td>
+                <td>Identifies concrete retrial grounds under CPL Art. 253, evidence-preservation steps, and prosecutorial supervision filings.</td>
+                <td class="num">Retrial Warranted</td>
+              </tr>
+              <tr>
+                <td><strong>Copilot</strong></td>
+                <td>Element-to-statute mapping</td>
+                <td>Pinpoints burden-of-proof inversion in the second-instance ruling and links unverified detention claims to Criminal Law Arts. 247 &amp; 399.</td>
+                <td class="num">Systemic Failure</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING REFLECTION & COLOPHON -->
+    <section class="colophon reveal-section">
+      <div class="columns-2">
+        <div>
+          <span class="section-label">Epilogue · A Record for Future Readers</span>
+          <h3>Preserving Complete Speech When Institutional Rationality Fractures</h3>
+          <p style="margin-top: var(--space-sm);">
+            Dr. Chen Jingyuan wrote his prison self-defense knowing it would not sway the court that had already refused an open hearing. As the three prefaces accompanying his archive observe, the document was addressed less to his contemporaries than to a future historical record—preserving a rare moment in which formal mathematical proof, legal doctrine, and assertive state language collided without meeting.
+          </p>
+        </div>
+        <div>
+          <span class="section-label">Source Attribution &amp; Methodological Note</span>
+          <p style="margin-top: var(--space-sm);">
+            Compiled from the dossier <em>Typical Case of Online “Picking Quarrels and Provoking Trouble” in Mainland China</em>: Appendix I, Kunming Xishan District People’s Procuratorate Indictment (Xi Jian Xing Su [2023] Z1); Appendix II, Xishan District People’s Court Criminal Verdict ((2023) Yun 0112 Xing Chu No. 57); Appendix III, Appellant’s Petition (Apr 10, 2023); Appendix IV, Kunming Intermediate People’s Court Criminal Ruling ((2023) Yun 01 Xing Zhong No. 310); Appendix V, <em>Prison Self-Defense and Accusation Letter in Blood</em> (Apr 2024); Appendix VI, <em>Declaration of Non-Guilt and Refusal of Penalty</em> (Jan 1, 2024); and the accompanying multi-model legal reviews and 2025–2026 Legal Research Opinion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ── DATA: CHRONOLOGY MILESTONES ─────────────────────────────────────────────
+    const TIMELINE_DATA = [
+      {
+        id: 0,
+        date: `2019.07 – 2022.04`,
+        short: `Alleged Retweet Window`,
+        status: `document`,
+        statusLabel: `Official Document Fact`,
+        headline: `Three Years of Routine Social Media Browsing & Retweeting`,
+        summary: `Official indictments and verdicts state that during this period, Chen Jingyuan used circumvention software to browse overseas platforms (primarily Twitter and YouTube) and retweeted third-party posts, images, and articles.`,
+        detail: `According to Chen’s account, his Twitter profile had fewer than 100 followers—mostly inactive accounts—and accumulated fewer than 100 retweets across more than twenty years online. None of the cited posts were authored by him, and several originated from verified public accounts (including the U.S. Embassy in China on July 25, 2020) or appeared previously in domestic outlets such as Sina, CCTV, and Guangming Daily.`
+      },
+      {
+        id: 1,
+        date: `2022.09.06 – 07`,
+        short: `Kunming Arrest & Detention`,
+        status: `document`,
+        statusLabel: `Mixed · Arrest Verified / Coercion Alleged`,
+        headline: `Arrested in Kunming During Brief Stay; Criminal Detention Ordered`,
+        summary: `Official records confirm Chen (registered in Xuhui District, Shanghai) was apprehended at Runcheng Zone 1, Xishan District, Kunming on September 6, 2022, and criminally detained by Xishan Public Security Bureau on September 7.`,
+        detail: `Party Allegation (Unverified): Chen states over ten plainclothes officers from Qianwei Police Station forced open his door without showing a warrant, seized all phones, laptops, and even a discarded hard drive, held him in an interrogation room for 24 hours without food or restroom access, and coerced him through threats and physical abuse into surrendering account passwords. Police allegedly relied on cached satirical images found on an old phone as “ironclad proof.”`
+      },
+      {
+        id: 2,
+        date: `2022.10.14 & 12.16`,
+        short: `Formal Arrest & Referral`,
+        status: `document`,
+        statusLabel: `Official Document Fact`,
+        headline: `Procuratorate Approves Arrest; Police Conclude Investigation`,
+        summary: `Following Xishan Procuratorate approval, police executed formal arrest on October 14, 2022, and transferred the three-volume case file for prosecution review on December 16, 2022.`,
+        detail: `Despite being a Shanghai resident whose online activity spanned years, jurisdiction was exercised in Kunming where Chen happened to be staying temporarily. Under PRC Criminal Procedure Law, network crime jurisdiction includes locations of network terminals, though the legal opinion notes this cross-province enforcement heightened selective-prosecution concerns.`
+      },
+      {
+        id: 3,
+        date: `2023.01.12`,
+        short: `Procuratorate Indictment`,
+        status: `document`,
+        statusLabel: `Official Document Fact`,
+        headline: `Indictment Filed Under “Picking Quarrels” (Xi Jian Xing Su [2023] Z1)`,
+        summary: `Prosecutor Ge Bin and assistant Li Zhenwu charged Chen under Criminal Law Art. 293, alleging he “knowingly disseminated false information online, causing severe confusion of public order.”`,
+        detail: `In its factual section, the indictment offered a single sentence alleging Chen “disseminated false remarks and disturbed social order”—without identifying a single specific post, proving falsity, or documenting any real-world social disruption. Party Allegation: Chen states that during sentencing interrogation, a prosecutor reprimanded him as a “Communist Party member biting the hand that feeds him” despite Chen never having joined the Party.`
+      },
+      {
+        id: 4,
+        date: `2023.04.03`,
+        short: `Closed-Door Conviction`,
+        status: `document`,
+        statusLabel: `Mixed · Verdict Verified / Denial of Rights Alleged`,
+        headline: `Xishan Court Sentences Chen to 20 Months in Non-Public Trial`,
+        summary: `Presiding Judge Pu Huijun and lay assessors Li Fengfen and Huang Yun held a non-public trial under ordinary procedure, convicting Chen of picking quarrels and sentencing him to 1 year and 8 months, plus confiscation of his computer, phone, and hard drives.`,
+        detail: `The verdict ruled that Chen’s “high academic degree and knowledge level” meant he “ought to distinguish right from wrong,” inferring he “knowingly” forwarded images and articles attacking national leadership and the political system. Party Allegation: Chen reports he was barred from speaking in his own defense (“answer yes or no”), family members were excluded without statutory Art. 188 justification, and Prosecutor Ge Bin declined to verify domestic media reprints because he “felt they were rumors.”`
+      },
+      {
+        id: 5,
+        date: `2023.04.10`,
+        short: `Appeal Petition`,
+        status: `document`,
+        statusLabel: `Official Defense Filing`,
+        headline: `Chen Appeals From Detention Using Epistemology & Information Theory`,
+        summary: `Seven days after sentencing, Chen submitted a written appeal challenging both the absence of “knowing falsity” and the lack of any causal link to public disorder.`,
+        detail: `Citing Plato’s Allegory of the Cave, Chen explained that an individual researcher cannot conclusively verify every third-party claim online. Drawing on his institute research, he offered quantitative metrics—propagation speed, network topology, Shannon entropy, and Kolmogorov complexity—to show his posts could not trigger disorder, while protesting that original authors and thousands of other retweeters faced zero prosecution.`
+      },
+      {
+        id: 6,
+        date: `2023.05.12`,
+        short: `Final Ruling Affirmed`,
+        status: `document`,
+        statusLabel: `Official Document Fact`,
+        headline: `Kunming Intermediate Court Rejects Appeal Without a Hearing`,
+        summary: `Presiding Judge Li Xiangyun and judges Zhao Yong and Niu Kehui declined to open a courtroom hearing, ruling that existing evidence “formed a complete chain” and faulting Chen for failing to submit new evidence.`,
+        detail: `The final ruling ignored all five grounds of Chen’s appeal—including his challenge to category confusion, lack of quantifiable dissemination, and selective enforcement. By citing the appellant’s failure to produce “new evidence” while detained, the appellate panel effectively inverted the constitutional and statutory burden of proof.`
+      },
+      {
+        id: 7,
+        date: `2024.05 – 2026.05`,
+        short: `Release & Appeal Clock`,
+        status: `alleged`,
+        statusLabel: `Sentence Expired · Post-Release Period`,
+        headline: `Sentence Completed May 6, 2024; Guards Allegedly Blocked Prison Complaints`,
+        summary: `Having served 608 days in pre-trial and prison custody, Chen completed his sentence on May 6, 2024. The standard two-year post-sentence petition deadline passed on May 6, 2026.`,
+        detail: `In January and April 2024, Chen authored his “Declaration of Non-Guilt” and “Prison Self-Defense and Accusation Letter in Blood,” documenting his physics-based refutation and accusing officials of abuse of power. Prison guards allegedly refused to transmit his complaints—a violation of Prison Law Art. 23. Post-release empirical checks confirmed his old posts remained online with zero viral spread.`
+      }
+    ];
+
+    // ── DATA: STATUTORY ELEMENTS ────────────────────────────────────────────────
+    const ELEMENTS_DATA = [
+      {
+        title: `01 · Prerequisite: “Fabricated False Information”`,
+        statutory: `Under Art. 5(2) of the 2013 SPC/SPP Interpretation, online picking quarrels requires “fabricated false information.” Under established criminal doctrine, false information must be a falsifiable factual assertion (e.g., an invented disaster or fabricated crime) proven untrue through authoritative verification.`,
+        court: `The First-Instance Verdict grouped all extracted retweets together and stated summarily that “upon review, all forwarded content constitutes false information” insulting or attacking state leadership and the political system—without listing a single post or citing any falsification audit.`,
+        record: `<strong>Fails Statutory Test:</strong> The extracted posts consisted of cartoons, emotional tributes, academic commentary, and historical reprints—none of which carry truth-values like factual news claims. Several historical/policy items remained publicly searchable online and had never been officially debunked, with some previously published by state media.`
+      },
+      {
+        title: `02 · Conduct: “Disseminating & Stirring Up Trouble”`,
+        statutory: `Criminal Law Art. 293(1)(4) punishes “stirring up trouble” (起哄闹事) in a public space. The 2013 SPC Interpretation Art. 1 defines the requisite intent as acting out of “seeking thrills, venting emotion, throwing one’s weight around, or creating trouble out of nothing.”`,
+        court: `Neither the First-Instance Verdict nor the Final Ruling analyzed the “stirring up trouble” conduct element. Both treated passive, unedited one-click retweets—and even cached browser thumbnails—as equivalent to active rumor fabrication and public agitation.`,
+        record: `<strong>Conduct Mismatch:</strong> Chen authored none of the disputed posts, added no mobilizing calls to action, and organized no coordinated campaign. Even defense counsel noted his browsing occurred during idle time for personal collection and study. By skipping “stirring up trouble,” the court converted Art. 293 into a strict-liability speech offense.`
+      },
+      {
+        title: `03 · Result: “Severe Confusion of Public Order”`,
+        statutory: `Both Criminal Law Art. 293 and the 2013 Interpretation require proof of a concrete, severe disruption of public order (such as mass incidents, offline disturbances, or cyber-vigilantism). The 2026 SPC reference case Yin Moujie (2026-04-1-269-001) confirms severity depends on content, propagation scale, and actual social harm.`,
+        court: `The Indictment alleged “disturbing social order” in its facts section, then escalated to “causing severe confusion of public order” in its legal conclusion. Both courts adopted the phrase verbatim without citing a single date, location, incident, victim, or traffic figure.`,
+        record: `<strong>Zero Empirical Evidence:</strong> Chen’s account had fewer than 100 followers and under 100 total retweets across 20 years—two orders of magnitude below the 500-retweet / 5,000-view benchmark for defamation. No public-opinion report, protest, or disruption was ever linked to his account, and post-release checks showed zero engagement.`
+      },
+      {
+        title: `04 · Mens Rea: “Knowingly” Disseminating Falsity`,
+        statutory: `Art. 5(2) explicitly requires that a non-creator act “knowingly” (明知) regarding the fabricated falsity of the information. Under Criminal Procedure Law Art. 55 and Criminal Law Art. 16, subjective knowledge must be proved by concrete evidence and cannot be presumed from status or negligence.`,
+        court: `The First-Instance Verdict reasoned: “As a person of full criminal capacity with high educational attainment and knowledge, [Chen] ought to distinguish right from wrong… and forwarded content he knew to be false.”`,
+        record: `<strong>Unlawful Presumption of Guilt:</strong> Conflating “ought to know” (negligence/duty) with “actually knew” (intent) violates the ban on objective/status-based liability. Moreover, citing posts published by official diplomatic accounts or domestic state media negates any inference of obvious falsity, while Chen’s own scientific skepticism directly refutes “knowing” certainty.`
+      }
+    ];
+
+    // ── DATA: FOUR CATEGORIES OF POSTS ──────────────────────────────────────────
+    const CATEGORIES_DATA = [
+      {
+        name: `Category 1 · Artistic Works & Satirical Cartoons`,
+        examples: `Hong Kong “Umbrella Girl” illustration; satirical paintings depicting Xi Jinping and Donald Trump discovered only in the browser cache of an old, unused phone.`,
+        falsifiability: `Non-Falsifiable (Symbolic Expression)`,
+        analysis: `Artistic works use metaphor, exaggeration, and symbolism rather than verifiable factual propositions. Furthermore, police could neither prove Chen ever forwarded the cached images nor locate the original online groups, which had been deleted years earlier. Treating a cached thumbnail as “large-scale rumor spreading” confuses passive page rendering with active criminal publication.`
+      },
+      {
+        name: `Category 2 · Subjective Emotion & Private Reflections`,
+        examples: `A June 4th candlelight memorial image retweeted without commentary; a private WeChat Moments note seen by ~10 contacts (“Looks like Huawei is being forced back to its true form”); an old QQ post citing Otto von Bismarck on nationalism.`,
+        falsifiability: `Non-Falsifiable (Psychological State)`,
+        analysis: `Emotions, condolences, and historical reflections are subjective psychological experiences—neither “true” nor “false” in evidentiary terms. One critical comment on Japanese-funded projects received zero likes and zero retweets. Criminalizing unshared or zero-impact emotional remarks echoes punishing thoughts rather than harmful conduct.`
+      },
+      {
+        name: `Category 3 · Policy, Diplomatic & Academic Commentary`,
+        examples: `Essays by Tsinghua law professor Xu Zhangrun; an academic chart on political-spectrum classification; U.S. Embassy official posts (July 25, 2020); Donald Trump’s speech criticizing communism; Mike Pompeo remarks on U.S.–China relations.`,
+        falsifiability: `Protected Debate / Public-Record Statements`,
+        analysis: `Philosophical and political debates—spanning Karl Popper, Friedrich Hayek, John Rawls, and Robert Nozick—are the lifeblood of academic inquiry, protected under PRC Constitution Art. 35 and Art. 47. Nor is it “false” to share a real speech delivered by a U.S. president or an official embassy statement. Equating contested political views with “fabricated rumors” eliminates the boundary between fact and opinion.`
+      },
+      {
+        name: `Category 4 · Historical Documentation & Factual Reports`,
+        examples: `Archival records on editorial revisions to the Selected Works of Mao Zedong; a retired cadre’s pension pay slip reflecting income distribution; a Shenzhen Youth Daily reprint (“I Agree With Comrade Xiaoping Retiring”); a Sina article on China–Ukraine military cooperation.`,
+        falsifiability: `Potentially Falsifiable—Never Checked by Police`,
+        analysis: `Unlike categories 1–3, factual claims are testable under Karl Popper’s falsifiability standard. Yet prosecutors and police shirked their burden of proof: they produced no archival appraisal, no official debunking notice, and refused to verify articles that had already appeared openly on Sina, CCTV, and Guangming Daily. Even if a historical reprint contained errors, an ordinary reader relying on mainstream portals is a recipient, not a criminal fabricator.`
+      }
+    ];
+
+    // ── DATA: THREE-DOCUMENT ERROR CHAIN ────────────────────────────────────────
+    const DOCUMENTS_DATA = [
+      {
+        stage: `Link 01 · Prosecution`,
+        title: `Xishan Procuratorate Indictment (Xi Jian Xing Su [2023] Z1)`,
+        date: `Issued January 12, 2023 · Prosecutor Ge Bin`,
+        excerpt: `“From July 2019 to April 2022, defendant Chen Jingyuan used circumvention software and chat tools to disseminate false remarks on information networks and disturb social order… knowingly spreading false information and causing severe confusion of public order.”`,
+        defects: [
+          `Consequence Vacuity: Escalates “disturbing social order” in the factual summary to “severe confusion of public order” in the charging clause with zero supporting events or metrics.`,
+          `Blanket Labeling: Lists seven boilerplate evidence categories (physical, documentary, electronic extraction lists) without specifying a single false post.`,
+          `Failure of Art. 176 CPL: Indicts despite failing the statutory requirement that “criminal facts are clear and evidence is reliable and sufficient.”`
+        ]
+      },
+      {
+        stage: `Link 02 · First-Instance Trial`,
+        title: `Xishan District Court Verdict ((2023) Yun 0112 Xing Chu No. 57)`,
+        date: `Issued April 3, 2023 · Judge Pu Huijun`,
+        excerpt: `“Public cyberspace is not a lawless land. As a person of full criminal capacity with very high educational attainment and knowledge, defendant Chen Jingyuan ought to distinguish right from wrong… and forwarded images and articles he knew insulted leadership and the political system.”`,
+        defects: [
+          `Status-Based Guilt Presumption: Uses a PhD degree to manufacture “knowing” criminal intent, inverting logic and violating Criminal Law Art. 16.`,
+          `Self-Contradictory Reasoning: Credits Chen with superior discernment to prove mens rea while simultaneously convicting him for lacking discernment on the exact same posts.`,
+          `Closed-Door Trial (Art. 188 CPL): Excludes the public and family members without any statutory ground (state secrets, privacy, or minors).`
+        ]
+      },
+      {
+        stage: `Link 03 · Appellate Review`,
+        title: `Kunming Intermediate Court Ruling ((2023) Yun 01 Xing Zhong No. 310)`,
+        date: `Issued May 12, 2023 · Judge Li Xiangyun`,
+        excerpt: `“During the second instance, the appellant submitted no new evidence… The evidence on file forms a complete chain sufficient to prove the appellant’s criminal facts. The appellant’s grounds of appeal do not conform to verified facts and law and are rejected.”`,
+        defects: [
+          `Burden-of-Proof Inversion: Faulting an incarcerated appellant for “no new evidence” directly violates CPL Art. 51 (prosecution bears sole burden of proving guilt).`,
+          `Mandatory Hearing Bypassed: Under CPL Art. 234(1), appeals raising material disputes over facts and evidence affecting guilt must be heard in open court.`,
+          `Rubber-Stamp Affirmance: Leaves all five specific legal arguments in Chen’s appeal unaddressed behind boilerplate rhetoric.`
+        ]
+      }
+    ];
+
+    // ── DATA: RULE-OF-LAW SCORECARD ─────────────────────────────────────────────
+    const SCORECARD_DATA = [
+      {
+        name: `Substantive Law`,
+        score: 2.5,
+        verdict: `Severe Overexpansion of “Pocket Crime”`,
+        analysis: `Conviction lacked all four statutory requirements of Art. 293(1)(4) and the 2013 SPC/SPP Interpretation: non-falsifiable opinions and art were treated as rumors; passive retweets replaced “stirring up trouble”; zero public disruption was shown; and a PhD degree substituted for proof of “knowing” falsity. Also ignored Criminal Law Art. 13’s proviso for minor/harmless conduct.`
+      },
+      {
+        name: `Procedural Compliance`,
+        score: 3.0,
+        verdict: `Systemic Deprivation of Fair-Trial Safeguards`,
+        analysis: `A non-public first-instance trial without statutory Art. 188 exceptions triggers mandatory vacatur and remand under CPL Art. 238(1). Second-instance refusal to hold an open hearing violated CPL Art. 234(1) despite sharp factual disputes. Unverified allegations of warrantless search, coerced passwords, and blocked prison complaints (Prison Law Art. 23) compound the procedural failure.`
+      },
+      {
+        name: `Evidentiary Standards`,
+        score: 2.0,
+        verdict: `Broken Chain Masked as “Complete”`,
+        analysis: `Police “Platform Review Explanations” are investigative summaries, not independent proof—under SPC CPL Interpretation Art. 101, an explanatory note cannot alone establish criminal facts. Electronic extraction logs lacked verified hash integrity and conflated passive phone cache with deliberate publication, falling far short of CPL Art. 55’s “beyond reasonable doubt” threshold.`
+      },
+      {
+        name: `Constitutional Rights`,
+        score: 2.5,
+        verdict: `Speech, Inquiry & Equal-Protection Breaches`,
+        analysis: `Criminalizing academic collection, artistic appreciation, and political commentary infringes PRC Constitution Art. 35 (freedom of speech) and Art. 47 (freedom of scientific research). Prosecuting a single low-reach scholar while original authors and thousands of fellow retweeters—including domestic portals—went untouched undermines equality before the law (Art. 33).`
+      },
+      {
+        name: `Judicial Reasoning`,
+        score: 2.0,
+        verdict: `Conclusions Without Analysis`,
+        analysis: `Across three judicial documents, assertion replaced demonstration. Neither court quoted a single disputed post, explained why it was false, quantified any audience reach, or answered a single defense argument—functioning as administrative confirmation rather than independent adjudication.`
+      }
+    ];
+
+    // ── DATA: POST-SENTENCE REMEDIES (DEC 2026) ─────────────────────────────────
+    const REMEDIES_DATA = [
+      {
+        title: `Channel 1 · Petition With Two-Year Deadline Exception`,
+        target: `Kunming Intermediate People’s Court (and Higher Courts)`,
+        deadline: `Standard deadline passed May 6, 2026 — Exception applies`,
+        strength: `Strong Legal Basis · Requires Explicit Exception Pleading`,
+        summary: `Under SPC rules, petitions filed more than two years after sentence completion (May 6, 2024 → May 6, 2026) are ordinarily declined—unless “the original judgment may not constitute a crime.” Because Chen’s case lacks falsifiability, conduct, harm, and mens rea, it falls squarely inside the statutory exception.`,
+        steps: [
+          `Explicitly invoke the “non-criminality” exception to the two-year bar in the opening brief.`,
+          `Attach notarized evidence that cited posts remain publicly accessible online without official debunking.`,
+          `Include an independent forensic audit of account metrics (<100 followers, <100 total retweets).`
+        ]
+      },
+      {
+        title: `Channel 2 · Court Ex Officio Retrial (CPL Art. 254(1))`,
+        target: `Yunnan High People’s Court / Supreme People’s Court`,
+        deadline: `No statutory two-year expiration`,
+        strength: `High Leverage on Procedural Mandatory-Remand Grounds`,
+        summary: `Criminal Procedure Law Art. 254(1) empowers court presidents and superior courts to initiate retrial or transfer review at any time upon discovering errors in fact or law—unaffected by the two-year party-petition limit.`,
+        steps: [
+          `Frame the filing as a “Trial Supervision Recommendation” emphasizing CPL Art. 238(1) (mandatory vacatur for illegal closed-door trial).`,
+          `Pair procedural error (CPL Art. 253(4)) with legal-application error (Art. 253(3)) rather than re-arguing political opinions.`,
+          `Cite the 2026 SPC reference case Yin Moujie (2026-04-1-269-001) to demonstrate mismatch with current national thresholds.`
+        ]
+      },
+      {
+        title: `Channel 3 · Procuratorate Trial Supervision / Protest (Primary Path)`,
+        target: `Kunming Municipal Procuratorate / Yunnan Provincial Procuratorate`,
+        deadline: `No statutory two-year expiration`,
+        strength: `Highest Strategic Alignment (2026 SPP Guidance)`,
+        summary: `Under CPL Art. 254(2), procuratorates may issue a retrial recommendation or formal protest requiring the court to reopen the case. In January 2026, the Supreme People’s Procuratorate published explicit guidance demanding strict element-by-element review of online “picking quarrels” cases.`,
+        steps: [
+          `Align the petition directly with the SPP’s Jan 2026 guidance on distinguishing viewpoints from verifiable falsehoods.`,
+          `Request procuratorial inspection of the sealed 3-volume file to confirm the absence of falsification or disorder appraisals.`,
+          `Note that if an official protest (抗诉) is filed, the receiving court is legally required to initiate retrial proceedings.`
+        ]
+      },
+      {
+        title: `Channel 4 · State Compensation & Prison Law Accountability`,
+        target: `Kunming Intermediate Court (Post-Acquittal) & Prison Oversight`,
+        deadline: `Compensation contingent on formal acquittal`,
+        strength: `608-Day Detention Baseline + 2026 Prison Law Protections`,
+        summary: `Under State Compensation Law Arts. 17, 21, 33, and 35, an eventual acquittal entitles Chen to statutory daily compensation for 608 days of wrongful custody, restitution or reimbursement for confiscated electronics, and moral damages with public apology.`,
+        steps: [
+          `File separate administrative/supervisory complaints regarding alleged refusal to forward prison letters (Prison Law Art. 23).`,
+          `Note that China’s revised Prison Law (enacted Apr 30, 2026; effective Nov 1, 2026) expressly bars treating lawful inmate complaints as “refusal to reform.”`,
+          `Treat accusations of judicial malfeasance (Art. 399) strictly as investigative leads until full trial transcripts are obtained.`
+        ]
+      }
+    ];
+
+    // ── STATE & RENDERING: TIMELINE ─────────────────────────────────────────────
+    let activeTimelineId = 0;
+    let activeTimelineFilter = 'all';
+
+    function filterTimeline(mode) {
+      activeTimelineFilter = mode;
+      const btns = {
+        all: document.getElementById('tl-filter-all'),
+        document: document.getElementById('tl-filter-doc'),
+        alleged: document.getElementById('tl-filter-alleged')
+      };
+      Object.keys(btns).forEach((k) => {
+        if (btns[k]) btns[k].classList.toggle('is-active', k === mode);
+      });
+      if (mode !== 'all') {
+        const current = TIMELINE_DATA[activeTimelineId];
+        if (current && current.status !== mode) {
+          const firstMatch = TIMELINE_DATA.find((item) => item.status === mode);
+          if (firstMatch) activeTimelineId = firstMatch.id;
+        }
+      }
+      renderTimelineStrip();
+      renderTimelineDetail();
+    }
+
+    function selectTimeline(id) {
+      activeTimelineId = id;
+      renderTimelineStrip();
+      renderTimelineDetail();
+    }
+
+    function renderTimelineStrip() {
+      const strip = document.getElementById('timeline-strip');
+      if (!strip) return;
+      strip.innerHTML = TIMELINE_DATA.map((item) => {
+        const isActive = item.id === activeTimelineId;
+        const isDimmed = activeTimelineFilter !== 'all' && item.status !== activeTimelineFilter;
+        return `
+          <button type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            class="timeline-node ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}"
+            onclick="selectTimeline(${item.id})">
+            <span class="t-date">${item.date}</span>
+            <span class="t-short">${item.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTimelineDetail() {
+      const box = document.getElementById('timeline-detail');
+      if (!box) return;
+      const item = TIMELINE_DATA[activeTimelineId];
+      if (!item) return;
+      const statusClass = item.status === 'document' ? 'ev-verified' : 'ev-unverified';
+      const prevDisabled = activeTimelineId === 0 ? 'disabled' : '';
+      const nextDisabled = activeTimelineId === TIMELINE_DATA.length - 1 ? 'disabled' : '';
+      box.innerHTML = `
+        <div>
+          <span class="ev-status ${statusClass}">${item.statusLabel} · ${item.date}</span>
+          <h3 style="margin-top: var(--space-xs);">${item.headline}</h3>
+          <p style="margin-top: var(--space-sm);">${item.summary}</p>
+        </div>
+        <div>
+          <div class="fig-label">Record Context &amp; Evidentiary Distinction</div>
+          <p style="font-size: 0.96rem; color: var(--on-surface-variant);">${item.detail}</p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" ${prevDisabled} onclick="selectTimeline(${Math.max(0, activeTimelineId - 1)})">Previous Stage</button>
+            <button type="button" ${nextDisabled} onclick="selectTimeline(${Math.min(TIMELINE_DATA.length - 1, activeTimelineId + 1)})">Next Stage</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ── STATE & RENDERING: STATUTORY ELEMENTS & CATEGORIES ──────────────────────
+    function selectElement(idx) {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`el-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const container = document.getElementById('element-comparison');
+      const d = ELEMENTS_DATA[idx];
+      if (!container || !d) return;
+      container.innerHTML = `
+        <div>
+          <div class="fig-label">What the Statute Requires</div>
+          <p style="font-size: 0.96rem;">${d.statutory}</p>
+        </div>
+        <div>
+          <div class="fig-label">What the Courts Asserted</div>
+          <p style="font-size: 0.96rem;">${d.court}</p>
+        </div>
+        <div>
+          <div class="fig-label">What the Record Shows</div>
+          <p style="font-size: 0.96rem;">${d.record}</p>
+        </div>
+      `;
+    }
+
+    function selectCategory(idx) {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`cat-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const box = document.getElementById('category-detail');
+      const c = CATEGORIES_DATA[idx];
+      if (!box || !c) return;
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); border-bottom: var(--rule-ink); padding-bottom: var(--space-sm);">
+          <h3>${c.name}</h3>
+          <span class="tag tag-claret">${c.falsifiability}</span>
+        </div>
+        <div class="columns-2" style="gap: var(--space-lg);">
+          <div style="padding-left: 0; border-left: 0;">
+            <div class="fig-label">Cited Examples in Dossier</div>
+            <p style="font-size: 0.96rem;">${c.examples}</p>
+          </div>
+          <div>
+            <div class="fig-label">Epistemic &amp; Legal Assessment</div>
+            <p style="font-size: 0.96rem;">${c.analysis}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ── PHYSICS SIMULATOR: GALTON-WATSON BRANCHING PROCESS ───────────────────────
+    let simMu = 0.06;
+    let simN0 = 80;
+    let simSeed = 17;
+
+    function seededRandom() {
+      simSeed = (simSeed * 1664525 + 1013904223) % 4294967296;
+      return simSeed / 4294967296;
+    }
+
+    function samplePoisson(lambda) {
+      const L = Math.exp(-lambda);
+      let k = 0;
+      let p = 1;
+      do {
+        k++;
+        p *= seededRandom();
+      } while (p > L && k < 12);
+      return k - 1;
+    }
+
+    function computeExtinctionProb(mu) {
+      if (mu <= 1.0) return 1.0;
+      let q = 0.2;
+      for (let i = 0; i < 60; i++) {
+        q = Math.exp(mu * (q - 1));
+      }
+      return q;
+    }
+
+    function applyPhysicsPreset(key) {
+      const presets = {
+        chen: { mu: 0.06, n0: 80 },
+        moderate: { mu: 0.55, n0: 350 },
+        critical: { mu: 1.00, n0: 500 },
+        viral: { mu: 1.38, n0: 1200 }
+      };
+      const p = presets[key];
+      if (!p) return;
+      simMu = p.mu;
+      simN0 = p.n0;
+      const sMu = document.getElementById('slider-mu');
+      const sN0 = document.getElementById('slider-n0');
+      if (sMu) sMu.value = p.mu;
+      if (sN0) sN0.value = p.n0;
+      ['chen', 'moderate', 'critical', 'viral'].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.toggle('is-active', k === key);
+      });
+      renderPhysicsSim();
+    }
+
+    function updateMuFromSlider(val) {
+      simMu = parseFloat(val);
+      clearPresetHighlights();
+      renderPhysicsSim();
+    }
+
+    function updateN0FromSlider(val) {
+      simN0 = parseInt(val, 10);
+      clearPresetHighlights();
+      renderPhysicsSim();
+    }
+
+    function clearPresetHighlights() {
+      ['chen', 'moderate', 'critical', 'viral'].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.remove('is-active');
+      });
+    }
+
+    function resimulateCascade() {
+      simSeed = Math.floor(Math.random() * 900000) + 1000;
+      renderPhysicsSim();
+    }
+
+    function renderPhysicsSim() {
+      const vMu = document.getElementById('val-mu');
+      const vN0 = document.getElementById('val-n0');
+      if (vMu) vMu.textContent = simMu.toFixed(2);
+      if (vN0) vN0.textContent = `${simN0} followers`;
+
+      // Expected cascade size per retweet and scaled by initial exposure probability (~10% active view rate)
+      const activeSeeds = Math.max(1, Math.round(simN0 * 0.04));
+      const q = computeExtinctionProb(simMu);
+      let expectedTotal;
+      if (simMu < 0.98) {
+        expectedTotal = (activeSeeds * (1 / (1 - simMu))) / 3;
+      } else if (simMu <= 1.02) {
+        expectedTotal = activeSeeds * 8.5;
+      } else {
+        expectedTotal = activeSeeds * Math.pow(simMu, 7) * 6;
+      }
+      expectedTotal = Math.max(1, Math.round(expectedTotal * 10) / 10);
+
+      const extEl = document.getElementById('readout-extinction');
+      const expEl = document.getElementById('readout-expected');
+      if (extEl) extEl.textContent = `${(q * 100).toFixed(1)}%`;
+      if (expEl) expEl.textContent = simMu > 1.05 ? `~${Math.round(expectedTotal).toLocaleString()}` : `~${expectedTotal}`;
+
+      renderBranchingTreeSVG(simMu, activeSeeds);
+      renderThresholdChartSVG(expectedTotal, simMu);
+    }
+
+    function renderBranchingTreeSVG(mu, seedCount) {
+      const svg = document.getElementById('cascade-tree-svg');
+      const cap = document.getElementById('tree-caption');
+      if (!svg) return;
+
+      // Build up to 5 generations (Gen 0 = origin post, Gen 1..4 = downstream shares)
+      const gens = [[{ id: 0, parent: null }]];
+      let nextId = 1;
+      const gen0Out = Math.min(8, Math.max(1, Math.round(seedCount * mu * 0.5) + (mu >= 0.5 ? 2 : 0)));
+      const g1 = [];
+      for (let i = 0; i < gen0Out; i++) {
+        g1.push({ id: nextId++, parent: 0 });
+      }
+      gens.push(g1);
+
+      for (let g = 2; g <= 4; g++) {
+        const prev = gens[g - 1];
+        const curr = [];
+        for (let p = 0; p < prev.length; p++) {
+          const children = samplePoisson(mu);
+          for (let c = 0; c < children; c++) {
+            if (curr.length < 28) {
+              curr.push({ id: nextId++, parent: prev[p].id });
+            }
+          }
+        }
+        gens.push(curr);
+      }
+
+      const W = 560;
+      const H = 310;
+      const yPositions = [42, 102, 164, 226, 282];
+      const coords = {};
+      let linesSvg = '';
+      let nodesSvg = '';
+      let labelsSvg = '';
+
+      gens.forEach((nodes, gIdx) => {
+        const y = yPositions[gIdx];
+        labelsSvg += `<text x="8" y="${y + 4}" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">GEN ${gIdx}</text>`;
+        const count = nodes.length;
+        const usableW = W - 90;
+        nodes.forEach((node, idx) => {
+          const x = 75 + (count === 1 ? usableW / 2 : (idx + 0.5) * (usableW / count));
+          coords[node.id] = { x, y };
+          if (node.parent !== null && coords[node.parent]) {
+            const par = coords[node.parent];
+            linesSvg += `<line x1="${par.x}" y1="${par.y}" x2="${x}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1.5" />`;
+          }
+        });
+      });
+
+      let totalSampledNodes = 0;
+      gens.forEach((nodes, gIdx) => {
+        nodes.forEach((node) => {
+          totalSampledNodes++;
+          const pt = coords[node.id];
+          const isRoot = gIdx === 0;
+          const fill = isRoot ? 'var(--data-1)' : 'var(--data-2)';
+          const r = isRoot ? 7 : 4.5;
+          nodesSvg += `<circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${fill}" stroke="var(--background)" stroke-width="1.5" />`;
+        });
+      });
+
+      // Regime banner inside SVG
+      const regimeLabel = mu < 1
+        ? `SUBCRITICAL REGIME (μ = ${mu.toFixed(2)} < 1) · CASCADE EXTINGUISHES`
+        : (mu === 1 ? `CRITICAL BOUNDARY (μ = 1.00) · UNSTABLE MARGIN` : `SUPERCRITICAL REGIME (μ = ${mu.toFixed(2)} > 1) · AVALANCHE RISK`);
+      const regimeColor = mu < 1 ? 'var(--data-2)' : 'var(--data-1)';
+
+      svg.innerHTML = `
+        <text x="8" y="16" font-family="var(--font-label)" font-size="11" font-weight="700" fill="${regimeColor}">${regimeLabel}</text>
+        <line x1="0" y1="24" x2="${W}" y2="24" stroke="var(--outline-variant)" stroke-width="1" />
+        ${labelsSvg}
+        ${linesSvg}
+        ${nodesSvg}
+      `;
+
+      if (cap) {
+        cap.textContent = mu < 1
+          ? `Sample trial produced ${totalSampledNodes - 1} secondary shares before dying out completely—matching Chen’s observed subcritical behavior.`
+          : `Sample trial reached ${totalSampledNodes - 1} secondary nodes within 4 generations and continues branching.`;
+      }
+    }
+
+    function renderThresholdChartSVG(expectedTotal, mu) {
+      const svg = document.getElementById('threshold-chart-svg');
+      if (!svg) return;
+      const W = 420;
+      const H = 310;
+      const threshold = 500;
+      const maxScale = Math.max(600, expectedTotal * 1.15);
+      const barLeft = 24;
+      const barMaxW = W - 48;
+
+      const simW = Math.max(4, Math.min(barMaxW, (expectedTotal / maxScale) * barMaxW));
+      const threshW = Math.min(barMaxW, (threshold / maxScale) * barMaxW);
+      const chenObsW = Math.max(3, (2 / maxScale) * barMaxW);
+
+      svg.innerHTML = `
+        <text x="${barLeft}" y="22" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">CUMULATIVE RETWEETS VS. 2013 SPC/SPP BENCHMARK</text>
+        <line x1="${barLeft}" y1="32" x2="${W - barLeft}" y2="32" stroke="var(--outline-variant)" stroke-width="1" />
+
+        <!-- Bar 1: Observed Chen Case -->
+        <text x="${barLeft}" y="66" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">OBSERVED IN CHEN’S ACCOUNT (PER POST)</text>
+        <rect x="${barLeft}" y="76" width="${chenObsW}" height="24" fill="var(--data-2)" />
+        <text x="${barLeft + chenObsW + 8}" y="93" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--data-2)">~0–2 shares</text>
+
+        <!-- Bar 2: Current Simulator Output -->
+        <text x="${barLeft}" y="138" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">CURRENT MODEL EXPECTED CASCADE (μ = ${mu.toFixed(2)})</text>
+        <rect x="${barLeft}" y="148" width="${simW}" height="24" fill="var(--data-1)" />
+        <text x="${Math.min(W - 85, barLeft + simW + 8)}" y="165" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--data-1)">${Math.round(expectedTotal).toLocaleString()} shares</text>
+
+        <!-- Bar 3: 2013 Legal Threshold -->
+        <text x="${barLeft}" y="210" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">2013 INTERPRETATION ART. 2 THRESHOLD (DEFAMATION)</text>
+        <rect x="${barLeft}" y="220" width="${threshW}" height="24" fill="var(--data-context)" />
+        <text x="${Math.min(W - 95, barLeft + threshW + 8)}" y="237" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface-variant)">500 retweets</text>
+
+        <!-- Baseline & Footnote -->
+        <line x1="${barLeft}" y1="266" x2="${W - barLeft}" y2="266" stroke="var(--on-surface)" stroke-width="1" />
+        <text x="${barLeft}" y="286" font-family="var(--font-body)" font-style="italic" font-size="11.5" fill="var(--on-surface-variant)">Note: Online defamation requires 500 retweets or 5,000 views; Art. 293 requires even graver disorder.</text>
+      `;
+    }
+
+    // ── STATE & RENDERING: DOCUMENTS, SCORECARD & REMEDIES ──────────────────────
+    function selectDocument(idx) {
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById(`doc-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const box = document.getElementById('document-detail');
+      const d = DOCUMENTS_DATA[idx];
+      if (!box || !d) return;
+      const defectItems = d.defects.map((item) => `<li style="margin-bottom: var(--space-xs);">${item}</li>`).join('');
+      box.innerHTML = `
+        <div>
+          <span class="tag tag-claret">${d.stage} · ${d.date}</span>
+          <h3 style="margin-top: var(--space-xs);">${d.title}</h3>
+          <blockquote class="pull-quote" style="font-size: 1.08rem; margin-top: var(--space-md);">
+            ${d.excerpt}
+          </blockquote>
+        </div>
+        <div>
+          <div class="fig-label">Identified Legal &amp; Logical Defects</div>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.25rem; font-size: 0.96rem; color: var(--on-surface-variant);">
+            ${defectItems}
+          </ul>
+        </div>
+      `;
+    }
+
+    let activeScoreIdx = 0;
+    function selectScorecard(idx) {
+      activeScoreIdx = idx;
+      renderScorecardList();
+      renderScorecardDetail();
+    }
+
+    function renderScorecardList() {
+      const list = document.getElementById('scorecard-list');
+      if (!list) return;
+      list.innerHTML = SCORECARD_DATA.map((item, idx) => {
+        const isActive = idx === activeScoreIdx;
+        const pct = (item.score / 10) * 100;
+        return `
+          <button type="button"
+            role="option"
+            aria-selected="${isActive}"
+            class="score-row ${isActive ? 'is-active' : ''}"
+            onclick="selectScorecard(${idx})">
+            <span style="font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.05em;">${item.name}</span>
+            <span class="score-track"><span class="score-fill" style="width: ${pct}%;"></span></span>
+            <span style="font-family: var(--font-headline); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums;">${item.score.toFixed(1)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderScorecardDetail() {
+      const box = document.getElementById('scorecard-detail');
+      const d = SCORECARD_DATA[activeScoreIdx];
+      if (!box || !d) return;
+      box.innerHTML = `
+        <div>
+          <div class="fig-label">Dimension Assessment · ${d.score.toFixed(1)} / 10</div>
+          <h3>${d.name}: ${d.verdict}</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.98rem;">${d.analysis}</p>
+        </div>
+      `;
+    }
+
+    function selectRemedy(idx) {
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`rem-btn-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+      const box = document.getElementById('remedy-detail');
+      const r = REMEDIES_DATA[idx];
+      if (!box || !r) return;
+      const stepsHtml = r.steps.map((s) => `<li style="margin-bottom: var(--space-xs);">${s}</li>`).join('');
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); border-bottom: var(--rule-ink); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="tag tag-claret">${r.strength}</span>
+            <h3 style="margin-top: var(--space-xs);">${r.title}</h3>
+          </div>
+          <div style="text-align: left;">
+            <div class="fig-label">Target Authority</div>
+            <div style="font-weight: 600; font-size: 0.95rem;">${r.target}</div>
+            <div class="fig-label" style="margin-top: var(--space-xs);">${r.deadline}</div>
+          </div>
+        </div>
+        <div class="columns-2" style="gap: var(--space-lg);">
+          <div style="padding-left: 0; border-left: 0;">
+            <div class="fig-label">Statutory Mechanism</div>
+            <p style="font-size: 0.96rem;">${r.summary}</p>
+          </div>
+          <div>
+            <div class="fig-label">Recommended Evidentiary Action</div>
+            <ul style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem; font-size: 0.96rem; color: var(--on-surface-variant);">
+              ${stepsHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // ── INITIALIZATION & SCROLL REVEAL ──────────────────────────────────────────
+    function initPage() {
+      renderTimelineStrip();
+      renderTimelineDetail();
+      selectElement(0);
+      selectCategory(0);
+      renderPhysicsSim();
+      selectDocument(0);
+      renderScorecardList();
+      renderScorecardDetail();
+      selectRemedy(2); // Default to Primary Procuratorate Supervision pathway
+
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+        sections.forEach((el) => io.observe(el));
+      } else {
+        sections.forEach((el) => el.classList.add('is-visible'));
+      }
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
