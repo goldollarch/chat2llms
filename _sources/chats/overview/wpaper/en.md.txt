@@ -62,5 +62,6 @@ From an academic and international-law perspective, the case shows systemic proc
 5. **Protection of academic freedom** and the rights of independent scholars.
 
 -------------------------------------------------
-[[Download](/_static/files/white_en.pdf)]
+[[Sites](/chats/overview/wpaper/ste.html)] -
+[[Download](/_static/files/white_en.pdf)] -
 [[Chinese](/chats/overview/wpaper/cn)]

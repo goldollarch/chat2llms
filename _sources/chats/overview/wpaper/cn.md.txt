@@ -301,5 +301,5 @@
 
 ---
 
-[[Sites](/chats/overview/wpaper/sites.html)] -
+[[Sites](/chats/overview/wpaper/stc.html)] -
 [[English](/chats/overview/wpaper/en)]
