@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>陈京元案卷宗：网络“寻衅滋事罪”的法理裂痕与复杂系统证伪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      max-width: 24ch;
+    }
+    h2.section-title {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+    h3.sub-title {
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin-bottom: var(--space-xs);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Quick Jump TOC inside Header */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-chip:hover {
+      background: var(--surface-container);
+    }
+    .toc-chip:active {
+      background: var(--surface-container-high);
+    }
+
+    /* Epistemic tags */
+    .epistemic-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      margin-bottom: var(--space-xl);
+      font-size: 0.9rem;
+    }
+    .epistemic-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex: 1 1 280px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-doc {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pending {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Figure cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value-accent {
+      color: var(--secondary);
+    }
+    .figure-card .value-alert {
+      color: var(--error);
+    }
+    .figure-card .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section 01: Timeline + Document Inspector */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timeline-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-btn:hover {
+      background: var(--surface-container);
+    }
+    .timeline-btn.is-active {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .doc-quote {
+      border-left: 3px solid var(--secondary);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    /* Logic Chain Comparison */
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .chain-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chain-step.is-broken {
+      box-shadow: inset 0 3px 0 var(--error);
+    }
+    .chain-step.is-partial {
+      box-shadow: inset 0 3px 0 var(--warning);
+    }
+
+    /* Section 02: Content Category Tabs & Tables */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container); }
+    .tab-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.925rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Section 03: Complex Systems Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .control-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      flex: 1 1 auto;
+      accent-color: var(--secondary);
+      height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 96px;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sim-stat {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .sim-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .cascade-canvas-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    svg#cascade-svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    /* Section 04: Chart + Procedural Matrix */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+    }
+
+    /* Section 05: LLM Cards + Remedy Checklist */
+    .llm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .remedy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      scroll-margin-top: var(--space-lg);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @media (max-width: 820px) {
+      .split-layout, .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chain-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .chain-grid, .sim-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-btn {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CASE DOSSIER · 刑事卷宗深度研析</span>
+          <span class="dossier-meta">案号 (2023)云0112刑初57号 / (2023)云01刑终310号</span>
+        </div>
+        <span class="dossier-meta">时效评估基准：2026年12月</span>
+      </div>
+
+      <h1 class="title">陈京元网络“寻衅滋事”案：法理裂痕、程序失范与复杂系统证伪</h1>
+      <p class="standfirst">
+        一名从事非线性复杂系统研究的理学博士，因在境外社交平台零星转发他人贴文被判处有期徒刑一年八个月。本档案以现行中国刑法与刑诉法为基准，结合当事人《狱中自辩暨控告血书》中的网络科学论证，逐环还原这起边界案件的证据断裂、逻辑推定与 2026 年救济路径。
+      </p>
+
+      <nav class="toc-strip" aria-label="档案章节导航">
+        <button type="button" class="toc-chip" onclick="scrollToSection('sec-timeline')"><span class="index-num">01</span> 三阶司法文书错误链</button>
+        <button type="button" class="toc-chip" onclick="scrollToSection('sec-substantive')"><span class="index-num">02</span> 实体四要件与范畴错位</button>
+        <button type="button" class="toc-chip" onclick="scrollToSection('sec-complexity')"><span class="index-num">03</span> 分支过程与雪崩模拟器</button>
+        <button type="button" class="toc-chip" onclick="scrollToSection('sec-procedure')"><span class="index-num">04</span> 程序违法与五维评分</button>
+        <button type="button" class="toc-chip" onclick="scrollToSection('sec-remedies')"><span class="index-num">05</span> 多模型共识与2026救济</button>
+      </nav>
+
+      <div class="epistemic-legend" role="note" aria-label="证据来源分层说明">
+        <div class="epistemic-item">
+          <span class="tag tag-doc">文书事实</span>
+          <span>直接见于《起诉书》《一审判决书》《二审裁定书》正文，属可核验的官方文书记录。</span>
+        </div>
+        <div class="epistemic-item">
+          <span class="tag tag-pending">待查陈述</span>
+          <span>仅见于当事人《上诉书》《狱中自辩暨控告血书》单方叙述，在原始卷宗公开前按“若查证属实”审慎标注。</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="kpi-label">实际羁押与执行刑期 · 文书事实</div>
+          <div class="value">608 天</div>
+          <div class="kpi-note">2022年9月7日刑拘至2024年5月6日刑满，一审判处一年八个月实刑并没收电子设备。</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">账号规模与传播量 · 待查陈述</div>
+          <div class="value value-accent">&lt; 100</div>
+          <div class="kpi-note">粉丝不足百人且多为僵尸号，二十余年全部转发不逾百次；远低于诽谤解释 500 次转发量化门槛。</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">获充分举证的法定要件</div>
+          <div class="value value-alert">0 / 4</div>
+          <div class="kpi-note">“虚假信息”“起哄闹事”“严重混乱”“主观明知”四项构成要件均缺乏独立实证支撑。</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">法治合规综合评分（10分制）</div>
+          <div class="value value-alert">2.4</div>
+          <div class="kpi-note">实体适用 2.5 · 程序合规 3.0 · 证据质量 2.0 · 宪法保障 2.5 · 裁判说理 2.0。</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: TIMELINE & JUDICIAL ERROR CHAIN -->
+    <section id="sec-timeline" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">CASE CHRONOLOGY &amp; TEXTUAL AUDIT</span>
+        </div>
+        <span class="dossier-meta">侦查 — 起诉 — 一审 — 二审 — 申诉期</span>
+      </div>
+
+      <h2 class="section-title">从跨省拘捕到二审不开庭维持：一条环环固化的“法律错误链条”</h2>
+      <p class="prose">
+        表面上看，本案侦查、起诉与两审均在法定审限内完成；但剥开程序外衣，从《西检刑诉【2023】Z1号起诉书》到昆明中院终审裁定，三份官方文书在“事实认定”与“举证责任”上形成了一条逐级递进的闭合错误链。点击下方时间节点，可逐一对照原始文书表述与法理缺陷。
+      </p>
+
+      <div class="split-layout">
+        <div class="timeline-list" id="timeline-controls" role="tablist" aria-label="案件程序时间线"></div>
+
+        <article class="figure-card" id="timeline-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+
+      <h3 class="sub-title" style="margin-top: var(--space-xl);">控方证明逻辑链条的四个结构性断点</h3>
+      <p class="prose-muted">依据《刑事诉讼法》第55条，“证据确实、充分”要求每一个定罪要件都有独立证据查证属实并排除合理怀疑。下表展示控辩双方对四环推演的直接碰撞。</p>
+
+      <div class="chain-grid">
+        <div class="chain-step is-partial">
+          <span class="tag tag-doc">环节 01 · 行为事实</span>
+          <strong>存在“一键转发”与缓存</strong>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">文书确认其使用境外软件转发他人贴文；但当事人指出部分图像仅存旧手机缓存，且转发非原创编造，不具“起哄闹事”属性。</p>
+        </div>
+        <div class="chain-step is-broken">
+          <span class="tag tag-error">断点 02 · 对象性质</span>
+          <strong>警方“梳理”替代事实鉴定</strong>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">以侦查机关出具的《梳理情况说明》将漫画、观点与外交推文定性为“虚假信息”，违反《刑诉法解释》第101条不得单独定案规则。</p>
+        </div>
+        <div class="chain-step is-broken">
+          <span class="tag tag-error">断点 03 · 主观故意</span>
+          <strong>“高学历应明知”推定</strong>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">一审以其“博士学历应能辨别是非”推定明知虚假，将“认知能力”偷换为“犯罪故意”，违反禁止主观归罪与无罪推定原则。</p>
+        </div>
+        <div class="chain-step is-broken">
+          <span class="tag tag-error">断点 04 · 危害后果</span>
+          <strong>“严重混乱”零实证断言</strong>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">起诉书从“扰乱”直接跃迁至“严重混乱”，两审均无传播数据、舆情报告或群体事件记录；二审反以“未提交新证据”倒置举证责任。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SUBSTANTIVE LAW & CATEGORY ERROR -->
+    <section id="sec-substantive" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">SUBSTANTIVE LAW AUDIT</span>
+        </div>
+        <span class="dossier-meta">《刑法》第293条第1款第(4)项 · 法释〔2013〕21号第5条第2款</span>
+      </div>
+
+      <h2 class="section-title">当艺术、观点与情绪被“梳理”为谣言：实体构成要件的范畴错位</h2>
+      <p class="prose">
+        根据 2013 年《两高网络诽谤解释》第 5 条第 2 款，网络散布型寻衅滋事罪的规制对象必须是“编造的虚假信息”。在规范法理学与科学哲学（波普尔可证伪性标准）中，“虚假信息”仅指具有真假判断标准的客观事实陈述。切换下方四个类别，检验涉案贴文为何落入典型的“范畴错误”。
+      </p>
+
+      <div class="tab-bar" id="category-tabs" role="tablist" aria-label="涉案贴文四大类别"></div>
+      <div class="figure-card" id="category-panel" aria-live="polite" style="margin-bottom: var(--space-xl);">
+        <!-- Populated by JS -->
+      </div>
+
+      <h3 class="sub-title">入罪门槛实证对照：陈京元案 vs. 司法解释基准与 2026 年最高法参考案例</h3>
+      <p class="prose-muted">
+        最高人民法院 2026 年入库参考案例“尹某杰寻衅滋事案”（入库编号 2026-04-1-269-001）与最高检 2026 年 1 月理论文章共同确立了“传播度＋次生危害”的双重入罪尺度。将本案置于同一标尺下，量差一目了然。
+      </p>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>审查维度</th>
+              <th>陈京元案（本案记录）</th>
+              <th>法释〔2013〕21号参照基准</th>
+              <th>最高法参考案例“尹某杰案”(2026入库)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>行为形态</strong></td>
+              <td>非原创“一键转发”，无增删，或仅浏览器缓存</td>
+              <td>“编造虚假信息”或明知是编造而散布、起哄闹事</td>
+              <td>冒用他人照片、主动编造虚假内容并寻求刺激发布</td>
+            </tr>
+            <tr>
+              <td><strong>传播量化规模</strong></td>
+              <td>粉丝 &lt; 100（多僵尸号），20余年总转发 &lt; 100 次</td>
+              <td>第2条诽谤入罪参照：实际点击浏览 ≥ 5,000 次或转发 ≥ 500 次</td>
+              <td>引发网民“大量转发、评论”，形成显著次生舆情扩散</td>
+            </tr>
+            <tr>
+              <td><strong>现实次生后果</strong></td>
+              <td>无受害人指控、无群体事件、刑满后原贴仍零关注</td>
+              <td>引发群体性事件、公共场所秩序混乱或其他严重后果</td>
+              <td>导致不明真相网民对他人实施人肉搜索、恶意骚扰与网络暴力</td>
+            </tr>
+            <tr>
+              <td><strong>法理要件结论</strong></td>
+              <td><span class="tag tag-error">四要件均不成立</span></td>
+              <td><span class="tag tag-doc">法定严格门槛</span></td>
+              <td><span class="tag tag-positive">正面入罪参照样本</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COMPLEX SYSTEMS & BRANCHING PROCESS LAB -->
+    <section id="sec-complexity" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">COMPLEX SYSTEMS FALSIFICATION LAB</span>
+        </div>
+        <span class="dossier-meta">Galton-Watson 分支过程 · 无标度网络鲁棒性 · 自组织临界性</span>
+      </div>
+
+      <h2 class="section-title">为什么“边缘节点”不可能造成严重混乱？复杂系统科学交互证伪</h2>
+      <p class="prose">
+        在《狱中自辩暨控告血书》第四部分，陈京元博士跳出了传统“求饶式”辩护，将控方“造成公共秩序严重混乱”的指控置于物理与网络科学框架下检验：根据 <strong>CAP 定理</strong>与<strong>热力学涨落-耗散定理</strong>，网络局部波动是系统的内禀属性；根据 <strong>Cohen 无标度网络阈值理论</strong>与 <strong>Galton-Watson 分支过程灭绝定理</strong>，只有当平均分支数超过临界值 1 且系统处于超临界态时，信息级联才会引发“雪崩”。
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <span class="dossier-meta" style="margin-right: var(--space-xs);">预设场景：</span>
+          <button type="button" class="btn is-active" id="preset-chen" onclick="applySimPreset('chen')">陈京元边缘节点</button>
+          <button type="button" class="btn" id="preset-active" onclick="applySimPreset('active')">普通活跃用户</button>
+          <button type="button" class="btn" id="preset-critical" onclick="applySimPreset('critical')">临界相变阈值</button>
+          <button type="button" class="btn" id="preset-hub" onclick="applySimPreset('hub')">超级枢纽 / 官媒</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-k">节点受众 / 粉丝数 (k)</label>
+                <span class="control-val" id="val-k-display">60 人</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="slider-k" min="10" max="20000" step="10" value="60" oninput="syncKFromSlider(this.value)">
+                <input type="number" id="input-k" min="10" max="20000" step="10" value="60" aria-label="节点受众数值" oninput="syncKFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-r0">固有分支传播率 (R₀)</label>
+                <span class="control-val" id="val-r0-display">0.08</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="slider-r0" min="0.01" max="2.50" step="0.01" value="0.08" oninput="syncR0FromSlider(this.value)">
+                <input type="number" id="input-r0" min="0.01" max="2.50" step="0.01" value="0.08" aria-label="固有分支传播率数值" oninput="syncR0FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-gamma">系统本底耗散阻尼 (γ)</label>
+                <span class="control-val" id="val-gamma-display">0.75</span>
+              </div>
+              <div class="control-row">
+                <input type="range" id="slider-gamma" min="0.05" max="0.95" step="0.01" value="0.75" oninput="syncGammaFromSlider(this.value)">
+                <input type="number" id="input-gamma" min="0.05" max="0.95" step="0.01" value="0.75" aria-label="系统耗散阻尼数值" oninput="syncGammaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="aside-box" id="sim-verdict-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-metrics">
+              <div class="sim-stat">
+                <div class="sim-stat-label">有效分支数 R_eff</div>
+                <div class="sim-stat-val" id="stat-reff">0.02</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label">级联灭绝概率 P(ext)</div>
+                <div class="sim-stat-val" id="stat-extinct">100.0%</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label">单贴预期次生转发</div>
+                <div class="sim-stat-val" id="stat-cascade">1.2 次</div>
+              </div>
+            </div>
+
+            <div class="cascade-canvas-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+                <span class="dossier-meta">随机分支过程 Monte Carlo 级联树（第0代 → 第4代）</span>
+                <button type="button" class="btn" style="font-size:0.85rem;" onclick="redrawCascadeTree()">重新抽样模拟</button>
+              </div>
+              <svg id="cascade-svg" viewBox="0 0 600 250" role="img" aria-label="信息级联分支过程示意图"></svg>
+              <div class="dossier-meta" id="cascade-caption" style="margin-top:var(--space-xs);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PROCEDURAL AUDIT & COMPLIANCE SCORES -->
+    <section id="sec-procedure" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">PROCEDURAL &amp; EVIDENCE AUDIT</span>
+        </div>
+        <span class="dossier-meta">《刑事诉讼法》第11、12、51、55、188、234、238条 · 《监狱法》第23条</span>
+      </div>
+
+      <h2 class="section-title">五维法理合规评估仅 2.4 分：程序保障如何从侦查到二审全线失灵</h2>
+      <p class="prose">
+        综合专业法律评估，本案程序瑕疵并非孤立疏漏，而是呈现“行政确认化”特征。其中，一审在缺乏《刑诉法》第 188 条法定例外情形下秘密审理，已直接触及《刑诉法》第 238 条第（一）项“应当裁定撤销原判、发回重审”的强制性红线；二审在事实与证据存在重大异议时拒绝开庭，亦背离第 234 条第（一）项规定（全国中院 2013–2022 年刑事二审平均不开庭率约 75.7%，本案正属于应当开庭却被书面化处理的典型）。
+      </p>
+
+      <div class="split-layout">
+        <div class="figure-card">
+          <h3 class="sub-title">五维法律合规量化评估（满分 10 分）</h3>
+          <p class="prose-muted" style="font-size:0.85rem; margin-bottom:var(--space-sm);">依据独立法律分析报告五维度评估分值与 6.0 基准合格线对比</p>
+          <div class="chart-box" style="min-height: 270px;">
+            <canvas id="complianceChart" aria-label="五维法律合规评分柱状图"></canvas>
+          </div>
+          <p class="dossier-meta" style="margin-top:var(--space-sm);">来源：综合全景式法理评估报告（综合平均得分 2.4 / 10）</p>
+        </div>
+
+        <div>
+          <div class="tab-bar" id="stage-filter-bar" role="tablist" aria-label="诉讼阶段筛选">
+            <button type="button" class="tab-btn is-active" onclick="filterProcedure('all', this)">全部阶段</button>
+            <button type="button" class="tab-btn" onclick="filterProcedure('investigate', this)">侦查取证</button>
+            <button type="button" class="tab-btn" onclick="filterProcedure('trial1', this)">一审审理</button>
+            <button type="button" class="tab-btn" onclick="filterProcedure('trial2', this)">二审终审</button>
+            <button type="button" class="tab-btn" onclick="filterProcedure('prison', this)">服刑执行</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>诉讼阶段</th>
+                  <th>违法／瑕疵表现及事实属性</th>
+                  <th>对应法定规范与后果</th>
+                </tr>
+              </thead>
+              <tbody id="procedure-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: LLM CONSENSUS & 2026 REMEDIES -->
+    <section id="sec-remedies" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">MULTI-MODEL CONSENSUS &amp; 2026 REMEDY PATHWAYS</span>
+        </div>
+        <span class="dossier-meta">《刑事诉讼法》第253条、第254条 · 2026年12月救济时限窗口</span>
+      </div>
+
+      <h2 class="section-title">跨模型“数字法治共识”与 2026 年底视角下的再审救济路径</h2>
+      <p class="prose">
+        针对本案文本，六个主流大语言模型虽视角各异，但在“缺乏虚假信息实证”“缺乏严重混乱后果”“违反禁止主观归罪”及“程序严重违法”四项结论上达成高度一致。然而，独立法律评估报告同时作出了严格的方法论校注：<strong>六份模型分析本质上是对同一批二次文献的六次解读，不构成六个独立证据源，且控方卷宗中的七类证据原件尚未公开（存在卷宗盲区）。</strong>
+      </p>
+
+      <div class="llm-grid" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <div class="kpi-label">GEMINI · 法理逻辑拆解</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">聚焦“主观故意”解构，提出陈博士以系统科学证明“明知其无害”对控方“明知其虚假”构成法理降维拆解。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">CHATGPT · 体系化错误链</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">梳理从起诉、一审到二审的逐环背离链，并结合《党章》与纪律规范指出“低行为强度＋高刑法介入”的失衡。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">QWEN · 实务救济导向</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">贴近一线辩护视角，强调再审与检察抗诉双轨并进，并提出五项可操作证据清单与国家赔偿测算思路。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">DEEPSEEK · 技术性概念拆解</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">解剖“虚假信息”与“严重混乱”的模糊扩张机制，指出地方司法实践对中央“依法治国”口径的实际背离。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">COPILOT · 裁判说理审计</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">精准映射文书空洞断言与《刑法》第247、399条规范边界，指明判决“只有结论、没有论证”的结构缺陷。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">GROK · 宏观文明与国际法</div>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">对接《世界人权宣言》与《公民权利和政治权利国际公约》第19条，从思想自由与制度文明韧性维度评估本案。</p>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-bottom: var(--space-xl); border-top-color: var(--error);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="tag tag-error">2026年12月时效警示</span>
+          <strong>常规两年申诉期限已于 2026 年 5 月 6 日经过</strong>
+        </div>
+        <p class="prose" style="margin:0; font-size:0.95rem;">
+          当事人刑期已于 2024 年 5 月 6 日届满。依最高法刑诉法解释，刑罚执行完毕后超过两年的申诉法院一般不予受理；但在 2026 年 12 月的时间节点上，以下四条法定救济路径依然处于开放状态：
+        </p>
+      </div>
+
+      <div class="remedy-grid">
+        <div class="figure-card">
+          <span class="tag tag-positive">主攻渠道 · 无期限限制</span>
+          <h3 class="sub-title" style="margin-top:var(--space-xs);">检察机关审判监督</h3>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">向昆明市及云南省检察院申请依《刑诉法》第254条第2款提出再审检察建议或抗诉。抗诉成立则法院应当再审，且高度契合最高检 2026 年 1 月“准确审查网络寻衅滋事构成要件”业务部署。</p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-doc">期限除外 · 第253条(一)-(四)</span>
+          <h3 class="sub-title" style="margin-top:var(--space-xs);">申诉＋“不构成犯罪”除外</h3>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">向终审法院（昆明中院）及上级法院申诉时，显性主张最高法解释规定的“原判决可能不构成犯罪”法定除外情形，不受两年期限限制，并同步附交新证据公证目录。</p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-doc">依职权启动 · 无期限限制</span>
+          <h3 class="sub-title" style="margin-top:var(--space-xs);">法院依职权再审提审</h3>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">依《刑诉法》第254条第1款，向云南省高级人民法院或最高人民法院递呈审判监督建议；上级法院对确有错误的下级生效裁判有权提审或指令再审。</p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-pending">前置条件 · 改判无罪后触发</span>
+          <h3 class="sub-title" style="margin-top:var(--space-xs);">国家赔偿与并行线索</h3>
+          <p class="prose-muted" style="margin:0; font-size:0.875rem;">再审改判无罪后，依《国家赔偿法》第17、33、35条可就 608 日羁押主张人身自由赔偿金、精神损害抚慰金及扣押设备返还；针对程序违法与拒转控告材料，可并行提交线索核查。</p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h3 class="sub-title">再审证据补强实操清单（模拟准备度评估）</h3>
+            <p class="prose-muted" style="margin:0; font-size:0.875rem;">勾选法律意见书建议补强的五项核心证据材料，实时观察《刑诉法》第253条再审事由的支撑度变化。</p>
+          </div>
+          <div style="text-align:right;">
+            <span class="dossier-meta">已就绪项数：</span>
+            <strong id="checklist-score" style="font-family:var(--font-label); color:var(--secondary);">0 / 5</strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-progress"></div>
+        </div>
+
+        <div id="evidence-checklist" style="display:grid; gap:var(--space-sm); margin-top:var(--space-md);">
+          <label class="checklist-item">
+            <input type="checkbox" onchange="updateChecklist()">
+            <div>
+              <strong>01 涉案全部贴文逐条公证</strong>
+              <div class="prose-muted" style="margin:0; font-size:0.85rem;">固定发布时间、原始官方/官媒转载记录、当前公开可检索状态及无任何有权机关辟谣标注（直接支撑第253条第1项“新证据”与第3项“非虚假信息”）。</div>
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" onchange="updateChecklist()">
+            <div>
+              <strong>02 社交账号后台数据司法鉴定</strong>
+              <div class="prose-muted" style="margin:0; font-size:0.85rem;">审计粉丝构成（僵尸号比例）与每条转发实际触达量、互动量，以客观数据证伪“造成公共秩序严重混乱”（支撑第253条第2项“证据不确实、不充分”）。</div>
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" onchange="updateChecklist()">
+            <div>
+              <strong>03 同内容原创者与海量转发者未被追诉检索证明</strong>
+              <div class="prose-muted" style="margin:0; font-size:0.85rem;">形成公开检索公证，佐证选择性追诉与量刑明显失衡，瓦解追诉必要性（补充第253条第3项量刑不当论证）。</div>
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" onchange="updateChecklist()">
+            <div>
+              <strong>04 一审不公开审理、亲属旁听被拒及辩护受限庭审记录调取申请</strong>
+              <div class="prose-muted" style="margin:0; font-size:0.85rem;">将当事人陈述转化为可核查的官方程序档案，直接触发第238条第1项法定撤销事由与第253条第4项再审事由。</div>
+            </div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" onchange="updateChecklist()">
+            <div>
+              <strong>05 入所健康检查表与提讯全程同步录音录像调取申请</strong>
+              <div class="prose-muted" style="margin:0; font-size:0.85rem;">核查手机缓存提取、社交账号密码获取及电子数据完整性校验合规性，依法申请非法证据排除并补齐“卷宗盲区”。</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="aside-box" id="checklist-feedback" style="margin-top:var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg);">
+      <blockquote style="margin:0 0 var(--space-md); padding-left:var(--space-md); border-left:3px solid var(--primary-container); font-family:var(--font-headline); font-size:1.15rem;">
+        “这份《狱中自辩暨控告血书》不是一个案件的终点，而是一个时代的注脚。它的意义不在于它当时能做什么，而在于它让未来看到：在理性被压制的年代，仍有人坚持把话说完整。”
+      </blockquote>
+      <p class="prose-muted" style="font-size:0.85rem; margin-bottom:var(--space-xs);">
+        <strong>档案依据与文献来源：</strong>本交互档案严格基于《中国大陆网络“寻衅滋事罪”典型案例》所载五份核心文书——昆明市西山区人民检察院起诉书（西检刑诉【2023】Z1号）、云南省昆明市西山区人民法院刑事判决书（(2023)云0112刑初57号）、上诉书（2023年4月10日）、云南省昆明市中级人民法院刑事裁定书（(2023)云01刑终310号）、陈京元《狱中自辩暨控告血书》（2024年4月）及《不认“罪”不认“罚”书》（2024年1月1日）——并综合六大语言模型评估综述、2025–2026年独立法律研究与评估意见书、2026年最高法参考案例“尹某杰案”及2026年新修订《监狱法》公开规范整理制作。
+      </p>
+      <p class="prose-muted" style="font-size:0.85rem; margin:0;">
+        <strong>阅读提示：</strong>所有涉及侦查讯问、庭审细节与个人履历补充的叙述均已显性标注“待查陈述”；具体再审及申诉实务应聘请执业律师阅卷后依据完整案卷原件推进。
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Read CSS tokens dynamically so JS visualizations stay bound to :root
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function scrollToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // SECTION 01 DATA: Timeline & Document Inspector
+    // ---------------------------------------------------------
+    var timelineData = [
+      {
+        date: `2019.07–2022.04`,
+        title: `被指控的境外网络转发期间`,
+        status: `文书事实`,
+        statusClass: `tag-doc`,
+        docSource: `起诉书 / 一审判决书`,
+        quote: `2019年7月至2022年4月期间，被告人陈京元通过翻墙软件使用聊天工具在信息网络上散布虚假言论，扰乱社会秩序。`,
+        analysis: `起诉书与两审判决均未列明任何一条具体贴文的发布时间、原文内容或传播数据；当事人陈述该期间主要系零星“一键转发”他人或美国驻华使领馆等公开账号内容，且账号粉丝不足百人。`
+      },
+      {
+        date: `2022.09.06–10.14`,
+        title: `昆明抓捕、刑事拘留与批捕`,
+        status: `文书事实 + 待查陈述`,
+        statusClass: `tag-pending`,
+        docSource: `起诉书 / 狱中自辩`,
+        quote: `被告人陈京元于2022年9月6日在昆明市西山区润城一区14栋13A02号被民警抓获，9月7日被刑事拘留，10月14日经批准执行逮捕。`,
+        analysis: `【文书事实】户籍在上海徐汇区、短期逗留昆明被当地公安异地立案追诉。【待查陈述】当事人称遭十余名便衣强行破门抓捕、二十四小时轮番审讯并被迫交出电子设备及社交账号密码，且涉案绘画图片仅来自旧手机缓存。`
+      },
+      {
+        date: `2023.01.12`,
+        title: `西检刑诉【2023】Z1号起诉书`,
+        status: `文书事实`,
+        statusClass: `tag-doc`,
+        docSource: `昆明市西山区人民检察院`,
+        quote: `被告人陈京元无视国法，明知是虚假信息而在信息网络上散布、传播，造成公共秩序严重混乱，其行为触犯了《中华人民共和国刑法》第二百九十三之规定……`,
+        analysis: `起诉书在【查明事实】部分仅写“扰乱社会秩序”，在【本院认为】部分直接跃迁为“造成公共秩序严重混乱”，未提供任何舆情报告、转发量或现实后果支撑，属“只有帽子、没有身子”的悬空指控。`
+      },
+      {
+        date: `2023.04.03`,
+        title: `一审判决：一年八个月实刑`,
+        status: `文书事实`,
+        statusClass: `tag-error`,
+        docSource: `(2023)云0112刑初57号`,
+        quote: `不公开开庭进行了审理……被告陈京元作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非，对明知是侮辱、攻击国家领导核心以及我国现行政治体制的图片和文章进行转发……`,
+        analysis: `①无《刑诉法》第188条法定例外却不公开审理，触及第238条“应当撤销发回”的强制条款；②以“高学历”推定“主观明知”，把“应知”偷换为“明知”，违反禁止主观归罪；③扣押电脑、手机及硬盘“依法处理”。`
+      },
+      {
+        date: `2023.04.10`,
+        title: `提交《上诉书申请书》`,
+        status: `文书事实`,
+        statusClass: `tag-doc`,
+        docSource: `昆明西山区看守所递交`,
+        quote: `我目前确实无力确定我所转发文章的真实性或虚假性……简单的推理就可以看出我的转发贴行为并没有引起有效的传播过程更不可能引起所谓的严重的网络秩序混乱了。`,
+        analysis: `上诉状逐一反驳“虚假信息”“主观明知”“严重混乱”“《两高解释》适用”及“选择性执法”五大核心争议，并提出可定量计算传播速度与信息熵；对事实和证据的实质异议依法触发二审“应当开庭”条件。`
+      },
+      {
+        date: `2023.05.12`,
+        title: `二审不开庭裁定维持原判`,
+        status: `文书事实`,
+        statusClass: `tag-error`,
+        docSource: `(2023)云01刑终310号`,
+        quote: `决定不开庭审理本案……二审期间，上诉人未提交新证据……在案证据已形成锁链，足以证实上诉人的犯罪事实……驳回上诉、维持原判。`,
+        analysis: `①违反《刑诉法》第234条第1项“应当开庭”规定；②未逐项回应五大上诉理由，二审纠错机制空转；③以“上诉人未提交新证据”为由维持原判，公然将控方有罪举证责任（第51条）非法倒置给在押被告人。`
+      },
+      {
+        date: `2024.01–05`,
+        title: `狱中《不认罪书》《血书》与刑满`,
+        status: `文书事实 + 待查陈述`,
+        statusClass: `tag-pending`,
+        docSource: `昆明监狱 / 判决刑期计算`,
+        quote: `刑期自2022年9月7日起至2024年5月6日止……该控告信被狱警拒绝转达。`,
+        analysis: `【文书事实】2024年5月6日羁押608日刑满释放。服刑期间撰写《不认“罪”不认“罚”书》及约两万字《狱中自辩暨控告血书》。【待查陈述】控告材料遭狱警拒转若查实，违反《监狱法》第23条“不得扣压”之强制义务。`
+      },
+      {
+        date: `2026.05–12`,
+        title: `常规申诉期届满与2026年底救济窗口`,
+        status: `当前时效评估`,
+        statusClass: `tag-doc`,
+        docSource: `2026年12月法律评估`,
+        quote: `刑罚执行完毕后两年申诉期已于2026年5月6日经过；但“原判决可能不构成犯罪”除外情形、法院依职权再审及检察审判监督均不受此限。`,
+        analysis: `截至2026年12月，常规两年申诉窗口虽过，但本案具备《刑诉法》第253条第(一)至(四)项四项法定再审事由，仍可通过“检察机关抗诉/监督（主攻）”“期限除外申诉”及“高院/最高法依职权提审”激活纠错程序。`
+      }
+    ];
+
+    function selectTimeline(index) {
+      var controls = document.getElementById('timeline-controls');
+      var detail = document.getElementById('timeline-detail');
+      if (!controls || !detail) return;
+
+      var buttons = controls.querySelectorAll('.timeline-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle('is-active', i === index);
+        buttons[i].setAttribute('aria-selected', i === index ? 'true' : 'false');
+      }
+
+      var item = timelineData[index];
+      if (!item) return;
+
+      detail.innerHTML =
+        `<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">` +
+          `<span class="dossier-meta">${item.date} · ${item.docSource}</span>` +
+          `<span class="tag ${item.statusClass}">${item.status}</span>` +
+        `</div>` +
+        `<h3 class="sub-title">${item.title}</h3>` +
+        `<blockquote class="doc-quote">“${item.quote}”</blockquote>` +
+        `<div class="aside-box" style="margin-top:var(--space-md);">` +
+          `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">法理与程序诊断</div>` +
+          `<p style="margin:0; font-size:0.9375rem;">${item.analysis}</p>` +
+        `</div>`;
+    }
+
+    function initTimeline() {
+      var controls = document.getElementById('timeline-controls');
+      if (!controls) return;
+      var html = ``;
+      for (var i = 0; i < timelineData.length; i++) {
+        var t = timelineData[i];
+        html += `<button type="button" class="timeline-btn${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" onclick="selectTimeline(${i})">` +
+                  `<span class="timeline-date">${t.date}</span>` +
+                  `<span class="timeline-title">${t.title}</span>` +
+                `</button>`;
+      }
+      controls.innerHTML = html;
+      selectTimeline(0);
+    }
+
+    // ---------------------------------------------------------
+    // SECTION 02 DATA: Content Category Error Explorer
+    // ---------------------------------------------------------
+    var categoriesData = [
+      {
+        label: `01 艺术与漫画作品`,
+        nature: `象征性审美表达（无客观真值）`,
+        verdict: `“虚假信息”`,
+        examples: `香港“雨伞运动”期间的《撑伞女孩》漫画；警方从其老旧手机浏览器缓存中提取的数幅以政治人物为题材的绘画漫画（警方亦未能证实其曾在网络公开发布或转发）。`,
+        critique: `艺术创作采用夸张、象征与隐喻手法，本质上属于虚构性审美活动，不具备科学或证据法上的“可证伪性”（正如李白“白发三千丈”并非谣言）。此外，浏览器本地缓存仅证明曾访问或链接过网页，不能等同于“在信息网络上散布”，将缓存画像直接列为犯罪“铁证”，在证据能力与行为属性上均不成立。`
+      },
+      {
+        label: `02 个人主观情感表达`,
+        nature: `心理体验与情绪抒发（无真假标准）`,
+        verdict: `“虚假信息”`,
+        examples: `曾转发的“六四烛光纪念图片”及清华大学法学家“许章润被释”新闻截图（均未附点赞或评论）；多年前微信朋友圈对华为芯片禁令的感叹（仅十余亲友可见）、十多年前 QQ 说说中关于俾斯麦历史类比的笔记。`,
+        critique: `个人情绪、纪念与随感属于主观心理活动范畴，根本不存在“真”或“假”的事实检验标尺。私人朋友圈与已无法访问的历史说说均不具有“公共场所起哄闹事”的公开传播性；将十余年前的零点赞私域随感追溯定性为“流窜作案”，属典型的范畴错误与思想入罪。`
+      },
+      {
+        label: `03 学术理论与时政评论`,
+        nature: `价值判断与思想争鸣（受《宪法》第35条保护）`,
+        verdict: `“侮辱攻击、虚假信息”`,
+        examples: `《政治光谱分类》学术推文、许章润教授理论文章、《客观评价习近平》网帖、美国总统川普批判共产主义演讲视频、前国务卿彭佩奥谈中美关系、美国国务院报告及“美国驻华使领馆官方账号”2020年7月25日推文；甚至 YouTube 仅观看未转发的播放记录也被提取。`,
+        critique: `思想观点、学术探讨与外交官公开表态均属价值立场而非“可证伪的事实陈述”。尤其转发主权国家驻华使馆官方账号与政要公开演讲，原发者意图与事实真伪皆可在公开域查证，将不同政治经济观点直接等同于“编造的虚假信息”，违背《刑法》第3条罪刑法定原则与公民科研、言论自由。`
+      },
+      {
+        label: `04 历史资料与现实描述`,
+        nature: `可证伪事实陈述（须权威核查与明知证明）`,
+        verdict: `“未经核实即认定虚假”`,
+        examples: `《毛泽东选集》编辑修订历史资料、反映养老金结构的《离休老干部工资单》、深圳青年报《我赞成小平同志退休》旧文、新浪网《中乌军事交流合作历史》转贴；部分贴文曾正式刊登于新浪网、央视或《光明日报》。`,
+        critique: `只有此类客观事实描述才在哲学上具备“可证伪性”。但一、公诉机关未进行任何真伪鉴定，面对官媒转载证据仍以主观“觉得是谣言”拒绝核实；二、所有内容至今公开可检索且从未见官方辟谣，普通读者无义务亦无权限替警方承担辟谣核查之责，即便有误亦属被动接收者而非犯罪主体。`
+      }
+    ];
+
+    function selectCategory(idx) {
+      var tabs = document.getElementById('category-tabs');
+      var panel = document.getElementById('category-panel');
+      if (!tabs || !panel) return;
+
+      var btns = tabs.querySelectorAll('.tab-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', i === idx);
+        btns[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+
+      var c = categoriesData[idx];
+      if (!c) return;
+
+      panel.innerHTML =
+        `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:var(--space-md); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md); margin-bottom:var(--space-md);">` +
+          `<div><div class="dossier-meta">规范法理性质</div><strong style="color:var(--secondary);">${c.nature}</strong></div>` +
+          `<div><div class="dossier-meta">原审裁判认定</div><strong style="color:var(--error);">${c.verdict}</strong></div>` +
+        `</div>` +
+        `<div style="margin-bottom:var(--space-md);">` +
+          `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">在案或自述涉案内容示例</div>` +
+          `<p style="margin:0;">${c.examples}</p>` +
+        `</div>` +
+        `<div class="aside-box">` +
+          `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">范畴错误与可证伪性分析</div>` +
+          `<p style="margin:0; font-size:0.95rem;">${c.critique}</p>` +
+        `</div>`;
+    }
+
+    function initCategories() {
+      var tabs = document.getElementById('category-tabs');
+      if (!tabs) return;
+      var html = ``;
+      for (var i = 0; i < categoriesData.length; i++) {
+        html += `<button type="button" class="tab-btn${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" onclick="selectCategory(${i})">${categoriesData[i].label}</button>`;
+      }
+      tabs.innerHTML = html;
+      selectCategory(0);
+    }
+
+    // ---------------------------------------------------------
+    // SECTION 03: Complex Systems & Branching Process Simulator
+    // ---------------------------------------------------------
+    var simState = { k: 60, r0: 0.08, gamma: 0.75 };
+
+    function setActivePresetBtn(key) {
+      var keys = ['chen', 'active', 'critical', 'hub'];
+      for (var i = 0; i < keys.length; i++) {
+        var b = document.getElementById('preset-' + keys[i]);
+        if (b) b.classList.toggle('is-active', keys[i] === key);
+      }
+    }
+
+    function applySimPreset(key) {
+      if (key === 'chen') {
+        simState.k = 60; simState.r0 = 0.08; simState.gamma = 0.75;
+      } else if (key === 'active') {
+        simState.k = 450; simState.r0 = 0.75; simState.gamma = 0.45;
+      } else if (key === 'critical') {
+        simState.k = 1200; simState.r0 = 1.25; simState.gamma = 0.20;
+      } else if (key === 'hub') {
+        simState.k = 15000; simState.r0 = 2.10; simState.gamma = 0.15;
+      }
+      setActivePresetBtn(key);
+      syncAllInputsToState();
+      updateSimulation();
+    }
+
+    function syncAllInputsToState() {
+      var sk = document.getElementById('slider-k');
+      var nk = document.getElementById('input-k');
+      var sr = document.getElementById('slider-r0');
+      var nr = document.getElementById('input-r0');
+      var sg = document.getElementById('slider-gamma');
+      var ng = document.getElementById('input-gamma');
+      if (sk) sk.value = simState.k;
+      if (nk) nk.value = simState.k;
+      if (sr) sr.value = simState.r0;
+      if (nr) nr.value = simState.r0;
+      if (sg) sg.value = simState.gamma;
+      if (ng) ng.value = simState.gamma;
+    }
+
+    function syncKFromSlider(val) {
+      simState.k = Math.max(10, Math.min(20000, Number(val) || 60));
+      var nk = document.getElementById('input-k');
+      if (nk) nk.value = simState.k;
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+    function syncKFromNumber(val) {
+      simState.k = Math.max(10, Math.min(20000, Number(val) || 60));
+      var sk = document.getElementById('slider-k');
+      if (sk) sk.value = simState.k;
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+
+    function syncR0FromSlider(val) {
+      simState.r0 = Math.max(0.01, Math.min(2.5, Number(val) || 0.08));
+      var nr = document.getElementById('input-r0');
+      if (nr) nr.value = simState.r0.toFixed(2);
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+    function syncR0FromNumber(val) {
+      simState.r0 = Math.max(0.01, Math.min(2.5, Number(val) || 0.08));
+      var sr = document.getElementById('slider-r0');
+      if (sr) sr.value = simState.r0;
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+
+    function syncGammaFromSlider(val) {
+      simState.gamma = Math.max(0.05, Math.min(0.95, Number(val) || 0.75));
+      var ng = document.getElementById('input-gamma');
+      if (ng) ng.value = simState.gamma.toFixed(2);
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+    function syncGammaFromNumber(val) {
+      simState.gamma = Math.max(0.05, Math.min(0.95, Number(val) || 0.75));
+      var sg = document.getElementById('slider-gamma');
+      if (sg) sg.value = simState.gamma;
+      setActivePresetBtn('');
+      updateSimulation();
+    }
+
+    // Fixed-point solver for Galton-Watson Poisson extinction probability: s = exp(R_eff * (s - 1))
+    function computeExtinctionProb(rEff) {
+      if (rEff <= 1.0) return 1.0;
+      var s = 0.2;
+      for (var i = 0; i < 60; i++) {
+        s = Math.exp(rEff * (s - 1));
+      }
+      return Math.max(0, Math.min(1, s));
+    }
+
+    function updateSimulation() {
+      var kDisplay = document.getElementById('val-k-display');
+      var r0Display = document.getElementById('val-r0-display');
+      var gDisplay = document.getElementById('val-gamma-display');
+      if (kDisplay) kDisplay.textContent = simState.k.toLocaleString('zh-CN') + ' 人';
+      if (r0Display) r0Display.textContent = simState.r0.toFixed(2);
+      if (gDisplay) gDisplay.textContent = simState.gamma.toFixed(2);
+
+      // Effective branching factor damped by systemic dissipation
+      var rEff = simState.r0 * (1 - simState.gamma);
+      var pExt = computeExtinctionProb(rEff);
+
+      // Expected initial reach -> active secondary cascades
+      // In scale-free subcritical regime, initial visible impressions ~ k * 0.15, each seeds rEff / (1 - rEff)
+      var seedFactor = Math.max(1, (simState.k / 60) * rEff * 2.5);
+      var expectedTotal;
+      if (rEff < 0.99) {
+        expectedTotal = (simState.k * 0.02 * rEff) / (1 - rEff);
+      } else {
+        expectedTotal = 500 + (simState.k * 0.15 * Math.pow(rEff, 3));
+      }
+
+      var elReff = document.getElementById('stat-reff');
+      var elExt = document.getElementById('stat-extinct');
+      var elCas = document.getElementById('stat-cascade');
+      var elVerdict = document.getElementById('sim-verdict-box');
+
+      if (elReff) elReff.textContent = rEff.toFixed(3);
+      if (elExt) elExt.textContent = (pExt * 100).toFixed(1) + '%';
+      if (elCas) {
+        elCas.textContent = expectedTotal >= 10000
+          ? '> 10,000 次'
+          : expectedTotal.toFixed(1) + ' 次';
+      }
+
+      var badgeHtml = ``;
+      var msgText = ``;
+      if (rEff < 0.5) {
+        badgeHtml = `<span class="tag tag-positive">深度亚临界区 · 绝对不能犯</span>`;
+        msgText = `当前有效分支数 R_eff = ${rEff.toFixed(3)} 远小于 1。依 Galton-Watson 灭绝定理，单次转发的级联灭绝概率为 100%，能量在 1 跳内即被系统耗散阻尼完全吸收归零，无法触及 500 次转发阈值，不具备引起“严重混乱”的物理与数学可能。`;
+      } else if (rEff <= 1.0) {
+        badgeHtml = `<span class="tag tag-pending">亚临界至临界边缘区</span>`;
+        msgText = `当前有效分支数接近但仍未突破相变阈值 1（R_eff = ${rEff.toFixed(3)}）。局部涨落虽产生若干次生扩散，但在稳态阻尼机制下级联最终仍会趋于灭绝（灭绝概率 100%），不足以引发系统性秩序坍塌。`;
+      } else {
+        badgeHtml = `<span class="tag tag-error">超临界雪崩区（枢纽节点态）</span>`;
+        msgText = `有效分支数突破临界点 1（R_eff = ${rEff.toFixed(3)}），级联爆发概率为 ${((1 - pExt) * 100).toFixed(1)}%。此类非线性雪崩通常仅见于粉丝数万级以上的“超级枢纽节点”（如大型门户、官媒或百万粉丝大V），而非粉丝不足百人的长尾边缘账号。`;
+      }
+
+      if (elVerdict) {
+        elVerdict.innerHTML = `<div style="margin-bottom:var(--space-xs);">${badgeHtml}</div><p style="margin:0; font-size:0.875rem;">${msgText}</p>`;
+      }
+
+      redrawCascadeTree();
+    }
+
+    function poissonSample(lambda) {
+      if (lambda <= 0) return 0;
+      var L = Math.exp(-lambda);
+      var k = 0;
+      var p = 1.0;
+      do {
+        k++;
+        p *= Math.random();
+      } while (p > L && k < 12);
+      return k - 1;
+    }
+
+    function redrawCascadeTree() {
+      var svg = document.getElementById('cascade-svg');
+      var cap = document.getElementById('cascade-caption');
+      if (!svg) return;
+
+      var rEff = simState.r0 * (1 - simState.gamma);
+      var cInk = getCssToken('--on-surface');
+      var cSec = getCssToken('--secondary');
+      var cErr = getCssToken('--error');
+      var cMuted = getCssToken('--data-context');
+      var cGold = getCssToken('--primary-container');
+
+      // Simulate 5 generations (0..4) capped for visual legibility
+      var gens = [[{ id: 0, parent: -1 }]];
+      var initialBoost = simState.k >= 1000 ? Math.min(4, Math.round(Math.log10(simState.k))) : 1;
+      var totalNodes = 1;
+
+      for (var g = 1; g <= 4; g++) {
+        var prev = gens[g - 1];
+        var next = [];
+        for (var p = 0; p < prev.length; p++) {
+          var meanChildren = (g === 1) ? rEff * initialBoost : rEff;
+          var count = poissonSample(meanChildren);
+          for (var c = 0; c < count; c++) {
+            if (next.length < 28) {
+              next.push({ id: next.length, parent: p });
+              totalNodes++;
+            }
+          }
+        }
+        gens.push(next);
+      }
+
+      var W = 600, H = 250;
+      var xCols = [55, 175, 295, 415, 540];
+      var out = ``;
+
+      // Vertical generation guides + labels
+      for (var g = 0; g <= 4; g++) {
+        out += `<line x1="${xCols[g]}" y1="24" x2="${xCols[g]}" y2="${H - 18}" stroke="${cMuted}" stroke-dasharray="3 3" stroke-width="1" />`;
+        out += `<text x="${xCols[g]}" y="15" text-anchor="middle" font-size="11" font-family="Geist Mono, monospace" fill="${cInk}">第${g}代</text>`;
+      }
+
+      // Compute coordinates
+      var coords = [];
+      for (var g = 0; g <= 4; g++) {
+        var arr = gens[g];
+        var n = arr.length;
+        var rowCoords = [];
+        for (var i = 0; i < n; i++) {
+          var y = n === 1 ? H / 2 + 6 : 36 + ((H - 60) * (i + 0.5)) / n;
+          rowCoords.push({ x: xCols[g], y: y, parent: arr[i].parent });
+        }
+        coords.push(rowCoords);
+      }
+
+      // Edges
+      for (var g = 1; g <= 4; g++) {
+        var row = coords[g];
+        var prevRow = coords[g - 1];
+        for (var i = 0; i < row.length; i++) {
+          var par = prevRow[row[i].parent];
+          if (par) {
+            var strokeCol = rEff > 1 ? cErr : cSec;
+            out += `<line x1="${par.x}" y1="${par.y}" x2="${row[i].x}" y2="${row[i].y}" stroke="${strokeCol}" stroke-width="1.5" stroke-opacity="0.7" />`;
+          }
+        }
+      }
+
+      // Nodes
+      for (var g = 0; g <= 4; g++) {
+        var row = coords[g];
+        for (var i = 0; i < row.length; i++) {
+          var pt = row[i];
+          var fill = g === 0 ? cGold : (rEff > 1 ? cErr : cSec);
+          var r = g === 0 ? 7 : 4.5;
+          out += `<circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${fill}" stroke="${cInk}" stroke-width="1" />`;
+        }
+      }
+
+      if (totalNodes === 1) {
+        out += `<text x="315" y="132" text-anchor="middle" font-size="13" font-family="Noto Sans SC, sans-serif" fill="${cInk}">本轮抽样：0 次次生转发（在发布瞬间被系统阻尼吸收归零）</text>`;
+      }
+
+      svg.innerHTML = out;
+      if (cap) {
+        cap.textContent = `本次随机模拟共触发 ${totalNodes - 1} 个次生传播节点（初始受众 k=${simState.k}，有效分支数 R_eff=${rEff.toFixed(2)}）。`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // SECTION 04: Compliance Chart & Procedural Table
+    // ---------------------------------------------------------
+    var complianceChartInstance = null;
+
+    function initComplianceChart() {
+      var canvas = document.getElementById('complianceChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var cData1 = getCssToken('--data-1');
+      var cData4 = getCssToken('--data-4');
+      var cContext = getCssToken('--data-context');
+      var cInk = getCssToken('--on-surface');
+      var cMuted = getCssToken('--on-surface-variant');
+      var cGrid = getCssToken('--outline-variant');
+
+      if (complianceChartInstance) {
+        complianceChartInstance.destroy();
+      }
+
+      complianceChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['证据裁判质量', '裁判文书说理', '实体法适用准确度', '宪法权利保障', '程序法合规性'],
+          datasets: [
+            {
+              label: '本案评估得分（10分制）',
+              data: [2.0, 2.0, 2.5, 2.5, 3.0],
+              backgroundColor: [cData4, cData4, cData1, cData1, cData1],
+              borderRadius: 2,
+              barPercentage: 0.58
+            },
+            {
+              label: '最低程序/法理合格基准',
+              data: [6.0, 6.0, 6.0, 6.0, 6.0],
+              backgroundColor: cContext,
+              borderRadius: 2,
+              barPercentage: 0.58
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              min: 0,
+              max: 10,
+              grid: { color: cGrid },
+              ticks: { color: cMuted, font: { family: 'Geist Mono, monospace', size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: 'Noto Sans SC, sans-serif', size: 12, weight: '600' } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cInk, boxWidth: 12, font: { family: 'Noto Sans SC, sans-serif', size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: cInk,
+              titleFont: { family: 'Noto Sans SC, sans-serif' },
+              bodyFont: { family: 'Geist Mono, monospace' }
+            }
+          }
+        }
+      });
+    }
+
+    var procedureItems = [
+      {
+        stage: `investigate`,
+        stageLabel: `侦查取证`,
+        issue: `【待查陈述】十余警察破门抓捕、24小时审讯逼迫交出账号密码；将旧手机浏览器缓存图片认定为传播铁证；《网络聊天平台梳理情况说明》无哈希校验与见证记录。`,
+        law: `《刑诉法》第52、56、136条及《刑诉法解释》第101条（“情况说明”不得单独定案；若属强迫解锁取证，应启动非法证据排除）。`
+      },
+      {
+        stage: `trial1`,
+        stageLabel: `一审审理`,
+        issue: `【文书事实】适用普通程序但无《刑诉法》第188条法定例外（国家秘密、个人隐私等）而“不公开开庭”。【待查陈述】不允许被告自我辩护及亲属旁听，反复打断专业陈述。`,
+        law: `《宪法》第130条、《刑诉法》第11、188条；触及《刑诉法》第238条第(一)项“违反公开审判规定——二审应当裁定撤销原判、发回重审”的强制条款。`
+      },
+      {
+        stage: `trial2`,
+        stageLabel: `二审终审`,
+        issue: `【文书事实】上诉人对“虚假性”“明知”“严重混乱”提出实质异议，二审仍决定不开庭；裁定以“上诉人未提交新证据”为由维持原判，未回应五大抗辩。`,
+        law: `违反《刑诉法》第234条第(一)项“应当开庭”及第51条“控方承担有罪举证责任”铁律，构成举证责任非法倒置。`
+      },
+      {
+        stage: `prison`,
+        stageLabel: `服刑执行`,
+        issue: `【待查陈述】当事人于狱中撰写的《狱中自辩暨控告血书》及控告材料被狱警拒绝转达；服刑期间多次承受不当施压与刁难。`,
+        law: `违反《监狱法》第23条“申诉控告检举材料应当及时转递，不得扣压”；2026年11月1日施行的新修订《监狱法》进一步明禁将依法申诉认定为“没有悔改表现”。`
+      }
+    ];
+
+    function filterProcedure(stage, btn) {
+      var bar = document.getElementById('stage-filter-bar');
+      if (bar) {
+        var allBtns = bar.querySelectorAll('.tab-btn');
+        for (var i = 0; i < allBtns.length; i++) {
+          allBtns[i].classList.remove('is-active');
+        }
+      }
+      if (btn) btn.classList.add('is-active');
+
+      var tbody = document.getElementById('procedure-table-body');
+      if (!tbody) return;
+
+      var html = ``;
+      for (var j = 0; j < procedureItems.length; j++) {
+        var row = procedureItems[j];
+        if (stage === 'all' || row.stage === stage) {
+          html += `<tr>` +
+                    `<td><span class="tag tag-doc">${row.stageLabel}</span></td>` +
+                    `<td>${row.issue}</td>` +
+                    `<td>${row.law}</td>` +
+                  `</tr>`;
+        }
+      }
+      tbody.innerHTML = html;
+    }
+
+    // ---------------------------------------------------------
+    // SECTION 05: Evidence Readiness Checklist
+    // ---------------------------------------------------------
+    function updateChecklist() {
+      var container = document.getElementById('evidence-checklist');
+      var scoreEl = document.getElementById('checklist-score');
+      var barEl = document.getElementById('checklist-progress');
+      var fbEl = document.getElementById('checklist-feedback');
+      if (!container) return;
+
+      var boxes = container.querySelectorAll('input[type="checkbox"]');
+      var checked = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].checked) checked++;
+      }
+
+      if (scoreEl) scoreEl.textContent = checked + ' / 5';
+      if (barEl) barEl.style.width = (checked * 20) + '%';
+
+      if (fbEl) {
+        if (checked === 0) {
+          fbEl.innerHTML = `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">当前再审支撑状态</div><p style="margin:0; font-size:0.9rem;">尚未勾选补强材料。仅凭现有裁判文书已可论证《刑诉法》第253条第(三)项（适用法律错误）与第(四)项（违反公开审判），但受“卷宗盲区”限制，实操建议至少完成前两项客观证据公证与鉴定。</p>`;
+        } else if (checked < 4) {
+          fbEl.innerHTML = `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">当前再审支撑状态 · 正在补齐证据闭环</div><p style="margin:0; font-size:0.9rem;">已就绪 ${checked} 项证据补强。公证贴文与后台数据鉴定将把“未造成严重混乱”从学理推理转化为不可辩驳的新证据（第253条第1项），显著提高检察机关抗诉或法院提审的立案说服力。</p>`;
+        } else {
+          fbEl.innerHTML = `<div class="dossier-meta" style="margin-bottom:var(--space-xs);">当前再审支撑状态 · 完整证据矩阵已成形</div><p style="margin:0; font-size:0.9rem;">${checked} / 5 项均已就绪：可同步激活《刑诉法》第253条第(一)(二)(三)(四)项全部四项法定再审事由，并作为向云南省高院、最高法及省检察院递呈“审判监督建议/申诉期限除外”材料的完整基础。</p>`;
+        }
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Scroll Reveal Observer & Bootstrap
+    // ---------------------------------------------------------
+    function initReveals() {
+      var sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.add('is-pending');
+      }
+
+      var observer = new IntersectionObserver(function(entries, obs) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.remove('is-pending');
+            obs.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var k = 0; k < sections.length; k++) {
+        observer.observe(sections[k]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initTimeline();
+      initCategories();
+      applySimPreset('chen');
+      initComplianceChart();
+      filterProcedure('all', document.querySelector('#stage-filter-bar .tab-btn'));
+      updateChecklist();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
