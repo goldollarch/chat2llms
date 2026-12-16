@@ -301,5 +301,5 @@
 
 ---
 
-[[Sites](/_static/files/sites.html)] -
-[[English](/chats/overview//wpaper/en)]
+[[Sites](/chats/overview/wpaper/sites.html)] -
+[[English](/chats/overview/wpaper/en)]
