@@ -1,9 +1,13 @@
 道家
 =========
 
-根据道家哲学理念。
+基于道家理念的分析。
 
--------
+------------------------
+
+:download:`以道观法：陈京元案的道家哲学系统审视” </chats/outlaw/analyse/chinese/school/dao/sites.html>`
+
+-----------------------
 
 道家思想是中国哲学史上最具原创性和影响力的思想流派之一，以老子和庄子为代表。其核心思想可以概括为：**以“道”为宇宙万物的本源和根本法则，主张“无为而治”、“顺其自然”，通过摒弃人为的强制干预和智巧机心，回归事物的本然状态，从而达到一种“天人合一”的自由、和谐境界。**
 
@@ -148,8 +152,9 @@ Video Overview
 - `title <https>`_ 
 - `A Scholar on Trial <https://youtu.be/v40VVI7syWg>`_ 
 - `The Chen Jingyuan Case <https://youtu.be/xN-PVB21DnY>`_ 
-- `秩序的哲学：道家、语言与陈博士案 <https://youtu.be/28LH428XD2U>`_ 
-- `陈京元案解析：一位学者的20个月刑期 <https://youtu.be/kRtg2YwMWTs>`_ 
 - `Ancient Wisdom vs Modern Law <https://youtu.be/KiLFUkmSVyQ>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `A Physicist Defends Retweets with Daoism <https://youtu.be/3Up7a209cJ8>`_ 
+- `Defending Tweets with Physics and Blood <https://youtu.be/8lHBz54IVzw>`_ 
+- `陈京元案解析：一位学者的20个月刑期 <https://youtu.be/kRtg2YwMWTs>`_ 
+- `秩序的哲学：道家、语言与陈博士案 <https://youtu.be/28LH428XD2U>`_ 
+
