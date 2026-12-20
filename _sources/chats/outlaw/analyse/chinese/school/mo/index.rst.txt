@@ -1,9 +1,13 @@
 墨家
 =========
 
-仿墨家墨子理念和文风作。
+基于墨子及墨家思想。
 
---------
+--------------------
+
+:download:`名义之治，实害之行：墨家视域下的陈京元案系统分析 </chats/outlaw/analyse/chinese/school/mo/sites.html>`
+
+----------------------------
 
 墨子（约公元前468年—前376年），名翟，战国初期思想家，墨家学派创始人。其学说以 **兼爱、非攻、节用** 等为核心，强调实践性与功利主义，与儒家并称“显学”。以下是墨家学说的主要大意：
 
@@ -99,9 +103,9 @@ Video Overview
 - `哲学、AI与法律 <https://youtu.be/G-CMY-8tRoQ>`_ 
 - `科学家的审判：陈京元案 <https://youtu.be/wAFx0z9XvaU>`_ 
 - `哲学诊断：陈京元案启示 <https://youtu.be/1DnmRLdrs8A>`_ 
-- `The Philosophical Trial <https://youtu.be/OQorUQ4w8lU>`_ 
 - `The Scholar's Defense <https://youtu.be/QV-DkzZLPyM>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `Mohism  & Chen Jingyuan Case <https://youtu.be/L0IdTKK5kYc>`_ 
+- `How Physics and Ancient Philosophy Defended Retweets <https://youtu.be/q99Ykt7htVU>`_ 
+- `How Courts Weaponize Language to Fabricate Reality <https://youtu.be/aSWeaHyzjvk>`_ 
+- `The Philosophical Anatomy of a Semantic Tyranny <https://youtu.be/dzVnP3YiOXI>`_ 
+- `The Philosophical Trial <https://youtu.be/OQorUQ4w8lU>`_ 
