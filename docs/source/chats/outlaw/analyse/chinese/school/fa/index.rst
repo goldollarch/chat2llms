@@ -5,7 +5,7 @@
 
 --------------------
 
-:download:`表象之“严刑”与实质之“乱法”：基于法家哲学视角的陈京元案系统分析” </chats/outlaw/analyse/chinese/school/fa/sites.html>`
+:download:`表象之“严刑”与实质之“乱法”：基于法家哲学视角的陈京元案系统分析 </chats/outlaw/analyse/chinese/school/fa/sites.html>`
 
 -------------------------
 
@@ -140,9 +140,10 @@ Video Overview
 
 -------------------
 
-- `A Scholar, Retweets, & Prison <https://youtu.be/42ypt1nVUhI>`_ 
-- `一位学者，一条判决，一部手机：陈京元博士案 <https://youtu.be/w314ljXFys8>`_ 
+- `严刑之外：用古典法家检验案例 <https://youtu.be/Nlf2t_b-6V8>`_ 
 - `古代律法与现代言辞：解构陈京元案 <https://youtu.be/exV4iZvxPs8>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-
+- `一位学者，一条判决，一部手机：陈京元博士案 <https://youtu.be/w314ljXFys8>`_ 
+- `The Architecture of Authority: An AI-Driven Diagnostic of Legalism <https://youtu.be/bl5P08QDWD4>`_ 
+- `A Physicist Jailed by Ancient Chinese Legalism <https://youtu.be/SIPJIyc1zEc>`_ 
+- `A Scholar, Retweets, & Prison <https://youtu.be/42ypt1nVUhI>`_ 
+- `The Trial of Meaning <https://youtu.be/yOyGUMMolMY>`_ 
