@@ -157,6 +157,7 @@ Video Overview
 - `The Scholar vs. The State: An Anatomy of an Injustice <https://youtu.be/ukzjuXmbC74>`_ 
 - `A Physicist Uses Socrates to Defend Retweets <https://youtu.be/lvhso_gk4sU>`_ 
 - `AI Socrates defends a jailed Chinese scholar <https://youtu.be/QrExv7WRC9Q>`_ 
-- `陈京元案：高学历与寻衅滋事罪的哲学对决 <https://youtu.be/Hepr-YxCvuc>`_ 
+- `Two Trials, Twenty Four Centuries Apart <https://youtu.be/fryCWqYHSas>`_ 
 - `Scholar jailed for social media posts <https://youtu.be/eD6Tq-KCBa4>`_ 
+- `陈京元案：高学历与寻衅滋事罪的哲学对决 <https://youtu.be/Hepr-YxCvuc>`_ 
 - `Socrates & Chen Case <https://youtu.be/pFBjglKlfFA>`_ 
