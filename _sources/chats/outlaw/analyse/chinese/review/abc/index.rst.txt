@@ -19,4 +19,4 @@
     chatgpt
     deepseek
     qwen
-
+    thy 

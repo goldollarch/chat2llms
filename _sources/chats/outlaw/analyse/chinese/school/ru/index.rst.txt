@@ -179,6 +179,8 @@ Video Overview
 - `Physics PhD Fights Chinese Pocket Crime <https://youtu.be/UnHKENayGoA>`_ 
 - `The Anatomy of a Verdict: Philosophical Analyses <https://youtu.be/bHiqt2dz4lI>`_ 
 - `Fighting a Retweet Conviction in Blood <https://youtu.be/FvXOxv9Dj-0>`_ 
+- `假仁与失礼：儒家视野下的陈京元案 <https://youtu.be/M45wkmdlMlw>`_ 
 - `哲学审判：人工智能、伦理与法律 <https://youtu.be/jvDqd3MpvlY>`_ 
 - `A Scholar's Pocket Crime <https://youtu.be/Dw1O-TIvZyw>`_ 
 - `哲学、语言与正义：陈京元案 <https://youtu.be/6_nAVObBas0>`_ 
+- `title <https>`_ 
