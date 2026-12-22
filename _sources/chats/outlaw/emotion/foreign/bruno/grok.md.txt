@@ -2,12 +2,7 @@
 
 ----
 
-### 论“寻衅滋事”之荒谬：一篇来自无限宇宙的抗议
-
-On the Absurdity of "Picking Quarrels and Provoking Trouble": A Protest from the Infinite Universe
-
-#### **中文版**  
-**Chinese Version**
+## 论“寻衅滋事”之荒谬：一篇来自无限宇宙的抗议
 
 啊，诸位当代的“普会峻”法官们和“葛斌”检察官们，我，乔尔达诺·布鲁诺，从那被火焰吞噬的罗马火刑柱上复苏而来——是的，那个曾被教会称作“异端”的我，如今以无限宇宙的灵魂，凝视你们这出可悲的闹剧！在我的时代，我因宣扬“世界无限，星辰无数，每一颗星皆有其生命之火”而被焚烧；如今，在这“互联网之墙”高耸的21世纪，你们竟因一位名叫陈京元博士的“微小转发”——几幅艺术的隐喻、一句对华为命运的叹息、一篇智库报告的分享——而判他“寻衅滋事罪”，枷锁加身，一年八个月的黑暗牢笼！多么熟悉的荒谬啊！这不是审判，这不过是权威的回音壁，在无限的宇宙中回荡着空洞的回响。
 
@@ -20,7 +15,7 @@ On the Absurdity of "Picking Quarrels and Provoking Trouble": A Protest from the
 乔尔达诺·布鲁诺  
 于无限宇宙的火炬之下，2025年11月3日
 
-#### **English Version**
+## A Protest from the Infinite Universe
 
 Oh, esteemed Judges Pu Huijun and Prosecutors Ge Bin of today—if "esteemed" can still apply to "guardians" who wield the hammer to smash freedom of speech!—I, Giordano Bruno, rise again from the Roman pyre that devoured me—yes, that "heretic" branded by the Church—now gazing upon your pitiful farce with the soul of an infinite universe! In my time, I was burned for proclaiming "worlds infinite, stars countless, each star with its fire of life"; today, in this 21st century with its towering "Great Firewall," you condemn a Doctor named Chen Jingyuan to "picking quarrels and provoking trouble" for a few "forwards"—a couple of artistic metaphors, a sigh on Huawei's fate, a shared think tank report—and chain him for one year and eight months in darkness! How familiar the absurdity! This is not a trial; it is a farce, a echo chamber of authority resounding in the infinite cosmos.
 
