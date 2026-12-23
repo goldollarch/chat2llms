@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="nocturne">
+<title>The Trial of Dr. Chen Jingyuan Through the Lens of Galileo Galilei</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne style tokens */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #52d19c;
+  --warning: #dfaa5b;
+  --focus: #dfaa5b;
+
+  /* Type scale: Narrative */
+  --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1.02rem, 0.96rem + 0.22vw, 1.14rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-lg);
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Typography utilities */
+.title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+.hero-title {
+  font-size: var(--display-size);
+}
+.section-title {
+  font-size: var(--headline-size);
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-top: var(--space-xs);
+}
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+.mono-muted {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.prose {
+  max-width: 68ch;
+  color: var(--on-surface);
+}
+.prose p {
+  margin: 0 0 var(--space-md) 0;
+}
+.prose p:last-child {
+  margin-bottom: 0;
+}
+.prose strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+/* Panels and containers */
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.panel-low {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  color: var(--on-surface);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.badge-mint {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+}
+.badge-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              color var(--dur-short) var(--ease-out),
+              border-color var(--dur-short) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+.btn-secondary {
+  background-color: transparent;
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-container-high);
+  border-color: var(--tertiary);
+}
+.btn-toggle {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  border: var(--hairline);
+}
+.btn-toggle:hover {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.btn-toggle[aria-pressed="true"],
+.btn-toggle.active {
+  background-color: var(--primary-container);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Hero Header */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding: var(--space-xl) 0 var(--space-2xl) 0;
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.hero-lede {
+  margin-top: var(--space-lg);
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: var(--subhead-size);
+  font-family: var(--font-headline);
+  line-height: 1.45;
+}
+
+/* Telemetry Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+.kpi-note-brass {
+  color: var(--primary);
+}
+
+/* Section architecture */
+.narrative-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--hairline);
+}
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-layout-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Section 1: Evidence Inspector */
+.lens-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--hairline);
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.evidence-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.lens-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.evidence-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.evidence-item {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  font-size: 0.95rem;
+}
+.evidence-item-title {
+  font-weight: 600;
+  color: var(--on-surface);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.evidence-item-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Section 2: Galton-Watson Simulator */
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: var(--space-lg);
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.control-readout {
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  min-height: 44px;
+  cursor: pointer;
+  background: transparent;
+}
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.telemetry-tile {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.telemetry-val {
+  font-family: var(--font-label);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+}
+.canvas-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  position: relative;
+}
+#network-canvas {
+  display: block;
+  width: 100%;
+  height: 270px;
+}
+.chart-container {
+  position: relative;
+  min-height: 250px;
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+/* Section 3: Procedural & Logic Chain */
+.syllogism-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-top: 2px solid var(--outline-variant);
+}
+.step-card-broken {
+  border-top-color: var(--error);
+}
+.timeline-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-lg);
+}
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.timeline-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              border-color var(--dur-short) var(--ease-out);
+}
+.timeline-btn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+.timeline-btn[aria-selected="true"] {
+  background: var(--surface-container);
+  border-color: var(--primary);
+  box-shadow: var(--panel-highlight);
+}
+.timeline-date {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  color: var(--tertiary);
+}
+.timeline-btn[aria-selected="true"] .timeline-date {
+  color: var(--primary);
+}
+.timeline-name {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+/* Section 4: Comparison Table & Pull Quote */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th, td {
+  padding: var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  background: var(--surface-container-low);
+  font-weight: 500;
+}
+td {
+  font-size: 0.95rem;
+  color: var(--on-surface);
+}
+.td-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+
+.pull-quote {
+  border-left: 2px solid var(--primary);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+  line-height: 1.4;
+  color: var(--on-surface);
+  margin: 0;
+}
+.pull-quote cite {
+  display: block;
+  margin-top: var(--space-sm);
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Celestial diagram SVG container */
+.schematic-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.sources-footer {
+  border-top: var(--hairline);
+  padding: var(--space-xl) 0 var(--space-2xl) 0;
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+}
+
+/* Container queries */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 480px) {
+  .evidence-stage {
+    grid-template-columns: 1fr;
+  }
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive breakpoint */
+@media (max-width: 860px) {
+  .split-layout,
+  .split-layout-wide,
+  .sim-grid,
+  .timeline-shell,
+  .evidence-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .panel, .panel-low {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- HERO OBSERVATORY HEADER -->
+  <header class="hero-header">
+    <div class="hero-meta-row">
+      <span class="badge">Epoch 1633 · 2023</span>
+      <span class="badge badge-brass">Case (2023) Yun 0112 Xing Chu 57</span>
+      <span class="coord-label">Epistemic &amp; Legal Audit</span>
+    </div>
+    <h1 class="title hero-title">The Trial of Dr. Chen Jingyuan Through the Lens of <em>Galileo</em></h1>
+    <div class="deck-brass">Empirical Science, Dogmatic Authority, and the Physics of “Serious Public Chaos”</div>
+    <p class="hero-lede">
+      In 1633, the Roman Inquisition condemned Galileo Galilei without refuting his telescope observations—defending geocentric dogma by silencing the observer. Nearly four centuries later, a Kunming court sentenced complexity physicist Dr. Chen Jingyuan to twenty months in prison for sporadically forwarding online posts, inferring guilt from his doctorate while refusing to measure whether any social disorder ever occurred.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="panel kpi-card">
+        <span class="mono-muted">Sentence Imposed</span>
+        <span class="kpi-value">20 mos</span>
+        <span class="kpi-note kpi-note-brass">Sept 7, 2022 – May 6, 2024 · Closed Trial</span>
+      </div>
+      <div class="panel kpi-card">
+        <span class="mono-muted">Node Connectivity</span>
+        <span class="kpi-value">&lt; 100</span>
+        <span class="kpi-note">Followers (mostly bots) · &lt; 100 lifetime retweets</span>
+      </div>
+      <div class="panel kpi-card">
+        <span class="mono-muted">Observed Chaos Events</span>
+        <span class="kpi-value">0</span>
+        <span class="kpi-note">Zero mass incidents, zero viral cascades</span>
+      </div>
+      <div class="panel kpi-card">
+        <span class="mono-muted">Galileo Rehabilitation Lag</span>
+        <span class="kpi-value">359 yrs</span>
+        <span class="kpi-note kpi-note-brass">1633 Verdict to 1992 Vatican Apology</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: TWO CHIEF WORLD SYSTEMS -->
+  <section class="narrative-section reveal" id="section-world-systems">
+    <div class="section-header">
+      <span class="coord-label">Principle I · Dialogue Concerning the Two Chief World Systems (1632)</span>
+      <h2 class="title section-title">Geocentric Authority Refuses to Look Through the <em>Telescope</em></h2>
+      <div class="deck-brass">Political Decree vs. Observable Provenance in the Seized Evidence</div>
+    </div>
+
+    <div class="split-layout">
+      <div class="prose">
+        <p>
+          Galileo’s <em>Dialogue</em> framed the Scientific Revolution as a structural clash between two world models. Under <strong>Geocentric Authority</strong>, truth radiates outward from an institutional center: whatever contradicts orthodoxy is condemned as illusion before observation begins. Under <strong>Heliocentric Empiricism</strong>, claims about reality must survive direct inspection through the telescope.
+        </p>
+        <p>
+          In Kunming’s prosecution of Dr. Chen Jingyuan—a PhD physicist specializing in nonlinear complex systems—police and prosecutors revived the geocentric method. Arrested at home on September 6, 2022 without an initial warrant or contraband found, Dr. Chen was interrogated for 24 hours until police obtained his social-media passwords and seized phones, laptops, and even a decommissioned hard drive.
+        </p>
+        <p>
+          The resulting evidence did not consist of fabricated news stories, but of sporadic retweets, cached drawings, and personal remarks collected over years—some originating from official accounts such as the <strong>U.S. Embassy</strong> (July 25, 2020) or previously carried by domestic portals like <strong>Sina</strong>, <strong>CCTV</strong>, and <strong>Guangming Daily</strong>. When defense counsel presented these origins in court, Prosecutor Ge Bin reenacted the scholastics’ refusal of the telescope: he testified that he <em>“had not verified those posts and did not intend to verify them,”</em> because he <em>“felt they were rumors.”</em>
+        </p>
+      </div>
+
+      <div class="panel schematic-box">
+        <div class="coord-label">Diagram 01 · Two Epistemic Models of “Falsity”</div>
+        <svg class="schematic-svg" viewBox="0 0 480 280" role="img" aria-label="Comparison diagram between Geocentric Authority and Galilean Empirical Verification">
+          <!-- Left: Geocentric Dogma -->
+          <rect x="12" y="14" width="214" height="252" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="119" y="38" text-anchor="middle" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">GEOCENTRIC AUTHORITY</text>
+          <circle cx="119" cy="136" r="72" fill="none" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>
+          <circle cx="119" cy="136" r="46" fill="none" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="119" cy="136" r="22" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5"/>
+          <text x="119" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="10">DECREE</text>
+          <text x="119" y="80" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">“Sorted as False”</text>
+          <text x="119" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Opinion &amp; Art = Rumor</text>
+          <text x="119" y="248" text-anchor="middle" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="9.5">VERIFICATION: REFUSED</text>
+
+          <!-- Right: Galilean Observation -->
+          <rect x="254" y="14" width="214" height="252" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="361" y="38" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">GALILEAN EMPIRICISM</text>
+          <!-- Telescope / Star lines -->
+          <circle cx="361" cy="136" r="68" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="298" y1="176" x2="424" y2="96" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="361" cy="136" r="14" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="404" cy="109" r="5" fill="var(--tertiary)"/>
+          <circle cx="318" cy="163" r="4" fill="var(--data-3)"/>
+          <text x="361" y="80" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Falsifiable Fact Test</text>
+          <text x="361" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Separate Art, Opinion, Fact</text>
+          <text x="361" y="248" text-anchor="middle" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="9.5">CHECK SOURCE &amp; EFFECT</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Interactive Evidence Inspector -->
+    <div class="panel card-wrapper">
+      <div class="lens-toolbar">
+        <div>
+          <div class="coord-label">Interactive Evidence Audit</div>
+          <div class="subhead">Inspect the Four Seized Evidence Categories Through Each Lens</div>
+        </div>
+        <div class="btn-group" role="group" aria-label="Analytical lens selector">
+          <button type="button" class="btn btn-toggle active" id="lens-btn-galileo" aria-pressed="true" onclick="setLens('galileo')">
+            Galilean Empirical Lens
+          </button>
+          <button type="button" class="btn btn-toggle" id="lens-btn-court" aria-pressed="false" onclick="setLens('court')">
+            Courtroom Dogma Lens
+          </button>
+        </div>
+      </div>
+
+      <div class="category-tabs" role="group" aria-label="Seized evidence categories">
+        <button type="button" class="btn btn-toggle active" id="cat-btn-0" aria-pressed="true" onclick="setCategory(0)">
+          1. Art &amp; Cached Images
+        </button>
+        <button type="button" class="btn btn-toggle" id="cat-btn-1" aria-pressed="false" onclick="setCategory(1)">
+          2. Emotion &amp; Remarks
+        </button>
+        <button type="button" class="btn btn-toggle" id="cat-btn-2" aria-pressed="false" onclick="setCategory(2)">
+          3. Theory &amp; Official Posts
+        </button>
+        <button type="button" class="btn btn-toggle" id="cat-btn-3" aria-pressed="false" onclick="setCategory(3)">
+          4. History &amp; Facts
+        </button>
+      </div>
+
+      <div class="evidence-stage" id="evidence-stage">
+        <div class="observation-well lens-card">
+          <span class="mono-muted">Record Items Cited Against Dr. Chen</span>
+          <ul class="evidence-list" id="evidence-items-list"></ul>
+        </div>
+        <div class="observation-well lens-card" id="lens-verdict-box">
+          <span class="coord-label" id="lens-verdict-badge">Galilean Epistemic Audit</span>
+          <h3 class="subhead" id="lens-verdict-heading"></h3>
+          <div class="prose" id="lens-verdict-body"></div>
+          <div id="lens-verdict-tags" class="btn-group"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE BOOK OF NATURE IS WRITTEN IN MATHEMATICS -->
+  <section class="narrative-section reveal" id="section-mathematics">
+    <div class="section-header">
+      <span class="coord-label">Principle II · Il Saggiatore (1623) — Mathematics as the Language of Nature</span>
+      <h2 class="title section-title">Quantifying Causation: Why “Serious Chaos” Was <em>Physically</em> Impossible</h2>
+      <div class="deck-brass">Galton-Watson Branching Extinction · Scale-Free Topology · 2013 Judicial Threshold</div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Galileo insisted that the universe cannot be understood until we learn its language—triangles, circles, and mathematical relations. Under Article 293 of China’s Criminal Law and Article 5(2) of the 2013 Two-Highs Judicial Interpretation, online “picking quarrels” is a <strong>result crime</strong> (<em>结果犯</em>): forwarding an item is not criminal unless it objectively causes <strong>“serious chaos in public order”</strong>—benchmarked in judicial practice by viral propagation thresholds (such as 500+ retweets or 5,000+ views) or verifiable offline unrest.
+      </p>
+      <p>
+        Prosecutors and judges supplied zero view counts, zero retweet metrics, and zero incident reports—replacing measurement with a bare assertion. From prison, Dr. Chen responded with Galileo’s weapon: he modeled his account using <strong>Galton-Watson branching processes</strong>, <strong>Cohen’s scale-free percolation threshold</strong>, the <strong>Fluctuation-Dissipation Theorem</strong>, and the <strong>CAP Theorem</strong>. Because his account had fewer than 100 followers (mostly inactive bots) and under 100 total retweets across twenty years, his average branching ratio was deep in the sub-critical regime (<em>λ</em> ≪ 1), guaranteeing cascade extinction with probability approaching 1.
+      </p>
+    </div>
+
+    <div class="panel sim-grid">
+      <div>
+        <div class="coord-label">Interactive Observatory · Cascade Physics</div>
+        <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+          Test Dr. Chen’s Branching Extinction Proof
+        </h3>
+
+        <div class="btn-group" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-toggle active" id="preset-chen" aria-pressed="true" onclick="applySimPreset('chen')">
+            Dr. Chen’s Node (λ = 0.08)
+          </button>
+          <button type="button" class="btn btn-toggle" id="preset-critical" aria-pressed="false" onclick="applySimPreset('critical')">
+            Near-Critical (λ = 0.92)
+          </button>
+          <button type="button" class="btn btn-toggle" id="preset-hub" aria-pressed="false" onclick="applySimPreset('hub')">
+            Super-Node Hub (λ = 1.45)
+          </button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label class="control-label" for="slider-lambda">Average Branching Ratio (λ = offspring per share)</label>
+            <span class="control-readout" id="readout-lambda">0.08</span>
+          </div>
+          <input type="range" id="slider-lambda" min="0.02" max="1.75" step="0.01" value="0.08" oninput="updateSimulationFromInputs()">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label class="control-label" for="slider-followers">Account Follower Degree (k)</label>
+            <span class="control-readout" id="readout-followers">85</span>
+          </div>
+          <input type="range" id="slider-followers" min="10" max="5000" step="5" value="85" oninput="updateSimulationFromInputs()">
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="runCascadeAnimation()">
+          Re-Run Branching Simulation
+        </button>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-tile">
+            <span class="mono-muted">Extinction Prob. P(ext)</span>
+            <div class="telemetry-val" id="tel-extinction">100.0%</div>
+          </div>
+          <div class="telemetry-tile">
+            <span class="mono-muted">Expected Cascade Size</span>
+            <div class="telemetry-val" id="tel-size">1.09 nodes</div>
+          </div>
+          <div class="telemetry-tile">
+            <span class="mono-muted">Physical Regime</span>
+            <div class="telemetry-val" id="tel-regime" style="color: var(--tertiary);">Sub-Critical</div>
+          </div>
+          <div class="telemetry-tile">
+            <span class="mono-muted">2013 Threshold (500+)</span>
+            <div class="telemetry-val" id="tel-legal" style="color: var(--positive);">Not Met</div>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant);" id="sim-interpretation">
+          At λ = 0.08 and k = 85, the node sits in the deep sub-critical long tail. Micro-perturbations dissipate immediately into background network noise; macroscopic “serious chaos” has zero physical mechanism to form.
+        </p>
+      </div>
+
+      <div>
+        <div class="canvas-well">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+            <span class="coord-label">Live Branching Propagation Topology</span>
+            <span class="mono-muted" id="canvas-status-tag">Generation 0 → Extinction</span>
+          </div>
+          <canvas id="network-canvas" aria-label="Interactive Galton-Watson network cascade canvas"></canvas>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="extinction-chart" aria-label="Galton-Watson extinction probability chart across branching ratios"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SEPARATING DOMAINS & PROCEDURAL COLLAPSE -->
+  <section class="narrative-section reveal" id="section-domains">
+    <div class="section-header">
+      <span class="coord-label">Principle III · Letter to the Grand Duchess Christina (1615)</span>
+      <h2 class="title section-title">“How to Go to Heaven” vs. “How the Heavens Go”: The <em>Broken</em> Syllogism</h2>
+      <div class="deck-brass">Weaponizing a Doctorate into Mens Rea · Systematic Procedural Collapse</div>
+    </div>
+
+    <div class="prose">
+      <p>
+        In 1615, Galileo warned against collapsing two distinct domains of knowledge: Scripture teaches <em>how to go to heaven</em>, while empirical science investigates <em>how the heavens go</em>. When power erases that boundary, intellectual competence itself becomes suspicious. In its April 3, 2023 judgment, the Xishan District Court ruled that because Dr. Chen <em>“possesses very high education and knowledge,”</em> he <em>“ought to distinguish right from wrong”</em> and therefore <em>“knowingly”</em> disseminated false information.
+      </p>
+      <p>
+        As Dr. Chen demonstrated in his prison defense, Judge Pu Huijun’s reasoning destroys itself by <em>reductio ad absurdum</em>: the verdict simultaneously affirmed his superior discernment to impute criminal intent, while condemning his actual judgment as wrong. Guided by Gödel’s Incompleteness Theorem, Popperian falsifiability, and Socratic skepticism, a scientist knows how little any individual can certify as absolute truth—making “presumed knowing by degree” an anti-intellectual inversion of the presumption of innocence.
+      </p>
+    </div>
+
+    <!-- 4-Step Broken Logic Chain -->
+    <div class="syllogism-grid">
+      <div class="panel-low step-card step-card-broken">
+        <span class="badge badge-error">Link 1 · Broken Action</span>
+        <h3 class="subhead">Forwarding ≠ Fabrication</h3>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Police found no original rumors. Caching an image on an old phone or clicking “retweet” on public diplomatic/media posts is not criminal fabrication, and original authors faced no charges.
+        </p>
+      </div>
+      <div class="panel-low step-card step-card-broken">
+        <span class="badge badge-error">Link 2 · Category Mistake</span>
+        <h3 class="subhead">Opinion ≠ Falsifiable Fact</h3>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Criminal “false information” requires an empirically falsifiable factual claim. Satirical art, personal emotion, and political commentary lack binary true/false truth-values.
+        </p>
+      </div>
+      <div class="panel-low step-card step-card-broken">
+        <span class="badge badge-error">Link 3 · Subjective Imputation</span>
+        <h3 class="subhead">High PhD ≠ “Knowing”</h3>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Criminal Law Art. 14 requires proof of actual knowledge, not “ought to know” inferred from academic credentials. Turning education into <em>mens rea</em> punishes intellect itself.
+        </p>
+      </div>
+      <div class="panel-low step-card step-card-broken">
+        <span class="badge badge-error">Link 4 · Nullified Result</span>
+        <h3 class="subhead">Zero Chaos ≠ Result Crime</h3>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Indictment “disturbed order” jumped to Verdict “serious chaos” without a single metric. Post-release inspection confirmed the posts remained online with zero viral attention.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Procedural Audit Timeline -->
+    <div class="panel">
+      <div style="margin-bottom: var(--space-md);">
+        <div class="coord-label">Interactive Procedural Audit</div>
+        <div class="subhead">From Warrantless Raid to Post-Release Verification (2022–2024)</div>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-list" role="tablist" aria-label="Case procedural timeline">
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-0" aria-selected="true" onclick="selectTimelineStage(0)">
+            <span class="timeline-date">Sept 6 – Oct 14, 2022</span>
+            <span class="timeline-name">1. Warrantless Raid, 24h Interrogation &amp; Cache Seizure</span>
+          </button>
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-1" aria-selected="false" onclick="selectTimelineStage(1)">
+            <span class="timeline-date">Jan 12, 2023 · Xi Jian Xing Su [2023] Z1</span>
+            <span class="timeline-name">2. Hollow Indictment &amp; Unverified “Feelings”</span>
+          </button>
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-2" aria-selected="false" onclick="selectTimelineStage(2)">
+            <span class="timeline-date">Apr 3, 2023 · (2023) Yun 0112 Xing Chu 57</span>
+            <span class="timeline-name">3. Closed Trial &amp; “PhD = Knowing” Verdict</span>
+          </button>
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-3" aria-selected="false" onclick="selectTimelineStage(3)">
+            <span class="timeline-date">Apr 10, 2023</span>
+            <span class="timeline-name">4. The Appeal: Plato’s Cave &amp; Entropy Arguments</span>
+          </button>
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-4" aria-selected="false" onclick="selectTimelineStage(4)">
+            <span class="timeline-date">May 12, 2023 · (2023) Yun 01 Xing Zhong 310</span>
+            <span class="timeline-name">5. No-Hearing Affirmance &amp; Burden Inversion</span>
+          </button>
+          <button type="button" role="tab" class="timeline-btn" id="tl-btn-5" aria-selected="false" onclick="selectTimelineStage(5)">
+            <span class="timeline-date">2023 – Post-May 2024 Release</span>
+            <span class="timeline-name">6. Blocked Blood Letter &amp; Empirical Field Test</span>
+          </button>
+        </div>
+
+        <div class="observation-well" id="timeline-detail-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="badge badge-brass" id="tl-detail-date"></span>
+            <span class="badge badge-error" id="tl-detail-law"></span>
+          </div>
+          <h3 class="subhead" id="tl-detail-title" style="margin-bottom: var(--space-md);"></h3>
+          <div class="prose" id="tl-detail-body"></div>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+            <span class="coord-label">1633 Galilean Parallel</span>
+            <p id="tl-detail-galileo" style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.95rem;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EPPUR SI MUOVE — GALILEO'S TOOLS, BRUNO'S POSTURE -->
+  <section class="narrative-section reveal" id="section-eppur">
+    <div class="section-header">
+      <span class="coord-label">Principle IV · Eppur Si Muove &amp; The Verdict of Time</span>
+      <h2 class="title section-title">Galileo’s Logical Tools, <em>Bruno’s</em> Moral Posture</h2>
+      <div class="deck-brass">Why Truth Requires No Rehabilitation from Power</div>
+    </div>
+
+    <div class="prose">
+      <p>
+        In 1633, under the shadow of torture and the stake, Galileo knelt and formally abjured heliocentrism to preserve his life and finish <em>Two New Sciences</em>—reportedly whispering, <em>“Eppur si muove”</em> (“And yet it moves”). When the Catholic Church finally issued an apology in 1992, 359 years had elapsed. As Galilean dialogues observe, <strong>justice delayed three centuries is a counterfeit of justice</strong>; the Earth orbited the Sun regardless of ecclesiastical permission.
+      </p>
+      <p>
+        Thirty-three years before Galileo’s trial, Giordano Bruno stood before the same Roman Inquisition in 1600 and refused to recant, telling his judges: <em>“Perhaps you pronounce this sentence against me with greater fear than I receive it.”</em> In Kunming Prison, Dr. Chen Jingyuan synthesized both traditions. He dismantled the prosecution with <strong>Galileo’s mathematical and empirical tools</strong>, yet refused to sign a forced confession or “guilt and leniency” pledge—standing in <strong>Bruno’s unyielding posture</strong>. Knowing the courtroom had closed its ears to evidence, he composed his 30,000-word <em>Blood Letter</em> not as a plea for mercy, but as a <strong>“civilization time capsule”</strong> placing his judges on trial before history.
+      </p>
+    </div>
+
+    <blockquote class="pull-quote">
+      “Truth in physics and mathematics never waits for a court’s rehabilitation. The ink of a verdict cannot alter a sub-critical branching ratio, just as an Inquisition decree could never halt the motion of the Earth.”
+      <cite>Synthesis of Galilean Epistemology &amp; Dr. Chen’s Prison Defense</cite>
+    </blockquote>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Analytical Dimension</th>
+            <th>Giordano Bruno (1600)</th>
+            <th>Galileo Galilei (1633)</th>
+            <th>Dr. Chen Jingyuan (2022–2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">Epistemic Method</td>
+            <td>Metaphysical intuition, infinite cosmos, philosophical speculation</td>
+            <td>Telescopic observation, mathematical physics, separation of scripture &amp; nature</td>
+            <td>Galton-Watson branching theory, Cohen percolation threshold, CAP theorem, post-release empirical audit</td>
+          </tr>
+          <tr>
+            <td class="td-label">Authority’s Charge</td>
+            <td>Theological heresy challenging cosmic hierarchy</td>
+            <td>“Vehement suspicion of heresy” for defending heliocentrism against dogma</td>
+            <td>“Picking quarrels” (Art. 293): “falsity” inferred by decree; “intent” inferred from PhD; “chaos” asserted with zero data</td>
+          </tr>
+          <tr>
+            <td class="td-label">Courtroom Posture</td>
+            <td>Total refusal to recant; burned at Campo de’ Fiori</td>
+            <td>Tactical abjuration to preserve life &amp; science; inner adherence (<em>Eppur si muove</em>)</td>
+            <td>Refused forced confession (<em>不认罪不认罚</em>); appealed with scientific rigor while enduring 20 months in prison</td>
+          </tr>
+          <tr>
+            <td class="td-label">Addressee of Defense</td>
+            <td>Human conscience &amp; philosophical posterity</td>
+            <td>Future scientists reading <em>Two New Sciences</em></td>
+            <td>A “civilization time capsule” putting the closed courtroom before the tribunal of history and law</td>
+          </tr>
+          <tr>
+            <td class="td-label">Empirical Verdict</td>
+            <td>Infinite universe vindicated by modern cosmology</td>
+            <td>Heliocentric mechanics confirmed; 1992 apology deemed belated</td>
+            <td>Upon release, posts remained online with zero viral spread or chaos—empirically falsifying the judgment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SOURCES & METHODOLOGY -->
+  <footer class="sources-footer">
+    <div class="coord-label" style="margin-bottom: var(--space-sm);">Sources &amp; Documentary Grounding</div>
+    <p style="margin: 0; max-width: 82ch;">
+      Grounded directly in the primary case filings—Kunming Xishan District People’s Procuratorate Indictment (Xi Jian Xing Su [2023] Z1), Xishan District People’s Court First-Instance Criminal Judgment ((2023) Yun 0112 Xing Chu 57), Dr. Chen Jingyuan’s Appeal Application (April 10, 2023), Kunming Intermediate People’s Court Final Criminal Ruling ((2023) Yun 01 Xing Zhong 310), and Dr. Chen’s Prison Self-Defense and Indictment (Blood Letter)—together with comparative legal analyses and the Galileo comparative philosophical corpus (chat2llms documentation).
+    </p>
+  </footer>
+
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// 1. Evidence Inspector Data & Handlers
+// ---------------------------------------------------------------------------
+var evidenceCategories = [
+  {
+    name: `Artistic &amp; Cached Works`,
+    items: [
+      {
+        title: `Hong Kong “Umbrella Girl” Satirical Illustration`,
+        meta: `Symbolic artistic cartoon widely circulated online; not a factual news claim.`
+      },
+      {
+        title: `Cached Political Cartoons Found in Old Phone Memory`,
+        meta: `Recovered from browser cache of an old phone; police never proved Dr. Chen authored or forwarded them, and source groups had vanished years prior.`
+      }
+    ],
+    galileoHeading: `Art Has No Binary Truth-Value (Category Mistake)`,
+    galileoBody: `<p>Galileo distinguished poetic metaphor from measurable propositions about nature. Cartoons use exaggeration and symbolism to express emotion—not falsifiable factual claims. Labeling art a “rumor” is like condemning a painting of a comet as astronomical perjury: by that logic, Li Bai’s poetry or sci-fi films like <em>The Wandering Earth</em> would become criminal fabrications.</p>`,
+    galileoTags: [`No Falsifiability`, `Cache ≠ Broadcast`, `Artistic License`],
+    courtHeading: `“Sorted as False Information Attacking Leadership”`,
+    courtBody: `<p>Police elevated old phone cache fragments into “ironclad proof” of a “major criminal case.” The court refused to separate passive caching from active dissemination, declaring symbolic imagery to be “insulting false information” without any witness, forensic hash log, or proof of transmission.</p>`,
+    courtTags: [`Dogmatic Sorting`, `Cache = Crime`, `No Proof of Forwarding`]
+  },
+  {
+    name: `Subjective Emotion &amp; Remarks`,
+    items: [
+      {
+        title: `June 4th Candlelight Memorial Image`,
+        meta: `Purely personal emotional expression; forwarded without commentary or likes.`
+      },
+      {
+        title: `WeChat Moments &amp; 10-Year-Old QQ Remarks`,
+        meta: `Private remark on Huawei chip bans to ~10 contacts; historical note citing Bismarck on nationalism; one zero-retweet reply on foreign aid.`
+      }
+    ],
+    galileoHeading: `Inner Sentiment Is Not an Observable Event of Disorder`,
+    galileoBody: `<p>A personal sigh or historical analogy is an internal psychological state, not an objective falsehood capable of disrupting public order. Criminalizing a zero-retweet remark or a decade-old private note to ten friends mirrors punishing Galileo’s private thoughts rather than any public harm.</p>`,
+    galileoTags: [`Zero Retweets`, `Subjective Emotion`, `Private Scope`],
+    courtHeading: `“Unlawful Remarks Disturbing Social Order”`,
+    courtBody: `<p>Every trace of personal dissatisfaction across twenty years of accounts was swept into a single multi-year bundle (“July 2019 – April 2022”), converting private sentiment into an undifferentiated allegation of public disturbance.</p>`,
+    courtTags: [`Thought Policing`, `Bundled Timeline`, `Zero Impact Ignored`]
+  },
+  {
+    name: `Political Theory &amp; Official Posts`,
+    items: [
+      {
+        title: `Official Diplomatic &amp; Media Accounts`,
+        meta: `Reposted items from the U.S. Embassy official account (July 25, 2020), Radio Free Asia (July 6, 2020), and Prof. Xu Zhangrun’s release report.`
+      },
+      {
+        title: `Political Theory &amp; Speeches`,
+        meta: `Tweets on political spectrum taxonomy, Donald Trump’s speech criticizing communism, Mike Pompeo’s policy remarks, and U.S. government reports.`
+      }
+    ],
+    galileoHeading: `Refusing to Look Through the Telescope at Public Sources`,
+    galileoBody: `<p>Whether a U.S. President delivered a public speech or an embassy issued a statement is an easily verifiable public fact—yet Prosecutor Ge Bin declared he <em>“had not verified them and did not intend to.”</em> For an interdisciplinary scholar, archiving diverse ideological arguments is basic research, akin to Galileo studying both Ptolemy and Copernicus.</p>`,
+    galileoTags: [`Verifiable Speeches`, `Scholarly Archiving`, `Selective Enforcement`],
+    courtHeading: `“I Feel They Are Rumors”`,
+    courtBody: `<p>Dismissing the origin of official diplomatic statements and major speeches, the prosecution treated mere engagement with sensitive political discourse as inherently criminal—while leaving original authors and millions of other viewers untouched.</p>`,
+    courtTags: [`Feeling Replaces Proof`, `No Official Debunking`, `Guilt by Topic`]
+  },
+  {
+    name: `History &amp; Factual Archives`,
+    items: [
+      {
+        title: `State-Media &amp; Portal Reprints`,
+        meta: `Sina.com article on China-Ukraine military cooperation; materials previously published on CCTV and Guangming Daily.`
+      },
+      {
+        title: `Historical Records &amp; Wage Data`,
+        meta: `Revision history of Selected Works of Mao Zedong; Shenzhen Youth Daily article on Deng Xiaoping’s retirement; retired cadre pension slips.`
+      }
+    ],
+    galileoHeading: `Even If Flawed, A Reader Is Not a Criminal Originator`,
+    galileoBody: `<p>Unlike art, historical records are Popper-falsifiable—meaning the state bore the burden of proving them false through evidence. None of these items were ever officially debunked, and many circulated via state media themselves. Even if an error existed, a reader with no investigative apparatus is a misled consumer, never the criminal fabricator.</p>`,
+    galileoTags: [`Burden on Prosecution`, `State-Media Origins`, `Never Debunked`],
+    courtHeading: `“Knowledgeable PhD Should Have Known”`,
+    courtBody: `<p>Instead of auditing whether Sina, CCTV, or Guangming Daily reprints were factually accurate, the court bypassed verification altogether and inverted the burden onto Dr. Chen’s doctorate.</p>`,
+    courtTags: [`Burden Shifted`, `Verification Skipped`, `Identity Inference`]
+  }
+];
+
+var currentLens = `galileo`;
+var currentCategory = 0;
+
+function setLens(lens) {
+  currentLens = lens;
+  var gBtn = document.getElementById(`lens-btn-galileo`);
+  var cBtn = document.getElementById(`lens-btn-court`);
+  if (gBtn) {
+    gBtn.classList.toggle(`active`, lens === `galileo`);
+    gBtn.setAttribute(`aria-pressed`, lens === `galileo` ? `true` : `false`);
+  }
+  if (cBtn) {
+    cBtn.classList.toggle(`active`, lens === `court`);
+    cBtn.setAttribute(`aria-pressed`, lens === `court` ? `true` : `false`);
+  }
+  renderEvidenceInspector();
+}
+
+function setCategory(idx) {
+  currentCategory = idx;
+  for (var i = 0; i < evidenceCategories.length; i++) {
+    var btn = document.getElementById(`cat-btn-` + i);
+    if (btn) {
+      btn.classList.toggle(`active`, i === idx);
+      btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+    }
+  }
+  renderEvidenceInspector();
+}
+
+function renderEvidenceInspector() {
+  var data = evidenceCategories[currentCategory];
+  if (!data) return;
+
+  var listEl = document.getElementById(`evidence-items-list`);
+  if (listEl) {
+    var itemsHtml = ``;
+    for (var i = 0; i < data.items.length; i++) {
+      itemsHtml += `<li class="evidence-item">` +
+        `<span class="evidence-item-title">${data.items[i].title}</span>` +
+        `<span class="evidence-item-meta">${data.items[i].meta}</span>` +
+        `</li>`;
+    }
+    listEl.innerHTML = itemsHtml;
+  }
+
+  var badgeEl = document.getElementById(`lens-verdict-badge`);
+  var headEl = document.getElementById(`lens-verdict-heading`);
+  var bodyEl = document.getElementById(`lens-verdict-body`);
+  var tagsEl = document.getElementById(`lens-verdict-tags`);
+
+  var isGalileo = currentLens === `galileo`;
+  if (badgeEl) {
+    badgeEl.textContent = isGalileo ? `Galilean Epistemic Audit` : `Courtroom Geocentric Assertion`;
+    badgeEl.style.color = isGalileo ? `var(--tertiary)` : `var(--error)`;
+  }
+  if (headEl) {
+    headEl.textContent = isGalileo ? data.galileoHeading : data.courtHeading;
+  }
+  if (bodyEl) {
+    bodyEl.innerHTML = isGalileo ? data.galileoBody : data.courtBody;
+  }
+  if (tagsEl) {
+    var tags = isGalileo ? data.galileoTags : data.courtTags;
+    var tagClass = isGalileo ? `badge` : `badge badge-error`;
+    var tagsHtml = ``;
+    for (var j = 0; j < tags.length; j++) {
+      tagsHtml += `<span class="${tagClass}">${tags[j]}</span>`;
+    }
+    tagsEl.innerHTML = tagsHtml;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Galton-Watson Branching Process & Chart.js Simulator
+// ---------------------------------------------------------------------------
+var extinctionChart = null;
+var cascadeAnimId = null;
+
+function computeExtinctionProb(lambda) {
+  if (lambda <= 1.0) return 1.0;
+  // Poisson branching fixed point: q = exp(lambda * (q - 1))
+  var q = 0.2;
+  for (var i = 0; i < 40; i++) {
+    q = Math.exp(lambda * (q - 1.0));
+  }
+  return Math.min(1.0, Math.max(0.0, q));
+}
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function applySimPreset(preset) {
+  var sliderL = document.getElementById(`slider-lambda`);
+  var sliderF = document.getElementById(`slider-followers`);
+  var pChen = document.getElementById(`preset-chen`);
+  var pCrit = document.getElementById(`preset-critical`);
+  var pHub = document.getElementById(`preset-hub`);
+
+  if (pChen) { pChen.classList.toggle(`active`, preset === `chen`); pChen.setAttribute(`aria-pressed`, preset === `chen` ? `true` : `false`); }
+  if (pCrit) { pCrit.classList.toggle(`active`, preset === `critical`); pCrit.setAttribute(`aria-pressed`, preset === `critical` ? `true` : `false`); }
+  if (pHub) { pHub.classList.toggle(`active`, preset === `hub`); pHub.setAttribute(`aria-pressed`, preset === `hub` ? `true` : `false`); }
+
+  if (!sliderL || !sliderF) return;
+  if (preset === `chen`) {
+    sliderL.value = `0.08`;
+    sliderF.value = `85`;
+  } else if (preset === `critical`) {
+    sliderL.value = `0.92`;
+    sliderF.value = `650`;
+  } else {
+    sliderL.value = `1.45`;
+    sliderF.value = `4500`;
+  }
+  updateSimulationFromInputs();
+}
+
+function updateSimulationFromInputs() {
+  var sliderL = document.getElementById(`slider-lambda`);
+  var sliderF = document.getElementById(`slider-followers`);
+  if (!sliderL || !sliderF) return;
+
+  var lambda = parseFloat(sliderL.value);
+  var followers = parseInt(sliderF.value, 10);
+
+  var rL = document.getElementById(`readout-lambda`);
+  var rF = document.getElementById(`readout-followers`);
+  if (rL) rL.textContent = lambda.toFixed(2);
+  if (rF) rF.textContent = followers.toLocaleString();
+
+  var pExt = computeExtinctionProb(lambda);
+  var expectedSize = lambda < 0.99 ? (1 / (1 - lambda)) : Infinity;
+
+  var telExt = document.getElementById(`tel-extinction`);
+  var telSize = document.getElementById(`tel-size`);
+  var telRegime = document.getElementById(`tel-regime`);
+  var telLegal = document.getElementById(`tel-legal`);
+  var interp = document.getElementById(`sim-interpretation`);
+
+  if (telExt) telExt.textContent = (pExt * 100).toFixed(1) + `%`;
+  if (telSize) {
+    telSize.textContent = isFinite(expectedSize)
+      ? expectedSize.toFixed(2) + ` nodes`
+      : `Divergent (∞)`;
+  }
+
+  if (telRegime) {
+    if (lambda < 0.5) {
+      telRegime.textContent = `Deep Sub-Critical`;
+      telRegime.style.color = `var(--tertiary)`;
+    } else if (lambda < 1.0) {
+      telRegime.textContent = `Sub-Critical`;
+      telRegime.style.color = `var(--primary)`;
+    } else {
+      telRegime.textContent = `Super-Critical`;
+      telRegime.style.color = `var(--error)`;
+    }
+  }
+
+  var estimatedReach = isFinite(expectedSize) ? expectedSize * Math.max(1, followers * 0.04) : 9999;
+  var thresholdMet = lambda >= 1.0 && estimatedReach >= 500;
+  if (telLegal) {
+    telLegal.textContent = thresholdMet ? `Avalanche Risk` : `Not Met`;
+    telLegal.style.color = thresholdMet ? `var(--error)` : `var(--positive)`;
+  }
+
+  if (interp) {
+    if (lambda < 0.5) {
+      interp.textContent = `At λ = ${lambda.toFixed(2)} and k = ${followers}, the node sits in the deep sub-critical long tail. Micro-perturbations dissipate immediately into background network noise; macroscopic “serious chaos” has zero physical mechanism to form.`;
+    } else if (lambda < 1.0) {
+      interp.textContent = `At λ = ${lambda.toFixed(2)}, cascades linger for several generations before the Galton-Watson theorem forces finite-time extinction (P = 100%). Still insufficient to trigger a sustained systemic avalanche.`;
+    } else {
+      interp.textContent = `At λ = ${lambda.toFixed(2)} (> 1.0) and hub degree k = ${followers}, the branching ratio crosses the critical threshold: a positive probability (${((1 - pExt) * 100).toFixed(1)}%) of self-sustaining cascade propagation emerges—typical of major media hubs, never peripheral nodes.`;
+    }
+  }
+
+  updateExtinctionChart(lambda);
+  runCascadeAnimation();
+}
+
+function initExtinctionChart() {
+  var canvas = document.getElementById(`extinction-chart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  var lambdas = [];
+  var extCurve = [];
+  var labels = [];
+  for (var v = 0.05; v <= 1.805; v += 0.05) {
+    var r = Math.round(v * 100) / 100;
+    lambdas.push(r);
+    labels.push(r.toFixed(2));
+    extCurve.push(Math.round(computeExtinctionProb(r) * 1000) / 10);
+  }
+
+  var brass = getCssToken(`--data-1`) || `#dfaa5b`;
+  var sky = getCssToken(`--data-2`) || `#7cc4e8`;
+  var muted = getCssToken(`--on-surface-variant`) || `#9ba8bf`;
+  var gridCol = getCssToken(`--outline-variant`) || `#21304d`;
+
+  extinctionChart = new Chart(canvas.getContext(`2d`), {
+    type: `line`,
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: `Extinction Probability (%)`,
+          data: extCurve,
+          borderColor: sky,
+          backgroundColor: `rgba(124, 196, 232, 0.10)`,
+          borderWidth: 2,
+          fill: true,
+          tension: 0.25,
+          pointRadius: 0
+        },
+        {
+          label: `Current Node (λ)`,
+          data: lambdas.map(function (l) { return Math.abs(l - 0.10) < 0.03 ? 100 : null; }),
+          borderColor: brass,
+          backgroundColor: brass,
+          pointRadius: 6,
+          pointHoverRadius: 7,
+          showLine: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 200 },
+      plugins: {
+        legend: {
+          labels: {
+            color: muted,
+            font: { family: `JetBrains Mono, monospace`, size: 11 }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            title: function (items) { return `Branching Ratio λ = ` + items[0].label; },
+            label: function (ctx) { return `Extinction Prob: ` + ctx.parsed.y + `%`; }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: `BRANCHING RATIO (λ) — CRITICAL THRESHOLD AT λ = 1.00`,
+            color: muted,
+            font: { family: `JetBrains Mono, monospace`, size: 10 }
+          },
+          ticks: {
+            color: muted,
+            maxTicksLimit: 9,
+            font: { family: `JetBrains Mono, monospace`, size: 10 }
+          },
+          grid: { color: gridCol }
+        },
+        y: {
+          min: 0,
+          max: 105,
+          title: {
+            display: true,
+            text: `P(EXTINCTION) %`,
+            color: muted,
+            font: { family: `JetBrains Mono, monospace`, size: 10 }
+          },
+          ticks: {
+            color: muted,
+            font: { family: `JetBrains Mono, monospace`, size: 10 }
+          },
+          grid: { color: gridCol }
+        }
+      }
+    }
+  });
+}
+
+function updateExtinctionChart(currentLambda) {
+  if (!extinctionChart) return;
+  var labels = extinctionChart.data.labels;
+  var nearestIdx = 0;
+  var minDiff = 999;
+  for (var i = 0; i < labels.length; i++) {
+    var diff = Math.abs(parseFloat(labels[i]) - currentLambda);
+    if (diff < minDiff) {
+      minDiff = diff;
+      nearestIdx = i;
+    }
+  }
+  var markerData = labels.map(function (_, idx) {
+    return idx === nearestIdx ? Math.round(computeExtinctionProb(currentLambda) * 1000) / 10 : null;
+  });
+  extinctionChart.data.datasets[1].data = markerData;
+  extinctionChart.update(`none`);
+}
+
+function runCascadeAnimation() {
+  var canvas = document.getElementById(`network-canvas`);
+  if (!canvas) return;
+  var ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  if (cascadeAnimId) {
+    cancelAnimationFrame(cascadeAnimId);
+    cascadeAnimId = null;
+  }
+
+  var sliderL = document.getElementById(`slider-lambda`);
+  var lambda = sliderL ? parseFloat(sliderL.value) : 0.08;
+
+  var w = canvas.offsetWidth || 460;
+  var h = 270;
+  canvas.width = w;
+  canvas.height = h;
+
+  var bg = getCssToken(`--background`) || `#0a101d`;
+  var brass = getCssToken(`--primary`) || `#dfaa5b`;
+  var sky = getCssToken(`--tertiary`) || `#7cc4e8`;
+  var errCol = getCssToken(`--error`) || `#f27474`;
+  var slate = getCssToken(`--outline`) || `#384d73`;
+
+  // Generate deterministic-feeling stochastic tree bounded for readability
+  var nodes = [];
+  var edges = [];
+  var root = { x: w * 0.5, y: 28, gen: 0, parent: null };
+  nodes.push(root);
+
+  var maxGen = lambda >= 1.0 ? 4 : 3;
+  var frontier = [root];
+  for (var g = 1; g <= maxGen; g++) {
+    var nextFrontier = [];
+    for (var f = 0; f < frontier.length; f++) {
+      var parent = frontier[f];
+      // Sample offspring count around lambda (Poisson-like)
+      var count = 0;
+      if (g === 1 && lambda < 0.3) {
+        count = Math.random() < lambda * 2.5 ? 1 : 0;
+      } else {
+        var mean = lambda;
+        for (var k = 0; k < 3; k++) {
+          if (Math.random() < mean / 2.2) count++;
+        }
+      }
+      if (nodes.length + count > 42) count = Math.max(0, 42 - nodes.length);
+
+      for (var c = 0; c < count; c++) {
+        var spread = (w * 0.78) / Math.pow(1.7, g);
+        var nx = Math.max(24, Math.min(w - 24, parent.x + (Math.random() - 0.5) * spread * 2));
+        var ny = 28 + g * 54 + (Math.random() - 0.5) * 8;
+        var child = { x: nx, y: ny, gen: g, parent: parent };
+        nodes.push(child);
+        edges.push({ from: parent, to: child, gen: g });
+        nextFrontier.push(child);
+      }
+    }
+    frontier = nextFrontier;
+    if (frontier.length === 0) break;
+  }
+
+  var maxReachedGen = 0;
+  for (var n = 0; n < nodes.length; n++) {
+    if (nodes[n].gen > maxReachedGen) maxReachedGen = nodes[n].gen;
+  }
+
+  var statusTag = document.getElementById(`canvas-status-tag`);
+  if (statusTag) {
+    statusTag.textContent = lambda >= 1.0 && maxReachedGen >= 3
+      ? `Cascade Propagating (${nodes.length} nodes)`
+      : `Gen ${maxReachedGen} → Extinguished (${nodes.length} node${nodes.length === 1 ? `` : `s`})`;
+  }
+
+  var progress = 0;
+  var prefersReduced = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+  if (prefersReduced) progress = 1;
+
+  function drawFrame() {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw background peripheral starfield (passive unreached nodes)
+    ctx.fillStyle = slate;
+    for (var s = 0; s < 28; s++) {
+      var sx = ((s * 97 + 41) % (w - 40)) + 20;
+      var sy = ((s * 53 + 29) % (h - 40)) + 20;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    var activeGenLimit = progress * (maxReachedGen + 0.5);
+
+    // Draw edges
+    for (var e = 0; e < edges.length; e++) {
+      var edge = edges[e];
+      if (edge.gen <= activeGenLimit) {
+        ctx.strokeStyle = lambda >= 1.0 ? errCol : sky;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(edge.from.x, edge.from.y);
+        ctx.lineTo(edge.to.x, edge.to.y);
+        ctx.stroke();
+      }
+    }
+
+    // Draw nodes
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.gen <= activeGenLimit) {
+        ctx.fillStyle = node.gen === 0 ? brass : (lambda >= 1.0 ? errCol : sky);
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.gen === 0 ? 6 : 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (progress < 1) {
+      progress += 0.04;
+      cascadeAnimId = requestAnimationFrame(drawFrame);
+    }
+  }
+  drawFrame();
+}
+
+// ---------------------------------------------------------------------------
+// 3. Procedural Timeline Data & Handler
+// ---------------------------------------------------------------------------
+var timelineStages = [
+  {
+    date: `Sept 6 – Oct 14, 2022`,
+    law: `Violates Crim. Proc. Law Arts. 54, 136`,
+    title: `Warrantless Raid, 24h Interrogation &amp; Cache Seizure`,
+    body: `<p>More than ten plainclothes officers forced entry into Dr. Chen’s Kunming residence without presenting a search warrant, replying only <em>“You know what you did.”</em> After finding no contraband, they detained him in an interrogation room for 24 hours—using threats, physical abuse, and deprivation of food and restroom access to extract login passwords—and confiscated even a discarded hard drive. Only cached cartoon images on an old phone were later touted as “ironclad proof.”</p>`,
+    galileo: `Echoes the 1633 Inquisition’s pre-trial interrogation tactic: seizing private manuscripts first and extracting compliance under intimidation before proving any objective wrongdoing.`
+  },
+  {
+    date: `Jan 12, 2023 · Xi Jian Xing Su [2023] Z1`,
+    law: `Violates Crim. Proc. Law Art. 176`,
+    title: `Hollow Indictment &amp; Unverified “Feelings”`,
+    body: `<p>Prosecutor Ge Bin’s indictment compressed three years into a single vague sentence: Dr. Chen “used circumvention software and chat tools to spread false remarks and disturb social order.” It listed zero specific posts, zero retweet counts, and zero chaos events—yet abruptly escalated “disturbed social order” in the factual line to “caused serious chaos in public order” in the charging clause.</p>`,
+    galileo: `Like scholastic accusations that declared Copernican astronomy “absurd” by decree without listing a single planetary measurement or falsified ephemeris.`
+  },
+  {
+    date: `Apr 3, 2023 · (2023) Yun 0112 Xing Chu 57`,
+    law: `Violates Crim. Proc. Law Arts. 11, 14, 183, 196`,
+    title: `Closed Trial &amp; “PhD = Knowing” Verdict`,
+    body: `<p>Despite involving no state secrets, privacy, or minors, the Xishan Court held a closed trial barring family and public, and repeatedly cut off Dr. Chen’s attempts at self-defense. Judge Pu Huijun copied the prosecution’s single sentence verbatim and convicted him to 20 months, inferring criminal “knowing” solely from Dr. Chen’s “high education and knowledge level.”</p>`,
+    galileo: `Mirrors the 1633 sentence where Galileo’s mathematical renown made him a “vehemently suspected” heretic precisely because he possessed the intellect to analyze forbidden ideas.`
+  },
+  {
+    date: `Apr 10, 2023`,
+    law: `Asserts Crim. Law Arts. 3, 14, 16`,
+    title: `The Appeal: Plato’s Cave &amp; Entropy Arguments`,
+    body: `<p>Seven days after sentencing, Dr. Chen filed his appeal raising five grounds: (1) ideas and art are not “false facts”; (2) unverified reposts of public media lack “knowing” intent; (3) Shannon entropy, Kolmogorov complexity, and zero reach prove zero chaos; (4) the 2013 interpretation thresholds were unmet; and (5) selective enforcement violated equality before the law.</p>`,
+    galileo: `Galileo’s epistemological stance in action: appealing from arbitrary decree to measurable information theory, falsifiability, and Socratic humility.`
+  },
+  {
+    date: `May 12, 2023 · (2023) Yun 01 Xing Zhong 310`,
+    law: `Violates Crim. Proc. Law Arts. 234, 236`,
+    title: `No-Hearing Affirmance &amp; Burden Inversion`,
+    body: `<p>Although Article 234 mandates an open hearing when facts and evidence are disputed, the Kunming Intermediate Court declined to hold a hearing. Worse, Judge Li Xiangyun wrote that the “appellant submitted no new evidence proving his appeal,” illegally inverting the burden of proof onto an incarcerated defendant while ignoring all five appellate grounds.</p>`,
+    galileo: `The tribunal demanded that the astronomer disprove a pre-determined sentence from inside detention while refusing to inspect the prosecution’s missing evidence.`
+  },
+  {
+    date: `2023 – Post-May 2024 Release`,
+    law: `Violates Prison Law Arts. 22, 23`,
+    title: `Blocked Blood Letter &amp; Empirical Field Test`,
+    body: `<p>In Kunming Prison, guards refused to transmit Dr. Chen’s 30,000-word <em>Prison Self-Defense and Indictment</em>. Yet upon completing his sentence in May 2024, Dr. Chen performed a real-world check: his account and forwarded posts remained untouched online—still receiving zero viral attention and zero social chaos, completing an empirical falsification of the verdict.</p>`,
+    galileo: `“Eppur si muove”: just as Earth kept orbiting after 1633, the empirical network remained undisturbed—exposing the judgment as a legal fiction.`
+  }
+];
+
+function selectTimelineStage(idx) {
+  for (var i = 0; i < timelineStages.length; i++) {
+    var btn = document.getElementById(`tl-btn-` + i);
+    if (btn) {
+      btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+    }
+  }
+  var stage = timelineStages[idx];
+  if (!stage) return;
+
+  var dateEl = document.getElementById(`tl-detail-date`);
+  var lawEl = document.getElementById(`tl-detail-law`);
+  var titleEl = document.getElementById(`tl-detail-title`);
+  var bodyEl = document.getElementById(`tl-detail-body`);
+  var galEl = document.getElementById(`tl-detail-galileo`);
+
+  if (dateEl) dateEl.textContent = stage.date;
+  if (lawEl) lawEl.textContent = stage.law;
+  if (titleEl) titleEl.innerHTML = stage.title;
+  if (bodyEl) bodyEl.innerHTML = stage.body;
+  if (galEl) galEl.textContent = stage.galileo;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Scroll Reveal & Initialization
+// ---------------------------------------------------------------------------
+function initScrollReveals() {
+  var reveals = document.querySelectorAll(`.reveal`);
+  if (!reveals || reveals.length === 0) return;
+
+  if (!(`IntersectionObserver` in window) || window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+    for (var i = 0; i < reveals.length; i++) {
+      reveals[i].classList.add(`visible`);
+    }
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add(`visible`);
+        observer.unobserve(entries[j].target);
+      }
+    }
+  }, { threshold: 0.1 });
+
+  for (var k = 0; k < reveals.length; k++) {
+    observer.observe(reveals[k]);
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, function () {
+  renderEvidenceInspector();
+  initExtinctionChart();
+  updateSimulationFromInputs();
+  selectTimelineStage(0);
+  initScrollReveals();
+});
+</script>
+</body>
+</html>

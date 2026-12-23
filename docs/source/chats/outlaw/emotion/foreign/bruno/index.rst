@@ -3,12 +3,9 @@ Bruno
 
 仿乔尔丹诺·布鲁诺（Giordano Bruno）的思想和文风。
 
-
 ------------------------
 
 :download:`无限宇宙与法理星图：基于布鲁诺思想与精神的陈京元案系统分析 </chats/outlaw/emotion/foreign/bruno/site_cn.html>`
-
-------------------------
 
 :download:`The Infinite Universe Against the Closed Court — Giordano Bruno and the Case of Dr. Chen Jingyuan </chats/outlaw/emotion/foreign/bruno/site_en.html>`
 
