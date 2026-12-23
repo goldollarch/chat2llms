@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Infinite Universe Against the Closed Court — Giordano Bruno and the Case of Dr. Chen Jingyuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne palette & effects */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 86% 12%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --sky-glow: radial-gradient(circle at 18% 82%, rgba(124, 196, 232, 0.06), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --coral-border: color-mix(in srgb, var(--error) 35%, transparent);
+
+      /* 2. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      --display-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.55rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a, button, input, select, [tabindex] {
+      outline-offset: 2px;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Containers */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .page-shell * { min-width: 0; }
+
+    .narrative-measure {
+      max-width: 66ch;
+    }
+
+    /* Hero Observatory Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border-bottom: var(--hairline);
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+    }
+
+    .coord-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: var(--mint-border);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--error);
+      border-color: var(--coral-border);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 19ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.52;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-xl) 0;
+    }
+
+    /* Key Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .telemetry-tile {
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .telemetry-tile .k-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .telemetry-tile .k-val {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.15rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .telemetry-tile .k-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .telemetry-tile.is-focal .k-note {
+      color: var(--primary);
+    }
+
+    /* Section Headings */
+    .section-band {
+      padding: var(--space-3xl) 0 var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .section-band:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    .section-head h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-intro {
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* ══ PIN CORE — Sticky Scroller Mechanism ══════════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-lg) 0;
+    }
+    .steps {
+      padding: 28vh 0;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 400px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--background);
+        padding: var(--space-sm) 0;
+      }
+      .steps { padding: 6vh 0; }
+      .step { min-height: 58vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ═════════════════════════════════════════════════════════ */
+
+    .step-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.42;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-medium) var(--ease-out);
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-color: var(--outline);
+    }
+
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .step-card p {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .step-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-quote {
+      margin-top: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+
+    /* Observatory Graphic Well */
+    .observation-well {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .well-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .well-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .well-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      line-height: 1.5;
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 360px;
+      display: block;
+    }
+
+    .svg-layer {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Pull Quotes & Editorial Asides */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-col p.muted {
+      color: var(--on-surface-variant);
+    }
+
+    .quote-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .quote-panel blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .quote-panel cite {
+      display: block;
+      margin-top: var(--space-md);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* Interactive Component 1: Syllogism Dissector */
+    .dissector-wrap {
+      margin-top: var(--space-xl);
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .dissector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .dissector-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dissector-card.is-flawed {
+      border-top: 2px solid var(--error);
+    }
+
+    .dissector-card.is-bruno {
+      border-top: 2px solid var(--primary);
+    }
+
+    .dissector-card.is-law {
+      border-top: 2px solid var(--tertiary);
+    }
+
+    .dissector-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dissector-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Component 2: Four-Category Evidence Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .evidence-card .ev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .evidence-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.4rem;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+
+    .evidence-list {
+      margin: var(--space-xs) 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .evidence-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .ev-verdict {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Component 3: Galton-Watson Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .control-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .control-value {
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .num-input {
+      width: 5.5rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .readout-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .readout-box .r-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .readout-box .r-val {
+      font-family: var(--font-label);
+      font-size: 1.3rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .sim-visuals {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .chart-box {
+      width: 100%;
+      min-height: 260px;
+    }
+
+    /* Comparison Matrix & Timeline */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+
+    td {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    td strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Six LLM Synthesis Grid */
+    .llm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .llm-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .llm-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.45rem;
+      margin: var(--space-sm) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .llm-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Timeline List */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .time-node {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .time-node .t-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .time-node h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.2rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .time-node p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Collapsible Appendix */
+    details.archive-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    details.archive-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.archive-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      padding: var(--space-2xl) 0 var(--space-3xl) 0;
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .sources-footer h2 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .editorial-split,
+      .dissector-grid,
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 0 var(--space-md);
+      }
+      .telemetry-grid,
+      .readout-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-header {
+        padding-top: var(--space-xl);
+        padding-bottom: var(--space-xl);
+      }
+      .section-band {
+        padding: var(--space-2xl) 0 var(--space-xl) 0;
+      }
+      .svg-stage {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="page-shell">
+      <div class="coord-strip">
+        <span class="coord-label">Rome 1600 · Campo de’ Fiori</span>
+        <span class="badge badge-brass">Kunming 2022–2024 · (2023) Yun 01 Xing Zhong 310</span>
+        <span class="badge">Cross-Epoch Jurisprudential &amp; Scientific Analysis</span>
+      </div>
+      <h1 class="hero-title">The <em>Infinite</em> Universe Against the Closed Court</h1>
+      <div class="deck-brass">Giordano Bruno’s Cosmology of Free Inquiry &amp; the Criminalization of Dr. Chen Jingyuan</div>
+      <p class="hero-lede">
+        In February 1600, the Roman Inquisition burned Giordano Bruno for shattering the enclosed geocentric universe and denying authority’s monopoly on truth. Four centuries later, Kunming courts sentenced complexity physicist Dr. Chen Jingyuan to twenty months in prison for low-reach social media retweets—provoking a prison defense that turns Bruno’s epistemic rebellion into formal mathematics and criminal law doctrine.
+      </p>
+
+      <div class="telemetry-grid">
+        <div class="panel telemetry-tile is-focal">
+          <div class="k-label">First &amp; Final Sentence</div>
+          <div class="k-val">20 Months</div>
+          <div class="k-note">Art. 293 · Sept 2022 – May 2024</div>
+        </div>
+        <div class="panel telemetry-tile">
+          <div class="k-label">Twitter Account Reach</div>
+          <div class="k-val">&lt; 100</div>
+          <div class="k-note">Followers &amp; 20-Yr Total Retweets</div>
+        </div>
+        <div class="panel telemetry-tile">
+          <div class="k-label">Cascade Extinction</div>
+          <div class="k-val">P = 1.00</div>
+          <div class="k-note">Galton-Watson Regime (λ &lt; 1)</div>
+        </div>
+        <div class="panel telemetry-tile">
+          <div class="k-label">Prison Defense Archive</div>
+          <div class="k-val">~30,000 Chars</div>
+          <div class="k-note">Withheld by Kunming Prison Guards</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION I: STICKY SCROLLYTELLING ASTROLABE -->
+    <section class="section-band" id="cosmological-parallels">
+      <div class="page-shell">
+        <div class="section-head">
+          <div class="coord-label">Part I · Structural Resonance Across Four Centuries</div>
+          <h2>Five Ways Bruno’s Trial <em>Illuminates</em> the Kunming Verdict</h2>
+          <p class="section-intro">
+            Scroll through the five structural parallels uniting the 1600 Roman Inquisition and the 2023 Kunming rulings. As each beat advances, the observatory schematic shifts from closed dogmatic spheres to open complex-network topology.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Interactive cosmological and jurisprudential diagram comparing Bruno's infinite universe with Chen Jingyuan's case">
+            <div class="observation-well">
+              <div class="well-header">
+                <span class="well-title" id="scrolly-mode-label">Observatory View 01 / 05</span>
+                <span class="badge badge-brass" id="scrolly-epoch-badge">1600 ↔ 2023</span>
+              </div>
+              <svg id="bruno-astrolabe" class="svg-stage" viewBox="0 0 560 400" role="img" aria-label="Observatory astrolabe diagram illustrating five structural parallels">
+                <!-- Background coordinate grid -->
+                <g stroke="var(--outline-variant)" stroke-width="0.75" opacity="0.55">
+                  <line x1="280" y1="20" x2="280" y2="380" stroke-dasharray="4 4"/>
+                  <line x1="20" y1="200" x2="540" y2="200" stroke-dasharray="4 4"/>
+                  <circle cx="280" cy="200" r="165" fill="none" stroke-dasharray="2 5"/>
+                </g>
+
+                <!-- Layer 0: Closed Geocentric Enclosure -->
+                <g id="layer-0" class="svg-layer">
+                  <circle cx="280" cy="200" r="142" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2" opacity="0.9"/>
+                  <circle cx="280" cy="200" r="102" fill="none" stroke="var(--outline)" stroke-width="1.25" stroke-dasharray="6 4"/>
+                  <circle cx="280" cy="200" r="58" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.75"/>
+                  <text x="280" y="196" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="18">Orthodox Center</text>
+                  <text x="280" y="216" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">SINGLE NARRATIVE</text>
+                  <text x="280" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">PERMITTED BOUNDARY</text>
+                  <circle cx="448" cy="118" r="7" fill="var(--tertiary)"/>
+                  <text x="462" y="114" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">EXTERNAL WORLD</text>
+                  <text x="462" y="128" fill="var(--error)" font-family="var(--font-label)" font-size="10">BRANDED "RUMOR"</text>
+                  <line x1="422" y1="131" x2="440" y2="122" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                </g>
+
+                <!-- Layer 1: Infinite Plurality vs Penalizing Doubt -->
+                <g id="layer-1" class="svg-layer" opacity="0">
+                  <g fill="var(--tertiary)" opacity="0.85">
+                    <circle cx="95" cy="82" r="4"/><circle cx="152" cy="134" r="5.5"/><circle cx="215" cy="68" r="3.5"/>
+                    <circle cx="348" cy="74" r="5"/><circle cx="430" cy="96" r="4"/><circle cx="478" cy="168" r="5.5"/>
+                    <circle cx="118" cy="285" r="4.5"/><circle cx="195" cy="332" r="3.5"/><circle cx="368" cy="322" r="5"/>
+                    <circle cx="458" cy="282" r="4"/><circle cx="84" cy="195" r="3.5"/><circle cx="496" cy="222" r="3"/>
+                  </g>
+                  <g stroke="var(--outline)" stroke-width="1" opacity="0.65">
+                    <line x1="152" y1="134" x2="280" y2="200"/>
+                    <line x1="348" y1="74" x2="280" y2="200"/>
+                    <line x1="478" y1="168" x2="280" y2="200"/>
+                    <line x1="118" y1="285" x2="280" y2="200"/>
+                    <line x1="368" y1="322" x2="280" y2="200"/>
+                  </g>
+                  <circle cx="280" cy="200" r="28" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="280" y="197" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">INQUIRER</text>
+                  <text x="280" y="211" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="9">OPEN DOUBT</text>
+                  <rect x="44" y="22" width="215" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                  <text x="56" y="40" fill="var(--primary)" font-family="var(--font-label)" font-size="10">BRUNO (1600): SYSTEMATIC HERESY</text>
+                  <text x="56" y="56" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">CHEN (2023): PASSIVE CURIOSITY</text>
+                </g>
+
+                <!-- Layer 2: Ad Hominem Mens Rea Leap -->
+                <g id="layer-2" class="svg-layer" opacity="0">
+                  <rect x="38" y="148" width="136" height="96" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <text x="106" y="176" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PREMISE (STATUS)</text>
+                  <text x="106" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">Physics PhD</text>
+                  <text x="106" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">"Ought to distinguish"</text>
+
+                  <line x1="178" y1="196" x2="232" y2="196" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
+                  <polygon points="232,191 242,196 232,201" fill="var(--error)"/>
+                  <text x="210" y="182" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="9">ILLEGAL LEAP</text>
+
+                  <rect x="246" y="148" width="136" height="96" rx="6" fill="var(--surface-container)" stroke="var(--error)" stroke-width="1.5"/>
+                  <text x="314" y="176" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="10">PRESUMED GUILT</text>
+                  <text x="314" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">"Knowingly False"</text>
+                  <text x="314" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">0 direct proofs</text>
+
+                  <rect x="404" y="132" width="126" height="128" rx="6" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <text x="467" y="158" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">GÖDEL + PLATO</text>
+                  <text x="467" y="182" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15">Epistemic</text>
+                  <text x="467" y="200" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15">Humility</text>
+                  <text x="467" y="224" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="9">BLOCKS MENS REA</text>
+                  <text x="467" y="240" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Art. 14 / Art. 55</text>
+                </g>
+
+                <!-- Layer 3: Four-Part Category Mistake -->
+                <g id="layer-3" class="svg-layer" opacity="0">
+                  <rect x="42" y="54" width="205" height="118" rx="6" fill="var(--surface-container)" stroke="var(--primary)"/>
+                  <text x="58" y="80" fill="var(--primary)" font-family="var(--font-label)" font-size="10">I. ARTISTIC WORKS</text>
+                  <text x="58" y="102" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">Satire &amp; Metaphor</text>
+                  <text x="58" y="122" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Non-falsifiable symbols</text>
+                  <text x="58" y="152" fill="var(--data-3)" font-family="var(--font-label)" font-size="9">NOT A FACTUAL CLAIM</text>
+
+                  <rect x="313" y="54" width="205" height="118" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)"/>
+                  <text x="329" y="80" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">II. EMOTION &amp; CONSCIENCE</text>
+                  <text x="329" y="102" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">Candlelight &amp; Lament</text>
+                  <text x="329" y="122" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Subjective inner states</text>
+                  <text x="329" y="152" fill="var(--data-3)" font-family="var(--font-label)" font-size="9">NEITHER TRUE NOR FALSE</text>
+
+                  <rect x="42" y="226" width="205" height="118" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)"/>
+                  <text x="58" y="252" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">III. SCHOLARLY THEORY</text>
+                  <text x="58" y="274" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">Speeches &amp; Essays</text>
+                  <text x="58" y="294" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Research &amp; debate archive</text>
+                  <text x="58" y="324" fill="var(--data-3)" font-family="var(--font-label)" font-size="9">PROTECTED INQUIRY</text>
+
+                  <rect x="313" y="226" width="205" height="118" rx="6" fill="var(--surface-container)" stroke="var(--data-4)"/>
+                  <text x="329" y="252" fill="var(--data-4)" font-family="var(--font-label)" font-size="10">IV. HISTORICAL RECORDS</text>
+                  <text x="329" y="274" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16">Sina / State Press / Wages</text>
+                  <text x="329" y="294" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Never officially debunked</text>
+                  <text x="329" y="324" fill="var(--error)" font-family="var(--font-label)" font-size="9">BURDEN SHIRKED BY POLICE</text>
+
+                  <circle cx="280" cy="199" r="34" fill="var(--background)" stroke="var(--error)" stroke-width="1.5"/>
+                  <text x="280" y="196" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="9">COURT</text>
+                  <text x="280" y="209" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="9">"RUMOR"</text>
+                </g>
+
+                <!-- Layer 4: Edge Node vs Judicial Super-Node -->
+                <g id="layer-4" class="svg-layer" opacity="0">
+                  <!-- Judicial Hub -->
+                  <g stroke="var(--error)" stroke-width="1.4" opacity="0.65">
+                    <line x1="392" y1="184" x2="490" y2="90"/>
+                    <line x1="392" y1="184" x2="508" y2="165"/>
+                    <line x1="392" y1="184" x2="496" y2="255"/>
+                    <line x1="392" y1="184" x2="430" y2="310"/>
+                    <line x1="392" y1="184" x2="320" y2="85"/>
+                    <line x1="392" y1="184" x2="295" y2="288"/>
+                  </g>
+                  <circle cx="490" cy="90" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="508" cy="165" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="496" cy="255" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="430" cy="310" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="320" cy="85" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="295" cy="288" r="5" fill="var(--error)" opacity="0.8"/>
+                  <circle cx="392" cy="184" r="34" fill="var(--coral-tint)" stroke="var(--error)" stroke-width="2"/>
+                  <text x="392" y="180" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">SUPER-NODE</text>
+                  <text x="392" y="195" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="9">LEGAL ENTROPY</text>
+
+                  <!-- Isolated Edge Node -->
+                  <circle cx="116" cy="212" r="46" fill="none" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+                  <circle cx="116" cy="212" r="11" fill="var(--primary)"/>
+                  <circle cx="94" cy="190" r="3" fill="var(--data-context)"/>
+                  <circle cx="138" cy="232" r="3" fill="var(--data-context)"/>
+                  <text x="116" y="278" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">CHEN EDGE NODE</text>
+                  <text x="116" y="294" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">λ ≪ 1 · P(ext) = 1</text>
+                </g>
+              </svg>
+              <div class="well-caption" id="scrolly-caption">
+                Initial state: Closed dogmatic sphere treating external commentary as criminal heresy.
+              </div>
+            </div>
+          </figure>
+
+          <div class="steps" id="scrolly-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: EPISTEMOLOGY & AD HOMINEM MENS REA -->
+    <section class="section-band" id="epistemology-section">
+      <div class="page-shell">
+        <div class="section-head">
+          <div class="coord-label">Part II · Epistemology &amp; Subjective Guilt</div>
+          <h2>How Scholarly Competence Was Inverted into <em>Criminal Intent</em></h2>
+          <p class="section-intro">
+            Both the Roman Inquisition and the Xishan District People’s Court turned the scholar’s intellect against the scholar—transforming a moral expectation that educated minds discern orthodoxy into a substitute for proof of actual criminal intent.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div class="prose-col">
+            <p>
+              In the first-instance judgment <em>(2023) Yun 0112 Xing Chu 57</em>, Judge Pu Huijun wrote that Chen Jingyuan, as a person of full criminal capacity with a high level of education and knowledge, “ought to distinguish right from wrong” when using overseas software—and from that premise leaped directly to the conclusion that he “knowingly” transmitted false information attacking the leadership core and political system.
+            </p>
+            <p>
+              From Giordano Bruno’s perspective, this is the exact architecture of the heresy tribunal. The Church bound a philosopher’s learning to a moral duty to affirm closed dogma, then treated every unorthodox hypothesis as willful malice. In his <em>Prison Self-Defense</em>, Dr. Chen exposes the contradiction: if his doctoral training proves he can discern truth from falsehood, then by judging his thoughts “false,” the court simultaneously declares him incapable of discernment—a textbook self-contradiction under elementary proof by contradiction.
+            </p>
+            <p class="muted">
+              Rather than claiming omniscience, Chen invokes Plato’s Cave and Kurt Gödel’s Incompleteness Theorem alongside Locke, Hume, and Popper: all formal systems contain undecidable propositions, and human inquiry demands critical openness. A scholar who saves and shares conflicting political essays does not “know” them to be lies; and a physicist who calculates that his tiny edge account cannot disrupt society lacks the mental state of malicious harm.
+            </p>
+          </div>
+
+          <aside class="quote-panel">
+            <blockquote>
+              “The court cites my high education to assert that I ‘ought to know right from wrong,’ yet sends me to prison by ruling everything I judged right to be wrong. If I possess no capacity for discernment, on what principle does the court declare that I acted with ‘actual knowledge’?”
+            </blockquote>
+            <cite>Dr. Chen Jingyuan · Prison Self-Defense &amp; Accusation Blood Letter (April 2024)</cite>
+          </aside>
+        </div>
+
+        <!-- Interactive Component 1: Syllogism Dissector -->
+        <div class="dissector-wrap">
+          <div class="coord-label" style="margin-bottom: var(--space-sm);">Interactive Argument Audit · Select a Stage of the Court’s Reasoning</div>
+          <div class="step-tabs" role="tablist" aria-label="Stages of judicial reasoning">
+            <button type="button" class="btn is-active" id="tab-stage-0" onclick="selectStage(0)">1. Identity-to-Mens-Rea Leap</button>
+            <button type="button" class="btn" id="tab-stage-1" onclick="selectStage(1)">2. Content Sensitivity as Harm</button>
+            <button type="button" class="btn" id="tab-stage-2" onclick="selectStage(2)">3. Zero-Evidence Initiation</button>
+          </div>
+
+          <div class="dissector-grid">
+            <div class="dissector-card is-flawed">
+              <span class="badge badge-coral">Court’s Assertion</span>
+              <h3 id="stage-court-title">Loading…</h3>
+              <p id="stage-court-body"></p>
+            </div>
+            <div class="dissector-card is-bruno">
+              <span class="badge badge-brass">Bruno’s &amp; Chen’s Critique</span>
+              <h3 id="stage-bruno-title">Loading…</h3>
+              <p id="stage-bruno-body"></p>
+            </div>
+            <div class="dissector-card is-law">
+              <span class="badge">PRC Statutory Standard</span>
+              <h3 id="stage-law-title">Loading…</h3>
+              <p id="stage-law-body"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: THE CATEGORY MISTAKE -->
+    <section class="section-band" id="category-mistake">
+      <div class="page-shell">
+        <div class="section-head">
+          <div class="coord-label">Part III · Language Philosophy &amp; Evidence Boundaries</div>
+          <h2>Packing Art, Emotion, and History into One <em>“Rumor”</em> Label</h2>
+          <p class="section-intro">
+            Bruno insisted that poetic metaphor and natural philosophy cannot be adjudicated by theological decrees. Dr. Chen’s defense classifies every seized post into four distinct epistemic categories—revealing that three of the four cannot even carry a true-or-false value.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter seized evidence by epistemic category">
+          <button type="button" class="btn is-active" id="cat-btn-all" onclick="filterEvidence('all')">All Four Categories</button>
+          <button type="button" class="btn" id="cat-btn-art" onclick="filterEvidence('art')">I. Artistic Works</button>
+          <button type="button" class="btn" id="cat-btn-emotion" onclick="filterEvidence('emotion')">II. Subjective Emotion</button>
+          <button type="button" class="btn" id="cat-btn-theory" onclick="filterEvidence('theory')">III. Theory &amp; Commentary</button>
+          <button type="button" class="btn" id="cat-btn-fact" onclick="filterEvidence('fact')">IV. Historical &amp; Factual</button>
+        </div>
+
+        <div class="evidence-grid" id="evidence-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: PHYSICS & GALTON-WATSON SIMULATOR -->
+    <section class="section-band" id="physics-causation">
+      <div class="page-shell">
+        <div class="section-head">
+          <div class="coord-label">Part IV · Complex Systems Physics Against Phantom Causation</div>
+          <h2>Why an Edge Node Cannot Trigger a <em>Social Avalanche</em></h2>
+          <p class="section-intro">
+            The prosecution charged that Chen’s retweets “caused severe chaos in public order,” yet offered zero view counts, zero forwarding chains, and zero offline incidents. Applying thermodynamics, the CAP theorem, scale-free network robustness, and the Galton-Watson branching process, Chen proves the allegation is physically impossible—and warns that the judicial super-node itself is what generates systemic instability.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="panel">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Galton-Watson Branching Simulator</div>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: 0;">
+              In branching dynamics, each share triggers an average of <strong>λ</strong> further shares. Sustained cascades require <strong>λ &gt; 1</strong>. Adjust λ or load a case preset to observe mathematical extinction versus avalanche phase transition.
+            </p>
+
+            <div class="preset-row">
+              <button type="button" class="btn btn-primary" onclick="applyPreset(0.08)">Chen Edge Node (λ = 0.08)</button>
+              <button type="button" class="btn" onclick="applyPreset(1.00)">Critical Threshold (λ = 1.00)</button>
+              <button type="button" class="btn" onclick="applyPreset(2.20)">State / Media Hub (λ = 2.20)</button>
+            </div>
+
+            <div class="control-group">
+              <label for="lambda-slider" class="control-label">
+                <span>Mean Branching Ratio (λ)</span>
+                <span class="control-value" id="lambda-display">0.08</span>
+              </label>
+              <div class="range-row">
+                <input type="range" id="lambda-slider" min="0.02" max="2.50" step="0.02" value="0.08" oninput="syncFromSlider(this.value)">
+                <input type="number" id="lambda-number" class="num-input" min="0.02" max="2.50" step="0.02" value="0.08" aria-label="Mean Branching Ratio numeric input" oninput="syncFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-box">
+                <div class="r-key">Extinction Probability P(ext)</div>
+                <div class="r-val" id="readout-pext">1.0000</div>
+              </div>
+              <div class="readout-box">
+                <div class="r-key">Avalanche Probability</div>
+                <div class="r-val" id="readout-pav">0.00%</div>
+              </div>
+              <div class="readout-box">
+                <div class="r-key">Expected Cascade Size</div>
+                <div class="r-val" id="readout-size">1.09</div>
+              </div>
+              <div class="readout-box">
+                <div class="r-key">Physical / Legal Regime</div>
+                <div class="r-val" id="readout-regime" style="font-size: 0.95rem;">Sub-Critical</div>
+              </div>
+            </div>
+
+            <p id="sim-legal-note" style="margin-top: var(--space-md); margin-bottom: 0; font-size: 0.92rem; color: var(--on-surface-variant); border-top: var(--hairline); padding-top: var(--space-md);">
+            </p>
+          </div>
+
+          <div class="sim-visuals">
+            <div class="observation-well">
+              <div class="well-header">
+                <span class="well-title">Simulated Information Cascade (Generations 0 → 4)</span>
+                <span class="badge badge-brass" id="tree-status-badge">Extinct by Gen 1</span>
+              </div>
+              <svg id="cascade-tree-svg" class="chart-box" viewBox="0 0 600 260" role="img" aria-label="Branching process tree showing cascade extinction or growth"></svg>
+            </div>
+
+            <div class="observation-well">
+              <div class="well-header">
+                <span class="well-title">Galton-Watson Extinction Curve (Poisson Offspring)</span>
+                <span class="badge" id="curve-regime-badge">λ &lt; 1 Guaranteed Extinction</span>
+              </div>
+              <svg id="extinction-curve-svg" class="chart-box" viewBox="0 0 600 240" role="img" aria-label="Extinction probability curve across branching ratio lambda"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: SIX-LLM FORENSIC CONSENSUS & CHRONOLOGY -->
+    <section class="section-band" id="courtroom-of-time">
+      <div class="page-shell">
+        <div class="section-head">
+          <div class="coord-label">Part V · “You Pronounce This Sentence with Greater Fear Than I Receive It”</div>
+          <h2>Six Analytical Perspectives &amp; the <em>Civilization Archive</em></h2>
+          <p class="section-intro">
+            In 1600, Bruno reminded his judges that history would invert the verdict. In April 2024, locked inside Kunming Prison with his complaint letter blocked by guards, Dr. Chen addressed his defense to future readers. In subsequent forensic evaluations documented in the case archive, six distinct large language models converged on the same conclusion: the conviction fails every legal, logical, and scientific test.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Analytical Dimension</th>
+                <th>Giordano Bruno (1548–1600)</th>
+                <th>Dr. Chen Jingyuan (2022–2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Epistemic Stance</strong></td>
+                <td>Infinite universe without center; plural worlds; refusal to accept ecclesiastical monopoly over truth.</td>
+                <td>Plato’s Cave &amp; Gödel’s Incompleteness; critical skepticism toward contested political, historical, and artistic texts.</td>
+              </tr>
+              <tr>
+                <td><strong>Trigger of Prosecution</strong></td>
+                <td>Seven-year Roman Inquisition trial over systematic cosmological and philosophical works.</td>
+                <td>Low-reach Twitter retweets/likes, YouTube viewing history, old WeChat/QQ remarks, and cached cartoons on an old phone.</td>
+              </tr>
+              <tr>
+                <td><strong>Status-to-Guilt Inversion</strong></td>
+                <td>Scholarly erudition treated as a moral bond to affirm Church dogma; inquiry inverted into heresy.</td>
+                <td>Physics PhD inverted into “ought to distinguish right from wrong,” substituting for proof of actual <em>mens rea</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Phantom Order Threat</strong></td>
+                <td>Inquisition feared infinite cosmos would shatter social and religious order.</td>
+                <td>Verdict asserted “severe public chaos” with zero traffic metrics, zero offline incidents, and λ ≪ 1 edge-node reach.</td>
+              </tr>
+              <tr>
+                <td><strong>Final Posture</strong></td>
+                <td>“Perhaps you pronounce this sentence against me with greater fear than I receive it.”</td>
+                <td>Composed ~30,000-character <em>Blood Letter</em> in prison as a “time capsule” putting the court’s logic on trial before history.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-head" style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">
+          <div class="coord-label">Cross-Model Forensic Audit · Six Distinct Lenses</div>
+          <h2>Six Independent AI Reviews of the Defense Brief</h2>
+        </div>
+
+        <div class="llm-grid">
+          <article class="llm-card">
+            <span class="badge badge-brass">Philosophy &amp; Law</span>
+            <h3>Gemini</h3>
+            <p>Highlighted the <strong>Category Mistake</strong>—blaming systemic “background entropy noise” on one micro-particle—and traced how Gödelian epistemic humility dismantles presumed <em>mens rea</em>.</p>
+          </article>
+          <article class="llm-card">
+            <span class="badge">Probability &amp; Physics</span>
+            <h3>DeepSeek</h3>
+            <p>Focused on mathematical inevitability via the <strong>Galton-Watson theorem</strong> (λ &lt; 1 entails extinction with probability 1) and analogies such as a single grain of sand or an unlit desert match.</p>
+          </article>
+          <article class="llm-card">
+            <span class="badge badge-mint">Formal Brief Structure</span>
+            <h3>Grok</h3>
+            <p>Formalized Cohen’s critical threshold and reproduction equations into a three-step trial matrix: <em>Scientific Conclusion → Legal Translation → Burden of Proof</em>.</p>
+          </article>
+          <article class="llm-card">
+            <span class="badge">Causation Theory</span>
+            <h3>Copilot</h3>
+            <p>Applied <strong>counterfactual analysis</strong> and Humean constant conjunction: removing Chen’s edge node leaves macro network state identical, severing “but-for” and proximate causation.</p>
+          </article>
+          <article class="llm-card">
+            <span class="badge badge-brass">Constitutional &amp; Macro Ethics</span>
+            <h3>ChatGPT (GPT-4)</h3>
+            <p>Examined constitutional protections, CCP Charter principles, the “Micro–Macro Attribution Fallacy,” and how arbitrary prosecution erodes judicial credibility and civilizational openness.</p>
+          </article>
+          <article class="llm-card">
+            <span class="badge badge-mint">Expression Boundaries</span>
+            <h3>Qwen</h3>
+            <p>Sharply separated non-falsifiable <strong>subjective emotional expressions</strong> from factual rumors, mapping the legal boundary between protected speech and Criminal Law Art. 293.</p>
+          </article>
+        </div>
+
+        <details class="archive-drawer">
+          <summary>Case Chronology &amp; Procedural Record (Sept 2022 – April 2024)</summary>
+          <div class="timeline-grid">
+            <div class="time-node">
+              <div class="t-date">2022-09-06 / 09-07</div>
+              <h4>Home Raid &amp; Detention</h4>
+              <p>Over ten plainclothes officers from Qianwei Police Station entered Chen’s Kunming residence without prior evidence, seized devices, and extracted passwords during 24-hour interrogation.</p>
+            </div>
+            <div class="time-node">
+              <div class="t-date">2022-10-14 → 2023-01-12</div>
+              <h4>Formal Arrest &amp; Indictment</h4>
+              <p>Xishan District Procuratorate approved arrest and later issued Indictment <em>Xi Jian Xing Su [2023] Z1</em> (Prosecutor Ge Bin) under Criminal Law Art. 293.</p>
+            </div>
+            <div class="time-node">
+              <div class="t-date">2023-04-03 / 04-10</div>
+              <h4>Closed Verdict &amp; Appeal</h4>
+              <p>Judge Pu Huijun of Xishan Court sentenced Chen to 20 months behind closed doors; family excluded and self-defense cut short. Chen appealed on April 10 from detention.</p>
+            </div>
+            <div class="time-node">
+              <div class="t-date">2023-05-12 → 2024-04</div>
+              <h4>Summary Rejection &amp; Blood Letter</h4>
+              <p>Kunming Intermediate Court (<em>[2023] Yun 01 Xing Zhong 310</em>) affirmed without a hearing. In Kunming Prison (April 2024), Chen wrote his ~30,000-character defense for future readers.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sources-footer">
+    <div class="page-shell">
+      <h2>Sources &amp; Documentary Basis</h2>
+      <p class="narrative-measure">
+        All factual details, procedural dates, legal citations, and analytical syntheses on this page are drawn directly from the primary case dossier (<em>BASE.pdf</em>), including Xishan District Procuratorate Indictment <em>Xi Jian Xing Su [2023] Z1</em>, Xishan District People’s Court Criminal Judgment <em>(2023) Yun 0112 Xing Chu 57</em>, Chen Jingyuan’s April 10, 2023 Appeal Petition, Kunming Intermediate People’s Court Final Ruling <em>(2023) Yun 01 Xing Zhong 310</em>, Dr. Chen’s April 2024 <em>Prison Self-Defense and Accusation Blood Letter</em>, and comparative Bruno–Castellio analytical notes in the <em>chat2llms</em> documentation archive.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ══ 1. SCROLLYTELLING DATA & ASTROLABE ENGINE ═══════════════════════════════
+    const SCROLLY_STEPS = [
+      {
+        title: `1. Power’s “Geocentrism” vs. the Infinite Universe`,
+        epoch: `1600 ↔ 2023`,
+        body: `Bruno shattered the closed Aristotelian cosmos because an infinite universe leaves no absolute center for an authority to monopolize truth. In Kunming, prosecutors rebuilt an informational geocentrism: treating cyberspace as an enclosed sphere where browsing or retweeting plural viewpoints—including a July 25, 2020 US Embassy post or articles previously published on Sina and state media—becomes criminal heresy.`,
+        quote: `“The universe has no center, nor circumference; truth belongs not to decree, but to ceaseless inquiry.”`,
+        caption: `State 01: Closed dogmatic sphere enclosing permitted speech while labeling external plurality as “rumor.”`
+      },
+      {
+        title: `2. From Condemning a System to Penalizing Doubt`,
+        epoch: `ESCALATED ABSURDITY`,
+        body: `The Roman Inquisition condemned Bruno for building an explicit, rival philosophical cosmology. By contrast, Chen Jingyuan never constructed a political manifesto: his “crime” consisted of passive curiosity—unedited one-click retweets, YouTube viewing history, and cartoons cached on an old phone—by a scholar with fewer than 100 followers.`,
+        quote: `“To classify curiosity, hesitation, and unanswered questions as criminal malice is to put the posture of inquiry itself on trial.”`,
+        caption: `State 02: Bruno constructed a competing cosmology; Chen merely observed and cataloged plural worlds.`
+      },
+      {
+        title: `3. The Ad Hominem Mens Rea Inversion`,
+        epoch: `CRIMINAL LAW ART. 14`,
+        body: `Both tribunals inverted scholarly competence into criminal guilt. The court reasoned that because Chen holds a physics doctorate, he “ought to distinguish right from wrong,” leaping directly to “actual knowledge” of falsity. Invoking Plato’s Cave and Gödel’s Incompleteness Theorem, Chen turns epistemological humility into an impenetrable shield against presumed intent.`,
+        quote: `“Where formal systems remain incomplete, critical suspension of judgment is scientific rigor—not criminal malice.”`,
+        caption: `State 03: The court’s broken syllogism leaps from educational status to presumed mens rea with zero evidence.`
+      },
+      {
+        title: `4. The Four-Fold Category Mistake`,
+        epoch: `POPPER FALSIFIABILITY`,
+        body: `Bruno separated philosophical speculation and poetic metaphor from doctrinal fact. Chen likewise divides the seized posts into four epistemic realms: artistic works, subjective emotion, theoretical commentary, and historical facts. Packing non-falsifiable art and emotion into “false information” commits an elementary category mistake.`,
+        quote: `“If symbolic art and metaphor are rumors, then Li Bai’s poetry and The Wandering Earth belong in the dock.”`,
+        caption: `State 04: Four irreducible epistemic domains compressed by the verdict into a single “false rumor” label.`
+      },
+      {
+        title: `5. Phantom Avalanche vs. Complex Network Physics`,
+        epoch: `GALTON-WATSON (λ ≪ 1)`,
+        body: `The Inquisition warned that infinite worlds would shatter earthly order; the Kunming court declared Chen’s retweets caused “severe public chaos.” Yet complexity science proves a sub-critical edge node (λ ≪ 1) decays to extinction with probability 1. Real “legal entropy” radiates instead from the judicial super-node abusing power.`,
+        quote: `“Science was locked behind prison walls in that courtroom, yet the logic science left on paper eternally puts that courtroom on trial.”`,
+        caption: `State 05: Isolated edge node (λ ≪ 1) cannot trigger cascade; systemic entropy emanates from the judicial hub.`
+      }
+    ];
+
+    const scrollyStepsEl = document.getElementById('scrolly-steps');
+    if (scrollyStepsEl) {
+      SCROLLY_STEPS.forEach(function (s, i) {
+        scrollyStepsEl.insertAdjacentHTML(
+          'beforeend',
+          `<div class="step" data-step="${i}"><div class="step-card">` +
+          `<div class="step-idx">Parallel 0${i + 1} / 05 · ${s.epoch}</div>` +
+          `<h3>${s.title}</h3>` +
+          `<p>${s.body}</p>` +
+          `<div class="step-quote">${s.quote}</div>` +
+          `</div></div>`
+        );
+      });
+    }
+
+    function renderGraphic(i) {
+      const s = SCROLLY_STEPS[i];
+      if (!s) return;
+      const labelEl = document.getElementById('scrolly-mode-label');
+      const badgeEl = document.getElementById('scrolly-epoch-badge');
+      const capEl = document.getElementById('scrolly-caption');
+      if (labelEl) labelEl.textContent = `Observatory View 0${i + 1} / 05`;
+      if (badgeEl) badgeEl.textContent = s.epoch;
+      if (capEl) capEl.textContent = s.caption;
+
+      for (let idx = 0; idx < SCROLLY_STEPS.length; idx++) {
+        const layer = document.getElementById(`layer-${idx}`);
+        if (layer) {
+          layer.style.opacity = idx === i ? '1' : '0';
+          layer.style.pointerEvents = idx === i ? 'auto' : 'none';
+        }
+      }
+    }
+
+    renderGraphic(0);
+
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    function activateStep(i) {
+      stepNodes.forEach(function (n) { n.classList.remove('is-active'); });
+      if (stepNodes[i]) stepNodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    if (stepNodes.length > 0) {
+      activateStep(0);
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.52 }).onStepEnter(function (resp) {
+          activateStep(resp.index);
+        });
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) activateStep(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        stepNodes.forEach(function (n) { io.observe(n); });
+      }
+    }
+
+    // ══ 2. SYLLOGISM & LEGAL DISSECTOR ════════════════════════════════════════
+    const STAGES_DATA = [
+      {
+        courtTitle: `“High Education → Ought to Know → Knowing Falsity”`,
+        courtBody: `First-instance judgment (2023) Yun 0112 Xing Chu 57 asserts that as a person with a high degree and knowledge, Chen “ought to distinguish right from wrong,” leaping straight to “knowingly” spreading false rumors.`,
+        brunoTitle: `Status Inversion & Epistemic Humility`,
+        brunoBody: `Like the Inquisition turning Bruno’s learning into a duty to affirm dogma, the court turns a PhD into an ad hominem guilt tag. Through Plato’s Cave and Gödel’s Theorem, Chen shows rigorous inquiry requires suspended judgment—and his complexity science knowledge confirms no harm could occur.`,
+        lawTitle: `Criminal Law Art. 14 & CPL Art. 55`,
+        lawBody: `Direct intent requires concrete proof of actual subjective awareness (e.g., prior warnings or fabrication), never a presumption inferred from academic credentials. Under the presumption of innocence (CPL Art. 12), doubt resolves for acquittal.`
+      },
+      {
+        courtTitle: `“Political Sensitivity = Automatic Public Chaos”`,
+        courtBody: `Prosecutor Ge Bin and both courts equated perceived attacks on political leadership or system with “causing severe chaos in public order,” skipping every intermediate empirical metric.`,
+        brunoTitle: `Counterfactual Isolation & Legal Entropy`,
+        brunoBody: `Bruno observed that true social disorder comes from suppressing thought, not from pondering infinite worlds. Counterfactually removing Chen’s sub-100-follower node leaves the network untouched; it is the judicial super-node that injects real instability.`,
+        lawTitle: `2013 SPC/SPP Interpretation Art. 5(2)`,
+        lawBody: `Online Picking Quarrels is a result-based offense requiring verifiable severe disorder (historically measured by high spread such as 500 retweets / 5,000 views or concrete offline disruption)—none of which appear in the case file.`
+      },
+      {
+        courtTitle: `“Arrest First, Comb Private Devices Later”`,
+        courtBody: `Over ten plainclothes officers raided Chen’s home without prior evidence, coerced device passwords over 24 hours, and relied on browser cache images on an old phone and unshared YouTube watch history.`,
+        brunoTitle: `Criminalizing Inner Thought & Private Memory`,
+        brunoBody: `Treating a local browser cache or unforwarded YouTube watch log as “spreading rumors” crosses from policing public action to policing private consciousness—echoing Freud’s parable of execution for dreaming against the king.`,
+        lawTitle: `Exclusion of Illegal Evidence & Burden of Proof`,
+        lawBody: `Prosecutors bore the statutory burden (CPL Art. 51) to prove every element before detention, rather than fishing through private archives retroactively while ignoring that original authors and state-portal articles were never penalized.`
+      }
+    ];
+
+    function selectStage(idx) {
+      const data = STAGES_DATA[idx];
+      if (!data) return;
+      for (let i = 0; i < STAGES_DATA.length; i++) {
+        const btn = document.getElementById(`tab-stage-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      const fields = [
+        ['stage-court-title', data.courtTitle],
+        ['stage-court-body', data.courtBody],
+        ['stage-bruno-title', data.brunoTitle],
+        ['stage-bruno-body', data.brunoBody],
+        ['stage-law-title', data.lawTitle],
+        ['stage-law-body', data.lawBody]
+      ];
+      fields.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+    }
+    selectStage(0);
+
+    // ══ 3. FOUR-CATEGORY EVIDENCE EXPLORER ═══════════════════════════════════
+    const EVIDENCE_ITEMS = [
+      {
+        cat: `art`,
+        badge: `I. Artistic Works`,
+        badgeClass: `badge-brass`,
+        truthStatus: `Non-Falsifiable`,
+        title: `Political Cartoons & Symbolic Art`,
+        examples: [
+          `Hong Kong “Umbrella Girl” illustration widely shared online`,
+          `Satirical paintings of leaders recovered only from an old phone’s browser cache (original accounts deleted years prior)`
+        ],
+        verdict: `Aesthetic creation relies on metaphor and exaggeration, not factual assertion. Equating art with “rumor” would criminalize classical Chinese poetry and modern sci-fi alike.`
+      },
+      {
+        cat: `emotion`,
+        badge: `II. Subjective Emotion`,
+        badgeClass: `badge`,
+        truthStatus: `Psychological State`,
+        title: `Personal Lament, Candlelight & Private Notes`,
+        examples: [
+          `June 4 candlelight commemoration image shared without added comment`,
+          `Private WeChat Moments note (≤10 family/friends) on US chip restrictions on Huawei`,
+          `10-year-old QQ post quoting Bismarck on nationalism; 0-retweet reply on foreign aid projects`
+        ],
+        verdict: `Emotions—grief, irony, frustration—are subjective inner experiences, neither true nor false. Private or zero-reach remarks cannot disturb public order.`
+      },
+      {
+        cat: `theory`,
+        badge: `III. Theory & Commentary`,
+        badgeClass: `badge-mint`,
+        truthStatus: `Value / Academic Debate`,
+        title: `Political Philosophy, Speeches & Research Logs`,
+        examples: [
+          `Academic tweet classifying political spectra & Prof. Xu Zhangrun’s analytical essays`,
+          `US President Trump’s anti-communism speech, Secretary Pompeo remarks, and US government reports`,
+          `YouTube viewing history showing passive watching with zero sharing or comments`
+        ],
+        verdict: `Tracking competing ideological arguments is core interdisciplinary scholarship. Turning reading lists and viewing logs into “rumors” suppresses Constitution Art. 35 & Art. 47 inquiry.`
+      },
+      {
+        cat: `fact`,
+        badge: `IV. Historical & Factual`,
+        badgeClass: `badge-coral`,
+        truthStatus: `Falsifiable · Never Debunked`,
+        title: `Archival Records & Mainstream Media Reprints`,
+        examples: [
+          `Editorial revision history of Selected Works of Mao Zedong; retired cadre pension/wage slip`,
+          `Shenzhen Youth Daily article “I Favor Comrade Xiaoping’s Retirement”`,
+          `Sina Military report on China–Ukraine defense cooperation; US Embassy July 25, 2020 official post`
+        ],
+        verdict: `Factual materials can be verified or refuted, yet authorities never debunked them and never charged the original state/portal publishers—shirking the police duty of verification onto an edge reader.`
+      }
+    ];
+
+    function filterEvidence(cat) {
+      const cats = ['all', 'art', 'emotion', 'theory', 'fact'];
+      cats.forEach(function (c) {
+        const b = document.getElementById(`cat-btn-${c}`);
+        if (b) {
+          if (c === cat) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      });
+
+      const grid = document.getElementById('evidence-grid');
+      if (!grid) return;
+      const filtered = cat === 'all'
+        ? EVIDENCE_ITEMS
+        : EVIDENCE_ITEMS.filter(function (item) { return item.cat === cat; });
+
+      grid.innerHTML = filtered.map(function (item) {
+        const listHtml = item.examples.map(function (ex) { return `<li>${ex}</li>`; }).join('');
+        return (
+          `<article class="evidence-card">` +
+          `<div class="ev-top">` +
+          `<span class="badge ${item.badgeClass}">${item.badge}</span>` +
+          `<span class="coord-label">${item.truthStatus}</span>` +
+          `</div>` +
+          `<h3>${item.title}</h3>` +
+          `<ul class="evidence-list">${listHtml}</ul>` +
+          `<div class="ev-verdict"><strong>Epistemic &amp; Legal Audit:</strong> ${item.verdict}</div>` +
+          `</article>`
+        );
+      }).join('');
+    }
+    filterEvidence('all');
+
+    // ══ 4. GALTON-WATSON EXTINCTION SIMULATOR ═════════════════════════════════
+    function computeExtinctionProb(lambda) {
+      if (lambda <= 1.0) return 1.0;
+      let q = 0.25;
+      for (let iter = 0; iter < 60; iter++) {
+        q = Math.exp(lambda * (q - 1));
+      }
+      return Math.min(1.0, Math.max(0.0, q));
+    }
+
+    function drawCascadeTree(lambda) {
+      const svg = document.getElementById('cascade-tree-svg');
+      if (!svg) return;
+
+      // Deterministic Poisson-like sample seeded by lambda for smooth, reliable visual clarity
+      const gens = [[{ x: 300, y: 28, alive: true }]];
+      const maxGen = 4;
+      const yStep = 52;
+
+      for (let g = 0; g < maxGen; g++) {
+        const parents = gens[g];
+        const nextGen = [];
+        parents.forEach(function (p, pIdx) {
+          let childrenCount = 0;
+          if (lambda < 0.35) {
+            childrenCount = (g === 0 && lambda >= 0.20) ? 1 : 0;
+          } else if (lambda < 0.85) {
+            childrenCount = (g === 0) ? 1 : (g === 1 && pIdx === 0 && lambda > 0.55 ? 1 : 0);
+          } else if (lambda < 1.05) {
+            childrenCount = (g < 3 && pIdx === 0) ? 1 : 0;
+          } else {
+            const base = Math.round(lambda);
+            childrenCount = Math.min(3, Math.max(1, (pIdx % 2 === 0 ? base : Math.floor(lambda))));
+            if (g >= 3 && nextGen.length > 18) childrenCount = 1;
+          }
+          for (let c = 0; c < childrenCount; c++) {
+            nextGen.push({ parent: p, y: 28 + (g + 1) * yStep });
+          }
+        });
+        // Distribute x cleanly across width
+        const total = nextGen.length;
+        nextGen.forEach(function (node, idx) {
+          const span = Math.min(540, Math.max(140, total * 44));
+          const left = 300 - span / 2;
+          node.x = total === 1 ? 300 : left + (idx / (total - 1)) * span;
+        });
+        gens.push(nextGen);
+      }
+
+      let markup = '';
+      // Generation guide lines
+      for (let g = 0; g <= maxGen; g++) {
+        const gy = 28 + g * yStep;
+        markup += `<line x1="36" y1="${gy}" x2="576" y2="${gy}" stroke="var(--outline-variant)" stroke-width="0.75" stroke-dasharray="3 4"/>`;
+        markup += `<text x="10" y="${gy + 4}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">G${g}</text>`;
+      }
+
+      // Edges
+      for (let g = 1; g < gens.length; g++) {
+        gens[g].forEach(function (node) {
+          if (!node.parent) return;
+          const strokeCol = lambda > 1 ? 'var(--error)' : 'var(--tertiary)';
+          markup += `<line x1="${node.parent.x}" y1="${node.parent.y}" x2="${node.x}" y2="${node.y}" stroke="${strokeCol}" stroke-width="1.5" opacity="0.8"/>`;
+        });
+      }
+
+      // Nodes
+      gens.forEach(function (layer, gIdx) {
+        layer.forEach(function (node) {
+          const fillCol = gIdx === 0 ? 'var(--primary)' : (lambda > 1 ? 'var(--error)' : 'var(--tertiary)');
+          const r = gIdx === 0 ? 7 : 5;
+          markup += `<circle cx="${node.x}" cy="${node.y}" r="${r}" fill="${fillCol}"/>`;
+        });
+      });
+
+      // Terminal annotation if extinct early
+      let lastNonEmpty = 0;
+      gens.forEach(function (layer, gIdx) { if (layer.length > 0) lastNonEmpty = gIdx; });
+      const badge = document.getElementById('tree-status-badge');
+      if (lambda <= 1.0) {
+        const msg = lastNonEmpty === 0 ? `Dissipated at Origin (Gen 0)` : `Extinct by Gen ${lastNonEmpty}`;
+        if (badge) {
+          badge.textContent = msg;
+          badge.className = 'badge badge-mint';
+        }
+        markup += `<text x="300" y="246" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11">NO SUSTAINED CASCADE · ABSORBED BY SYSTEM DISSIPATION</text>`;
+      } else {
+        if (badge) {
+          badge.textContent = `Supercritical Cascade`;
+          badge.className = 'badge badge-coral';
+        }
+        markup += `<text x="300" y="246" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11">SUPERCRITICAL REGIME (λ &gt; 1) · EXPONENTIAL PROPAGATION</text>`;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    function drawExtinctionCurve(currentLambda) {
+      const svg = document.getElementById('extinction-curve-svg');
+      if (!svg) return;
+
+      const padL = 56, padR = 24, padT = 24, padB = 40;
+      const w = 600 - padL - padR;
+      const h = 240 - padT - padB;
+
+      function xPos(lam) { return padL + (lam / 2.5) * w; }
+      function yPos(p) { return padT + (1 - p) * h; }
+
+      let markup = '';
+      // Subcritical shaded band (0..1)
+      markup += `<rect x="${xPos(0)}" y="${padT}" width="${xPos(1) - xPos(0)}" height="${h}" fill="var(--mint-tint)"/>`;
+      // Axes & grid
+      [0, 0.5, 1.0].forEach(function (pv) {
+        const yy = yPos(pv);
+        markup += `<line x1="${padL}" y1="${yy}" x2="${padL + w}" y2="${yy}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+        markup += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${pv.toFixed(1)}</text>`;
+      });
+      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(function (lv) {
+        const xx = xPos(lv);
+        markup += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${padT + h}" stroke="var(--outline-variant)" stroke-width="0.75" stroke-dasharray="3 3"/>`;
+        markup += `<text x="${xx}" y="${padT + h + 16}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${lv.toFixed(1)}</text>`;
+      });
+
+      // Threshold line at lambda = 1
+      const xCrit = xPos(1.0);
+      markup += `<line x1="${xCrit}" y1="${padT}" x2="${xCrit}" y2="${padT + h}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      markup += `<text x="${xCrit + 6}" y="${padT + 14}" fill="var(--primary)" font-family="var(--font-label)" font-size="10">CRITICAL THRESHOLD λ = 1.0</text>`;
+
+      // Curve path
+      let d = '';
+      for (let lam = 0; lam <= 2.501; lam += 0.04) {
+        const p = computeExtinctionProb(lam);
+        const cx = xPos(lam).toFixed(1);
+        const cy = yPos(p).toFixed(1);
+        d += (lam === 0 ? `M ${cx} ${cy}` : ` L ${cx} ${cy}`);
+      }
+      markup += `<path d="${d}" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>`;
+
+      // Current marker
+      const curP = computeExtinctionProb(currentLambda);
+      const mx = xPos(currentLambda);
+      const my = yPos(curP);
+      markup += `<circle cx="${mx}" cy="${my}" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>`;
+      markup += `<text x="${Math.min(mx + 10, 445)}" y="${Math.max(my - 10, padT + 28)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">λ=${currentLambda.toFixed(2)}, P(ext)=${curP.toFixed(2)}</text>`;
+
+      // Axis labels
+      markup += `<text x="${padL + w / 2}" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">MEAN BRANCHING RATIO λ</text>`;
+      markup += `<text x="16" y="${padT + h / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + h / 2})" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">P(EXTINCTION)</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function updateSimulator(rawVal) {
+      let lam = parseFloat(rawVal);
+      if (isNaN(lam)) lam = 0.08;
+      lam = Math.min(2.50, Math.max(0.02, lam));
+
+      const pExt = computeExtinctionProb(lam);
+      const pAv = (1 - pExt) * 100;
+      const expSize = lam < 1 ? (1 / (1 - lam)).toFixed(2) : 'Divergent (∞)';
+
+      const disp = document.getElementById('lambda-display');
+      const rPext = document.getElementById('readout-pext');
+      const rPav = document.getElementById('readout-pav');
+      const rSize = document.getElementById('readout-size');
+      const rRegime = document.getElementById('readout-regime');
+      const curveBadge = document.getElementById('curve-regime-badge');
+      const legalNote = document.getElementById('sim-legal-note');
+
+      if (disp) disp.textContent = lam.toFixed(2);
+      if (rPext) rPext.textContent = pExt.toFixed(4);
+      if (rPav) rPav.textContent = `${pAv.toFixed(1)}%`;
+      if (rSize) rSize.textContent = expSize;
+
+      if (lam < 1.0) {
+        if (rRegime) { rRegime.textContent = 'Sub-Critical'; rRegime.style.color = 'var(--data-3)'; }
+        if (curveBadge) { curveBadge.textContent = 'λ < 1 Guaranteed Extinction'; curveBadge.className = 'badge badge-mint'; }
+        if (legalNote) {
+          legalNote.innerHTML = `<strong>Sub-Critical Edge Regime (λ = ${lam.toFixed(2)}):</strong> By the Galton-Watson Extinction Theorem, perturbations die out with probability 1. Under Cohen’s scale-free robustness criteria and Criminal Law Art. 293, an edge node (<100 followers) cannot physically create “severe public chaos.”`;
+        }
+      } else if (lam === 1.0) {
+        if (rRegime) { rRegime.textContent = 'Critical Boundary'; rRegime.style.color = 'var(--primary)'; }
+        if (curveBadge) { curveBadge.textContent = 'λ = 1 Phase Threshold'; curveBadge.className = 'badge badge-brass'; }
+        if (legalNote) {
+          legalNote.innerHTML = `<strong>Critical Point (λ = 1.00):</strong> Extinction probability remains 1.0000, though variance diverges. Under Criminal Law Art. 16, even if a macro system stood at a tipping point, an ordinary citizen’s edge click cannot be criminally imputed as the proximate cause of collapse.`;
+        }
+      } else {
+        if (rRegime) { rRegime.textContent = 'Supercritical Hub'; rRegime.style.color = 'var(--error)'; }
+        if (curveBadge) { curveBadge.textContent = 'λ > 1 Cascade Possible'; curveBadge.className = 'badge badge-coral'; }
+        if (legalNote) {
+          legalNote.innerHTML = `<strong>Supercritical Hub Regime (λ = ${lam.toFixed(2)}):</strong> Sustained cascades (${pAv.toFixed(1)}% survival) belong exclusively to institutional super-nodes—state media portals, major publishers, or the judicial apparatus itself—never a long-tail reader with fewer than 100 followers.`;
+        }
+      }
+
+      drawCascadeTree(lam);
+      drawExtinctionCurve(lam);
+    }
+
+    function syncFromSlider(val) {
+      const num = document.getElementById('lambda-number');
+      if (num) num.value = val;
+      updateSimulator(val);
+    }
+
+    function syncFromNumber(val) {
+      const slider = document.getElementById('lambda-slider');
+      const parsed = parseFloat(val);
+      if (slider && !isNaN(parsed)) {
+        slider.value = Math.min(2.50, Math.max(0.02, parsed));
+      }
+      updateSimulator(val);
+    }
+
+    function applyPreset(val) {
+      const slider = document.getElementById('lambda-slider');
+      const num = document.getElementById('lambda-number');
+      if (slider) slider.value = val.toFixed(2);
+      if (num) num.value = val.toFixed(2);
+      updateSimulator(val);
+    }
+
+    updateSimulator(0.08);
+  </script>
+</body>
+</html>
