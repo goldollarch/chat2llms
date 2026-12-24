@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Relativity, Reason, and the Crime of Inquiry — An Einsteinian Analysis of China v. Dr. Chen Jingyuan</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 38%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: var(--primary);
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+    strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-lg);
+    }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--warning);
+      border: 1px solid var(--coral-border);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+    .stat-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: none;
+    }
+
+    /* Section structure */
+    .narrative-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .narrative-section:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .prose-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Recessed observation well */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Quote block */
+    .einstein-quote {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+    }
+    .einstein-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .einstein-quote figcaption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* Interactive buttons & pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .obs-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .obs-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .obs-btn:active {
+      transform: translateY(1px);
+    }
+    .obs-btn[aria-pressed="true"],
+    .obs-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .obs-btn-secondary {
+      background: transparent;
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+    }
+    .obs-btn-secondary[aria-pressed="true"],
+    .obs-btn-secondary.is-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    /* Timeline Explorer */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .timeline-step-btn[aria-selected="true"] {
+      background: var(--surface-container-high);
+      box-shadow: inset 3px 0 0 var(--primary), 0 0 0 1px var(--outline);
+    }
+    .timeline-step-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .timeline-step-btn[aria-selected="true"] .timeline-step-date {
+      color: var(--primary);
+    }
+    .timeline-step-title {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Evidence Frame Explorer */
+    .frame-comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .frame-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .frame-card-court {
+      border-top: 2px solid var(--warning);
+    }
+    .frame-card-einstein {
+      border-top: 2px solid var(--positive);
+    }
+
+    /* Paradox & Demarcation Stepper */
+    .paradox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .formula-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .formula-math {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Simulator Layout */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label-row label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .control-readout {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    .canvas-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 290px;
+      position: relative;
+    }
+    #cascade-canvas {
+      display: block;
+      width: 100%;
+      height: 274px;
+    }
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 280px;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .sim-metric-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-metric-val {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Synthesis Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      box-shadow: var(--panel-highlight);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+    td {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .td-dim {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Collapsible details */
+    details.archive-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.archive-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.archive-note[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .source-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-medium) var(--ease-out),
+                  transform var(--dur-medium) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 540px) {
+      .frame-comparison { grid-template-columns: minmax(0, 1fr); }
+      .sim-metrics { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .prose-rail,
+      .timeline-shell,
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-header { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .frame-comparison { grid-template-columns: minmax(0, 1fr); }
+      .sim-metrics { grid-template-columns: minmax(0, 1fr); }
+      th, td { padding: var(--space-sm) var(--space-md); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <span class="coord-label">Case Dossier · Kunming, Yunnan · 2022–2023</span>
+        <span class="badge">PRC Criminal Law Art. 293</span>
+        <span class="badge badge-brass">Einsteinian Epistemology</span>
+      </div>
+      <h1>Relativity, Reason, and the <em>Crime</em> of Inquiry</h1>
+      <div class="deck-brass">An Analysis of China v. Dr. Chen Jingyuan Through Albert Einstein’s Core Ideas</div>
+      <p class="lede">
+        In 2023, Dr. Chen Jingyuan—a theoretical physicist trained in nonlinear complex systems—was sentenced to twenty months in prison for “picking quarrels and provoking trouble” over sporadic X (Twitter) reposts from an account with fewer than one hundred followers. Examined through Albert Einstein’s relativity of reference frames, epistemic humility, statistical physics, and defense of intellectual liberty, the verdict collapses on every empirical, logical, and causal coordinate.
+      </p>
+
+      <div class="telemetry-grid">
+        <article class="panel panel-compact">
+          <div class="coord-label">Custodial Sentence</div>
+          <div class="stat-value">20 Months</div>
+          <p class="stat-note">Imposed April 3, 2023 under Art. 293; upheld May 12, 2023 without an open appellate hearing.</p>
+        </article>
+        <article class="panel panel-compact">
+          <div class="coord-label">Network Topology</div>
+          <div class="stat-value">&lt; 100</div>
+          <p class="stat-note">Total followers (mostly inactive) and under 100 cumulative reposts across two decades online.</p>
+        </article>
+        <article class="panel panel-compact">
+          <div class="coord-label">Measured Cascade</div>
+          <div class="stat-value">&lambda; &ll; 1</div>
+          <p class="stat-note">Deep sub-critical branching regime; posts remained live post-release with near-zero engagement.</p>
+        </article>
+        <article class="panel panel-compact">
+          <div class="coord-label">Analytical Lenses</div>
+          <div class="stat-value">4 Axioms</div>
+          <p class="stat-note">Frame covariance, Gödel–Popper humility, fluctuation–dissipation, and freedom of conscience.</p>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: CASE BASELINE & TIMELINE -->
+    <section class="narrative-section reveal" aria-labelledby="sec-baseline">
+      <div class="section-header">
+        <span class="coord-label">01 · Observational Baseline</span>
+        <h2 id="sec-baseline">A Physicist on the Margin Becomes a <em>“Major Criminal Case”</em></h2>
+      </div>
+
+      <div class="prose-rail">
+        <div class="prose-block">
+          <p>
+            Born in 1976 in a rural village in Baoshan, Yunnan, Chen Jingyuan earned his doctorate in physics in June 2005 with a specialization in nonlinear complex systems. Over the following decade he served as a researcher, systems architect, and senior specialist across astrophysics and adaptive optics, defense systems, cognitive neuroscience, artificial intelligence, and complex socioeconomic modeling. In 2019, he left institutional employment and returned to rural Yunnan to care for his aging parents as an independent scholar.
+          </p>
+          <p>
+            Like Albert Einstein’s ideal of the seeker who treats inquiry as a lifelong vocation untethered to party or faction, Dr. Chen used social media—principally X (Twitter)—to archive essays, historical documents, satirical cartoons, and political commentary for private study. On September 6, 2022, more than ten plainclothes officers raided his residence without presenting warrants, seized his electronics, interrogated him for twenty-four hours, and compelled him to surrender account passwords. From his own forced disclosures and an old phone’s browser cache, authorities assembled a case asserting that he had “knowingly spread false information” and “caused serious confusion of public order.”
+          </p>
+        </div>
+
+        <figure class="einstein-quote">
+          <blockquote>
+            “The pursuit of truth and beauty is a sphere of activity in which we are permitted to remain children all our lives… Without freedom for the individual, life to a self-respecting man is not worth living.”
+          </blockquote>
+          <figcaption>Albert Einstein · On Freedom &amp; The World As I See It</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel">
+        <div class="hero-meta-row">
+          <span class="coord-label">Chronological Case Log · Interactive Inspector</span>
+          <span class="badge">Select an Epoch to Inspect Procedural &amp; Einsteinian Record</span>
+        </div>
+        <div class="timeline-shell">
+          <div class="timeline-list" role="tablist" aria-label="Case timeline phases">
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="true" data-step="0" onclick="selectTimelineStep(0)">
+              <span class="timeline-step-date">Jul 2019 – Apr 2022</span>
+              <span class="timeline-step-title">1. Sporadic Archival Reposts</span>
+            </button>
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="1" onclick="selectTimelineStep(1)">
+              <span class="timeline-step-date">Sep 6 – Oct 14, 2022</span>
+              <span class="timeline-step-title">2. Warrantless Raid &amp; Arrest</span>
+            </button>
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="2" onclick="selectTimelineStep(2)">
+              <span class="timeline-step-date">Jan 12, 2023</span>
+              <span class="timeline-step-title">3. Xishan Indictment (Z1)</span>
+            </button>
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="3" onclick="selectTimelineStep(3)">
+              <span class="timeline-step-date">Apr 3, 2023</span>
+              <span class="timeline-step-title">4. Closed First-Instance Verdict</span>
+            </button>
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="4" onclick="selectTimelineStep(4)">
+              <span class="timeline-step-date">Apr 10 – May 12, 2023</span>
+              <span class="timeline-step-title">5. Appeal &amp; Summary Affirmance</span>
+            </button>
+            <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="5" onclick="selectTimelineStep(5)">
+              <span class="timeline-step-date">Jul 2023 – Post-Release</span>
+              <span class="timeline-step-title">6. Prison Letter &amp; Field Check</span>
+            </button>
+          </div>
+
+          <div class="observation-well" id="timeline-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RELATIVITY & REFERENCE FRAMES -->
+    <section class="narrative-section reveal" aria-labelledby="sec-relativity">
+      <div class="section-header">
+        <span class="coord-label">02 · Principle I — Special Relativity &amp; Reference-Frame Parity</span>
+        <h2 id="sec-relativity">Abolishing the Prosecution’s <em>“Absolute Reference Frame”</em></h2>
+      </div>
+
+      <div class="prose-rail">
+        <div class="prose-block">
+          <p>
+            Albert Einstein’s first revolution in 1905 dismantled Isaac Newton’s assumption of a privileged, absolute space and absolute time. Special Relativity established that any physical measurement—duration, length, simultaneity—depends on the observer’s coordinate frame, and that genuine laws of nature must retain covariant validity across all reference frames rather than privileging one observer’s decree.
+          </p>
+          <p>
+            In Kunming, the procuratorate and court operated under a pre-relativistic dogma: they positioned themselves inside an unchallengeable “absolute truth frame.” When defense counsel proved that several cited posts had appeared on domestic portals like Sina and even state outlets such as CCTV and <em>Guangming Daily</em> without ever being debunked, Prosecutor Ge Bin replied that he had “neither verified them nor intended to verify them,” because he simply <em>felt</em> they were rumors. Similarly, the court extracted Dr. Chen’s long-tail account from its real topological coordinates—fewer than one hundred followers, zero amplification—and projected it into an imagined national broadcast frame.
+          </p>
+        </div>
+
+        <div class="panel card-wrapper">
+          <div class="coord-label">Coordinate Diagnostics · Topology &amp; Semantics</div>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Relativistic Translation to Criminal Law</h3>
+          <p class="stat-note" style="color: var(--on-surface); margin-bottom: var(--space-md);">
+            Restoring reference-frame parity requires evaluating expression within two concrete coordinate systems:
+          </p>
+          <div class="formula-strip">
+            <div class="formula-item">
+              <span class="coord-label">1. Semantic Frame</span>
+              <span class="formula-math">Artwork / Opinion &ne; Factual Rumor</span>
+              <span class="stat-note">Only verifiable factual claims carry truth values; cartoons, grief, and political critique cannot be “false information.”</span>
+            </div>
+            <div class="formula-item">
+              <span class="coord-label">2. Topological Frame</span>
+              <span class="formula-math">Node Degree k &approx; 0 &rArr; Impact &approx; 0</span>
+              <span class="stat-note">An isolated edge node cannot be equated to a high-degree media hub without network-path evidence.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel card-wrapper">
+        <div class="hero-meta-row" style="justify-content: space-between;">
+          <div>
+            <div class="coord-label">Interactive Evidence Frame Comparison</div>
+            <h3 style="margin-top: var(--space-xs);">Inspect the Four Categories of Seized “Evidence”</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Evidence categories">
+            <button type="button" class="obs-btn" aria-pressed="true" data-cat="0" onclick="selectEvidenceCat(0)">I. Artistic Works</button>
+            <button type="button" class="obs-btn" aria-pressed="false" data-cat="1" onclick="selectEvidenceCat(1)">II. Subjective Emotion</button>
+            <button type="button" class="obs-btn" aria-pressed="false" data-cat="2" onclick="selectEvidenceCat(2)">III. Theory &amp; Policy</button>
+            <button type="button" class="obs-btn" aria-pressed="false" data-cat="3" onclick="selectEvidenceCat(3)">IV. Historical Records</button>
+          </div>
+        </div>
+
+        <div id="evidence-display" aria-live="polite" style="margin-top: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EPISTEMIC HUMILITY, GODEL & POPPER -->
+    <section class="narrative-section reveal" aria-labelledby="sec-epistemology">
+      <div class="section-header">
+        <span class="coord-label">03 · Principle II — Epistemic Humility, Gödel &amp; Popper</span>
+        <h2 id="sec-epistemology">Why a Doctorate Implies <em>Skepticism</em>, Not Criminal “Knowing”</h2>
+      </div>
+
+      <div class="prose-rail">
+        <div class="prose-block">
+          <p>
+            Einstein’s scientific philosophy was shaped both by his Princeton friendship with logician Kurt Gödel and by his influence on philosopher Karl Popper. Gödel’s Incompleteness Theorems proved that no sufficiently expressive and consistent formal system can prove every truth within its own axioms or certify its own consistency. Popper, inspired directly by Einstein’s willingness to stake Relativity on the falsifiable 1919 solar eclipse observation, established <em>falsifiability</em> as the boundary separating testable science from closed dogma.
+          </p>
+          <p>
+            Together, Einstein, Gödel, and Popper mandate <strong>epistemic humility</strong>: no authority possesses an infallible adjudicator of complex historical and political questions. Yet Judge Pu Huijun’s verdict inverts this principle into an identity-based presumption of guilt. Because Dr. Chen holds a PhD and “high intellectual attainment,” the court reasoned, he “ought to distinguish right from wrong,” and therefore <em>knowingly</em> transmitted falsehoods—an unlawful leap from educational status to subjective <em>mens rea</em> under Article 14 of the Criminal Law.
+          </p>
+        </div>
+
+        <figure class="einstein-quote">
+          <blockquote>
+            “The eternal mystery of the world is its comprehensibility… Scientific progress presupposes the possibility of unrestricted communication of all results and judgments—freedom of expression and instruction.”
+          </blockquote>
+          <figcaption>Albert Einstein · Physics and Reality (1936) &amp; On Freedom</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel">
+        <div class="hero-meta-row" style="justify-content: space-between;">
+          <div>
+            <div class="coord-label">Interactive Logical Diagnostic</div>
+            <h3 style="margin-top: var(--space-xs);">Deconstructing the Court’s Self-Contradiction</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Logical fallacy selector">
+            <button type="button" class="obs-btn obs-btn-secondary" aria-pressed="true" data-fallacy="0" onclick="selectFallacy(0)">1. The PhD Paradox</button>
+            <button type="button" class="obs-btn obs-btn-secondary" aria-pressed="false" data-fallacy="1" onclick="selectFallacy(1)">2. Category Error (Popper)</button>
+            <button type="button" class="obs-btn obs-btn-secondary" aria-pressed="false" data-fallacy="2" onclick="selectFallacy(2)">3. Selective Enforcement</button>
+          </div>
+        </div>
+
+        <div class="observation-well" id="fallacy-display" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FLUCTUATION-DISSIPATION & SUB-CRITICAL DYNAMICS -->
+    <section class="narrative-section reveal" aria-labelledby="sec-physics">
+      <div class="section-header">
+        <span class="coord-label">04 · Principle III — Fluctuation–Dissipation &amp; Sub-Critical Branching</span>
+        <h2 id="sec-physics">Quantifying Causality: Why Zero-Engagement Reposts Cannot Trigger <em>Chaos</em></h2>
+      </div>
+
+      <div class="prose-rail">
+        <div class="prose-block">
+          <p>
+            In his 1905 Brownian motion paper, Einstein laid the foundation for the <strong>Fluctuation–Dissipation Theorem</strong>, revealing a universal law of statistical physics: in any active system at finite temperature, microscopic random fluctuations (noise) are an intrinsic property of the medium, perpetually balanced and damped by macroscopic dissipation. Treating local fluctuations in a distributed information network—which is structurally non-uniform under the CAP Theorem—as an individual’s crime is like prosecuting a pedestrian for causing urban traffic congestion simply by taking a step.
+          </p>
+          <p>
+            Dr. Chen extended this Einsteinian physics framework using modern complex network theory: under Cohen’s scale-free percolation threshold, removing or activating isolated edge nodes leaves global connectivity intact; under the <strong>Galton–Watson Branching Extinction Theorem</strong>, when an account’s mean reproduction factor satisfies &lambda; &lt; 1, cascade extinction occurs with probability approaching 1. Crucially, the “butterfly effect” invoked by courts as a literary metaphor only operates at or above the critical threshold (&lambda; &ge; 1). Criminal Law Article 16 explicitly bars attributing unforeseeable systemic collapses to an individual actor lacking causal agency.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="coord-label">Statutory vs. Physical Thresholds</div>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Double Vacuum in the Prosecution’s Record</h3>
+          <ul style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant); line-height: 1.6;">
+            <li><strong style="color: var(--on-surface);">2013 Two-Highs Interpretation (Art. 2 &amp; 5):</strong> Requires objective scale (commonly 500+ reposts or 5,000+ views) or concrete real-world disorder. Chen’s reposts totaled under 100 across twenty years.</li>
+            <li style="margin-top: var(--space-sm);"><strong style="color: var(--on-surface);">Indictment-to-Verdict Escalation:</strong> The factual section of the indictment alleged merely “disturbing social order,” yet its conclusion escalated the phrase without new evidence to “serious chaos of public order”—a phase transition fabricated by rhetoric alone.</li>
+            <li style="margin-top: var(--space-sm);"><strong style="color: var(--on-surface);">Post-Release Empirical Proof:</strong> After serving his sentence, Dr. Chen observed that his X posts remained online, untouched and unamplified—confirming &lambda; &approx; 0 in reality.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATOR -->
+      <div class="panel card-wrapper">
+        <div class="hero-meta-row" style="justify-content: space-between;">
+          <div>
+            <div class="coord-label">Interactive Physics &amp; Causality Observatory</div>
+            <h3 style="margin-top: var(--space-xs);">Sub-Critical Branching &amp; Fluctuation–Dissipation Simulator</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Simulation presets">
+            <button type="button" class="obs-btn" data-preset="chen" onclick="applySimPreset('chen', this)" aria-pressed="true">Dr. Chen Baseline (&lambda; = 0.02)</button>
+            <button type="button" class="obs-btn" data-preset="critical" onclick="applySimPreset('critical', this)" aria-pressed="false">Critical Edge (&lambda; = 0.95)</button>
+            <button type="button" class="obs-btn" data-preset="super" onclick="applySimPreset('super', this)" aria-pressed="false">Super-Hub Regime (&lambda; = 1.35)</button>
+          </div>
+        </div>
+
+        <div class="sim-layout" style="margin-top: var(--space-lg);">
+          <div class="controls-stack">
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="slider-lambda">Mean Branching Factor (&lambda; — Secondary Reposts per Node)</label>
+                <span class="control-readout" id="readout-lambda">0.02</span>
+              </div>
+              <div class="slider-number-row">
+                <input type="range" id="slider-lambda" min="0.01" max="1.60" step="0.01" value="0.02" oninput="syncLambdaFromSlider(this.value)">
+                <input type="number" id="input-lambda" min="0.01" max="1.60" step="0.01" value="0.02" aria-label="Mean branching factor numeric value" oninput="syncLambdaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="slider-damping">Systemic Dissipation &amp; Filtering (&gamma;)</label>
+                <span class="control-readout" id="readout-damping">0.88</span>
+              </div>
+              <div class="slider-number-row">
+                <input type="range" id="slider-damping" min="0.10" max="0.95" step="0.01" value="0.88" oninput="syncDampingFromSlider(this.value)">
+                <input type="number" id="input-damping" min="0.10" max="0.95" step="0.01" value="0.88" aria-label="Systemic dissipation numeric value" oninput="syncDampingFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="canvas-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Live Branching Cascade &amp; Thermal Fluctuation Field</div>
+              <canvas id="cascade-canvas" aria-label="Interactive visualization of information cascade extinction versus propagation"></canvas>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-metric-tile">
+                <div class="coord-label">Extinction Prob.</div>
+                <div class="sim-metric-val" id="metric-extinct" style="color: var(--positive);">100.0%</div>
+              </div>
+              <div class="sim-metric-tile">
+                <div class="coord-label">Expected Cascade</div>
+                <div class="sim-metric-val" id="metric-size" style="color: var(--tertiary);">1.02 posts</div>
+              </div>
+              <div class="sim-metric-tile">
+                <div class="coord-label">Physical Regime</div>
+                <div class="sim-metric-val" id="metric-regime" style="color: var(--primary);">Deep Sub-Critical</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="chart-well">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Survival Probability P(&lambda;) vs. Critical Phase Transition (&lambda; = 1.0)</div>
+              <svg id="phase-chart" viewBox="0 0 460 250" width="100%" height="240" role="img" aria-label="Graph showing cascade survival probability remaining zero below lambda equals 1 and rising above lambda equals 1">
+                <!-- Gridlines & axes drawn via JS from CSS tokens -->
+              </svg>
+            </div>
+            <div class="observation-well" id="sim-verdict-box" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FREEDOM, CONSCIENCE & AUTHORITY -->
+    <section class="narrative-section reveal" aria-labelledby="sec-liberty">
+      <div class="section-header">
+        <span class="coord-label">05 · Principle IV — Individual Freedom vs. “Slavery to Authority”</span>
+        <h2 id="sec-liberty">When Law Abandons Evidence, <em>Power</em> Becomes the Disorder</h2>
+      </div>
+
+      <div class="prose-rail">
+        <div class="prose-block">
+          <p>
+            Einstein’s physics cannot be separated from his moral witness. Having watched German academia capitulate to Nazi ideology in 1933, he warned repeatedly that external freedom—the right to inquire, doubt, and speak without fear—is the oxygen of scientific civilization. Where authority substitutes dogma for verification, “science and thought become slaves to authority.” Echoing what later crystallized as the Nuremberg Principles, Einstein insisted that individual conscience outranks blind obedience to unjust directives.
+          </p>
+          <p>
+            Dr. Chen’s <em>Prison Blood Letter of Accusation</em> documents precisely this institutional inversion. During his twenty-four-hour interrogation, prosecutors berated him as a “traitor to the Party” despite his never having joined the Communist Party or Youth League; in court, he was ordered to stay silent while officers declared that “the more knowledge one has, the more reactionary one becomes.” As one prosecutor candidly admitted to defense counsel, Chen’s conduct “did not even amount to an administrative infraction,” yet “special instructions from higher leaders” demanded turning it into an “ironclad case.”
+          </p>
+          <p>
+            Applying Dr. Chen’s own complex-systems lens yields an incisive reversal: an isolated scholar with &lambda; &approx; 0 cannot destabilize society, whereas judicial and police organs act as <strong>super-nodes</strong>. When hub nodes fabricate causal claims, silence defense, and refuse to forward prison petitions, they erode systemic trust and inject structural instability into the social order itself.
+          </p>
+        </div>
+
+        <div class="einstein-quote">
+          <blockquote>
+            “Never do anything against conscience even if the state demands it.”
+          </blockquote>
+          <figcaption>Albert Einstein · Quoted by Virgil Hinshaw Jr., Albert Einstein: Philosopher-Scientist (1949)</figcaption>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Kunming Judicial Frame (Closed Dogma)</th>
+              <th>Einsteinian &amp; Rule-of-Law Frame (Open Inquiry)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-dim">Nature of Truth</td>
+              <td>Monopolized by administrative “collation”; Prosecutor Ge Bin’s subjective intuition (“I feel it is rumor”) overrides fact-checking.</td>
+              <td>No absolute reference frame; propositions must be open to empirical falsification (Popper) and free exchange across viewpoints.</td>
+            </tr>
+            <tr>
+              <td class="td-dim">Cognitive Status</td>
+              <td>PhD degree treated as proof of criminal <em>mens rea</em> (“ought to know”), while silencing technical defense in court.</td>
+              <td>Gödelian epistemic humility: deeper education exposes the limits of certainty and justifies critical archival reading.</td>
+            </tr>
+            <tr>
+              <td class="td-dim">Causality Standard</td>
+              <td>Post-hoc literary metaphor (“butterfly effect”); zero topology, view-count, or transmission-chain evidence in the dossier.</td>
+              <td>Fluctuation–Dissipation &amp; Galton–Watson thresholds: sub-critical edge fluctuations (&lambda; &ll; 1) decay rapidly and lack causal agency.</td>
+            </tr>
+            <tr>
+              <td class="td-dim">Criminal Liability</td>
+              <td>Expands Article 293 “pocket crime” to non-falsifiable artworks, emotional remembrance, and unverified browser cache files.</td>
+              <td>Strict legality (<em>nulla poena sine lege</em>), presumption of innocence, and Criminal Law Art. 16 exclusion of unforeseeable outcomes.</td>
+            </tr>
+            <tr>
+              <td class="td-dim">Role of Conscience</td>
+              <td>Demands signed “confession of guilt and punishment” under coercion; suppresses prison complaint letters.</td>
+              <td>Preserves freedom of thought and moral accountability as the bedrock of human dignity and genuine social stability.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="archive-note">
+        <summary>Archival Note · The Constitutional &amp; Civilizational Irony Highlighted in Dr. Chen’s Defense</summary>
+        <p>
+          In his prison manuscript, Dr. Chen observed that the Kunming court’s criminalization of cross-cultural inquiry and political-philosophy debate contradicted not only PRC Constitutional protections for speech and belief, but also China’s own official state discourse advocating “mutual learning among civilizations” and a “community with a shared future for mankind.” Treating classic philosophical debates—from Karl Popper and Friedrich Hayek to historical party debates and satirical art—as criminal contraband reduces human inquiry to closed orthodoxy.
+        </p>
+      </details>
+    </section>
+
+    <!-- CLOSING & SOURCES -->
+    <footer class="sources-footer reveal">
+      <div class="section-header">
+        <span class="coord-label">06 · Synthesis &amp; Primary Archive</span>
+        <h2>The Ink of a Verdict vs. the Persistence of Reason</h2>
+      </div>
+      <p>
+        Evaluated across every dimension of Albert Einstein’s worldview—relativity’s rejection of absolute reference frames, Gödelian humility, Popperian falsifiability, statistical dissipation, and individual conscience—the conviction of Dr. Chen Jingyuan was never an adjudication of public disorder. It was a collision between an open, self-correcting scientific mind and a closed power structure that mistook curiosity for subversion. As the post-release record confirmed, Dr. Chen’s marginal posts never triggered a single ripple of social chaos; what endures instead is his scientific and philosophical defense—a calibrated coordinate of rationality preserved against arbitrary authority.
+      </p>
+
+      <div class="panel panel-compact">
+        <div class="coord-label" style="margin-bottom: var(--space-sm);">Sources &amp; Case Record Referenced</div>
+        <ol class="source-list">
+          <li>Kunming Xishan District People’s Procuratorate, Indictment No. 西检刑诉【2023】Z1号 (Jan 12, 2023).</li>
+          <li>Kunming Xishan District People’s Court, Criminal Judgment (2023) 云0112刑初57号 (Apr 3, 2023).</li>
+          <li>Dr. Chen Jingyuan, Appeal Application (Apr 10, 2023) and <em>Self-Defense and Prison Blood Letter of Accusation</em> (2023).</li>
+          <li>Kunming Intermediate People’s Court, Final Criminal Ruling (2023) 云01刑终310号 (May 12, 2023).</li>
+          <li>Supreme People’s Court &amp; Supreme People’s Procuratorate Interpretation on Criminal Cases Involving Network Defamation (2013); PRC Criminal Law Arts. 14, 16, 293; Criminal Procedure Law Arts. 51, 55.</li>
+          <li>Albert Einstein, <em>The World As I See It</em> (1931), <em>Principles of Research</em> (1918 Max Planck Address), <em>Physics and Reality</em> (1936), and <em>On Freedom</em>; chat2llms Einstein Case Commentary Archive (2025).</li>
+        </ol>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Data grounded strictly in case dossier and Einstein archive */
+    const TIMELINE_DATA = [
+      {
+        date: `July 2019 – April 2022`,
+        title: `Sporadic Archival Reposts on an Edge Node`,
+        actor: `Dr. Chen Jingyuan (Independent Scholar, Rural Yunnan)`,
+        facts: `After leaving research institutes to care for his elderly parents in Yunnan, Dr. Chen maintained a personal X (Twitter) account with fewer than 100 followers (mostly inactive) and under 100 total reposts across two decades. His shares preserved artworks, historical materials, and policy commentary for study—including items previously published by CCTV, Guangming Daily, and Sina.`,
+        einsteinLens: `Relativity & Fluctuation Baseline: Under Einstein’s 1905 fluctuation–dissipation principle, microscopic thermal fluctuations are normal background noise in any active system, instantaneously damped without altering macroscopic equilibrium.`
+      },
+      {
+        date: `September 6 – October 14, 2022`,
+        title: `Warrantless Raid, 24-Hour Interrogation & Formal Arrest`,
+        actor: `Qianwei Police Station, Kunming Xishan Public Security Sub-bureau`,
+        facts: `More than ten plainclothes officers forced entry into Dr. Chen’s Kunming residence without presenting search or arrest warrants, declaring “you know what you did.” He was held in an interrogation room for 24 hours and coerced into surrendering passwords to his phone, laptop, hard drives, and social accounts. Detained Sept 7; formally arrested Oct 14.`,
+        einsteinLens: `Zero-Evidence Initiation: Violates the scientific and legal method alike—starting with a predetermined conclusion and rummaging through private caches afterward to fabricate post-hoc justification.`
+      },
+      {
+        date: `January 12, 2023`,
+        title: `Indictment Under Article 293 (Case Z1)`,
+        actor: `Xishan District People’s Procuratorate · Prosecutor Ge Bin`,
+        facts: `The factual section alleged only “disturbing social order,” yet the charging paragraph escalated the claim without new evidence to “causing serious chaos of public order.” When asked in court about articles also published on state media, Prosecutor Ge stated he had not verified them and did not intend to, because he “felt they were rumors.”`,
+        einsteinLens: `Privileged Absolute Frame: Replacing falsifiable, covariant verification with an official’s subjective intuition (“I feel it is rumor”) recreates the dogmatic authority Einstein rejected in physics and politics.`
+      },
+      {
+        date: `April 3, 2023`,
+        title: `Closed Trial & Twenty-Month Sentence`,
+        actor: `Xishan District People’s Court · Presiding Judge Pu Huijun`,
+        facts: `In a non-public hearing closed to relatives—where Dr. Chen was cut off whenever he attempted self-defense (“Shut up, answer yes or no”)—the court ruled that his high education meant he “ought to distinguish right from wrong,” inferring he “knowingly” reposted “false information” insulting leadership. Sentenced to 1 year, 8 months.`,
+        einsteinLens: `Rejection of Epistemic Humility: The verdict weaponizes scholarly attainment into an identity-based presumption of guilt while simultaneously suppressing the scholar’s scientific testimony.`
+      },
+      {
+        date: `April 10 – May 12, 2023`,
+        title: `Scientific Appeal & Summary Appellate Affirmance`,
+        actor: `Kunming Intermediate People’s Court · Judge Li Xiangyun`,
+        facts: `Dr. Chen’s April 10 appeal invoked Plato’s Cave, Shannon and Kolmogorov entropy, network topology, and selective enforcement (noting original authors and thousands of domestic reposters faced no charges). On May 12, the Intermediate Court affirmed the 20-month sentence without holding an open hearing.`,
+        einsteinLens: `Systemic Incompatibility: A closed, conclusion-driven judicial frame cannot engage with quantitative falsifiability or covariant standards across equal citizens.`
+      },
+      {
+        date: `July 2023 – Post-Release`,
+        title: `Prison Blood Letter & Post-Release Empirical Verification`,
+        actor: `Kunming Prison / Post-Release Field Observation`,
+        facts: `Sent to Kunming Prison in July 2023, Dr. Chen drafted his Self-Defense and Prison Blood Letter of Accusation, which guards refused to transmit. Upon completing his sentence and returning home, he verified that his original X posts remained publicly visible online—still attracting zero waves of attention or disorder.`,
+        einsteinLens: `Empirical Confirmation: Like the 1919 eclipse observation confirming General Relativity, post-release data empirically confirmed that λ ≈ 0 and the alleged “serious chaos” never existed.`
+      }
+    ];
+
+    const EVIDENCE_DATA = [
+      {
+        category: `I. Artistic Works & Cached Cartoons`,
+        examples: `Hong Kong “Umbrella Girl” comic; satirical political paintings found only in an old phone’s browser cache (whose online existence or reposting police could not verify).`,
+        courtFrame: `“Collated” as false factual rumors attacking the state leadership core and causing serious social disorder.`,
+        einsteinFrame: `Category Error (Non-Falsifiable Aesthetics): Art operates through metaphor, exaggeration, and symbol—not empirical truth claims. Under Popper’s demarcation and Einstein’s aesthetic sensibility, artworks lack a true/false verification structure; criminalizing cache thumbnails also violates basic evidentiary causality.`
+      },
+      {
+        category: `II. Subjective Emotional Expressions`,
+        examples: `A June 4 candlelight memorial image; a news repost on Prof. Xu Zhangrun’s release; a private WeChat Moments remark on Huawei chips; an old QQ note comparing Bismarck-era nationalism; a zero-engagement reply.`,
+        courtFrame: `Treated as deliberate dissemination of malicious false statements perturbing public order.`,
+        einsteinFrame: `Subjective Experience ≠ Factual Fabrication: Grief, historical reflection, and personal sentiment are internal human states, not falsifiable factual assertions. Punishing private or zero-engagement emotional notes equates to penalizing thought itself.`
+      },
+      {
+        category: `III. Theoretical, Scholarly & Policy Commentary`,
+        examples: `Political spectrum taxonomy tweet; essays by legal scholar Xu Zhangrun; US presidential speech critiquing communism; US officials’ statements and official reports; posts also appearing on Sina, CCTV, and Guangming Daily.`,
+        courtFrame: `Assumed “false” based on Prosecutor Ge Bin’s personal feeling without verification; attributed as malicious agitation despite zero engagement.`,
+        einsteinFrame: `Unrestricted Scientific & Civic Inquiry: Einstein insisted that truth emerges only through unrestricted exchange across competing perspectives. Archiving divergent political philosophies (Popper, Hayek, state reports) is the core methodology of an interdisciplinary scholar.`
+      },
+      {
+        category: `IV. Historical Documents & Public Records`,
+        examples: `Editorial revision history of Selected Works of Mao Zedong; retired cadre pension statements; 1980s Shenzhen Youth Daily piece (“I Support Comrade Xiaoping’s Retirement”); Sina article on China–Ukraine military ties.`,
+        courtFrame: `Swept indiscriminately into the “rumor” collation without forensic verification or official rebuttal.`,
+        einsteinFrame: `Abandoned Burden of Proof: While historical records are in principle falsifiable, the state bore the burden under Criminal Procedure Law Art. 51 to prove fabrication. Moreover, a downstream reader reposting published domestic press materials is not an originator of falsehood.`
+      }
+    ];
+
+    const FALLACY_DATA = [
+      {
+        title: `1. The High-Education Paradox (Self-Refuting Syllogism)`,
+        courtClaim: `Judge Pu’s verdict simultaneously affirmed that Dr. Chen possesses “high educational attainment and knowledge” (to infer he could distinguish truth from falsehood) while condemning his intellectual judgment as criminal error—and silencing his technical explanation in court.`,
+        einsteinRefutation: `In formal logic (the Law of Non-Contradiction), the court cannot treat Dr. Chen as epistemically omniscient for the purpose of imputing guilt, yet epistemically incompetent when he offers scientific proof of harmlessness. Under Gödel’s Incompleteness Theorems, higher scholarly training produces deeper awareness of uncertainty, never infallible certainty.`
+      },
+      {
+        title: `2. Popperian Demarcation Failure (Category Collapse)`,
+        courtClaim: `The judgment equates “insulting or criticizing political figures/systems” with “false factual information,” and assumes a third-party repost automatically implies the reposter’s subjective endorsement and knowledge of falsity.`,
+        einsteinRefutation: `Karl Popper’s falsifiability criterion—directly inspired by Einstein’s 1919 eclipse test—draws a strict boundary between testable factual statements and normative values, opinions, or artistic metaphors. Collapsing value criticism into “falsehood” turns criminal law into an ideological censorship tool.`
+      },
+      {
+        title: `3. Selective Enforcement & Broken Frame Symmetry`,
+        courtClaim: `Among thousands of netizens, domestic portal editors (Sina), and state media outlets that published or reposted identical materials, only Dr. Chen—an isolated edge node with fewer than 100 followers—was arrested and tried as a sole offender.`,
+        einsteinRefutation: `Just as physical laws must remain invariant across inertial frames, legal liability must satisfy equal treatment under the law. Targeting one powerless scholar while leaving high-degree hubs untouched proves the prosecution was driven by arbitrary selection rather than objective harm.`
+      }
+    ];
+
+    /* Read CSS tokens once for canvas & SVG rendering */
+    function getThemeColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    /* 1. Timeline Inspector */
+    function selectTimelineStep(index) {
+      const buttons = document.querySelectorAll('.timeline-step-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+      });
+      const container = document.getElementById('timeline-detail');
+      const item = TIMELINE_DATA[index];
+      if (!container || !item) return;
+
+      container.innerHTML = `
+        <div class="hero-meta-row" style="margin-bottom: var(--space-sm);">
+          <span class="badge badge-brass">${item.date}</span>
+          <span class="coord-label">${item.actor}</span>
+        </div>
+        <h3 style="margin-bottom: var(--space-sm);">${item.title}</h3>
+        <p style="margin-bottom: var(--space-md); max-width: none;">${item.facts}</p>
+        <div style="border-top: var(--hairline); padding-top: var(--space-md);">
+          <div class="coord-label" style="color: var(--positive); margin-bottom: var(--space-xs);">Einsteinian Diagnostic</div>
+          <p style="color: var(--on-surface-variant); max-width: none;">${item.einsteinLens}</p>
+        </div>
+      `;
+    }
+
+    /* 2. Evidence Category Explorer */
+    function selectEvidenceCat(index) {
+      const buttons = document.querySelectorAll('[data-cat]');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+      const container = document.getElementById('evidence-display');
+      const item = EVIDENCE_DATA[index];
+      if (!container || !item) return;
+
+      container.innerHTML = `
+        <div class="observation-well">
+          <div class="coord-label">Representative Seized Items</div>
+          <p style="margin-top: var(--space-xs); max-width: none;">${item.examples}</p>
+        </div>
+        <div class="frame-comparison">
+          <div class="frame-card frame-card-court">
+            <div class="coord-label" style="color: var(--warning);">Prosecution / Court “Absolute Frame”</div>
+            <p style="margin-top: var(--space-sm); max-width: none; font-size: 0.96rem;">${item.courtFrame}</p>
+          </div>
+          <div class="frame-card frame-card-einstein">
+            <div class="coord-label" style="color: var(--positive);">Einstein–Popper Coordinate Analysis</div>
+            <p style="margin-top: var(--space-sm); max-width: none; font-size: 0.96rem;">${item.einsteinFrame}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 3. Fallacy Stepper */
+    function selectFallacy(index) {
+      const buttons = document.querySelectorAll('[data-fallacy]');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+      const container = document.getElementById('fallacy-display');
+      const item = FALLACY_DATA[index];
+      if (!container || !item) return;
+
+      container.innerHTML = `
+        <h3 style="margin-bottom: var(--space-md);">${item.title}</h3>
+        <div class="frame-comparison" style="margin-top: 0;">
+          <div class="frame-card frame-card-court">
+            <div class="coord-label" style="color: var(--warning);">Judicial Inference</div>
+            <p style="margin-top: var(--space-sm); max-width: none; font-size: 0.95rem;">${item.courtClaim}</p>
+          </div>
+          <div class="frame-card frame-card-einstein">
+            <div class="coord-label" style="color: var(--positive);">Einstein–Gödel–Popper Refutation</div>
+            <p style="margin-top: var(--space-sm); max-width: none; font-size: 0.95rem;">${item.einsteinRefutation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 4. Physics Simulator: Branching Process & Fluctuation-Dissipation */
+    let simLambda = 0.02;
+    let simDamping = 0.88;
+    let animFrameId = null;
+    let particles = [];
+    let cascadeNodes = [];
+    let cascadeLinks = [];
+    let simTick = 0;
+
+    function clampNum(val, min, max) {
+      const n = parseFloat(val);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncLambdaFromSlider(val) {
+      const v = clampNum(val, 0.01, 1.60);
+      const numEl = document.getElementById('input-lambda');
+      if (numEl) numEl.value = v.toFixed(2);
+      clearActivePresets();
+      updateSimulation(v, simDamping);
+    }
+
+    function syncLambdaFromNumber(val) {
+      const v = clampNum(val, 0.01, 1.60);
+      const sliderEl = document.getElementById('slider-lambda');
+      if (sliderEl) sliderEl.value = v.toFixed(2);
+      clearActivePresets();
+      updateSimulation(v, simDamping);
+    }
+
+    function syncDampingFromSlider(val) {
+      const v = clampNum(val, 0.10, 0.95);
+      const numEl = document.getElementById('input-damping');
+      if (numEl) numEl.value = v.toFixed(2);
+      clearActivePresets();
+      updateSimulation(simLambda, v);
+    }
+
+    function syncDampingFromNumber(val) {
+      const v = clampNum(val, 0.10, 0.95);
+      const sliderEl = document.getElementById('slider-damping');
+      if (sliderEl) sliderEl.value = v.toFixed(2);
+      clearActivePresets();
+      updateSimulation(simLambda, v);
+    }
+
+    function clearActivePresets() {
+      const btns = document.querySelectorAll('[data-preset]');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    }
+
+    function applySimPreset(presetName, btnEl) {
+      clearActivePresets();
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+      let targetLambda = 0.02;
+      let targetDamping = 0.88;
+      if (presetName === 'critical') {
+        targetLambda = 0.95;
+        targetDamping = 0.42;
+      } else if (presetName === 'super') {
+        targetLambda = 1.35;
+        targetDamping = 0.18;
+      }
+      const sl = document.getElementById('slider-lambda');
+      const nl = document.getElementById('input-lambda');
+      const sd = document.getElementById('slider-damping');
+      const nd = document.getElementById('input-damping');
+      if (sl) sl.value = targetLambda.toFixed(2);
+      if (nl) nl.value = targetLambda.toFixed(2);
+      if (sd) sd.value = targetDamping.toFixed(2);
+      if (nd) nd.value = targetDamping.toFixed(2);
+      updateSimulation(targetLambda, targetDamping);
+    }
+
+    /* Effective branching factor damped by dissipation */
+    function effectiveLambda(lam, gamma) {
+      return Math.max(0.005, lam * (1 - 0.35 * (gamma - 0.10)));
+    }
+
+    /* Galton-Watson Poisson extinction probability fixed-point solver: q = exp(lambda_eff * (q - 1)) */
+    function computeExtinctionProb(lamEff) {
+      if (lamEff <= 1.0) return 1.0;
+      let q = 0.25;
+      for (let i = 0; i < 40; i++) {
+        q = Math.exp(lamEff * (q - 1));
+      }
+      return Math.min(1.0, Math.max(0.0, q));
+    }
+
+    function rebuildCascadeGraph(lamEff) {
+      cascadeNodes = [];
+      cascadeLinks = [];
+      const rootX = 56;
+      const rootY = 137;
+      cascadeNodes.push({ x: rootX, y: rootY, gen: 0, active: true });
+
+      const maxGens = 5;
+      let frontier = [0];
+      let seed = Math.round(lamEff * 1000) + 17;
+      function pseudoRand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      for (let gen = 1; gen <= maxGens; gen++) {
+        const nextFrontier = [];
+        for (let i = 0; i < frontier.length; i++) {
+          const parentIdx = frontier[i];
+          const parent = cascadeNodes[parentIdx];
+          /* Deterministic + proportional expected children capped for legibility */
+          let childrenCount = 0;
+          if (lamEff < 0.15) {
+            childrenCount = (gen === 1 && lamEff > 0.05 && pseudoRand() < lamEff * 3) ? 1 : 0;
+          } else {
+            const base = Math.floor(lamEff);
+            const rem = lamEff - base;
+            childrenCount = base + (pseudoRand() < rem ? 1 : 0);
+            if (gen === 1 && childrenCount === 0 && lamEff > 0.45) childrenCount = 1;
+          }
+          childrenCount = Math.min(childrenCount, 3);
+
+          for (let c = 0; c < childrenCount; c++) {
+            if (cascadeNodes.length > 52) break;
+            const spread = Math.max(16, 86 / Math.pow(1.45, gen - 1));
+            const offset = (c - (childrenCount - 1) / 2) * spread + (pseudoRand() - 0.5) * 14;
+            const nx = rootX + gen * 74 + (pseudoRand() - 0.5) * 10;
+            const ny = Math.min(252, Math.max(22, parent.y + offset));
+            const idx = cascadeNodes.length;
+            cascadeNodes.push({ x: nx, y: ny, gen: gen, active: true });
+            cascadeLinks.push({ from: parentIdx, to: idx, gen: gen });
+            nextFrontier.push(idx);
+          }
+        }
+        frontier = nextFrontier;
+        if (frontier.length === 0) break;
+      }
+    }
+
+    function initAmbientParticles() {
+      particles = [];
+      for (let i = 0; i < 36; i++) {
+        particles.push({
+          x: Math.random() * 440,
+          y: Math.random() * 274,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
+          r: 1.3 + Math.random() * 1.4
+        });
+      }
+    }
+
+    function renderPhaseChart(lamEff) {
+      const svg = document.getElementById('phase-chart');
+      if (!svg) return;
+
+      const cBg = getThemeColor('--background');
+      const cBrass = getThemeColor('--data-1');
+      const cSky = getThemeColor('--data-2');
+      const cMint = getThemeColor('--data-3');
+      const cCoral = getThemeColor('--data-4');
+      const cGrid = getThemeColor('--outline-variant');
+      const cText = getThemeColor('--on-surface-variant');
+      const cContext = getThemeColor('--data-context');
+
+      const padL = 48;
+      const padR = 20;
+      const padT = 22;
+      const padB = 38;
+      const w = 460 - padL - padR;
+      const h = 250 - padT - padB;
+
+      function xPos(l) { return padL + ((l - 0) / 1.65) * w; }
+      function yPos(s) { return padT + h - s * h; }
+
+      let pathD = '';
+      for (let step = 0; step <= 64; step++) {
+        const l = (step / 64) * 1.65;
+        const surv = 1 - computeExtinctionProb(l);
+        const px = xPos(l).toFixed(1);
+        const py = yPos(surv).toFixed(1);
+        pathD += (step === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+
+      const curSurv = 1 - computeExtinctionProb(lamEff);
+      const curX = xPos(Math.min(1.65, lamEff)).toFixed(1);
+      const curY = yPos(curSurv).toFixed(1);
+      const critX = xPos(1.0).toFixed(1);
+      const chenX = xPos(0.02).toFixed(1);
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${yPos(0)}" x2="${padL + w}" y2="${yPos(0)}" stroke="${cGrid}" stroke-width="1" />
+        <line x1="${padL}" y1="${yPos(0.5)}" x2="${padL + w}" y2="${yPos(0.5)}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="${padL}" y1="${yPos(1.0)}" x2="${padL + w}" y2="${yPos(1.0)}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + h}" stroke="${cContext}" stroke-width="1" />
+
+        <line x1="${critX}" y1="${padT}" x2="${critX}" y2="${padT + h}" stroke="${cCoral}" stroke-width="1.2" stroke-dasharray="4 3" />
+        <text x="${Number(critX) + 5}" y="${padT + 12}" fill="${cCoral}" font-family="JetBrains Mono, monospace" font-size="10">CRITICAL THRESHOLD λ=1.0</text>
+
+        <path d="${pathD}" fill="none" stroke="${cBrass}" stroke-width="2.2" />
+
+        <circle cx="${chenX}" cy="${yPos(0)}" r="4" fill="${cMint}" />
+        <line x1="${chenX}" y1="${yPos(0)}" x2="${Number(chenX) + 18}" y2="${yPos(0) - 34}" stroke="${cMint}" stroke-width="1" />
+        <text x="${Number(chenX) + 22}" y="${yPos(0) - 36}" fill="${cMint}" font-family="JetBrains Mono, monospace" font-size="10">DR. CHEN (λ=0.02 · P=0%)</text>
+
+        <circle cx="${curX}" cy="${curY}" r="5.5" fill="${cSky}" stroke="${cBg}" stroke-width="1.5" />
+        <text x="${Math.min(340, Number(curX) + 8)}" y="${Math.max(padT + 26, Number(curY) - 10)}" fill="${cSky}" font-family="JetBrains Mono, monospace" font-size="10">CURRENT (λ=${lamEff.toFixed(2)})</text>
+
+        <text x="${padL - 8}" y="${yPos(0) + 4}" text-anchor="end" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">0%</text>
+        <text x="${padL - 8}" y="${yPos(0.5) + 4}" text-anchor="end" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">50%</text>
+        <text x="${padL - 8}" y="${yPos(1.0) + 4}" text-anchor="end" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">100%</text>
+
+        <text x="${xPos(0)}" y="${padT + h + 18}" text-anchor="middle" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">0.0</text>
+        <text x="${xPos(0.5)}" y="${padT + h + 18}" text-anchor="middle" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">0.5</text>
+        <text x="${xPos(1.0)}" y="${padT + h + 18}" text-anchor="middle" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">1.0</text>
+        <text x="${xPos(1.5)}" y="${padT + h + 18}" text-anchor="middle" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">1.5</text>
+        <text x="${padL + w / 2}" y="${padT + h + 32}" text-anchor="middle" fill="${cText}" font-family="JetBrains Mono, monospace" font-size="10">EFFECTIVE BRANCHING FACTOR λ</text>
+      `;
+    }
+
+    function updateSimulation(newLambda, newDamping) {
+      simLambda = newLambda;
+      simDamping = newDamping;
+      const lamEff = effectiveLambda(simLambda, simDamping);
+
+      const rl = document.getElementById('readout-lambda');
+      const rd = document.getElementById('readout-damping');
+      if (rl) rl.textContent = simLambda.toFixed(2);
+      if (rd) rd.textContent = simDamping.toFixed(2);
+
+      const qExt = computeExtinctionProb(lamEff);
+      const expectedSize = lamEff < 1 ? (1 / (1 - lamEff)).toFixed(2) : 'Divergent';
+
+      const extEl = document.getElementById('metric-extinct');
+      const sizeEl = document.getElementById('metric-size');
+      const regEl = document.getElementById('metric-regime');
+      const verdictEl = document.getElementById('sim-verdict-box');
+
+      if (extEl) {
+        extEl.textContent = (qExt * 100).toFixed(1) + '%';
+        extEl.style.color = qExt > 0.99 ? 'var(--positive)' : 'var(--warning)';
+      }
+      if (sizeEl) {
+        sizeEl.textContent = lamEff < 1 ? expectedSize + ' posts' : 'Unbounded';
+      }
+      if (regEl) {
+        if (lamEff < 0.75) {
+          regEl.textContent = 'Deep Sub-Critical';
+          regEl.style.color = 'var(--positive)';
+        } else if (lamEff <= 1.0) {
+          regEl.textContent = 'Sub-Critical Tail';
+          regEl.style.color = 'var(--primary)';
+        } else {
+          regEl.textContent = 'Supercritical Cascade';
+          regEl.style.color = 'var(--warning)';
+        }
+      }
+
+      if (verdictEl) {
+        if (lamEff <= 1.0) {
+          verdictEl.innerHTML = `
+            <div class="coord-label" style="color: var(--positive);">Physical &amp; Legal Assessment (Sub-Critical Regime)</div>
+            <p style="margin-top: var(--space-xs); max-width: none; font-size: 0.94rem;">
+              At effective branching <strong>&lambda;<sub>eff</sub> = ${lamEff.toFixed(2)}</strong> under dissipation <strong>&gamma; = ${simDamping.toFixed(2)}</strong>, the Galton–Watson Extinction Theorem guarantees cascade termination with probability <strong>100.0%</strong>. Microscopic perturbations dissipate into network background noise—never approaching the 500-repost statutory threshold or triggering a macroscopic phase transition.
+            </p>
+          `;
+        } else {
+          verdictEl.innerHTML = `
+            <div class="coord-label" style="color: var(--warning);">Physical &amp; Legal Assessment (Supercritical Regime)</div>
+            <p style="margin-top: var(--space-xs); max-width: none; font-size: 0.94rem;">
+              Only above <strong>&lambda;<sub>eff</sub> &gt; 1.0</strong> (current: <strong>${lamEff.toFixed(2)}</strong>)—characteristic of high-degree media hubs or pre-instability states—does survival probability rise to <strong>${((1 - qExt) * 100).toFixed(1)}%</strong>. Even in a supercritical state, PRC Criminal Law Art. 16 bars blaming a minor edge fluctuation for systemic instability.
+            </p>
+          `;
+        }
+      }
+
+      rebuildCascadeGraph(lamEff);
+      renderPhaseChart(lamEff);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        drawCanvasFrame();
+      }
+    }
+
+    function drawCanvasFrame() {
+      const canvas = document.getElementById('cascade-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targetW = canvas.offsetWidth || 420;
+      const targetH = 274;
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const cBg = getThemeColor('--background');
+      const cBrass = getThemeColor('--data-1');
+      const cSky = getThemeColor('--data-2');
+      const cMint = getThemeColor('--data-3');
+      const cCoral = getThemeColor('--data-4');
+      const cContext = getThemeColor('--data-context');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      /* Einsteinian thermal background fluctuations damped by gamma */
+      const agitation = reduceMotion ? 0 : Math.max(0.2, 1.25 - simDamping);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx * agitation;
+        p.y += p.vy * agitation;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = cContext;
+        ctx.globalAlpha = 0.28;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const scaleX = canvas.width / 460;
+      const lamEff = effectiveLambda(simLambda, simDamping);
+
+      /* Links */
+      for (let i = 0; i < cascadeLinks.length; i++) {
+        const link = cascadeLinks[i];
+        const a = cascadeNodes[link.from];
+        const b = cascadeNodes[link.to];
+        if (!a || !b) continue;
+        ctx.beginPath();
+        ctx.moveTo(a.x * scaleX, a.y);
+        ctx.lineTo(b.x * scaleX, b.y);
+        ctx.strokeStyle = lamEff > 1.0 ? cCoral : cSky;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.65;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      /* Nodes */
+      simTick += 0.04;
+      for (let i = 0; i < cascadeNodes.length; i++) {
+        const n = cascadeNodes[i];
+        const nx = n.x * scaleX;
+        const ny = n.y;
+        const radius = i === 0 ? 7 : 4;
+
+        ctx.beginPath();
+        ctx.arc(nx, ny, radius, 0, Math.PI * 2);
+        if (i === 0) {
+          ctx.fillStyle = cBrass;
+        } else {
+          ctx.fillStyle = lamEff > 1.0 ? cCoral : cMint;
+        }
+        ctx.fill();
+
+        if (i === 0 && lamEff < 1.0) {
+          /* Damping ring illustrating dissipation */
+          const pulse = (simTick % 2.4) * 10;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 9 + pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = cBrass;
+          ctx.globalAlpha = Math.max(0, 0.35 - pulse * 0.014);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      /* Direct Canvas labels */
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = cBrass;
+      ctx.fillText('ORIGIN NODE (1 REPOST)', 14, 22);
+      ctx.fillStyle = lamEff > 1.0 ? cCoral : cMint;
+      ctx.fillText(
+        lamEff > 1.0 ? 'CASCADE PROPAGATING' : 'DISSIPATED IN NOISE',
+        Math.max(180, canvas.width - 150),
+        22
+      );
+
+      if (!reduceMotion) {
+        animFrameId = requestAnimationFrame(drawCanvasFrame);
+      }
+    }
+
+    function initRevealObserver() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectTimelineStep(0);
+      selectEvidenceCat(0);
+      selectFallacy(0);
+      initAmbientParticles();
+      updateSimulation(0.02, 0.88);
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      drawCanvasFrame();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

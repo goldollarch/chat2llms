@@ -1,6 +1,14 @@
 Einstein
 ==========
 
+------------------------
+
+:download:`理性与权力的参照系 </chats/outlaw/emotion/foreign/einst/site_cn.html>`
+
+:download:`Relativity, Reason, and the Crime of Inquiry </chats/outlaw/emotion/foreign/einst/site_en.html>`
+
+------------------------
+
 我的世界观（爱因斯坦）
 
 [美] 阿尔伯特·爱因斯坦 著，方在庆 编译
@@ -43,8 +51,12 @@ Video Overview
 
 - `title <https>`_ 
 - `A Scholar's Digital Trial <https://youtu.be/b2MGUk1SxaE>`_ 
+- `Einstein on Trial in Kunming <https://youtu.be/5KngJjZHQ8Q>`_ 
 - `Complex Systems Versus the Crime of Thought <https://youtu.be/FYteSulYGbY>`_ 
 - `一位学者的审判：陈京元博士案 <https://youtu.be/IV-S5zj9Uzo>`_ 
 - `博士转帖获刑: 科学如何自辩 <https://youtu.be/ZnBnIPEZm8w>`_ 
+- `爱因斯坦标尺下的昆明网帖案 <https://youtu.be/lOmjnrgvhng>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
