@@ -60,7 +60,7 @@ This has been my life. I have found it worth living, and would gladly live it ag
     chatgpt
     deepseek
     qwen
-
+    QA/index
 
 
 ---------------------------
@@ -69,6 +69,7 @@ Video Overview
 
 -------------------
 
+- `title <https>`_ 
 - `The Trial of Logic <https://youtu.be/Z2Nzia4rWLA>`_ 
 - `Dr.Chen's Retweet Case <https://youtu.be/VZUtTT_LBMw>`_ 
 - `The Language of Justice <https://youtu.be/rkCWwBOEJMs>`_ 
@@ -85,3 +86,5 @@ Video Overview
 - `The Russellian Diagnosis of a Verdict <https://youtu.be/UgQ6l4y7MJ8>`_ 
 - `Russell vs. Modern Cyber-Law <https://youtu.be/UOofjPWdTws>`_ 
 - `A Philosopher's Defense <https://youtu.be/qmj06TXBer0>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
