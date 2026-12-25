@@ -3,7 +3,7 @@
 
 --------------
 
-谭嗣同《仁学》思想，并仿 《绝命书》、《狱中题壁》风格。
+仿 :doc:`谭嗣同 </chats/outlaw/analyse/chinese/person/recent/tst/index>` 思想与风格。
 
 
 -------------------------

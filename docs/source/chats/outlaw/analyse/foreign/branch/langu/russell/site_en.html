@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Reason on Trial: Analyzing the Chen Jingyuan Case Through Bertrand Russell’s Philosophy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #780b2f;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --secondary-container: #e1eff0;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --error-container: #f9e1df;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-optical-sizing: auto;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tag-claret {
+      color: var(--primary);
+    }
+
+    .logic-formula {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      color: var(--on-surface);
+      display: block;
+      max-width: 66ch;
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Masthead & Navigation */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+
+    /* Broadsheet column hairlines */
+    .columns {
+      display: flex;
+      gap: 0;
+    }
+    .columns > * {
+      flex: 1 1 0;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-strip {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .kpi-delta-alert {
+      color: var(--primary);
+    }
+
+    /* Section structure */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-header h2 {
+      max-width: 30ch;
+    }
+    .section-lead {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      max-width: 64ch;
+    }
+
+    .two-col-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col {
+      min-width: 0;
+    }
+
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .aside-panel h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn.is-active {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Interactive 1: Atomic Proposition Auditor */
+    .auditor-shell {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .auditor-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .chain-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .atom-pill-btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      min-width: 54px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .atom-pill-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .atom-pill-btn.status-pass {
+      border-bottom: 4px solid var(--secondary);
+    }
+    .atom-pill-btn.status-fail {
+      border-bottom: 4px solid var(--primary);
+    }
+    .atom-pill-btn.is-selected {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .atom-pill-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .auditor-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-column);
+    }
+    .auditor-pane {
+      padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+    }
+    .auditor-pane + .auditor-pane {
+      border-left: var(--rule-column);
+      padding: var(--space-md) 0 var(--space-md) var(--space-lg);
+    }
+    .status-line {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    .status-pass-text { color: var(--secondary); }
+    .status-fail-text { color: var(--primary); }
+
+    /* Interactive 2: Four-Category Speech Classifier */
+    .taxonomy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .taxonomy-col {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .taxonomy-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .taxonomy-col:last-child {
+      padding-right: 0;
+    }
+    .verdict-compare-row {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+
+    /* Tables (Broadsheet rules: no vertical lines, no zebra fills) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      text-align: left;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive 3: Branching Process & Threshold Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: var(--space-lg);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.5rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+    .sim-readouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sim-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .chart-box {
+      min-height: 320px;
+      position: relative;
+      width: 100%;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive 4: Three-Domain Epistemic Map */
+    .domain-map-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+      align-items: start;
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+    }
+    .domain-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .domain-node:hover rect,
+    .domain-node:focus-visible rect {
+      stroke-width: 2.5;
+    }
+    .domain-btn-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Interactive 5: Liberal Decalogue Selector */
+    .decalogue-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .decalogue-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-column);
+    }
+    .decalogue-item-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 48px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .decalogue-item-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .decalogue-item-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .decalogue-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Collapsible secondary methodology note */
+    details.methodology-note {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    details.methodology-note summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.methodology-note summary::before {
+      content: '+ ';
+      margin-right: var(--space-xs);
+    }
+    details.methodology-note[open] summary::before {
+      content: '− ';
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+    .sources-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      max-width: 72ch;
+    }
+    .sources-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .columns {
+        flex-direction: column;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .two-col-narrative,
+      .auditor-detail,
+      .sim-layout,
+      .domain-map-wrap,
+      .decalogue-grid {
+        grid-template-columns: 1fr;
+      }
+      .auditor-pane,
+      .auditor-pane + .auditor-pane {
+        border-left: 0;
+        padding: var(--space-md) 0;
+      }
+      .auditor-pane + .auditor-pane {
+        border-top: var(--rule-column);
+      }
+      .taxonomy-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .taxonomy-col:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .masthead-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sim-readouts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Analytic Philosophy &amp; Judicial Forensics · Case Review</span>
+        <nav class="masthead-nav" aria-label="Section index">
+          <a href="#sec-atomism">I. Logical Atomism</a>
+          <a href="#sec-descriptions">II. Descriptions &amp; Types</a>
+          <a href="#sec-verification">III. Verification &amp; Teapot</a>
+          <a href="#sec-domains">IV. Three Domains</a>
+          <a href="#sec-decalogue">V. Liberal Decalogue</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <span class="section-label">Case Study · Kunming Verdicts (2023) &amp; Bertrand Russell’s Analytic Method</span>
+        <h1>When Fuzzy Language Substitutes for Fact: The Chen Jingyuan Case Under Bertrand Russell’s Lens</h1>
+        <p class="standfirst">
+          Dr. Chen Jingyuan, a complex-systems physicist with fewer than 100 followers on X, received a 20-month prison sentence for “picking quarrels and provoking trouble.” Applying Bertrand Russell’s Logical Atomism, Theory of Descriptions, Type Theory, and Three-Domain Epistemology exposes a verdict whose evidentiary chain fractures at every empirical link.
+        </p>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES ROW -->
+    <section class="kpi-strip" aria-label="Case dossier key figures">
+      <div class="columns">
+        <div>
+          <div class="kpi-label">Imposed Sentence</div>
+          <div class="kpi-value">20 Months</div>
+          <div class="kpi-delta kpi-delta-alert">Art. 293(1)(4) PRC Criminal Law</div>
+        </div>
+        <div>
+          <div class="kpi-label">Account Reach (X / Twitter)</div>
+          <div class="kpi-value">&lt; 100 Followers</div>
+          <div class="kpi-delta">Subcritical node · &lt; 100 total forwards</div>
+        </div>
+        <div>
+          <div class="kpi-label">Verified Disorder Events</div>
+          <div class="kpi-value">0 Incidents</div>
+          <div class="kpi-delta kpi-delta-alert">0 refutations · 0 view metrics in file</div>
+        </div>
+        <div>
+          <div class="kpi-label">Prison Self-Defense</div>
+          <div class="kpi-value">~30,000 Chars</div>
+          <div class="kpi-delta">Refused to forward by prison authorities</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENING CONTEXT -->
+    <section class="reveal-section">
+      <div class="two-col-narrative">
+        <div class="prose-col">
+          <span class="tag">Factual Record · Kunming Xishan &amp; Intermediate Courts</span>
+          <p style="margin-top: var(--space-sm);">
+            In 2023, the Xishan District People’s Court in Kunming (<em>(2023) 云0112刑初57号</em>) convicted Dr. Chen Jingyuan—an independent scholar holding a doctorate in nonlinear complex-systems theory—of “picking quarrels and provoking trouble” for sporadically forwarding posts on X (formerly Twitter), and the Kunming Intermediate People’s Court (<em>(2023) 云01刑终310号</em>) affirmed the 20-month sentence without an open hearing.
+          </p>
+          <p>
+            To evaluate these rulings through Bertrand Russell’s philosophy is not to import abstract metaphysics into a courtroom; it is to perform what Russell called <em>logical clarification</em>—stripping away authoritative rhetoric to test whether the court’s sentences correspond to observable facts, obey valid inferential grammar, and respect the limits of human knowledge.
+          </p>
+        </div>
+        <aside class="aside-panel">
+          <span class="section-label">Russell’s Premise</span>
+          <h3>The Price of Linguistic Confusion</h3>
+          <p style="font-size: 0.98rem;">
+            Russell held in <em>Our Knowledge of the External World</em> and <em>On Denoting</em> that ordinary grammar routinely deceives us into mistaking empty labels for real things. When vague terms enter a criminal verdict without decomposition into verifiable atomic facts, law ceases to function as rational adjudication and becomes what analysts of this case term <em>semantic authoritarianism</em>.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION I: LOGICAL ATOMISM -->
+    <section id="sec-atomism" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">Part I · Logical Atomism</span>
+        <h2>The court claimed an “ironclad chain,” yet five of seven atomic propositions lack empirical proof</h2>
+        <p class="section-lead">
+          Russell’s Logical Atomism holds that any complex legal conclusion is meaningful only if it can be decomposed into elementary atomic propositions (P₁ through P₇), each anchored in an independently verifiable atomic fact.
+        </p>
+      </div>
+
+      <p>
+        The Kunming judgments compress the entire prosecution into a single sweeping formula: Dr. Chen <em>“knowingly disseminated false information online, causing severe chaos in public order.”</em> Under Russell’s method of logical analysis, that composite assertion is legally and epistemically worthless until broken into seven sequential atomic propositions. Only if every proposition holds true does the criminal conclusion follow.
+      </p>
+
+      <!-- INTERACTIVE 1: ATOMIC PROPOSITION AUDITOR -->
+      <div class="auditor-shell" aria-label="Interactive Atomic Proposition Auditor">
+        <div class="auditor-topbar">
+          <div>
+            <span class="section-label">Interactive Decomposition · Select a Proposition</span>
+            <h3>Seven-Link Atomic Audit of the Verdict (P₁ – P₇)</h3>
+          </div>
+          <div class="chain-status-bar" role="tablist" aria-label="Atomic propositions P1 to P7">
+            <button type="button" class="atom-pill-btn status-pass is-selected" data-atom="0" onclick="selectAtom(0)">
+              <span>P₁</span><span class="atom-pill-sub">Met</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-pass" data-atom="1" onclick="selectAtom(1)">
+              <span>P₂</span><span class="atom-pill-sub">Met</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-fail" data-atom="2" onclick="selectAtom(2)">
+              <span>P₃</span><span class="atom-pill-sub">Broken</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-fail" data-atom="3" onclick="selectAtom(3)">
+              <span>P₄</span><span class="atom-pill-sub">Broken</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-fail" data-atom="4" onclick="selectAtom(4)">
+              <span>P₅</span><span class="atom-pill-sub">Broken</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-fail" data-atom="5" onclick="selectAtom(5)">
+              <span>P₆</span><span class="atom-pill-sub">Broken</span>
+            </button>
+            <button type="button" class="atom-pill-btn status-fail" data-atom="6" onclick="selectAtom(6)">
+              <span>P₇</span><span class="atom-pill-sub">Broken</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="auditor-detail" id="atom-detail-panel">
+          <div class="auditor-pane">
+            <div class="status-line status-pass-text" id="atom-status">P₁ · Satisfied in Record</div>
+            <h3 id="atom-title" style="margin-bottom: var(--space-sm);">Specific online posts existed</h3>
+            <p id="atom-question" style="font-size: 0.98rem;"></p>
+            <p id="atom-court" style="font-size: 0.98rem; color: var(--on-surface-variant);"></p>
+          </div>
+          <div class="auditor-pane">
+            <span class="tag tag-claret">Russellian Diagnosis</span>
+            <p id="atom-russell" style="margin-top: var(--space-sm); font-size: 0.98rem;"></p>
+            <div class="logic-formula" id="atom-logic"></div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Notice the structural rupture revealed by the audit: the case file establishes only P₁ and P₂—that certain digital posts existed and were forwarded from Dr. Chen’s device. From P₃ onward, the evidentiary chain collapses. Procedural documents (household registration, arrest logs, search records, and a unilateral police <em>“Collation Note”</em>) confirm identity and forwarding activity, yet the verdict leaps across five missing factual links to declare criminal guilt. As Russell argued against Hegelian monism, an unanalyzed totality masks its own emptiness behind grand phrasing.
+      </p>
+    </section>
+
+    <!-- SECTION II: THEORY OF DESCRIPTIONS & CATEGORY MISTAKES -->
+    <section id="sec-descriptions" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">Part II · Theory of Descriptions &amp; Type Theory</span>
+        <h2>Empty descriptions and category mistakes turned art, opinion, and academic inquiry into “rumors”</h2>
+        <p class="section-lead">
+          In <em>On Denoting</em> (1905) and his Theory of Types, Russell showed how surface grammar smuggles non-existent objects and cross-level category errors into reasoning. Both failures sit at the heart of the Kunming judgments.
+        </p>
+      </div>
+
+      <p>
+        Russell’s Theory of Descriptions unpacks definite descriptions such as <em>“the false information disseminated by Chen”</em> or <em>“the severe public-order chaos caused by the forwards”</em> into existential quantifiers. Saying <em>“the X caused Y”</em> implicitly asserts <code>∃x (X(x) ∧ Unique(x) ∧ Caused(x, Y))</code>. If no observable object satisfies <code>X(x)</code> or <code>Y</code> in the empirical world, the description is an <strong>empty description</strong>—and the affirmative proposition built on it is logically false.
+      </p>
+
+      <div class="logic-formula">
+        ∃x (Post(x) ∧ FactualClaim(x) ∧ False(x)) ∧ ∃y (DisorderEvent(y) ∧ Severe(y) ∧ CausedBy(Chen, y))
+      </div>
+
+      <p>
+        Two distinct linguistic failures compound one another in the judgments. First, by sweeping four logically incompatible genres of expression under the single label “false information,” the court committed a classic <strong>Category Mistake</strong> (treating non-propositional art and emotion as falsifiable truth-claims). Second, in comparing the indictment and first-instance text line by line, the “Facts Found” section states only the vague phrase <em>“disrupted social order”</em>—yet the “This Court Holds” section silently upgrades it to the statutory requirement <em>“caused severe chaos in public order”</em> without a single intervening fact.
+      </p>
+
+      <!-- INTERACTIVE 2: FOUR-CATEGORY SPEECH CLASSIFIER -->
+      <div style="margin: var(--space-lg) 0;">
+        <span class="section-label">Interactive Taxonomy · Inspect Dr. Chen’s Four-Part Speech Classification</span>
+        <h3>How Non-Propositional Expressions Were Collapsed into Criminal “Falsehood”</h3>
+        <div class="taxonomy-controls" role="group" aria-label="Filter forwarded content categories">
+          <button type="button" class="btn is-active" data-cat="0" onclick="selectCategory(0)">1. Artistic Works</button>
+          <button type="button" class="btn" data-cat="1" onclick="selectCategory(1)">2. Subjective Emotion</button>
+          <button type="button" class="btn" data-cat="2" onclick="selectCategory(2)">3. Academic &amp; Official Discourse</button>
+          <button type="button" class="btn" data-cat="3" onclick="selectCategory(3)">4. Verifiable Historical Records</button>
+        </div>
+
+        <div class="taxonomy-grid" id="taxonomy-panel">
+          <div class="taxonomy-col">
+            <span class="tag" id="cat-tag">Non-Propositional · Symbolic</span>
+            <h3 id="cat-title" style="margin-top: var(--space-xs);">Artistic &amp; Satirical Works</h3>
+            <p id="cat-examples" style="margin-top: var(--space-sm); font-size: 0.98rem;"></p>
+          </div>
+          <div class="taxonomy-col">
+            <span class="tag">Russellian Logical Form</span>
+            <p id="cat-russell" style="margin-top: var(--space-sm); font-size: 0.98rem;"></p>
+            <div class="verdict-compare-row">
+              <strong style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.05em;">Truth-Value Status:</strong>
+              <span id="cat-truth" style="display: block; margin-top: var(--space-xs); font-size: 0.96rem;"></span>
+            </div>
+          </div>
+          <div class="taxonomy-col">
+            <span class="tag tag-claret">Court’s Semantic Collapse</span>
+            <p id="cat-court" style="margin-top: var(--space-sm); font-size: 0.98rem;"></p>
+            <div class="verdict-compare-row">
+              <strong style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary);">Violated Principle:</strong>
+              <span id="cat-violation" style="display: block; margin-top: var(--space-xs); font-size: 0.96rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: var(--space-xl); margin-bottom: var(--space-sm);">Type Confusion in “Knowing Falsity” (Mens Rea)</h3>
+      <p>
+        Under Article 14 of the PRC Criminal Law, intentional crime requires proof of actual knowledge (<em>“明知”</em>)—a specific cognitive mental state regarding a concrete fact. Instead of presenting chat logs, admissions, or ignored official refutations, the Xishan court reasoned: <em>“As a person with full criminal capacity and a very high level of education and knowledge, [Chen] ought to discern right from wrong… and forwarded pictures and articles he knew to be insulting and attacking…”</em>
+      </p>
+      <p>
+        In Russell’s Type Theory, this commits a three-tier category confusion: inferring a <strong>psychological cognitive state</strong> (“actual knowledge of falsity”) from a <strong>demographic credential</strong> (“doctoral degree”) mediated by a <strong>moral-normative expectation</strong> (“ought to discern right from wrong”). Saying “a Ph.D. implies knowing post X is false” is, in Russell’s logic, as ill-formed as saying “this number is virtuous” or “this color is intelligent.” Worse, the court inverted the very credential it invoked—treating Dr. Chen’s scholarship as proof of criminal awareness while cutting him off during trial (“shut up”) when he used that same expertise to defend himself.
+      </p>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>Inference Step</th>
+              <th>Judicial Formulation</th>
+              <th>Russellian Logical Critique</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Credential Premise</strong></td>
+              <td>“Holds a doctoral degree and high level of knowledge”</td>
+              <td>Educational category; measures research training, not empirical acquaintance with specific online claims.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Normative Leap</strong></td>
+              <td>“Ought to discern right from wrong” (<em>应辨别是非</em>)</td>
+              <td>Normative duty / negligence standard (civil/moral), illegitimately grafted onto criminal intent.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mental-State Conclusion</strong></td>
+              <td>“Knowingly forwarded false information” (<em>明知</em>)</td>
+              <td>Non-sequitur violating Type Theory and the criminal-law prohibition against status-based presumption of guilt.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION III: ACQUAINTANCE, VERIFICATION & RUSSELL'S TEAPOT -->
+    <section id="sec-verification" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">Part III · Acquaintance, Empiricism &amp; Burden of Proof</span>
+        <h2>Orbiting teapots and subcritical cascades: Why no empirical disorder ever occurred</h2>
+        <p class="section-lead">
+          Russell’s distinction between Knowledge by Acquaintance and Knowledge by Description—together with his famous Celestial Teapot analogy—converges directly with Dr. Chen’s own complex-systems defense and post-release empirical audit.
+        </p>
+      </div>
+
+      <div class="two-col-narrative">
+        <div class="prose-col">
+          <p>
+            In <em>The Problems of Philosophy</em>, Russell insisted that all valid descriptive knowledge must ultimately reduce to constituents with which someone has direct <strong>acquaintance</strong>. A courtroom need not witness social unrest in person, but its factual findings must rest on verified instantiations: platform traffic logs, police dispatch records, third-party harm assessments, or official refutations. Here, the prosecution substituted a unilateral police <em>“Collation Note”</em>—an internal opinion that Criminal Procedure Law Interpretation Article 101 bars from standing alone as verdict evidence.
+          </p>
+          <p>
+            Even starker is the second-instance ruling. When Dr. Chen appealed, the Kunming Intermediate Court skipped an open hearing (despite Article 234 requiring one whenever facts and evidence are disputed) and dismissed the appeal on the ground that <em>“the appellant failed to submit new evidence proving his grounds of appeal.”</em>
+          </p>
+          <p>
+            That demand reproduces <strong>Russell’s Teapot</strong> inside criminal procedure: just as it is absurd to require a skeptic to disprove an unobservable china teapot orbiting the sun between Earth and Mars, a court cannot force an incarcerated citizen to prove the universal non-existence of “public chaos” when the state has produced zero evidence that chaos occurred.
+          </p>
+        </div>
+
+        <aside class="aside-panel">
+          <span class="section-label">Post-Release Natural Control Experiment</span>
+          <h3>Empirical Falsification in the Wild</h3>
+          <p style="font-size: 0.98rem;">
+            Upon completing his 20-month sentence, Dr. Chen conducted an empirical check of the very X posts cited as “ironclad criminal evidence.” Without state deletion or external interference, the posts remained publicly visible online—with <strong>zero views, zero retweets, zero discussion</strong>, and zero offline incidents. Under scientific verificationism, the court’s claim of “severe chaos” was decisively falsified by reality itself.
+          </p>
+        </aside>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>
+          “When language loses its meaning, rationality ceases to exist; and when the rule of law is built upon meaningless assertions, it is no longer a rational institution, but the rhetoric of power.”
+        </blockquote>
+        <cite>Analytic Synthesis from the Case-Study Archive (chat2llms)</cite>
+      </div>
+
+      <!-- INTERACTIVE 3: GALTON-WATSON & JUDICIAL THRESHOLD SIMULATOR -->
+      <div class="sim-layout" aria-label="Galton-Watson Branching Process and Legal Threshold Simulator">
+        <div>
+          <span class="section-label">Interactive Quantitative Model · Complex Systems vs. Statutory Threshold</span>
+          <h3 style="margin-bottom: var(--space-sm);">Why a Subcritical Node Cannot Trigger “Severe Chaos”</h3>
+          <p style="font-size: 0.96rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Dr. Chen modeled information spread as a Galton-Watson branching process on a scale-free network. Adjust the effective branching factor (<strong>μ</strong>) and account followers (<strong>k</strong>) to compare physical cascade expectations against the 2013 SPC/SPP statutory threshold (500 retweets or 5,000 views).
+          </p>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-mu" class="control-label">Effective Branching Factor (μ)</label>
+              <span class="tag" id="regime-tag">Subcritical (Extinction)</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-mu" min="0.00" max="1.25" step="0.01" value="0.02" oninput="syncMuFromSlider(this.value)">
+              <input type="number" id="input-mu" min="0.00" max="1.25" step="0.01" value="0.02" oninput="syncMuFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-k" class="control-label">Account Followers / Node Degree (k)</label>
+              <span class="tag" id="node-tag">Peripheral Tail Node</span>
+            </div>
+            <div class="dual-input-row">
+              <input type="range" id="slider-k" min="10" max="5000" step="10" value="80" oninput="syncKFromSlider(this.value)">
+              <input type="number" id="input-k" min="10" max="5000" step="10" value="80" oninput="syncKFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn btn-primary" onclick="applySimPreset(0.02, 80)">Illustrative Subcritical Profile (μ = 0.02, k = 80)</button>
+            <button type="button" class="btn" onclick="applySimPreset(0.85, 650)">Moderate Echo Node (μ = 0.85, k = 650)</button>
+            <button type="button" class="btn" onclick="applySimPreset(1.12, 3500)">Supercritical Hub (μ = 1.12, k = 3500)</button>
+          </div>
+
+          <div class="sim-readouts">
+            <div>
+              <div class="kpi-label">Expected Total Forwards</div>
+              <div class="sim-metric-val" id="out-expected">1.02</div>
+              <div class="kpi-delta" id="out-extinction">P(Extinction) = 100.0%</div>
+            </div>
+            <div>
+              <div class="kpi-label">2013 Statutory Bar (500 Retweets)</div>
+              <div class="sim-metric-val" id="out-threshold">Not Met</div>
+              <div class="kpi-delta" id="out-views">Est. Reach &lt; 100 views</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom: var(--space-sm);">
+            <h3 style="font-size: 1.15rem;">Simulated Cascade Trajectory Across Generations vs. Legal Threshold</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+              Cumulative expected retweets over 8 forwarding generations compared with the 500-retweet criminal benchmark.
+            </p>
+          </div>
+          <div class="chart-box">
+            <canvas id="cascade-chart" aria-label="Galton-Watson cascade chart"></canvas>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            Method note: For μ &lt; 1, expected cascade size converges to 1/(1 − μ) with extinction probability 1 under the Galton-Watson theorem; when μ ≥ 1 on a large-degree hub, branching can amplify. Model parameters illustrate Dr. Chen’s physical argument distinguishing microscopic fluctuations from macroscopic phase transitions.
+          </p>
+        </div>
+      </div>
+
+      <details class="methodology-note">
+        <summary>Epistemic Discipline: Separating Rigorous Mathematical Proofs from Loose Metaphors in Dr. Chen’s Defense</summary>
+        <div class="details-body">
+          <p>
+            A rigorous Russellian review also audits the defender’s own analogies. Legal-methodological commentators reviewing Dr. Chen’s ~30,000-character brief note that his distinction between <strong>microscopic fluctuation and macroscopic phase transition</strong>, his <strong>Galton-Watson subcritical extinction argument</strong> (coupled with empirical zero-engagement records), and his proof of <strong>unmet statutory thresholds</strong> are analytically devastating and directly translatable into Criminal Procedure Law causation rules. By contrast, his passing invocation of distributed-computing’s <strong>CAP Theorem</strong> (consistency, availability, partition tolerance) or Kolmogorov complexity as metaphors for “social disorder” are illustrative analogies rather than literal legal metrics—a distinction Russell’s demand for clarity requires us to keep explicit.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION IV: THREE DOMAINS & VICIOUS CIRCLE -->
+    <section id="sec-domains" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">Part IV · Three-Domain Map &amp; Vicious-Circle Principle</span>
+        <h2>Jurisdictional trespass across Science, Dogma, and Philosophy’s “No Man’s Land”</h2>
+        <p class="section-lead">
+          In the opening chapter of <em>A History of Western Philosophy</em>, Russell maps human inquiry into three territories. The Kunming courts systematically violated the rules of all three—and sealed the error inside a self-referential appellate loop.
+        </p>
+      </div>
+
+      <p>
+        Russell defined <strong>Science</strong> as the realm of definite, testable knowledge; <strong>Theology (Dogma)</strong> as assertions claiming certainty beyond evidence on the basis of authority; and <strong>Philosophy</strong> as the <em>“No Man’s Land”</em> between them—an open space exposed to scrutiny from both sides, governed by one strict rule: its inhabitants must <strong>give testable reasons rather than decree absolute certainty</strong>.
+      </p>
+
+      <!-- INTERACTIVE 4: THREE-DOMAIN MAP -->
+      <div class="domain-map-wrap" aria-label="Interactive Russell Three-Domain Epistemic Map">
+        <div class="svg-stage">
+          <div class="domain-btn-list" role="tablist" aria-label="Select epistemic domain diagnosis">
+            <button type="button" class="btn is-active" data-dom="0" onclick="selectDomain(0)">1. Science Domain</button>
+            <button type="button" class="btn" data-dom="1" onclick="selectDomain(1)">2. No Man’s Land (Law/Philosophy)</button>
+            <button type="button" class="btn" data-dom="2" onclick="selectDomain(2)">3. Dogma Domain</button>
+            <button type="button" class="btn" data-dom="3" onclick="selectDomain(3)">4. Vicious-Circle Appeal</button>
+          </div>
+          <svg viewBox="0 0 640 310" width="100%" role="img" aria-label="Diagram of Russell's Three Domains and Judicial Trespass" style="display: block; border: 1px solid var(--outline-variant);">
+            <!-- Background columns -->
+            <rect x="0" y="0" width="213" height="310" fill="var(--background)"/>
+            <rect x="213" y="0" width="214" height="310" fill="var(--surface-container-low)"/>
+            <rect x="427" y="0" width="213" height="310" fill="var(--background)"/>
+            <line x1="213" y1="0" x2="213" y2="310" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="427" y1="0" x2="427" y2="310" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <!-- Headers -->
+            <text x="106" y="28" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">DOMAIN I · SCIENCE</text>
+            <text x="106" y="45" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">“What is?” (Measured Facts)</text>
+
+            <text x="320" y="28" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">NO MAN’S LAND · LAW</text>
+            <text x="320" y="45" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Reasons Without Dogma</text>
+
+            <text x="533" y="28" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">DOMAIN III · DOGMA</text>
+            <text x="533" y="45" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Unquestionable Authority</text>
+
+            <!-- Node 0: Science -->
+            <g class="domain-node" tabindex="0" role="button" aria-label="Inspect Science Domain" onclick="selectDomain(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomain(0);}">
+              <rect id="svg-box-0" x="18" y="68" width="177" height="84" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="106" y="92" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Empirical Vacuum</text>
+              <text x="106" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">0 View Logs · 0 Refutations</text>
+              <text x="106" y="130" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">GW Model: μ ≪ 1</text>
+            </g>
+
+            <!-- Node 1: No Man's Land -->
+            <g class="domain-node" tabindex="0" role="button" aria-label="Inspect No Man's Land Domain" onclick="selectDomain(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomain(1);}">
+              <rect id="svg-box-1" x="231" y="68" width="178" height="84" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="320" y="92" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Adjudication Duty</text>
+              <text x="320" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">Define concepts clearly</text>
+              <text x="320" y="130" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Ignored defense logic</text>
+            </g>
+
+            <!-- Node 2: Dogma -->
+            <g class="domain-node" tabindex="0" role="button" aria-label="Inspect Dogma Domain" onclick="selectDomain(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomain(2);}">
+              <rect id="svg-box-2" x="445" y="68" width="177" height="84" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="533" y="92" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Authoritative Fiat</text>
+              <text x="533" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">“Sensitivity = Harm”</text>
+              <text x="533" y="130" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--primary)">Unfalsifiable assertion</text>
+            </g>
+
+            <!-- Trespass arrows -->
+            <line x1="195" y1="188" x2="235" y2="188" stroke="var(--secondary)" stroke-width="2"/>
+            <polygon points="235,184 243,188 235,192" fill="var(--secondary)"/>
+            <line x1="445" y1="188" x2="405" y2="188" stroke="var(--primary)" stroke-width="2"/>
+            <polygon points="405,184 397,188 405,192" fill="var(--primary)"/>
+
+            <!-- Node 3: Vicious Circle -->
+            <g class="domain-node" tabindex="0" role="button" aria-label="Inspect Second-Instance Vicious Circle" onclick="selectDomain(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDomain(3);}">
+              <rect id="svg-box-3" x="64" y="210" width="512" height="78" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="320" y="234" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">Court’s Trespass &amp; Second-Instance Vicious Circle</text>
+              <text x="320" y="255" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">Counterfeits Science’s certainty (“ironclad chain”) + Dogma’s infallibility (“core cannot be offended”)</text>
+              <text x="320" y="273" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--primary)">Appeal dismissed using 1st-instance findings as the standard → self-sealing logical loop</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="aside-panel" id="domain-detail-panel">
+          <span class="tag" id="dom-tag">Domain I · Science</span>
+          <h3 id="dom-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Science’s Role: Settling Observable Facts</h3>
+          <p id="dom-text" style="font-size: 0.98rem;"></p>
+          <p id="dom-trespass" style="font-size: 0.96rem; color: var(--on-surface-variant); border-top: var(--rule-column); padding-top: var(--space-sm);"></p>
+        </div>
+      </div>
+
+      <p>
+        Notice how the second-instance ruling also violates Russell’s <strong>Vicious-Circle Principle</strong> from <em>Principia Mathematica</em>: no totality can contain a definition or arbiter of itself; judging an output requires standing at a higher logical type. When the Kunming Intermediate Court rejected Dr. Chen’s appellate challenges by declaring them <em>“inconsistent with the facts found [by the first-instance court]”</em>—without conducting an open hearing or independent review—it used the lower court’s contested output as the criterion to validate that very output. In logic as in appellate procedure, a self-certifying loop does not generate certainty; it makes the system brittle.
+      </p>
+    </section>
+
+    <!-- SECTION V: LIBERAL DECALOGUE & EPISTEMIC HUMILITY -->
+    <section id="sec-decalogue" class="section-open reveal-section">
+      <div class="section-header">
+        <span class="section-label">Part V · The Liberal Decalogue &amp; Epistemic Humility</span>
+        <h2>“My unknown domain is boundless”: Refusing the Fool’s Paradise of coerced certainty</h2>
+        <p class="section-lead">
+          In his <em>Liberal Decalogue</em>, Russell distilled ten rules of intellectual honesty against fanaticism. Dr. Chen’s prison self-defense—grounded in Gödel’s incompleteness theorem and philosophical skepticism—reads as a living counterpart to Russell’s ethic.
+        </p>
+      </div>
+
+      <p>
+        In his prison brief, Dr. Chen recounted how his graduate advisor once cured him of youthful omniscience by telling him coldly, <em>“In truth, you still understand nothing.”</em> Citing Gödel’s incompleteness theorem (the breakdown of complete formal systems) and the empiricist critique from Locke and Berkeley through Hume, Dr. Chen defined himself as a methodological skeptic who collects dissenting arguments precisely because human knowledge is forever incomplete.
+      </p>
+      <p>
+        To the court, however, high education conferred an obligation to conform uncritically—what Russell condemned as living in a <strong>“fool’s paradise”</strong> purchased by surrendering independent doubt. Dr. Chen refused both the inducement of a lesser penalty for pleading guilty and the posture of dogmatic submission, insisting on what Russell called <em>“how to live without certainty, and yet without being paralyzed by hesitation.”</em>
+      </p>
+
+      <!-- INTERACTIVE 5: LIBERAL DECALOGUE MIRROR -->
+      <div class="decalogue-grid" aria-label="Interactive Liberal Decalogue Comparison">
+        <div>
+          <span class="section-label">Select a Principle · Russell’s Liberal Decalogue</span>
+          <div class="decalogue-list" role="listbox" aria-label="Principles from Russell's Liberal Decalogue">
+            <button type="button" class="decalogue-item-btn is-selected" data-dec="0" onclick="selectDecalogue(0)">
+              <span class="decalogue-num">I.</span>
+              <span>“Do not feel absolutely certain of anything.”</span>
+            </button>
+            <button type="button" class="decalogue-item-btn" data-dec="1" onclick="selectDecalogue(1)">
+              <span class="decalogue-num">III.</span>
+              <span>“Never try to discourage thinking, for you are sure to succeed.”</span>
+            </button>
+            <button type="button" class="decalogue-item-btn" data-dec="2" onclick="selectDecalogue(2)">
+              <span class="decalogue-num">V.</span>
+              <span>“Have no respect for the authority of others, for there are always contrary authorities.”</span>
+            </button>
+            <button type="button" class="decalogue-item-btn" data-dec="3" onclick="selectDecalogue(3)">
+              <span class="decalogue-num">VIII.</span>
+              <span>“Find more pleasure in intelligent dissent than in passive agreement.”</span>
+            </button>
+            <button type="button" class="decalogue-item-btn" data-dec="4" onclick="selectDecalogue(4)">
+              <span class="decalogue-num">X.</span>
+              <span>“Do not feel envious of the happiness of those who live in a fool’s paradise.”</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="aside-panel" id="decalogue-detail">
+          <span class="tag" id="dec-tag">Commandment I · Methodological Doubt</span>
+          <h3 id="dec-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Skepticism vs. Presumed Omniscience</h3>
+          <p id="dec-court" style="font-size: 0.98rem;"></p>
+          <p id="dec-chen" style="font-size: 0.98rem; border-top: var(--rule-column); padding-top: var(--space-sm);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION & SOURCES -->
+    <section class="section-open reveal-section">
+      <span class="section-label">Conclusion · Archival Verdict</span>
+      <h2 style="margin-bottom: var(--space-md);">A logical accident executed through legal procedure</h2>
+      <p>
+        Synthesizing Bertrand Russell’s analytic method yields a clear structural diagnosis. The Kunming courts did not prove that Dr. Chen Jingyuan fabricated false facts, knew them to be false, or triggered severe social disorder. Instead, they merged artistic, emotional, and academic expression into an unanalyzed catch-all; bridged missing evidence through status-based inference; inverted the criminal burden of proof onto a prisoner; and mistook political sensitivity for empirical harm.
+      </p>
+      <p>
+        In an institutional setting where power declined to answer logic, Dr. Chen’s prison defense stands—in the words of the archive’s prefaces—as a <em>“logbook of reason sailing through the dark”</em>: proof that even when a tribunal refuses to listen, rigorous logic and empirical science can still state the complete truth.
+      </p>
+
+      <footer class="sources-footer">
+        <span class="section-label">Source Attribution &amp; Record Basis</span>
+        <p style="font-size: 0.94rem; margin-top: var(--space-xs);">
+          All factual case details, court citations, mathematical models, and philosophical analyses on this page are drawn directly from the supplied case-study archive:
+        </p>
+        <ul class="sources-list">
+          <li><strong>BASE.pdf</strong> — Excerpts from Dr. Chen Jingyuan’s <em>Prison Self-Defense &amp; Indictment Letter</em>, prefaces to future readers, and multi-model legal-logic reviews (ChatGPT, Gemini, Grok, Qwen, DeepSeek, Copilot) examining Kunming Xishan Judgment <em>(2023) 云0112刑初57号</em> and Kunming Intermediate Ruling <em>(2023) 云01刑终310号</em>.</li>
+          <li><strong>chat2llms Bertrand Russell Analysis Series</strong> — Cross-model philosophical assessments applying Russell’s Logical Atomism, Theory of Descriptions, Acquaintance vs. Description, Type Theory, Vicious-Circle Principle, Three-Domain Map, and <em>Liberal Decalogue</em>.</li>
+          <li><strong>chen-jingyuan-case-philosophical-and-legal-analysis.md, russell_em.docx &amp; russell_philo.docx</strong> — Syntheses integrating PRC Criminal Law Arts. 3, 14, 293, Criminal Procedure Law Arts. 12, 51, 55, 200(3), 234, and the 2013 SPC/SPP Judicial Interpretation with Galton-Watson branching extinction and post-release empirical verification.</li>
+        </ul>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    /* =========================================================
+       Data Definitions (Template literals for defensive safety)
+       ========================================================= */
+    const ATOMS = [
+      {
+        id: `P₁`,
+        satisfied: true,
+        statusText: `P₁ · Satisfied in Record`,
+        title: `Specific online content existed`,
+        question: `What were the original posts on the overseas platform (X / Twitter)?`,
+        court: `Court Record: Electronic extraction lists and screenshots confirm that the referenced third-party posts existed online.`,
+        russell: `Russell’s Test: Passed. The existence of digital strings as physical/electronic tokens is an observable atomic fact.`,
+        logic: `∃x (DigitalPost(x) ∧ ArchivedInRecord(x))  →  TRUE`
+      },
+      {
+        id: `P₂`,
+        satisfied: true,
+        statusText: `P₂ · Satisfied in Record`,
+        title: `Dr. Chen executed specific forwarding actions`,
+        question: `Do electronic forensics establish the account, timestamps, and retweeting acts?`,
+        court: `Court Record: Device extraction, search records, and defendant statements confirm sporadic forwarding by Dr. Chen’s account (< 100 followers).`,
+        russell: `Russell’s Test: Passed as a neutral physical act—yet “forwarding” is merely copying/bookmarking, not fabricating or orchestrating disorder.`,
+        logic: `Forwarded(Chen, x)  →  TRUE (Neutral technical act)`
+      },
+      {
+        id: `P₃`,
+        satisfied: false,
+        statusText: `P₃ · Broken / Category Mistake`,
+        title: `The forwarded items contain falsifiable factual assertions`,
+        question: `Which specific sentence in each post asserts an empirical proposition capable of being true or false?`,
+        court: `Court Record: Relied on a unilateral police “Collation Note” sweeping cartoons, candlelight images, essays, and history together without distinguishing them.`,
+        russell: `Russell’s Test: Fails. Artistic satire, grief, and political opinion have no truth-value. Treating them as falsifiable factual claims is a Category Mistake.`,
+        logic: `∀x ∈ Forwarded: FactualProposition(x)  →  FALSE`
+      },
+      {
+        id: `P₄`,
+        satisfied: false,
+        statusText: `P₄ · Broken / Unverified`,
+        title: `Those factual assertions were objectively false`,
+        question: `What authoritative refutation, appraisal, or historical verification proves each claim false?`,
+        court: `Court Record: Zero official refutations, zero forensic fact-checks, and some posts originated from official state media or foreign diplomatic accounts.`,
+        russell: `Russell’s Test: Fails. Without correspondence to verified counter-facts, “false information” is an empty description driven by prosecutorial attitude (“we feel it is rumor”).`,
+        logic: `∃e (VerificationEvidence(e) ∧ ProvesFalse(e, x))  →  UNPROVEN`
+      },
+      {
+        id: `P₅`,
+        satisfied: false,
+        statusText: `P₅ · Broken / Type Confusion`,
+        title: `Dr. Chen actually knew the statements were false when forwarding`,
+        question: `What direct evidence (messages, admissions, prior warnings) shows actual knowledge?`,
+        court: `Court Record: Zero direct evidence of subjective knowledge. The court inferred “knowing” from his Ph.D. (“ought to discern right from wrong”).`,
+        russell: `Russell’s Test: Fails. Confuses an educational credential and a normative duty (“ought to know”) with an empirical psychological state (“actually knew”).`,
+        logic: `PhD(Chen) ⊢ OughtToKnow(Chen) ⊬ ActualKnowledge(Chen, False(x))`
+      },
+      {
+        id: `P₆`,
+        satisfied: false,
+        statusText: `P₆ · Broken / Empty Description`,
+        title: `The forwarding caused severe chaos in public order`,
+        question: `What observable offline or online events (crowds, service paralysis, panic, 500+ retweets / 5,000+ views) occurred?`,
+        court: `Court Record: Zero view metrics, zero crowd reports, zero social-harm assessment. Even the “Facts Found” section only wrote “disrupted order” before jumping to “severe chaos” in the holding.`,
+        russell: `Russell’s Test: Fails. “Severe chaos” lacks any observable referent in the world—an empty existential quantifier falsified further by post-release zero-engagement checks.`,
+        logic: `∃y (DisorderEvent(y) ∧ Observable(y) ∧ Severe(y))  →  FALSE`
+      },
+      {
+        id: `P₇`,
+        satisfied: false,
+        statusText: `P₇ · Broken / Causal Leap`,
+        title: `Dr. Chen’s forwarding legally caused the alleged disorder`,
+        question: `How did a peripheral node (< 100 followers, μ ≪ 1) trigger a macroscopic cascade while ruling out background noise?`,
+        court: `Court Record: No propagation topology, no click/retweet logs, and complete dismissal of Dr. Chen’s complex-systems defense.`,
+        russell: `Russell’s Test: Fails. Mistakes temporal sequence or political disapproval (“sensitive content”) for physical causation—comparable to saying a candle caused a forest fire with no fire.`,
+        logic: `P(Cascade | k < 100, μ ≪ 1) → 0  ∴  CausedBy(Chen, Chaos) = FALSE`
+      }
+    ];
+
+    const CATEGORIES = [
+      {
+        tag: `Category 1 · Non-Propositional Symbolic Expression`,
+        title: `Artistic Works & Political Cartoons`,
+        examples: `Includes political caricature cartoons and candlelight memorial imagery forwarded as cultural or symbolic expression.`,
+        russell: `Under Russell’s analysis and speech-act theory, a metaphor, caricature, or candle icon makes no empirical assertion about space-time events. Asking whether a satirical drawing is “empirically false” is a category error akin to asking whether a circle is moral.`,
+        truth: `No binary truth-value (neither true nor false); outside the domain of factual verification.`,
+        court: `Labeled wholesale as “insulting, attacking, false information” via a unilateral police summary without explaining how art could qualify as a fabricated factual rumor.`,
+        violation: `Criminal Law Art. 3 (Nulla poena sine lege) & 2013 Judicial Interpretation Art. 5 limiting “false information” to fabricated facts.`
+      },
+      {
+        tag: `Category 2 · Subjective Attitude Propositions`,
+        title: `Emotional & Evaluative Expressions`,
+        examples: `Posts conveying personal grief, concern over policy outcomes, irony, or moral frustration.`,
+        russell: `Russell distinguishes between an objective proposition and a speaker’s propositional attitude (“I feel sorrow / concern”). Expressing distress describes an internal mental state, not an external event; calling grief “a rumor” equals telling someone “your sadness is factually false.”`,
+        truth: `Expressive / attitudinal; non-falsifiable as external social reporting.`,
+        court: `Collapsed subjective attitude into objective rumor-mongering, effectively criminalizing emotional dissent under the guise of policing factual accuracy.`,
+        violation: `Category Mistake between fact-statements and attitude-statements; infringement of Constitutional Art. 35 expression rights.`
+      },
+      {
+        tag: `Category 3 · Scholarly & Diplomatic Commentary`,
+        title: `Academic Theories, Think-Tank Reports & Official Accounts`,
+        examples: `Critiques citing Friedrich Hayek, think-tank analyses, and forwards originally posted by official accounts such as the U.S. Embassy and state outlets.`,
+        russell: `Value judgments and theoretical debates belong to Russell’s “No Man’s Land” of contestable reasons. Moreover, an ordinary citizen forwarding a foreign diplomatic mission’s official statement has no higher verification duty than the issuing institution itself.`,
+        truth: `Contestably argued or institutionally attributed; not fabricated by the forwarder.`,
+        court: `Ignored both the academic context and official origins, treating ideological disagreement as “knowing fabrication” while refusing to prosecute state media that posted similar items.`,
+        violation: `Selective enforcement, violation of academic freedom, and logical paradox in branding official foreign posts as Chen’s “rumors.”`
+      },
+      {
+        tag: `Category 4 · Verifiable Empirical & Historical Material`,
+        title: `Historical Records & Textual Comparisons`,
+        examples: `Historical wage slips, textual comparisons across editions of Selected Works of Mao Zedong, and archival documents.`,
+        russell: `Unlike Categories 1–3, historical claims ARE factual propositions capable of truth or falsity—precisely why Russell demands empirical verification before calling them false. The prosecution produced zero archival appraisals or authoritative refutations.`,
+        truth: `Verifiable in principle, yet never falsified in the trial record.`,
+        court: `Declined to check or refute any document item by item, relying instead on an administrative “Collation Note” to brand the entire archive false.`,
+        violation: `Criminal Procedure Law Art. 55 (“facts clear, evidence reliable and sufficient”) & Interpretation Art. 101 (explanatory notes cannot convict alone).`
+      }
+    ];
+
+    const DOMAINS = [
+      {
+        tag: `Domain I · Science (“What is?”)`,
+        title: `Empirical Measurement Completely Absent`,
+        text: `In Russell’s map, Science settles empirical facts through observation and measurement. Here, whether posts were read 5,000 times, whether crowds gathered, or whether a peripheral node (k < 100, μ ≪ 1) could trigger a cascade are testable scientific questions.`,
+        trespass: `Judicial Trespass: The court forged scientific certainty (“evidence forms an ironclad chain”) while leaving every empirical slot blank—zero view counts, zero disorder logs, and zero causal analysis—later contradicted by Dr. Chen’s post-release check showing zero engagement.`
+      },
+      {
+        tag: `Domain II · Philosophy’s “No Man’s Land”`,
+        title: `Legal Adjudication as Reason-Giving Without Dogma`,
+        text: `Between Science and Dogma lies Russell’s “No Man’s Land,” where philosophy—and rational adjudication—must define concepts rigorously, audit inferences, and offer public, falsifiable reasons without claiming divine infallibility.`,
+        trespass: `Judicial Trespass: The Kunming courts abandoned every rule of No Man’s Land—collapsing non-factual speech into “rumors,” inferring mens rea from a degree, interrupting Dr. Chen’s courtroom defense, and leaving all five appellate arguments unanswered.`
+      },
+      {
+        tag: `Domain III · Dogma (“What must be believed”)`,
+        title: `Power Assertions Disguised as Legal Findings`,
+        text: `Russell defined Dogma as assertion grounded in authority rather than evidence. Throughout the case, political slogans (“cyberspace is not a land beyond law,” “insulting the leadership core”) functioned as performative commands rather than legal syllogisms.`,
+        trespass: `Judicial Trespass: By equating political sensitivity with empirical social harm and substituting “we feel it is rumor” for proof, the tribunal imported theological infallibility into a secular criminal courtroom.`
+      },
+      {
+        tag: `Logical Structure · Principia Mathematica`,
+        title: `The Second-Instance Vicious-Circle Fallacy`,
+        text: `Russell’s Vicious-Circle Principle forbids validating a system using its own unverified output; appellate review must stand at a higher logical type via open hearings, fresh evidentiary scrutiny, and burden-of-proof enforcement.`,
+        trespass: `Judicial Trespass: By ruling without a hearing that Dr. Chen’s appeal was “inconsistent with facts found [at first instance]” and lacked “new evidence,” the Intermediate Court sealed a self-referential loop and placed Russell’s Teapot on the prisoner.`
+      }
+    ];
+
+    const DECALOGUE = [
+      {
+        tag: `Commandment I · Methodological Skepticism`,
+        title: `“Do not feel absolutely certain of anything.”`,
+        court: `The Court’s Posture: Treated political orthodoxy as absolute certainty and assumed an educated citizen must share that certainty—converting the slightest hesitation or curiosity into criminal “knowing intent.”`,
+        chen: `Dr. Chen’s Response: Grounded in Gödel’s incompleteness theorem and Humean skepticism, Dr. Chen testified that his “unknown domain is boundless.” He forwarded diverse viewpoints precisely to test ideas critically rather than proclaim dogma.`
+      },
+      {
+        tag: `Commandment III · Freedom of Inquiry`,
+        title: `“Never try to discourage thinking, for you are sure to succeed.”`,
+        court: `The Court’s Posture: Interrupted Dr. Chen’s courtroom defense (“shut up”), held a closed-door trial, and used Article 293’s elastic wording to deter scholars from collecting or discussing sensitive materials.`,
+        chen: `Dr. Chen’s Response: Authored a ~30,000-character Prison Self-Defense & Indictment Letter inside custody—refusing to let incarceration silence rational inquiry even when prison officials declined to transmit it.`
+      },
+      {
+        tag: `Commandment V · Skepticism Toward Authority`,
+        title: `“Have no respect for the authority of others, for there are always contrary authorities.”`,
+        court: `The Court’s Posture: Reified unverified police summaries and “upper-level” political expectations as unquestionable truth, even penalizing forwards of foreign official or state-media items when forwarded by a dissident voice.`,
+        chen: `Dr. Chen’s Response: Demonstrated that truth cannot be settled by prosecutorial decree or “Collation Notes,” demanding transparent fact-checking and equal enforcement before the law.`
+      },
+      {
+        tag: `Commandment VIII · Intellectual Courage`,
+        title: `“Find more pleasure in intelligent dissent than in passive agreement.”`,
+        court: `The Court’s Posture: Treated dissent, satire, and non-conforming economic or political essays as inherently destabilizing—equating intellectual friction with “severe chaos in public order.”`,
+        chen: `Dr. Chen’s Response: Argued that genuine social stability comes from error-correction and open debate, whereas suppressing marginal speech manufactures systemic fragility.`
+      },
+      {
+        tag: `Commandment X · Refusal of the Fool’s Paradise`,
+        title: `“Do not feel envious of the happiness of those who live in a fool’s paradise.”`,
+        court: `The Court’s Posture: Offered implicit pressure to accept guilt and conform to an arranged cognitive “paradise” where high-education citizens stop questioning official narratives.`,
+        chen: `Dr. Chen’s Response: Chose 20 months of imprisonment over a coerced false confession, proving Russell’s maxim that dignity belongs to lucid, unyielding doubt rather than comfortable submission.`
+      }
+    ];
+
+    /* =========================================================
+       Interactive 1: Atomic Auditor
+       ========================================================= */
+    function selectAtom(idx) {
+      const item = ATOMS[idx];
+      if (!item) return;
+
+      const pills = document.querySelectorAll('.atom-pill-btn');
+      pills.forEach(function(btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+
+      const statusEl = document.getElementById('atom-status');
+      const titleEl = document.getElementById('atom-title');
+      const questionEl = document.getElementById('atom-question');
+      const courtEl = document.getElementById('atom-court');
+      const russellEl = document.getElementById('atom-russell');
+      const logicEl = document.getElementById('atom-logic');
+
+      if (statusEl) {
+        statusEl.textContent = item.statusText;
+        statusEl.className = item.satisfied ? 'status-line status-pass-text' : 'status-line status-fail-text';
+      }
+      if (titleEl) titleEl.textContent = item.title;
+      if (questionEl) questionEl.textContent = item.question;
+      if (courtEl) courtEl.textContent = item.court;
+      if (russellEl) russellEl.textContent = item.russell;
+      if (logicEl) logicEl.textContent = item.logic;
+    }
+
+    /* =========================================================
+       Interactive 2: Four-Category Speech Classifier
+       ========================================================= */
+    function selectCategory(idx) {
+      const cat = CATEGORIES[idx];
+      if (!cat) return;
+
+      const btns = document.querySelectorAll('[data-cat]');
+      btns.forEach(function(btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const tagEl = document.getElementById('cat-tag');
+      const titleEl = document.getElementById('cat-title');
+      const examplesEl = document.getElementById('cat-examples');
+      const russellEl = document.getElementById('cat-russell');
+      const truthEl = document.getElementById('cat-truth');
+      const courtEl = document.getElementById('cat-court');
+      const violationEl = document.getElementById('cat-violation');
+
+      if (tagEl) tagEl.textContent = cat.tag;
+      if (titleEl) titleEl.textContent = cat.title;
+      if (examplesEl) examplesEl.textContent = cat.examples;
+      if (russellEl) russellEl.textContent = cat.russell;
+      if (truthEl) truthEl.textContent = cat.truth;
+      if (courtEl) courtEl.textContent = cat.court;
+      if (violationEl) violationEl.textContent = cat.violation;
+    }
+
+    /* =========================================================
+       Interactive 3: Galton-Watson Cascade Simulator + Chart.js
+       ========================================================= */
+    let cascadeChart = null;
+    let currentMu = 0.02;
+    let currentK = 80;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeCascadeSeries(mu) {
+      const gens = [];
+      let cumulative = 0;
+      for (let g = 0; g <= 7; g++) {
+        cumulative += Math.pow(mu, g);
+        gens.push(Number(cumulative.toFixed(2)));
+      }
+      return gens;
+    }
+
+    function updateSimulation() {
+      const expectedEl = document.getElementById('out-expected');
+      const extEl = document.getElementById('out-extinction');
+      const threshEl = document.getElementById('out-threshold');
+      const viewsEl = document.getElementById('out-views');
+      const regimeEl = document.getElementById('regime-tag');
+      const nodeEl = document.getElementById('node-tag');
+
+      const gens = computeCascadeSeries(currentMu);
+      const finalCumulative = gens[gens.length - 1];
+
+      let expectedText = '';
+      let extText = '';
+      let regimeText = '';
+
+      if (currentMu < 1) {
+        const analyticalTotal = 1 / (1 - currentMu);
+        expectedText = analyticalTotal.toFixed(2) + ' forwards';
+        extText = 'P(Extinction) = 100.0%';
+        regimeText = 'Subcritical (Extinction)';
+      } else {
+        expectedText = finalCumulative.toFixed(1) + '+ (Diverging)';
+        extText = 'Supercritical Cascade Risk';
+        regimeText = 'Supercritical (μ ≥ 1)';
+      }
+
+      if (regimeEl) regimeEl.textContent = regimeText;
+
+      if (nodeEl) {
+        if (currentK < 100) {
+          nodeEl.textContent = 'Peripheral Tail Node (< 100)';
+        } else if (currentK < 1000) {
+          nodeEl.textContent = 'Mid-Degree Node';
+        } else {
+          nodeEl.textContent = 'High-Degree Hub';
+        }
+      }
+
+      const estimatedTotalReach = Math.round(currentK * (currentMu < 1 ? (1 / (1 - currentMu)) : finalCumulative) * 0.65);
+      const statutoryMet = (currentMu >= 1 && finalCumulative >= 500) || (estimatedTotalReach >= 5000 && currentMu >= 0.95);
+
+      if (expectedEl) expectedEl.textContent = expectedText;
+      if (extEl) extEl.textContent = extText;
+      if (threshEl) {
+        threshEl.textContent = statutoryMet ? 'Approaching Bar' : 'Not Met';
+        threshEl.style.color = statutoryMet ? getCssToken('--primary') : getCssToken('--secondary');
+      }
+      if (viewsEl) {
+        viewsEl.textContent = 'Est. Exposure: ~' + estimatedTotalReach.toLocaleString() + ' impressions (Bar: 5,000)';
+      }
+
+      if (cascadeChart) {
+        cascadeChart.data.datasets[0].data = gens;
+        cascadeChart.update();
+      }
+    }
+
+    function syncMuFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentMu = Math.min(1.25, Math.max(0, num));
+      const inp = document.getElementById('input-mu');
+      if (inp) inp.value = currentMu.toFixed(2);
+      updateSimulation();
+    }
+
+    function syncMuFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentMu = Math.min(1.25, Math.max(0, num));
+      const sl = document.getElementById('slider-mu');
+      if (sl) sl.value = currentMu;
+      updateSimulation();
+    }
+
+    function syncKFromSlider(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      currentK = Math.min(5000, Math.max(10, num));
+      const inp = document.getElementById('input-k');
+      if (inp) inp.value = currentK;
+      updateSimulation();
+    }
+
+    function syncKFromNumber(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      currentK = Math.min(5000, Math.max(10, num));
+      const sl = document.getElementById('slider-k');
+      if (sl) sl.value = currentK;
+      updateSimulation();
+    }
+
+    function applySimPreset(mu, k) {
+      currentMu = mu;
+      currentK = k;
+      const sm = document.getElementById('slider-mu');
+      const im = document.getElementById('input-mu');
+      const sk = document.getElementById('slider-k');
+      const ik = document.getElementById('input-k');
+      if (sm) sm.value = mu;
+      if (im) im.value = mu.toFixed(2);
+      if (sk) sk.value = k;
+      if (ik) ik.value = k;
+      updateSimulation();
+    }
+
+    function initChart() {
+      const canvas = document.getElementById('cascade-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const claret = getCssToken('--data-1');
+      const teal = getCssToken('--data-2');
+      const gridCol = getCssToken('--outline-variant');
+      const ink = getCssToken('--on-surface');
+      const inkMuted = getCssToken('--on-surface-variant');
+      const fontLabel = getCssToken('--font-label');
+
+      const initialData = computeCascadeSeries(currentMu);
+      const thresholdLine = [500, 500, 500, 500, 500, 500, 500, 500];
+
+      cascadeChart = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: ['Gen 0', 'Gen 1', 'Gen 2', 'Gen 3', 'Gen 4', 'Gen 5', 'Gen 6', 'Gen 7'],
+          datasets: [
+            {
+              label: 'Expected Cumulative Forwards',
+              data: initialData,
+              borderColor: teal,
+              backgroundColor: teal,
+              borderWidth: 2.5,
+              pointRadius: 3,
+              tension: 0
+            },
+            {
+              label: '2013 Judicial Interpretation Bar (500 Retweets)',
+              data: thresholdLine,
+              borderColor: claret,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 220 },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: ink,
+                font: { family: fontLabel, size: 12, weight: '700' },
+                boxWidth: 16
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: inkMuted, font: { family: fontLabel, size: 11, weight: '600' } },
+              border: { color: ink }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 550,
+              grid: { color: gridCol },
+              ticks: { color: inkMuted, font: { family: fontLabel, size: 11, weight: '600' } },
+              border: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================
+       Interactive 4: Three-Domain Map
+       ========================================================= */
+    function selectDomain(idx) {
+      const dom = DOMAINS[idx];
+      if (!dom) return;
+
+      const btns = document.querySelectorAll('[data-dom]');
+      btns.forEach(function(btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById('svg-box-' + i);
+        if (box) {
+          box.setAttribute('stroke-width', i === idx ? '3' : '1.5');
+        }
+      }
+
+      const tagEl = document.getElementById('dom-tag');
+      const titleEl = document.getElementById('dom-title');
+      const textEl = document.getElementById('dom-text');
+      const trespassEl = document.getElementById('dom-trespass');
+
+      if (tagEl) tagEl.textContent = dom.tag;
+      if (titleEl) titleEl.textContent = dom.title;
+      if (textEl) textEl.textContent = dom.text;
+      if (trespassEl) trespassEl.textContent = dom.trespass;
+    }
+
+    /* =========================================================
+       Interactive 5: Liberal Decalogue
+       ========================================================= */
+    function selectDecalogue(idx) {
+      const dec = DECALOGUE[idx];
+      if (!dec) return;
+
+      const btns = document.querySelectorAll('[data-dec]');
+      btns.forEach(function(btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+
+      const tagEl = document.getElementById('dec-tag');
+      const titleEl = document.getElementById('dec-title');
+      const courtEl = document.getElementById('dec-court');
+      const chenEl = document.getElementById('dec-chen');
+
+      if (tagEl) tagEl.textContent = dec.tag;
+      if (titleEl) titleEl.textContent = dec.title;
+      if (courtEl) courtEl.textContent = dec.court;
+      if (chenEl) chenEl.textContent = dec.chen;
+    }
+
+    /* =========================================================
+       Scroll Reveal & Initialization
+       ========================================================= */
+    function initReveals() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      sections.forEach(function(sec) {
+        sec.classList.add('is-pending');
+      });
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(sec) {
+        observer.observe(sec);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectAtom(0);
+      selectCategory(0);
+      selectDomain(0);
+      selectDecalogue(0);
+      initChart();
+      updateSimulation();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
