@@ -3,6 +3,12 @@ Bertrand Russell
 
 基于伯特兰·罗素（Bertrand Russell）分析哲学的核心方法论。
 
+------------------------
+
+:download:`语言失序与逻辑崩坏：基于伯特兰·罗素思想与精神 </chats/outlaw/analyse/foreign/branch/langu/russell/site_cn.html>`
+
+:download:`Reason on Trial: Analyzing the Case Through Bertrand Russell’s Philosophy </chats/outlaw/analyse/foreign/branch/langu/russell/site_en.html>`
+
 ----------
 
 罗素作为分析哲学的奠基人之一，其核心方法论可以概括为一种 **将哲学问题转化为逻辑分析问题** 的尝试。他旨在使哲学像科学一样精确、清晰，从而解决传统的哲学困惑。
@@ -84,6 +90,9 @@ Video Overview
 - `物理博士科學證偽尋釁滋事 <https://youtu.be/TdxduvD53UQ>`_ 
 - `物理学家：用逻辑拆解口袋罪指控 <https://youtu.be/M2msCjdozvc>`_ 
 - `当语言站上被告席：一桩案件的哲学解剖 <https://youtu.be/AtVZTlJQ07k>`_ 
+- `Bertrand Russell and the Kunming Verdict <https://youtu.be/cxluyLt8qBI>`_ 
+- `Bertrand Russell Dismantles a Chinese Verdict <https://youtu.be/wiL1fDBlwMc>`_ 
+- `Physicist Fights Charges With Pure Logic <https://youtu.be/PEyCmUIoKok>`_ 
 - `物理学家、哲学家与“寻衅滋事” <https://youtu.be/5pSbPlXAZ3o>`_ 
 - `陈京元案背后的语义暴政 <https://youtu.be/c5hz3wGQQ80>`_ 
 - `博士學歷成定罪鐵證 <https://youtu.be/I3O1DJWC1Gw>`_ 
