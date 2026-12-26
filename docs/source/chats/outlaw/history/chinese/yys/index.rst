@@ -1,6 +1,12 @@
 余英时
 ======
 
+------------------------
+
+:download:`“道”与“势”的当代碰撞：基于余英时历史哲学的陈京元案系统分析 </chats/outlaw/history/chinese/yys/sites.html>`
+
+---------------------------------
+
 余英时先生是当代最具影响力的华人历史学家之一，他的史学思想博大精深，其核心可以概括为：**从中国文化的内在脉络出发，力图“重建”中国历史自身的主体性，反对各种形式的“化约论”和“决定论”，尤其致力于阐发中国思想传统（特别是儒家思想）的现代价值与活力。**
 
 他的研究跨越思想史、文化史与社会史，其核心思想建立在以下四大支柱之上：
@@ -80,3 +86,18 @@
     chatgpt
     deepseek
     qwen
+    QA/index
+
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `The Scholar & the Pocket Crime <https://youtu.be/-r2u6BZkCAo>`_ 
+- `一位学者的审判：陈京元博士案 <https://youtu.be/6IEsOD-soTw>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 

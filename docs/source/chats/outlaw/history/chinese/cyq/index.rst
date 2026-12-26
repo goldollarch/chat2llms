@@ -107,10 +107,25 @@
  .. toctree::
     :maxdepth: 3
 
-    QA/index
     grok
     gemini
     copilot
     chatgpt
     deepseek
     qwen
+    QA/index
+
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `The Closed Courtroom and the Independent Spirit <https://youtu.be/NMX4wfh3tvI>`_ 
+- `铁案与史笔：陈寅恪视野下的陈京元案 <https://youtu.be/0_6Pnj5acVk>`_ 
+- `The Scholar's Paradox <https://youtu.be/7yzkcAuKeSE>`_ 
+- `一位物理学家的审判：“口袋罪”案件始末 <https://youtu.be/9XDshuB3LLo>`_ 
+- `title <https>`_ 
+- `title <https>`_ 

@@ -131,8 +131,10 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `The Scholar and The Trial <https://youtu.be/W4hgWeI_6Ak>`_ 
+- `The Net and the Physicist <https://youtu.be/MFNZ1efT80k>`_ 
+- `一场辩护的解剖：解构一位学者的“思想罪” <https://youtu.be/kpfDVeaQO8I>`_ 
+- `网罗与良知：仁学视域下的陈京元案 <https://youtu.be/X1DOhLqI6jQ>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
