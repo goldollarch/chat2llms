@@ -96,8 +96,8 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `The Scholar & the Pocket Crime <https://youtu.be/-r2u6BZkCAo>`_ 
 - `一位学者的审判：陈京元博士案 <https://youtu.be/6IEsOD-soTw>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `道与势之间：从余英时历史哲学重审陈京元案 <https://youtu.be/Cf4C370f3lw>`_ 
+- `Conscience Against Power:  Chen Jingyuan's Trial <https://youtu.be/FcTOei-j6jo>`_ 
+- `The Scholar & the Pocket Crime <https://youtu.be/-r2u6BZkCAo>`_ 
 - `title <https>`_ 

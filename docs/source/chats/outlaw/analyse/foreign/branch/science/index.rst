@@ -26,7 +26,7 @@
 
 科学哲学的思想并非铁板一块，它自身也经历了显著的演变。以下是几个最具影响力的流派：
 
-1. 逻辑实证主义
+1. :doc:`逻辑实证主义 </chats/outlaw/analyse/foreign/branch/science/positivism/index>`
 
 *   **核心思想**：强调 **经验证实** 是科学命题的意义所在。一个命题只有能被经验观察所证实或证伪的，才是有意义的科学命题。否则就是无意义的“形而上学”。他们致力于用逻辑来重构科学理论，使其精确化。
 
@@ -118,6 +118,11 @@
  .. toctree::
     :maxdepth: 1
 
+    review/index
+
+ .. toctree::
+    :maxdepth: 1
+
     schlick/index
 
  .. toctree::
@@ -199,12 +204,6 @@
     :maxdepth: 1
 
     realism/index
-
- .. toctree::
-    :maxdepth: 1
-
-    review/index
-
 
 ---------------------------
 

@@ -113,8 +113,22 @@ Logical positivism
     deepseek
     gemini
     qwen
+    QA/index
 
 
 ---------------------------
 
 [:doc:`逻辑实证主义与分析哲学间关系 </chats/outlaw/analyse/foreign/branch/science/positivism/analytic>`]
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `逻辑实证主义透视陈京元案 <https://youtu.be/vhP8_UsxYH4>`_ 
+- `当言语成为犯罪：一个哲学侦探故事 <https://youtu.be/LpShLrW74sk>`_ 
+- `A Scholar, a Tweet, and a Philosophical Puzzle <https://youtu.be/WrMf4JCEe9s>`_ 
+- `The Semantic Scalpel Versus Judicial Logic <https://youtu.be/oBAJEBg7MwQ>`_ 
+- `title <https>`_ 

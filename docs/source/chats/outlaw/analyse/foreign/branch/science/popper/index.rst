@@ -95,3 +95,18 @@ Karl Popper
 
 [:doc:`波普尔批判马克思主义 </chats/outlaw/analyse/foreign/branch/science/popper/max>`]
 [:doc:`Carnap .vs. Karl Popper </chats/outlaw/analyse/foreign/branch/science/popper/compare>`]
+
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `A Scholar's Crime <https://youtu.be/MpuP59gUe-o>`_ 
+- `洞穴中的学者：陈京元的审判 <https://youtu.be/uehMdVRi39w>`_ 
+- `A Scholar on Trial <https://youtu.be/B2OTBfMqCsk>`_ 
+- `对理性的逮捕：一位学者的自辩 <https://youtu.be/zltUCJEGIao>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
