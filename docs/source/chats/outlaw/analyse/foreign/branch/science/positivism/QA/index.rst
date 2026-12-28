@@ -6,6 +6,7 @@ Q&A
  .. toctree::
     :maxdepth: 2
 
+    note00
     note01
     note02
     note03
