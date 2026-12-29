@@ -5,7 +5,7 @@ Baruch Spinoza
 
 ------------------------
 
-:download:`经验 </chats/outlaw/analyse/foreign/master/recent/spinoza/sites.html>`
+:download:`必然性与恐惧的几何学：斯宾诺莎哲学视域下的陈京元案 </chats/outlaw/analyse/foreign/master/recent/spinoza/sites.html>`
 
 ---------------------------------
 
