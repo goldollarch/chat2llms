@@ -1,7 +1,13 @@
 Karl Popper
-=========
+==============
 
-基于卡尔·波普尔（Karl Popper）批判理性主义哲学的核心思想。
+卡尔·波普尔批判理性主义
+
+------------------------
+
+:download:`当判决拒绝被证伪：基于卡尔·波普尔批判理性主义的陈京元案系统分析 </chats/outlaw/analyse/foreign/branch/science/popper/sites.html>`
+
+---------------------------------
 
 -----
 
@@ -108,5 +114,5 @@ Video Overview
 - `洞穴中的学者：陈京元的审判 <https://youtu.be/uehMdVRi39w>`_ 
 - `A Scholar on Trial <https://youtu.be/B2OTBfMqCsk>`_ 
 - `对理性的逮捕：一位学者的自辩 <https://youtu.be/zltUCJEGIao>`_ 
-- `title <https>`_ 
+- `Testing a Verdict Against Karl Popper <https://youtu.be/rxDzDi_62yc>`_ 
 - `title <https>`_ 

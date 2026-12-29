@@ -1,11 +1,15 @@
 Logical positivism
-==================
+======================
 
-基于逻辑实证主义（Logical positivism，又称逻辑经验主义）核心思想
+维也纳逻辑实证主义核心思想
+
+------------------------
+
+:download:`逻辑实证主义视域下的司法语言解剖：陈京元“寻衅滋事罪”案系统分析 </chats/outlaw/analyse/foreign/branch/science/positivism/sites.html>`
 
 ---------------------------------
 
-逻辑实证主义是20世纪上半叶最具革命性和影响力的哲学运动之一，起源于维也纳学派。其核心思想可以概括为：**通过运用现代逻辑工具，对科学知识和哲学语言进行严格分析，以“经验证实原则”为标尺，彻底拒斥传统形而上学，试图将哲学改造成一门“科学的”活动，即对科学概念和陈述进行逻辑澄清和系统化。**
+逻辑实证主义（又称逻辑经验主义）是20世纪上半叶最具革命性和影响力的哲学运动之一，起源于维也纳学派。其核心思想可以概括为：**通过运用现代逻辑工具，对科学知识和哲学语言进行严格分析，以“经验证实原则”为标尺，彻底拒斥传统形而上学，试图将哲学改造成一门“科学的”活动，即对科学概念和陈述进行逻辑澄清和系统化。**
 
 逻辑实证主义的思想体系极为鲜明和激进，其核心纲领与内在结构可以通过下图清晰地展现：
 
@@ -131,4 +135,6 @@ Video Overview
 - `当言语成为犯罪：一个哲学侦探故事 <https://youtu.be/LpShLrW74sk>`_ 
 - `A Scholar, a Tweet, and a Philosophical Puzzle <https://youtu.be/WrMf4JCEe9s>`_ 
 - `The Semantic Scalpel Versus Judicial Logic <https://youtu.be/oBAJEBg7MwQ>`_ 
+- `Auditing Chen Jingyuan's Verdict <https://youtu.be/W03fqmh7QBU>`_ 
+- `title <https>`_ 
 - `title <https>`_ 

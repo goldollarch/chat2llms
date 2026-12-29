@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>当判决拒绝被证伪：基于卡尔·波普尔批判理性主义的陈京元案系统分析</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & helper tints */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+      --badge-warm-bg: #f5e6c4;
+      --error-tint: #fdf2f1;
+      --positive-tint: #eef6f2;
+      --secondary-tint: #edf3f5;
+      --secondary-border: #c8c4b8;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.25;
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+    .dossier-meta-latin {
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 62ch;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Figure cards & grids */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Editorial two-column layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Aside / methodology boxes */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .quote-block {
+      border-left: 3px solid var(--secondary);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .quote-block footer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Tabs & Selector Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .selector-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .selector-btn:hover {
+      background: var(--surface-container);
+    }
+    .selector-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .selector-btn.active .index-num {
+      color: var(--primary-container);
+    }
+
+    /* Tags / Badges */
+    .tag-chip {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .tag-warm {
+      background: var(--badge-warm-bg);
+      color: var(--tertiary);
+    }
+    .tag-error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .tag-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .tag-secondary {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    /* Inspector panels */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .audit-pane {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+    }
+    .audit-pane--critical {
+      background: var(--error-tint);
+      border-color: var(--outline-variant);
+    }
+    .audit-pane--popper {
+      background: var(--secondary-tint);
+      border-color: var(--outline-variant);
+    }
+    .audit-pane-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Category litmus layout */
+    .litmus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .litmus-cell {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .litmus-cell h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .litmus-cell p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    /* Simulator controls & chart */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .sim-kpi {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .sim-kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 320px;
+      min-height: 320px;
+      width: 100%;
+    }
+    .sim-verdict-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--positive);
+      background: var(--positive-tint);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .sim-verdict-box.is-warning {
+      border-left-color: var(--warning);
+      background: var(--badge-warm-bg);
+    }
+    .sim-verdict-box.is-danger {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Fallacy cards */
+    .fallacy-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .fallacy-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .fallacy-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .fallacy-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      vertical-align: bottom;
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Paradigm comparison cards */
+    .paradigm-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .paradigm-card {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .paradigm-open {
+      background: var(--positive-tint);
+    }
+    .paradigm-closed {
+      background: var(--error-tint);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for compact card layouts */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .audit-grid, .litmus-grid, .paradigm-row, .sim-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .split-grid, .equal-grid, .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .audit-grid, .litmus-grid, .paradigm-row {
+        grid-template-columns: 1fr;
+      }
+      .chart-wrap {
+        height: 260px;
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CASE DOSSIER · CRITICAL RATIONALISM</span>
+          <span class="dossier-meta">案号：（2023）云 0112 刑初 57 号 / 云 01 刑终 310 号</span>
+        </div>
+        <span class="dossier-meta dossier-meta-latin">KARL POPPER FRAMEWORK</span>
+      </div>
+
+      <h1 class="title">当判决拒绝被证伪：基于卡尔·波普尔批判理性主义的陈京元案系统分析</h1>
+      <p class="standfirst">
+        一位研究非线性复杂系统的理学博士，因在个人边缘社交账号零星转发贴文被以“寻衅滋事罪”判刑一年八个月。从波普尔的可错性、可证伪性与开放社会理论出发，本案集中呈现出“科学实证理性”与“封闭教条司法”之间的结构性决裂。
+      </p>
+
+      <div class="figure-grid" aria-label="案件核心量化指标">
+        <div class="figure-card">
+          <div class="card-kicker">01 / 刑罚裁决</div>
+          <div class="value">1 年 8 个月</div>
+          <p class="desc">昆明市西山区法院不公开一审判处有期徒刑二十个月；昆明中院二审不开庭裁定维持原判。</p>
+        </div>
+        <div class="figure-card">
+          <div class="card-kicker">02 / 传播节点规模</div>
+          <div class="value">&lt; 100 粉丝</div>
+          <p class="desc">涉案 Twitter 账号粉丝不足百人且多为僵尸号，近二十年全网总转发量未超过百次。</p>
+        </div>
+        <div class="figure-card">
+          <div class="card-kicker">03 / 检方事实核查</div>
+          <div class="value">0 次核实</div>
+          <p class="desc">面对曾刊登于央视、《光明日报》及新浪网的涉案贴文，公诉人庭审回应“没有核实，也不打算去核实”。</p>
+        </div>
+        <div class="figure-card">
+          <div class="card-kicker">04 / 分支灭绝概率</div>
+          <div class="value">P &rarr; 1.00</div>
+          <p class="desc">依据 Galton-Watson 分支过程定理，平均分支数 &lambda; &ll; 1 的边缘节点级联必然迅速归零。</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER NAVIGATION -->
+    <nav class="toc-strip" aria-label="分析报告章节导航">
+      <a class="toc-link" href="#sec-01"><span class="index-num">01</span> 案件脉络与四重断裂</a>
+      <a class="toc-link" href="#sec-02"><span class="index-num">02</span> 可错性原则与身份归罪</a>
+      <a class="toc-link" href="#sec-03"><span class="index-num">03</span> 可证伪性检验四类贴文</a>
+      <a class="toc-link" href="#sec-04"><span class="index-num">04</span> 猜想反驳与级联模拟</a>
+      <a class="toc-link" href="#sec-05"><span class="index-num">05</span> 开放社会与法哲学坐标</a>
+    </nav>
+
+    <!-- SECTION 01: CASE TIMELINE & DOCUMENT AUDIT -->
+    <section id="sec-01" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">司法文本审计与逻辑断裂点</span>
+        </div>
+        <span class="dossier-meta">2022.09 — 2023.07</span>
+      </div>
+
+      <h2 class="section-heading">从“零证据抓捕”到“证据锁链”：司法闭环是如何绕开经验验证的</h2>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            卡尔·波普尔（Karl Popper）在《科学发现的逻辑》与《开放社会及其敌人》中提出了一个根本的认识论分野：理性的力量不在于宣称自身掌握绝对真理，而在于承认任何命题都可能出错，并主动将其置于公开的经验检验与批判质证之下。
+          </p>
+          <p>
+            纵观陈京元博士一案的完整司法流程——从 2022 年 9 月 6 日警方破门抓捕并扣押全部电子设备，到 2023 年 1 月西山区检察院提起公诉，再到 4 月西山区法院不公开一审与 5 月昆明中院不开庭二审终审——办案机关将《中华人民共和国刑法》第 293 条规定的结果犯要件拆解后，以行政修辞和身份推定填补了所有客观证据的空白。
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-label">核心人物与程序节点</span>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            <strong>陈京元</strong>（1976 年生，云南保山人）：2005 年理学博士，专攻非线性复杂系统、自适应光学与认知科学，2019 年返乡照料双亲并作为独立学者继续研究。
+          </p>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            2022.09.07 刑事拘留 &rarr; 2022.10.14 正式逮捕 &rarr; 2023.01.12 起诉（西检刑诉【2023】Z1号） &rarr; 2023.04.03 一审判决（云0112刑初57号） &rarr; 2023.05.12 二审维持（云01刑终310号）。
+          </p>
+        </aside-box>
+      </div>
+
+      <div class="figure-card card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="card-kicker">交互式司法文书审计台 · 点击切换四个诉讼阶段</div>
+        <h3 class="sub-heading">司法文本表述 vs. 波普尔批判理性主义诊断</h3>
+
+        <div class="btn-row" role="tablist" aria-label="诉讼阶段选择">
+          <button type="button" class="selector-btn active" data-stage="arrest" onclick="selectAuditStage('arrest')"><span class="index-num">01</span> 侦查启动与取证</button>
+          <button type="button" class="selector-btn" data-stage="indictment" onclick="selectAuditStage('indictment')"><span class="index-num">02</span> 西检起诉书</button>
+          <button type="button" class="selector-btn" data-stage="first" onclick="selectAuditStage('first')"><span class="index-num">03</span> 一审刑事判决书</button>
+          <button type="button" class="selector-btn" data-stage="appeal" onclick="selectAuditStage('appeal')"><span class="index-num">04</span> 二审刑事裁定书</button>
+        </div>
+
+        <div id="audit-display" class="audit-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: FALLIBILISM -->
+    <section id="sec-02" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">可错性原则（FALLIBILISM）</span>
+        </div>
+        <span class="dossier-meta">主观“明知”要件解构</span>
+      </div>
+
+      <h2 class="section-heading">“高学历应明辨是非”：当认知谦逊遭遇客观归罪的逻辑悖论</h2>
+
+      <div class="split-grid" style="margin-bottom: var(--space-lg);">
+        <div class="prose-col">
+          <p>
+            批判理性主义的第一块基石是<strong>可错性原则（Fallibilism）</strong>：人类的一切知识都只是尚待检验的暂时性“猜想”（Conjectures），永远无法获得终极、绝对的证实。正如波普尔将人类知识大厦比喻为打在沼泽里的木桩——我们只能不断测试并替换腐朽的部分，而不能假装地基坚不可摧。
+          </p>
+          <p>
+            陈京元博士在《上诉书》与《狱中自辩》中展现的正是这种经典的批判理性态度。他援引柏拉图“洞穴囚徒”隐喻与哥德尔不完全性定理（Gödel's Incompleteness Theorems），指出任何自洽的形式系统都无法在内部证明自身的完备性；面对复杂的政治、历史与社会命题，学者保持怀疑与开放、收藏并比对不同视角的文本，是防止认知封闭的基本研究方法，而非“明知是谣言仍恶意传播”。
+          </p>
+          <p>
+            然而，一审判决书却以“被告人具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非”为由，强行推定其“明知”转发内容属于虚假信息。这一推论在形式逻辑与刑法教义学上同时触发了三项致命谬误。
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-label">原文对照 · 认识论谦逊与哥德尔极限</span>
+          <blockquote class="quote-block">
+            “我目前确实无力确定我所转发文章的真实性或虚假性。实际上，正如柏拉图所言我也只是被囚禁在洞穴中的一个囚徒而已……从哥德尔定理我明白了基本逻辑和形式主义等理论方法的破产；我现在基本上是个怀疑主义者。”
+            <footer>—— 陈京元《上诉书申请书》及《狱中自辩暨控告血书》</footer>
+          </blockquote>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            波普尔与哥德尔在认识论底层完全同构：正因为形式系统无法自我完备，任何宣称掌握绝对确定性、并以学历背景推定他人“必知官方定论为绝对真理”的司法逻辑，本质上违背了人类理性的结构性边界。
+          </p>
+        </aside>
+      </div>
+
+      <div class="fallacy-list">
+        <article class="fallacy-item">
+          <div class="fallacy-header">
+            <h3 class="fallacy-title">谬误一：诉诸身份与人身攻击谬误（Guilt by Status / Ad Hominem）</h3>
+            <span class="tag-chip tag-error">违反《刑法》第 14 条 · 客观归罪</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            判决书构建了“高学历 &rarr; 应辨别是非 &rarr; 实际明知虚假并故意传播”的跳跃链条。然而，知识水平高恰恰意味着更强的批判性存疑意识，与“盲目确信某特定网络文本为虚假”之间并无演绎必然性。法律上的“明知”是必须由具体证据（如当事人的明示认知、辟谣后仍故意散布记录）证明的心理事实，将学历标签等同于犯罪故意，实质上是将“知识本身”变为入罪原罪。
+          </p>
+        </article>
+
+        <article class="fallacy-item">
+          <div class="fallacy-header">
+            <h3 class="fallacy-title">谬误二：违反逻辑矛盾律的“自我否证”悖论</h3>
+            <span class="tag-chip tag-warm">逻辑自相矛盾 · 反证法失效</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            如陈京元在自辩中所指出的：法院一方面高度认可其“具有很高学历和知识水平，能够明辨是非”，以此支撑“明知故犯”；但另一方面又通过有罪判决将其判定的“是”全部裁定为“非”，并将曾发表于央视、光明网的文章斥为谣言，这等于同时宣告该博士“完全不具备明辨是非的能力”。两个相互矛盾的前提不能同时为真。
+          </p>
+        </article>
+
+        <article class="fallacy-item">
+          <div class="fallacy-header">
+            <h3 class="fallacy-title">谬误三：范畴偷换与“言—意—果”强制等同（Non Sequitur）</h3>
+            <span class="tag-chip tag-secondary">违反《刑诉法》第 55 条 · 证据规则</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            判决书将“转发动作（言）”、“侮辱攻击意图（意）”与“扰乱秩序后果（果）”三层独立要件捆绑为自动推导，以规范意义上的注意义务（“应当知道”）替代刑事犯罪所需的实际主观明知，使“疑罪从无”原则退化为“基于身份的有罪推定”。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FALSIFIABILITY LITMUS TESTER -->
+    <section id="sec-03" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">可证伪性原则（FALSIFIABILITY）</span>
+        </div>
+        <span class="dossier-meta">四类涉案贴文的科学划界检验</span>
+      </div>
+
+      <h2 class="section-heading">“梳理”代替核实：当法律指控退化为不可证伪的免疫教条</h2>
+
+      <div class="prose-col" style="margin-bottom: var(--space-lg);">
+        <p>
+          波普尔区分科学与非科学（伪科学、意识形态教条）的划界标准是<strong>可证伪性（Falsifiability）</strong>：一个命题只有在原则上存在被经验证据反驳的可能时，才具有可检验的理性意义。相反，如果一个体系无论面对何种反例都永远正确，或者通过临时增设“免疫策略”（Immunizing Stratagems）来逃避经验核查，它就沦为了封闭的教条。
+        </p>
+        <p>
+          在本案中，警方从陈京元二十余年的社交账号与老旧手机缓存中提取并“梳理”定性为“虚假信息”的贴文，实际上横跨了人类精神生活的四个截然不同的认识论范畴。只有将它们逐一置于波普尔的划界标准之下，才能看清“统一定性为谣言”所犯下的系统性范畴错误。
+        </p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="card-kicker">交互式科学划界检验台 · 选择警方采集的四类贴文类别</div>
+        <h3 class="sub-heading">按波普尔“可证伪性”标准拆解涉案文本范畴</h3>
+
+        <div class="btn-row" role="tablist" aria-label="涉案贴文分类选择">
+          <button type="button" class="selector-btn active" data-cat="art" onclick="selectPostCategory('art')"><span class="index-num">01</span> 艺术创作类</button>
+          <button type="button" class="selector-btn" data-cat="emotion" onclick="selectPostCategory('emotion')"><span class="index-num">02</span> 主观情感表达类</button>
+          <button type="button" class="selector-btn" data-cat="theory" onclick="selectPostCategory('theory')"><span class="index-num">03</span> 理论与政论类</button>
+          <button type="button" class="selector-btn" data-cat="history" onclick="selectPostCategory('history')"><span class="index-num">04</span> 历史与事实描述类</button>
+        </div>
+
+        <div id="litmus-header" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--card-border);">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="litmus-body" class="litmus-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CONJECTURES & REFUTATIONS / GALTON-WATSON SIMULATOR -->
+    <section id="sec-04" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">猜想与反驳 · 复杂系统动力学验证</span>
+        </div>
+        <span class="dossier-meta dossier-meta-latin">GALTON-WATSON EXTINCTION MODEL</span>
+      </div>
+
+      <h2 class="section-heading">否定后件律的量化裁决：边缘节点如何在数学上证伪“严重混乱”</h2>
+
+      <div class="prose-col" style="margin-bottom: var(--space-lg);">
+        <p>
+          波普尔将知识增长概括为“问题 &rarr; 大胆猜想 &rarr; 无情反驳 &rarr; 新问题”的演化循环，其逻辑内核是演绎逻辑中的<strong>否定后件律（Modus Tollens）</strong>：无论堆砌多少模糊的“锁链”修辞，只要客观经验与数学模型证明指控所依赖的必要推论不成立，该假说即被证伪。
+        </p>
+        <p>
+          根据《刑法》第 293 条及《两高网络诽谤解释》第 5 条第 2 款，网络寻衅滋事属于“结果犯”，控方必须证明“转发行为 &rarr; 传播扩散 &rarr; 造成公共秩序严重混乱”之间的因果链条。面对文书的因果跳跃（直接省略中间全部传播数据），陈京元博士结合<strong>CAP 定理</strong>（分布式系统不存在绝对有序与确定性共识）、<strong>涨落-耗散定理</strong>（微观扰动被背景阻尼快速吸收）、<strong>Cohen 无标度网络临界阈值公式</strong>（移除长尾边缘节点不影响宏观连通性），以及<strong>Galton-Watson 分支过程灭绝定理</strong>，给出了可计算、可证伪的科学反驳。
+        </p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="card-kicker">交互式信息级联动力学模拟器 · 检验 Galton-Watson 灭绝定理</div>
+        <h3 class="sub-heading">为什么边缘节点的转发无法触发社会秩序“雪崩”？</h3>
+
+        <div class="btn-row" role="group" aria-label="动力学场景预设">
+          <button type="button" class="selector-btn active" data-preset="chen" onclick="applySimPreset('chen', this)">预设 A：陈京元账号实况 (&lambda;=0.12, N&#8320;=1)</button>
+          <button type="button" class="selector-btn" data-preset="critical" onclick="applySimPreset('critical', this)">预设 B：临界相变阈值 (&lambda;=1.00, N&#8320;=1)</button>
+          <button type="button" class="selector-btn" data-preset="hub" onclick="applySimPreset('hub', this)">预设 C：超级枢纽节点 (&lambda;=1.50, N&#8320;=5)</button>
+        </div>
+
+        <div class="sim-layout">
+          <div>
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-lambda">平均分支数 / 再生数 &lambda;（每条转发引发的次级转发均值）</label>
+                <span class="control-val" id="val-lambda">0.12</span>
+              </div>
+              <input type="range" id="slider-lambda" min="0.05" max="1.80" step="0.01" value="0.12" oninput="onLambdaSlide(this.value)">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="slider-seed">初始触发规模 N&#8320;（首轮有效转发次数）</label>
+                <span class="control-val" id="val-seed">1</span>
+              </div>
+              <input type="range" id="slider-seed" min="1" max="50" step="1" value="1" oninput="onSeedSlide(this.value)">
+            </div>
+
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <span class="aside-label">分支过程数学判定准则</span>
+              <div class="math-block" style="font-size: 0.9375rem; line-height: 1.7;">
+                <div>级联灭绝条件：当 $\lambda \le 1$（亚临界/临界区）时，灭绝概率 $P_{\text{extinct}} = 1$；</div>
+                <div>总传播期望上界（$\lambda &lt; 1$）：$E[Z_{\text{total}}] = \dfrac{N_0}{1 - \lambda}$；</div>
+                <div>超临界固定点方程（$\lambda &gt; 1$）：$q = e^{\lambda(q-1)}$，$P_{\text{extinct}} = q^{N_0}$。</div>
+              </div>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">系统动力学分区</span>
+                <span class="sim-kpi-val" id="kpi-regime">深度亚临界区</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">级联灭绝概率 P</span>
+                <span class="sim-kpi-val" id="kpi-extinct">100.00%</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">10 代累计期望转发</span>
+                <span class="sim-kpi-val" id="kpi-cum">1.14 次</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-label">对照 500 次法定门槛</span>
+                <span class="sim-kpi-val" id="kpi-threshold">占 0.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-wrap">
+              <canvas id="cascadeChart" aria-label="Galton-Watson 信息级联十代累计传播趋势图"></canvas>
+            </div>
+            <div id="sim-verdict" class="sim-verdict-box">
+              <!-- Populated dynamically -->
+            </div>
+            <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin: var(--space-sm) 0 0;">
+              数据模型说明：依据分支过程模型 $E[Z_t] = N_0 \lambda^t$（泊松后代分布假设），虚线标示《两高解释》网络谣言入罪典型量化参考门槛（转发 500 次）。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <span class="aside-label">实证终局检验 · “蝴蝶效应”抗辩与《刑法》第 16 条的闭环</span>
+        <p style="margin: 0; font-size: 0.9375rem;">
+          控方常以“蝴蝶效应”或“最后一根稻草”来替代因果举证，但自组织临界性（SOC）理论明确指出：对初值敏感的雪崩仅在宏观系统整体已处于<strong>超临界失稳边缘（$\lambda \ge 1$）</strong>时才会发生。若控方主张被告构成“最后一根稻草”，则必须同时举证“案发时全网已达临界饱和”与“该转发为不可或缺的触发条件”，而案卷对此完全空白。退一步讲，即便边缘微扰意外引发系统性失稳，依据我国《刑法》第 16 条（不可抗力或不能预见的原因所致危害结果不构成犯罪），亦属法定无罪事由。更决定性的经验证伪在于：陈博士刑满释放后实地查证，其账号及涉案贴文仍留存网上且至今无人关注、零波澜——控方“造成严重混乱”的假说已在经验世界被彻底证伪。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 05: OPEN VS CLOSED SOCIETY & JURISPRUDENCE -->
+    <section id="sec-05" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">《开放社会及其敌人》与法哲学坐标</span>
+        </div>
+        <span class="dossier-meta">结构性冲突与制度风险倒置</span>
+      </div>
+
+      <h2 class="section-heading">封闭社会的复辟与“风险倒置”：谁才是社会系统的真正扰动源？</h2>
+
+      <div class="prose-col" style="margin-bottom: var(--space-lg);">
+        <p>
+          波普尔将他的科学哲学直接延伸至政治与制度哲学，在《开放社会及其敌人》中揭示了两种文明形态的对立：<strong>开放社会（Open Society）</strong>建立在“可错性”与理性批判之上，鼓励通过“渐进式社会工程”（Piecemeal Social Engineering）持续试错、纠错以消除痛苦；<strong>封闭社会（Closed Society）</strong>则依赖于部落主义、不可挑战的权威教条以及自诩掌握必然规律的“历史决定论”（Historicism）。
+        </p>
+        <p>
+          陈京元案的深层意义，正在于它清晰映射了两种社会形态在司法场域的正面碰撞。从法庭剥夺自我辩护、拒绝二审开庭、狱中扣留控告信，到将“公共网络空间并非法外之地”当作终结一切质证的咒语，司法机关主动拆除了一切自我纠错的制度阀门。更为深刻的是，陈博士提出了<strong>“系统风险倒置论”</strong>：在无标度网络中，真正拥有高中心度、能够引发系统性“雪崩”的并不是处于长尾末端的普通市民，而是掌握国家暴力的“超级枢纽节点”——司法机关自身对法治规则的任意破坏与“口袋罪”的滥用，才是侵蚀制度稳定性的炸药包。
+        </p>
+      </div>
+
+      <div class="figure-card card-wrapper" style="margin-bottom: var(--space-lg);">
+        <div class="card-kicker">交互式社会形态对比器 · 选择分析维度</div>
+        <h3 class="sub-heading">开放社会的法治范式 vs. 封闭社会的司法逻辑</h3>
+
+        <div class="btn-row" role="tablist" aria-label="社会形态维度选择">
+          <button type="button" class="selector-btn active" data-dim="truth" onclick="selectSocietyDim('truth')"><span class="index-num">01</span> 真理观与认识论</button>
+          <button type="button" class="selector-btn" data-dim="correction" onclick="selectSocietyDim('correction')"><span class="index-num">02</span> 纠错与试错机制</button>
+          <button type="button" class="selector-btn" data-dim="historicism" onclick="selectSocietyDim('historicism')"><span class="index-num">03</span> 历史决定论 vs. 怀疑主义</button>
+          <button type="button" class="selector-btn" data-dim="risk" onclick="selectSocietyDim('risk')"><span class="index-num">04</span> 系统稳定性与风险流向</button>
+        </div>
+
+        <div id="society-compare" class="paradigm-row">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: var(--space-xl);">法哲学三重坐标：哈特、德沃金与波普尔如何审视陈京元案</h3>
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">对比维度</th>
+              <th style="width: 27%;">哈特（法律实证主义）</th>
+              <th style="width: 27%;">德沃金（整体性法理）</th>
+              <th style="width: 28%;">波普尔（批判理性主义）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心关注</strong></td>
+              <td>“实然法”与“应然法”分离；法律效力源于官员共同接受的“承认规则”。</td>
+              <td>法律蕴含道德原则与公民权利；裁判必须保持政治共同体原则的“整体性”。</td>
+              <td>法律并非真理的独断宣布者，而是保障自由批判、防止教条垄断的<strong>程序防线</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>司法裁判观</strong></td>
+              <td>规则存在“开放结构/半阴影区”，疑难案件中法官享有一定自由裁量权。</td>
+              <td>否定强裁量权，主张理想法官总能通过建构性解释找到符合正义的“唯一正确答案”。</td>
+              <td>判决本身即是待经验质证的<strong>暂时性“猜想”</strong>，必须严守可错性与可反驳性。</td>
+            </tr>
+            <tr>
+              <td><strong>对本案的批判焦点</strong></td>
+              <td>昆明检法无视《刑法》第293条及《两高解释》的明确量化规则，连实证法内部的规则确定性亦被架空。</td>
+              <td>“口袋罪”扩张与身份归罪摧毁了公民言论自由与法治原则的道德连贯性，沦为政治工具。</td>
+              <td>指控拒绝核实（不可证伪）、以学历推定有罪（否认认知谦逊）、关闭庭审（销毁纠错机制），构成典型的<strong>封闭社会复辟</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="aside-box" style="margin-top: var(--space-xl);">
+        <span class="aside-label">结语 · 一份写给时间的理性刻度</span>
+        <p style="margin: 0 0 var(--space-sm); font-size: 1rem;">
+          从纯粹的法教义学与科学哲学检验来看，陈京元博士构造的反驳体系——从“可错性”解构主观明知，到“可证伪性”拆解四类贴文，再到“Galton-Watson 灭绝定理”证伪客观混乱——构成了一套严丝合缝的跨学科论证闭环。然而，这一严密论证却在现实法庭上遭遇了“系统不兼容”：当司法权力不再以经验事实与可检验逻辑作为裁判基准，而以行政定性与“不打算核实”取而代之，被定罪的便不仅是一位独立学者，更是社会赖以自我修正的批判理性本身。
+        </p>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+          资料来源说明：本分析页面严格基于案卷公开文书汇编（《BASE.pdf》所载《昆明市西山区人民检察院起诉书》《云南省昆明市西山区人民法院刑事判决书》《上诉书申请书》《云南省昆明市中级人民法院刑事裁定书》及陈京元《狱中自辩暨控告血书》）与相关哲学、法学评估文献整理构建，所有时间、案号、人物职务、涉案贴文分类及动力学参数均忠实于原始材料。
+        </p>
+      </aside-box>
+    </section>
+
+  </div>
+
+  <script>
+    // Data stores using backtick template literals (defensive JS)
+    const auditStages = {
+      arrest: {
+        stageTitle: `侦查启动与“缓存铁证”采集`,
+        docLabel: `西山分局 / 前卫派出所 · 2022年9月6日—10月14日`,
+        officialClaim: `2022年9月6日，十余名便衣民警在未当场出示有效实体犯罪证据的情况下破门抓捕并扣押全部电子设备（含废旧拆解硬盘）。羁押审讯二十四小时迫使交出账号密码后，从多年前已注销群组/网页的旧手机缓存中提取数幅领导人题材漫画，据此认定“长期流窜作案”“故意大规模传播谣言”，列为“重大刑事案件”。`,
+        officialTag: `零证据启动（先射箭再画靶）`,
+        popperDiagnosis: `违背经验主义基本取证秩序与波普尔“可检验性”底线：手机缓存仅能证明设备曾加载过某网页碎片，在逻辑上既不能证明“本人创作”，亦不能证明“主动转发传播”。以无法在网络溯源的残留缓存作为“铁证”，属于典型的不可核验指控。`,
+        popperTag: `无法证伪的溯源跳跃`
+      },
+      indictment: {
+        stageTitle: `事实描述到法律评价的“语言跃迁”`,
+        docLabel: `西检刑诉【2023】Z1 号起诉书 · 检察官 葛斌`,
+        officialClaim: `起诉书【查明事实】部分仅写道“2019年7月至2022年4月期间通过翻墙软件使用聊天工具散布虚假言论，扰乱社会秩序”；紧接着在【本院认为】部分突然升级为“明知是虚假信息而在信息网络上散布、传播，造成公共秩序严重混乱”。庭审面对辩护人出示“央视、光明日报、新浪网曾刊登部分内容”的证据时，公诉人称“没有核实，也不打算去核实，我觉得是谣言”。`,
+        officialTag: `“扰乱”偷换为“严重混乱”`,
+        popperDiagnosis: `在逻辑上构成“自我免疫策略”（Immunizing Stratagem）——公诉人明确拒绝接受任何反例检验（“不打算去核实”），将经验事实的真伪判断降格为官员主观感受（“我觉得是”）。从“扰乱”到刑法要求的“严重混乱”，在物理学上相当于线性涨落与宏观相变的本质鸿沟，检方未提供任何中间因果数据即完成定罪跳跃。`,
+        popperTag: `拒绝反驳的伪科学闭环`
+      },
+      first: {
+        stageTitle: `“高学历应知”推定与不公开审判`,
+        docLabel: `（2023）云 0112 刑初 57 号刑事判决书 · 审判长 普会竣`,
+        officialClaim: `法院采取不公开开庭审理，打断被告自我辩护，判决书认定：“公共网络空间并非法外之地，被告陈京元作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非，对明知是侮辱、攻击国家领导核心及现行政治体制的图片和文章进行转发，经梳理均属于虚假信息，造成公共秩序严重混乱。”`,
+        officialTag: `身份推定替代主观证据`,
+        popperDiagnosis: `集中暴露“可错性原则”的对立面——历史决定论独断：法院以“高学历”作为有罪推定的心理桥梁（诉诸身份谬误），同时强行将“艺术漫画、情绪感叹、政治评论”全部“梳理”为虚假信息（范畴错误）。剥夺公开质证与自我辩护，正是封闭社会消除反驳机制的制度表现。`,
+        popperTag: `范畴错误与认知独断`
+      },
+      appeal: {
+        stageTitle: `不开庭书面驳回与“证据锁链”修辞`,
+        docLabel: `（2023）云 01 刑终 310 号刑事裁定书 · 审判长 李湘云`,
+        officialClaim: `陈京元在《上诉书》中详列五项具体法理争议（非虚假信息、无明知故意、无严重混乱后果、不符《两高解释》标准、选择性执法）并提出复杂系统熵指标论证。二审合议庭决定不开庭审理，未对上述五项争议作任何逐一回应或数据反驳，仅以“在案证据已形成锁链……与查明事实和法律规定不符”裁定驳回上诉、维持原判。`,
+        officialTag: `全盘回避核心上诉争议`,
+        popperDiagnosis: `波普尔认为健康制度的本质在于“通过纠错实现渐进改良”。二审程序本是司法体系内置的纠错机制，但不开庭审理与“结论与前提无关”（Non Sequitur）的套话，表明系统已关闭“猜想与反驳”通道，以“证据锁链”这一修辞性宣告替代了《刑事诉讼法》第 55 条要求的“排除合理怀疑”。`,
+        popperTag: `自我纠错机制彻底失效`
+      }
+    };
+
+    const postCategories = {
+      art: {
+        title: `第一类：艺术创作与象征漫画`,
+        badgeText: `不具有可证伪性 · 审美象征范畴`,
+        badgeClass: `tag-secondary`,
+        samples: `香港“雨伞”运动期间广泛流传的“撑伞女孩”漫画；警方从陈京元废弃旧手机缓存中恢复、原发布群组早已解散且无法证明转发记录的几幅涉及国家领导人的政治漫画。`,
+        falsifiability: `按照波普尔的划界标准，艺术创作使用夸张、隐喻、象征手法表达情感与审美体验，属于虚构与审美范畴（美学中的“解释学循环”），本身不存在物理学或经验事实意义上的“真与假”，因此根本不适用“可证伪性”检验。`,
+        strategy: `司法机关通过模糊的“梳理认定”程序，将艺术作品强行等同于“虚假信息”。按此荒谬逻辑，李白“白发三千丈”与岳飞诗词、乃至科幻电影《流浪地球》皆可被梳理为“散布虚假恐怖言论”。`,
+        legalStatus: `属于典型的“范畴错误”（Category Error）。且缓存图片不能作为主动传播的证据，在证据法上属于应当排除的无效依据，更与“造谣传谣”的客观构成要件毫无关联。`
+      },
+      emotion: {
+        title: `第二类：个人主观情感与情绪表达`,
+        badgeText: `不具有可证伪性 · 态度与情绪命题`,
+        badgeClass: `tag-secondary`,
+        samples: `曾转发的“六四烛光纪念图片”及“清华大学许章润教授被释”新闻；多年前在仅十余亲友可见的微信朋友圈感叹“看来华为要被打回原形了”；十多年前 QQ 说说中关于历史民族主义的感慨；某日企援建报道下零转发零点赞的愤怒评论。`,
+        falsifiability: `情绪表达与态度命题反映的是主体当下的心理体验（如悲伤、担忧、愤怒或共情），而非关于外部世界客观事实的经验断定。主观心理活动无法被外部经验“证实”或“证伪”，将其视为“谣言”本身就是逻辑荒谬。`,
+        strategy: `控方从跨越二十多年的私人及半私人网络足迹中零星抓取情绪言论，剥离上下文与零互动现实，整体打包为“恶意攻击体制与散布谣言的链条”，把正常人类的内心情感体验刑事化。`,
+        legalStatus: `如陈京元所引弗洛伊德《梦的解析》之喻，“因梦中杀王而被处决”违背最起码的现代法治与责任主义原则。零转发、零点赞的个人感叹既无恶意散布意图，更不可能产生社会危害。`
+      },
+      theory: {
+        title: `第三类：学术理论、时政评论与公共演讲`,
+        badgeText: `规范争鸣与假说 · 批判理性核心场域`,
+        badgeClass: `tag-warm`,
+        samples: `《政治光谱分类》学术推文、网络热帖《客观评价习近平》、许章润教授法政分析文章、美国总统川普批判共产主义演讲视频、前国务卿彭佩奥谈中美关系及美国政府国情咨文报告；甚至包括 Google/YouTube 账号中“仅观看而未转发”的视频记录。`,
+        falsifiability: `意识形态评论、学术理论与政治光谱分析属于规范性价值判断或社会科学猜想（Conjectures），它们通常不存在单一的“标准答案”。波普尔指出，人类文明与科学正是通过此类相互矛盾的假说碰撞（如波普尔与马克思、哈耶克与凯恩斯、罗尔斯与诺齐克的论战）而实现纠错与进步。`,
+        strategy: `司法机关把学术探讨、外政公开演讲乃至“仅浏览未转发”的阅读记录统统归为“虚假信息”，将不同政治观点直接等价于“政治危害”，把怀疑主义学者的资料收藏视为犯罪意图。`,
+        legalStatus: `公民关注、比较与讨论公共事务及外方公开文献，属于《宪法》第 35 条言论与学术探索自由边界。将多元思想交锋入罪，不仅违背《刑法》谦抑性原则，更等同于封杀公共讨论的试错引擎。`
+      },
+      history: {
+        title: `第四类：历史文献与经验事实描述`,
+        badgeText: `原则上可证伪 · 但检方公然拒绝核查`,
+        badgeClass: `tag-error`,
+        samples: `《毛泽东选集》编辑修订历史考据资料、反映收入分配的“离休老干部工资单”图片、《深圳青年报》曾公开发表的历史文章《我赞成小平同志退休》、新浪网转发的中乌军事交流合作历史报道等（多项内容曾在央视、《光明日报》及国内门户网站正式刊登，至今可检索且无官方辟谣）。`,
+        falsifiability: `这是四类文本中<strong>唯一在哲学上具备“可证伪性”（波普尔标准）的经验陈述</strong>——在适当史料与档案支持下，完全可以进行客观的真伪鉴定与事实核查。`,
+        strategy: `控方本应依法履行“事实核查与举证责任”，然而在辩护人当庭提交“曾由党媒及新浪网刊登”的反证时，检察官葛斌却公开宣称“没有核实，也不打算去核实，我觉得是谣言”。这彻底暴露了司法机关对经验检验的回避。`,
+        legalStatus: `即便该类历史贴文中存在错漏，根据《刑事诉讼法》第 55 条，核实并证明其“虚假性”与“明知”的举证责任完全在公诉方；普通转发网友至多是未经官媒辟谣的“信息接收者”，而非负有全网查证义务的侵权主体。`
+      }
+    };
+
+    const societyDims = {
+      truth: {
+        openTitle: `开放社会 · 可错主义与多元检验`,
+        openBody: `承认人类理性的结构性局限（哥德尔不完备性与苏格拉底式无知）。没有任何个人、机构或法院垄断“绝对真理”，一切法律事实与公共观点均须暴露在阳光下接受证据质证与反驳。`,
+        closedTitle: `封闭社会 · 权力垄断真理解释权`,
+        closedBody: `以官方政治定性垄断“真与假”的裁判权，把复杂的历史、艺术与思想争议一刀切地贴上“虚假信息”标签；公诉人一句“我觉得是谣言”即可取代客观事实核查。`
+      },
+      correction: {
+        openTitle: `开放社会 · 猜想、反驳与渐进纠错`,
+        openBody: `制度通过公开庭审、控辩对抗、上诉复核与学术批评等“点滴社会工程”（Piecemeal Engineering），及时发现并剔除错误指控，将试错成本降至最低。`,
+        closedTitle: `封闭社会 · 纠错程序系统性失灵`,
+        closedBody: `一审不公开、打断自辩、拒绝亲属旁听；二审不开庭直接维持原判；狱中控告信被狱警扣留拒绝转达。系统内所有用于消除错案的反馈回路均被人为阻断。`
+      },
+      historicism: {
+        openTitle: `开放社会 · 尊重个体认知与自由讨论`,
+        openBody: `保护公民出于求知、研究或情感表达而保存、转发多元信息的自由，坚信只有通过不同观点的自由竞争，社会才能避免教条化与认知僵化。`,
+        closedTitle: `封闭社会 · 历史决定论的暴政`,
+        closedBody: `判决书以“高学历应明辨是非”强制要求知识分子放弃怀疑、服从预设的单一叙事；甚至对非党员陈京元以“党章党规”训斥量刑，把思想越界等同于刑事犯罪。`
+      },
+      risk: {
+        openTitle: `开放社会 · 因果边界与权力克制`,
+        openBody: `严格遵守“结果犯”的客观归责与量子化门槛，认识到长尾边缘节点的微小发声会被社会本底耗散机制吸收，真正需要制约的是拥有强制力的公权力枢纽。`,
+        closedTitle: `封闭社会 · 风险倒置与枢纽性失稳`,
+        closedBody: `陈博士提出的“风险倒置”警示：将微不足道的边缘节点当成替罪羊，而作为“超级节点”的司法枢纽肆意突破《刑法》与《刑诉法》底线，恰恰是在破坏系统结构并积聚真正的雪崩潜能。`
+      }
+    };
+
+    // Audit Stage Selector
+    function selectAuditStage(stageKey) {
+      const data = auditStages[stageKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('[data-stage]');
+      btns.forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-stage') === stageKey);
+      });
+
+      const container = document.getElementById('audit-display');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="audit-pane audit-pane--critical">
+          <div class="audit-pane-title">
+            <span>司法机关文书与实践：${data.stageTitle}</span>
+            <span class="tag-chip tag-error">${data.officialTag}</span>
+          </div>
+          <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin: 0 0 var(--space-sm);">${data.docLabel}</p>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.6;">${data.officialClaim}</p>
+        </div>
+        <div class="audit-pane audit-pane--popper">
+          <div class="audit-pane-title">
+            <span>批判理性主义诊断</span>
+            <span class="tag-chip tag-secondary">${data.popperTag}</span>
+          </div>
+          <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); margin: 0 0 var(--space-sm);">POPPERIAN EPISTEMOLOGICAL AUDIT</p>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.6;">${data.popperDiagnosis}</p>
+        </div>
+      `;
+    }
+
+    // Falsifiability Category Selector
+    function selectPostCategory(catKey) {
+      const data = postCategories[catKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('[data-cat]');
+      btns.forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === catKey);
+      });
+
+      const headerEl = document.getElementById('litmus-header');
+      const bodyEl = document.getElementById('litmus-body');
+      if (!headerEl || !bodyEl) return;
+
+      headerEl.innerHTML = `
+        <strong style="font-family: var(--font-headline); font-size: 1.125rem; color: var(--on-surface);">${data.title}</strong>
+        <span class="tag-chip ${data.badgeClass}">${data.badgeText}</span>
+      `;
+
+      bodyEl.innerHTML = `
+        <div class="litmus-cell">
+          <h4>01 / 涉案典型样本（源自卷宗与自辩）</h4>
+          <p>${data.samples}</p>
+        </div>
+        <div class="litmus-cell">
+          <h4>02 / 波普尔“可证伪性”划界判定</h4>
+          <p>${data.falsifiability}</p>
+        </div>
+        <div class="litmus-cell">
+          <h4>03 / 司法机关的“免疫策略”与修辞包装</h4>
+          <p>${data.strategy}</p>
+        </div>
+        <div class="litmus-cell">
+          <h4>04 / 举证责任归属与刑法归责评估</h4>
+          <p>${data.legalStatus}</p>
+        </div>
+      `;
+    }
+
+    // Society Comparison Selector
+    function selectSocietyDim(dimKey) {
+      const data = societyDims[dimKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('[data-dim]');
+      btns.forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-dim') === dimKey);
+      });
+
+      const container = document.getElementById('society-compare');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="paradigm-card paradigm-open">
+          <span class="tag-chip tag-positive" style="margin-bottom: var(--space-sm);">OPEN SOCIETY PARADIGM</span>
+          <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.125rem; color: var(--on-surface);">${data.openTitle}</h4>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.6;">${data.openBody}</p>
+        </div>
+        <div class="paradigm-card paradigm-closed">
+          <span class="tag-chip tag-error" style="margin-bottom: var(--space-sm);">CLOSED SOCIETY PARADIGM</span>
+          <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.125rem; color: var(--on-surface);">${data.closedTitle}</h4>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.6;">${data.closedBody}</p>
+        </div>
+      `;
+    }
+
+    // Galton-Watson Branching Process Simulator
+    let cascadeChartInstance = null;
+
+    function computeExtinctionProb(lambda, n0) {
+      if (lambda <= 1.0) return 1.0;
+      let q = 0.2;
+      for (let i = 0; i < 80; i++) {
+        q = Math.exp(lambda * (q - 1));
+      }
+      return Math.pow(q, n0);
+    }
+
+    function getThemeColor(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    function updateSimulator() {
+      const sliderLambda = document.getElementById('slider-lambda');
+      const sliderSeed = document.getElementById('slider-seed');
+      if (!sliderLambda || !sliderSeed) return;
+
+      const lambda = parseFloat(sliderLambda.value);
+      const n0 = parseInt(sliderSeed.value, 10);
+
+      const valLambdaEl = document.getElementById('val-lambda');
+      const valSeedEl = document.getElementById('val-seed');
+      if (valLambdaEl) valLambdaEl.textContent = lambda.toFixed(2);
+      if (valSeedEl) valSeedEl.textContent = `${n0} 次`;
+
+      // Compute generation-by-generation cumulative expected forwards (t = 0..10)
+      const generations = [];
+      const cumulativeSeries = [];
+      const thresholdSeries = [];
+      let cum = 0;
+      for (let t = 0; t <= 10; t++) {
+        generations.push(`第 ${t} 代`);
+        cum += n0 * Math.pow(lambda, t);
+        cumulativeSeries.push(Number(cum.toFixed(2)));
+        thresholdSeries.push(500);
+      }
+
+      const extinctProb = computeExtinctionProb(lambda, n0);
+      const totalCum10 = cumulativeSeries[cumulativeSeries.length - 1];
+      const thresholdRatio = (totalCum10 / 500) * 100;
+
+      const regimeEl = document.getElementById('kpi-regime');
+      const extinctEl = document.getElementById('kpi-extinct');
+      const cumEl = document.getElementById('kpi-cum');
+      const threshEl = document.getElementById('kpi-threshold');
+      const verdictEl = document.getElementById('sim-verdict');
+
+      let regimeText = '';
+      if (lambda < 0.5) {
+        regimeText = `深度亚临界区`;
+      } else if (lambda < 1.0) {
+        regimeText = `亚临界衰减区`;
+      } else if (lambda === 1.0) {
+        regimeText = `临界相变边界`;
+      } else {
+        regimeText = `超临界雪崩区`;
+      }
+
+      if (regimeEl) regimeEl.textContent = regimeText;
+      if (extinctEl) extinctEl.textContent = `${(extinctProb * 100).toFixed(2)}%`;
+      if (cumEl) {
+        if (lambda < 1.0) {
+          const asymp = n0 / (1 - lambda);
+          cumEl.textContent = `${asymp.toFixed(2)} 次（收敛上界）`;
+        } else {
+          cumEl.textContent = `${Math.round(totalCum10)} 次（10代）`;
+        }
+      }
+      if (threshEl) {
+        threshEl.textContent = totalCum10 >= 500
+          ? `已超阈值 (${thresholdRatio.toFixed(0)}%)`
+          : `占门槛 ${thresholdRatio.toFixed(1)}%`;
+      }
+
+      if (verdictEl) {
+        verdictEl.classList.remove('is-warning', 'is-danger');
+        if (lambda < 1.0) {
+          const asymp = n0 / (1 - lambda);
+          if (asymp < 500) {
+            verdictEl.innerHTML = `<strong>动力学检验结论（证伪“严重混乱”）：</strong>当 &lambda; = ${lambda.toFixed(2)} &lt; 1 时，系统处于亚临界衰减态。依 Galton-Watson 灭绝定理，信息级联以 <strong>100% 概率必然灭绝</strong>，无穷多代后的期望累计转发上限仅约为 <strong>${asymp.toFixed(1)} 次</strong>，远低于《两高解释》500 次的量化参考门槛。控方关于边缘节点造成“社会秩序严重混乱”的假说在数学上不成立。`;
+          } else {
+            verdictEl.classList.add('is-warning');
+            verdictEl.innerHTML = `<strong>动力学检验提示：</strong>虽然单节点分支率 &lambda; = ${lambda.toFixed(2)} &lt; 1 仍将必然走向灭绝（灭绝概率 100%），但因初始触发规模较大（N&#8320;=${n0}），累计期望达 ${asymp.toFixed(1)} 次，已高于 500 次阈值——这进一步反衬出陈京元单节点（N&#8320;=1, &lambda;&approx;0.12）绝无可能产生此类扩散。`;
+          }
+        } else if (lambda === 1.0) {
+          verdictEl.classList.add('is-warning');
+          verdictEl.innerHTML = `<strong>临界点提示（&lambda; = 1.00）：</strong>系统处于临界相变边缘，期望每次转发刚好维持 1 次次级扩散（10 代累计 ${Math.round(totalCum10)} 次），但在有限随机过程下长期灭绝概率仍为 100%。控方若主张本案处于此临界点，需提供充分网络拓扑数据予以证明，而非口头推定。`;
+        } else {
+          verdictEl.classList.add('is-danger');
+          verdictEl.innerHTML = `<strong>超临界区状态（&lambda; = ${lambda.toFixed(2)} &gt; 1）：</strong>此时单个节点的平均分支率突破 1，信息级联具有 <strong>${((1 - extinctProb) * 100).toFixed(2)}%</strong> 的概率触发指数级雪崩（10 代累计期望约 ${Math.round(totalCum10)} 次）。现实中唯有拥有庞大粉丝与公信力的“超级枢纽节点”（如官方媒体、大型门户或司法机关本身）才具备跨越 &lambda; &gt; 1 阈值的结构条件。`;
+        }
+      }
+
+      // Render or update Chart.js
+      const canvas = document.getElementById('cascadeChart');
+      if (!canvas) return;
+
+      const colorData1 = getThemeColor('--data-1');
+      const colorData4 = getThemeColor('--data-4');
+      const colorGrid = getThemeColor('--outline-variant');
+      const colorLabel = getThemeColor('--on-surface-variant');
+      const fontLabel = getThemeColor('--font-label');
+
+      if (cascadeChartInstance) {
+        cascadeChartInstance.data.labels = generations;
+        cascadeChartInstance.data.datasets[0].data = cumulativeSeries;
+        cascadeChartInstance.data.datasets[0].borderColor = lambda > 1 ? colorData4 : colorData1;
+        cascadeChartInstance.data.datasets[0].backgroundColor = lambda > 1 ? colorData4 : colorData1;
+        cascadeChartInstance.data.datasets[1].data = thresholdSeries;
+        cascadeChartInstance.update('none');
+      } else {
+        cascadeChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: generations,
+            datasets: [
+              {
+                label: `期望累计转发量`,
+                data: cumulativeSeries,
+                borderColor: colorData1,
+                backgroundColor: colorData1,
+                borderWidth: 2.5,
+                pointRadius: 3,
+                tension: 0.15,
+                fill: false
+              },
+              {
+                label: `《两高解释》参考阈值 (500 次)`,
+                data: thresholdSeries,
+                borderColor: colorData4,
+                borderDash: [6, 4],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: {
+                  color: colorLabel,
+                  font: { family: fontLabel, size: 12 },
+                  boxWidth: 14
+                }
+              },
+              tooltip: {
+                mode: 'index',
+                intersect: false
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: colorLabel, font: { family: fontLabel, size: 11 } }
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 550,
+                grid: { color: colorGrid },
+                ticks: { color: colorLabel, font: { family: fontLabel, size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function onLambdaSlide(val) {
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function onSeedSlide(val) {
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function clearPresetActive() {
+      const presetBtns = document.querySelectorAll('[data-preset]');
+      presetBtns.forEach(function(b) { b.classList.remove('active'); });
+    }
+
+    function applySimPreset(key, btnEl) {
+      const sliderLambda = document.getElementById('slider-lambda');
+      const sliderSeed = document.getElementById('slider-seed');
+      if (!sliderLambda || !sliderSeed) return;
+
+      clearPresetActive();
+      if (btnEl) btnEl.classList.add('active');
+
+      if (key === 'chen') {
+        sliderLambda.value = '0.12';
+        sliderSeed.value = '1';
+      } else if (key === 'critical') {
+        sliderLambda.value = '1.00';
+        sliderSeed.value = '1';
+      } else if (key === 'hub') {
+        sliderLambda.value = '1.50';
+        sliderSeed.value = '5';
+      }
+      updateSimulator();
+    }
+
+    // Initialization & Scroll Reveal
+    document.addEventListener('DOMContentLoaded', function() {
+      selectAuditStage('arrest');
+      selectPostCategory('art');
+      selectSocietyDim('truth');
+      updateSimulator();
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function(sec) { obs.observe(sec); });
+      } else {
+        sections.forEach(function(sec) { sec.classList.add('is-visible'); });
+      }
+    });
+  </script>
+</body>
+</html>
