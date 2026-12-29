@@ -1,9 +1,13 @@
 Baruch Spinoza
 ==================
 
-基于巴鲁赫·斯宾诺莎（Baruch Spinoza）的哲学体系。
+巴鲁赫·斯宾诺莎的哲学体系。
 
-------
+------------------------
+
+:download:`经验 </chats/outlaw/analyse/foreign/master/recent/spinoza/sites.html>`
+
+---------------------------------
 
 斯宾诺莎是17世纪的理性主义哲学家，其哲学体系以严谨的逻辑和革命性的泛神论思想著称。其核心思想可以概括为以下几点：
 
@@ -58,4 +62,15 @@ Baruch Spinoza
     chatgpt
     deepseek
     qwen
+    QA/index
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
 

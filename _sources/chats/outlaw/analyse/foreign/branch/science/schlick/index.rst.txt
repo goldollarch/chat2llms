@@ -1,7 +1,11 @@
 Moritz Schlick
 =====================
 
-基于维也纳学派创始人、分析哲学的重要先驱莫里茨·石里克（Moritz Schlick）的核心思想
+基于莫里茨·石里克的核心思想
+
+-----------------------------------
+
+:download:`无意义的宣判：基于莫里茨·石里克哲学核心思想的陈京元案系统分析 </chats/outlaw/analyse/foreign/branch/science/schlick/sites.html>`
 
 ----------------------------------------------------------------------------
 
@@ -114,6 +118,6 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `title <https>`_ 
+- `Moritz Schlick and the Kunming Verdict <https://youtu.be/uK4Q2iMchco>`_ 
 - `title <https>`_ 
 - `title <https>`_ 

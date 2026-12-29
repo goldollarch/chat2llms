@@ -1,9 +1,13 @@
 David Hume
 ==============
 
-基于大卫·休谟（David Hume）经验主义与怀疑论哲学的核心原则。
+大卫·休谟的经验主义与怀疑论哲学核心原则。
 
-----------
+------------------------
+
+:download:`经验的真空与信念的暴政：基于大卫·休谟哲学的陈京元案系统分析 </chats/outlaw/analyse/foreign/master/recent/hume/sites.html>`
+
+---------------------------------
 
 休谟是18世纪苏格兰启蒙运动的核心哲学家，也是英国经验主义的集大成者。他的哲学核心可以概括为： **以彻底的经验主义为基础，导向温和的怀疑论。**
 
@@ -66,11 +70,20 @@ David Hume
  .. toctree::
     :maxdepth: 3
 
-    QA/index
     grok
     copilot
     gemini
     chatgpt
     deepseek
     qwen
+    QA/index
 
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `title <https>`_ 
+- `title <https>`_ 

@@ -119,8 +119,8 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `The Case of the Jailed Retweeter <https://youtu.be/LEt5JDi24co>`_ 
 - `因转发而入狱的案件 <https://youtu.be/EAQ3YS7hINg>`_ 
-- `title <https>`_ 
+- `Testing the Kunming Verdict with Carnap <https://youtu.be/V7EqJUJnUXA>`_ 
+- `The Case of the Jailed Retweeter <https://youtu.be/LEt5JDi24co>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
