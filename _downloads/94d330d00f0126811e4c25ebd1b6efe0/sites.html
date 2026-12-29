@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>必然性与恐惧的几何学：斯宾诺莎哲学视域下的陈京元案系统分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter style tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Noto Serif SC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans SC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans SC', 'Inter', sans-serif;
+      --font-latin-serif: 'Libre Caslon Text', 'Noto Serif SC', serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Shared semantic, focus, scale, spacing, and motion tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --focus-on-dark: #f7f4ec;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      --title-brass: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --title-muted: color-mix(in srgb, var(--on-primary) 62%, var(--primary));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --secondary-wash: color-mix(in srgb, var(--secondary) 8%, var(--surface-container-low));
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* 1. Navy Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title-kicker .latin-code {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-lg);
+      max-width: 24ch;
+    }
+    .title-band h1 .accent-phrase {
+      color: var(--title-brass);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--title-lede);
+      max-width: 58ch;
+      margin: 0 0 var(--space-xl);
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .doc-nav a {
+      color: var(--title-lede);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      display: inline-block;
+      min-height: 44px;
+      line-height: 44px;
+    }
+    .doc-nav a:hover,
+    .doc-nav a.active {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+    .doc-nav a:focus-visible {
+      outline: 2px solid var(--focus-on-dark);
+      outline-offset: 2px;
+    }
+    .title-edition {
+      font-size: var(--label-size);
+      color: var(--title-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Key Figure Row (Charter Treatment 3 & 4) */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+    .figure-delta.alert {
+      color: var(--error);
+    }
+
+    /* Asymmetric Brief Overview */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+    .marginalia-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .marginalia-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .marginalia-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .marginalia-list li {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .marginalia-list strong {
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Section Headings (Charter Treatment 5) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-head .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+
+    /* Interactive Workspace Panels */
+    .panel-leaf {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+    .panel-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background-color: transparent;
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--primary-container);
+    }
+    .btn.active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover,
+    .btn.active:hover {
+      background-color: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Simulation Controls & Layout */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .controls-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .control-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .metrics-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-mini {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-mini-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-mini-val {
+      font-family: var(--font-latin-serif);
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .viz-box {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .viz-svg-wrap {
+      width: 100%;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .viz-svg-wrap svg {
+      width: 100%;
+      height: 290px;
+      display: block;
+    }
+    .verdict-compare-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background-color: var(--secondary-wash);
+      font-size: 0.92rem;
+    }
+    .verdict-compare-box.supercritical {
+      border-left-color: var(--error);
+      background-color: var(--error-wash);
+    }
+    .verdict-compare-box strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Paradox Comparison (2-column hairline) */
+    .paradox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+    }
+    .paradox-col {
+      padding: var(--space-lg);
+    }
+    .paradox-col + .paradox-col {
+      border-left: var(--hairline);
+    }
+    .paradox-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .paradox-tag.spinoza {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Tables (Charter style: no vertical lines, surface-container-high header, brass bottom rule) */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.charter-table tbody tr:last-child td {
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table tbody tr:hover {
+      background-color: color-mix(in srgb, var(--primary-container) 35%, var(--surface-container-low));
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stamp {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: transparent;
+      white-space: nowrap;
+    }
+    .stamp.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .stamp.alert {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Evidence Cards Container Query */
+    .evidence-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .evidence-card {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      height: 100%;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .evidence-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .evidence-card h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .evidence-detail-grid {
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    @container (min-width: 460px) {
+      .evidence-detail-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    .evidence-sub-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .evidence-sub-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* More Geometrico Stepper */
+    .geo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .geo-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .geo-block {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .geo-block.prop {
+      border-left: 3px solid var(--primary);
+    }
+    .geo-block.demo {
+      border-left: 3px solid var(--secondary);
+    }
+    .geo-block.scholium {
+      border-left: 3px solid var(--outline);
+    }
+    .geo-role {
+      font-family: var(--font-latin-serif);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .geo-block p {
+      margin: 0;
+    }
+    .geo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Selective Enforcement Comparison Bar Chart (SVG) */
+    .asymmetry-chart-wrap {
+      min-height: 220px;
+      padding: var(--space-md) 0;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 220px) minmax(0, 1fr) minmax(110px, auto);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+    .bar-row:last-child {
+      border-bottom: 0;
+    }
+    .bar-track {
+      height: 18px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+    }
+    .bar-fill.context { background-color: var(--data-context); }
+    .bar-fill.focal { background-color: var(--error); }
+    .bar-fill.official { background-color: var(--data-1); }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin: var(--space-md) 0;
+      background-color: var(--surface-container-low);
+    }
+    .pull-quote blockquote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.5;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+    .pull-quote cite {
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .sources-footer h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+    .sources-footer p {
+      margin: 0 0 var(--space-sm);
+      max-width: 72ch;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .asymmetric-grid,
+      .sim-layout,
+      .paradox-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .paradox-col + .paradox-col {
+        border-left: 0;
+        border-top: var(--hairline);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .page-grid {
+        padding-inline: var(--space-md);
+      }
+      .page-grid {
+        gap: var(--space-xl);
+        padding-top: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .bar-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .metrics-mini-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="container">
+      <p class="title-kicker">
+        <span class="latin-code">ETHICA · TRACTATUS THEOLOGICO-POLITICUS</span>
+        <span>·</span>
+        <span>斯宾诺莎理性主义法哲专论</span>
+      </p>
+      <h1>必然性与恐惧的几何学：<span class="accent-phrase">斯宾诺莎哲学视域下</span>的陈京元案系统分析</h1>
+      <p class="lede">
+        以十七世纪荷兰哲学家巴鲁赫·斯宾诺莎的“实体一元论”“认识必然性的自由”“情感物理学”与“国家契约边界”为公理坐标，系统解构云南省昆明市西山区（2023）云0112刑初57号“寻衅滋事罪”案卷文书与《狱中自辩暨控告血书》之间的理性冲突。
+      </p>
+      <div class="title-meta-row">
+        <nav aria-label="章节导航">
+          <ul class="doc-nav">
+            <li><a href="#sec-monism" class="active">01 实体与因果律</a></li>
+            <li><a href="#sec-epistemology">02 认识论与自由观</a></li>
+            <li><a href="#sec-affects">03 情感物理学</a></li>
+            <li><a href="#sec-contract">04 契约与法治边界</a></li>
+            <li><a href="#sec-synthesis">05 法哲合议与启示</a></li>
+          </ul>
+        </nav>
+        <span class="title-edition">案号：（2023）云0112刑初57号 · （2023）云01刑终310号</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Key Figures Row -->
+    <section aria-label="案件核心量化指标">
+      <div class="figure-grid">
+        <article class="figure-card">
+          <span class="figure-label">终审实判刑期</span>
+          <div class="figure-value">20 个月</div>
+          <span class="figure-delta alert">有期徒刑一年八个月（2022.09.07–2024.05.06）</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">账号网络拓扑位置</span>
+          <div class="figure-value">&lt; 100 人</div>
+          <span class="figure-delta positive">粉丝不足百人，二十余年总转发不超百次</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">危害结果实证支撑</span>
+          <div class="figure-value">0 项</div>
+          <span class="figure-delta alert">未见群体性事件或公共场所秩序混乱实证</span>
+        </article>
+        <article class="figure-card">
+          <span class="figure-label">狱中跨学科自辩书</span>
+          <div class="figure-value">~30,000 字</div>
+          <span class="figure-delta">融合复杂系统科学、认识论与刑法教义学</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Asymmetric Case Overview -->
+    <section class="asymmetric-grid reveal" aria-label="导论与案件概貌">
+      <div class="prose-col">
+        <h2 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--headline-size); margin: 0 0 var(--space-md); color: var(--primary);">
+          当“逻辑推定”取代“因果证明”：一宗极具哲学张力的司法个案
+        </h2>
+        <p>
+          2022年9月6日，主修非线性复杂系统物理学的理学博士、独立学者陈京元在昆明家中被十余名便衣警察带走，随后以《中华人民共和国刑法》第293条“寻衅滋事罪”被逮捕、起诉，并在不公开一审与不开庭二审后，被判处有期徒刑一年八个月。其所谓“犯罪铁证”，全部采集自被捕后交出密码的社交账号（主要为 Twitter）多年间的零星转发、旧贴或老旧手机网页缓存图片。
+        </p>
+        <p>
+          若将此案置于巴鲁赫·斯宾诺莎（Baruch Spinoza, 1632–1677）的理性主义体系中审视，案件所呈现的已不仅是程序正义与具体法条适用的争议，而是一场<strong>实体自然律与主观威权意志、主动理性探索与被动激情奴役、社会契约目的与权力自我异化</strong>之间的典型碰撞。陈京元在狱中撰写的《狱中自辩暨控告血书》虽然词锋犀利，其内核却恪守了斯宾诺莎“依几何学方式证明”的冷峻秩序——以物理因果律否定空洞指控，以认识论谦逊瓦解主观归罪。
+        </p>
+      </div>
+      <aside class="marginalia-card" aria-label="斯宾诺莎哲学坐标系">
+        <h3 class="marginalia-title">斯宾诺莎核心分析坐标</h3>
+        <ul class="marginalia-list">
+          <li>
+            <strong>1. 神即自然（Deus sive Natura）</strong>
+            唯一实体遵循严密因果链；物理事实与司法裁断不得脱离客观自然律。
+          </li>
+          <li>
+            <strong>2. 自由即对必然性的认识</strong>
+            自由并非任意放纵，而是在看清认知局限与客观规律后保持理性自主。
+          </li>
+          <li>
+            <strong>3. 情感物理学（Theory of Affects）</strong>
+            恐惧、傲慢与偏见是“被动激情”；权力若受其支配，便沦为激情的奴隶。
+          </li>
+          <li>
+            <strong>4. 法律乃理性的普遍命令</strong>
+            国家存在的根本目的在于保护与扩大思想自由，而非以模糊口袋罪制造恐慌。
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- SECTION I: Substance Monism & Determinism -->
+    <section id="sec-monism" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">第一部分 · 实体一元论与决定论（METAPHYSICS &amp; CAUSALITY）</div>
+        <h2>公理一：“神即自然”下，不存在脱离物理因果链的“秩序混乱”</h2>
+        <p class="section-sub">
+          斯宾诺莎反对笛卡尔“心物二元论”，主张思维（心灵）与广延（物质世界）同属唯一实体“神或自然”的两种属性，二者遵循同一套严格决定论因果律。据此，司法机关若无法在物质世界证实传播链条与危害结果，便不能仅凭政治意志凭空宣告“严重混乱”。
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          在本案的《起诉书》（西检刑诉【2023】Z1号）与《刑事判决书》（（2023）云0112刑初57号）中，控方与审方采取了一种被法学家称为<strong>“危险性推定 → 结果归责”</strong>的论证路径：只要在文本层面将转发内容“梳理”为虚假信息，便“当然”推导出“造成公共秩序严重混乱”。然而在斯宾诺莎的一元论视野下，这种断开现实因果链的主观宣称，本质上是一种试图以主权者命令凌驾客观自然律的<strong>“反自然（Contra Naturam）”虚构</strong>。
+        </p>
+        <p>
+          恰与斯宾诺莎的自然因果观同构，陈京元在《自辩书》第三部分运用现代复杂系统科学完成了“物理级”实证反驳：首先，基于热力学涨落与分布式系统的 <strong>CAP 定理</strong>，任何活性网络本身即存在内禀的局部无序性；其次，依据<strong>涨落—耗散定理</strong>及物理学家 Cohen 等人的无标度网络临界阈值公式，粉丝不足百人、互动趋零的“长尾边缘节点”在发生转发的瞬间，即被系统的本底阻尼机制所吸收。在 <strong>Galton-Watson 分支过程模型</strong> 中，其平均分支数 μ 远小于 1，处于深度亚临界区，触发系统“相变”或“雪崩”的数学概率趋近于零。
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 1: Galton-Watson & Phase Transition Simulator -->
+      <div class="panel-leaf">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">因果链条模拟器：分支过程（Galton-Watson）与“严重混乱”相变阈值</h3>
+            <p class="panel-desc">
+              依据陈京元《自辩书》的传播动力学模型与斯宾诺莎因果必然性原理，调节节点平均分支数与系统耗散率，直观检验“边缘节点零星转发”能否在客观物理世界触发“系统性雪崩”。
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="预设传播场景">
+            <button type="button" class="btn active" id="preset-chen" onclick="applyBranchPreset('chen')">陈京元边缘节点（实证态）</button>
+            <button type="button" class="btn" id="preset-critical" onclick="applyBranchPreset('critical')">临界阈值边缘</button>
+            <button type="button" class="btn" id="preset-hub" onclick="applyBranchPreset('hub')">超级枢纽节点（门户/官媒）</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-mu" class="control-label">原始平均分支数 μ（每次转发引发的二次转发均值）</label>
+                <span id="val-mu" class="control-val">0.06</span>
+              </div>
+              <input type="range" id="slider-mu" min="0.02" max="2.40" step="0.02" value="0.06" oninput="updateBranchModel()">
+              <span class="control-hint">陈京元账号粉丝不足100人且多为僵尸粉，二十年总转发不超100次，真实 μ 趋近于 0。</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-damping" class="control-label">网络本底耗散与阻尼率 γ（注意力衰减 / 平台过滤）</label>
+                <span id="val-damping" class="control-val">0.70</span>
+              </div>
+              <input type="range" id="slider-damping" min="0.05" max="0.85" step="0.05" value="0.70" oninput="updateBranchModel()">
+              <span class="control-hint">依据涨落—耗散定理，稳态舆论场的阻尼机制会持续平抑微观扰动。</span>
+            </div>
+
+            <div class="metrics-mini-grid">
+              <div class="metric-mini">
+                <span class="metric-mini-label">有效分支数 μ<sub>eff</sub> = μ·(1 − γ)</span>
+                <span id="out-mueff" class="metric-mini-val">0.02</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">级联灭绝概率 P<sub>ext</sub></span>
+                <span id="out-pext" class="metric-mini-val">100.0%</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">理论期望传播总规模 E[N]</span>
+                <span id="out-scale" class="metric-mini-val">1.02 次</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">相变动力学状态</span>
+                <span id="out-phase" class="metric-mini-val" style="font-size: 1.05rem;">深度亚临界（必然灭绝）</span>
+              </div>
+            </div>
+
+            <div id="verdict-compare" class="verdict-compare-box">
+              <strong id="verdict-title">斯宾诺莎自然因果律 vs. 起诉书逻辑</strong>
+              <span id="verdict-text"></span>
+            </div>
+          </div>
+
+          <div class="viz-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span style="font-size: var(--label-size); font-weight: 700; color: var(--primary);">四代级联传播分支拓扑示意图（第 0–3 代）</span>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">实线：有效传播路径 · 虚线灰点：被阻尼耗散</span>
+            </div>
+            <div class="viz-svg-wrap">
+              <svg id="branch-svg" viewBox="0 0 560 290" role="img" aria-label="信息级联分支过程拓扑图">
+                <g id="branch-edges"></g>
+                <g id="branch-nodes"></g>
+                <g id="branch-labels"></g>
+              </svg>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant); border-top: var(--hairline); padding-top: var(--space-sm);">
+              注：根据《两高网络诽谤解释》第五条，网络寻衅滋事之“严重混乱”须具备引发群体性事件、公共场所秩序混乱等现实危害结果，或达到法定传播量度标准。当 μ<sub>eff</sub> &lt; 1 时，级联必然收敛灭绝，不存在《刑法》意义上的“因果关系”。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: Epistemology & Freedom -->
+    <section id="sec-epistemology" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">第二部分 · 三类知识阶梯与理性自由（EPISTEMOLOGY &amp; NECESSITY）</div>
+        <h2>公理二：自由即“对必然性的认识”，而非司法强加的“高学历全知”</h2>
+        <p class="section-sub">
+          斯宾诺莎在《伦理学》第二部将知识分为三等：第一类是模糊的“意见或想象”，第二类是把握普遍规律的“理性”，第三类是洞见事物必然性的“直观知识”。判决书以“高学历应能明辨是非”反向推定被告“主观明知”，恰恰是以第一类主观臆断去惩罚第二、三类理性审慎。
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          斯宾诺莎最著名的命题之一是：<strong>“自由是对必然性的认识（Freedom is the recognition of necessity）。”</strong> 人类受限于有限的感官与理性结构，并不拥有脱离客观条件的“绝对自由意志”。陈京元在《上诉书》与《自辩书》中，不仅坦陈自己如同柏拉图“洞穴中的囚徒”，只能感知客观实在的冰山一角，更援引哥德尔不完备性定理与休谟怀疑论说明：人类形式逻辑与经验归纳皆存在本质极限，因此对各类思想观点与未实证新闻保持批判与开放的存疑态度，才是学者应有的科学理性。
+        </p>
+        <p>
+          反观司法机关的论证逻辑，则陷入了斯宾诺莎所批判的“最高度的不理性”。普会竣审判长一方面在判决书中高度肯定陈京元“具有很高的学历和知识水平，应辨别是非”，试图以此作为其“明知是虚假信息”的推定前提；另一方面却又将陈京元所转发的学术探讨、艺术隐喻与门户新闻一概判为“非”并投入监狱，实质上又否定了其“明辨是非的能力”。正如陈京元以中学生“反证法”所指出的：这种自相矛盾暴露出判决并非基于客观证据审查，而是源于身份偏见与有罪推定。
+        </p>
+      </div>
+
+      <!-- Paradox Comparison Card -->
+      <div class="paradox-grid" aria-label="判决逻辑悖论对比">
+        <div class="paradox-col">
+          <span class="paradox-tag">第一类知识：司法文书的主观臆断（想象与偏见）</span>
+          <h3 class="subhead">判决书的“高学历明知”逻辑闭环</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            <strong>前提甲（身份推定）：</strong> 被告系理学博士，具有很高学历与知识水平，因此“应当”能够明辨是非。
+          </p>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            <strong>前提乙（情绪替代核实）：</strong> 检察官庭审直言“没有核实过这些帖子，也不打算核实，我觉得就是谣言”。
+          </p>
+          <p style="font-size: 0.94rem; color: var(--error); font-weight: 500; margin: 0;">
+            <strong>逻辑断裂（范畴错误）：</strong> 将《刑法》第14条要求以证据证明的心理事实“实际明知”，偷换为道德化的“身份应知”；同时既预设其“能辨是非”，又以其“未辨是非”定罪，形成自我矛盾。
+          </p>
+        </div>
+        <div class="paradox-col">
+          <span class="paradox-tag spinoza">第二、三类知识：斯宾诺莎式的理性自主</span>
+          <h3 class="subhead">陈京元博士的“认识必然性”抗辩</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            <strong>认识论前提：</strong> 依据哥德尔定理与洞穴隐喻，个体无权也无资源替国家机器对全网信息作出绝对真伪裁定。
+          </p>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            <strong>理性自主行为：</strong> 收藏、比对不同意识形态与学派观点（如波普尔、哈耶克、美使馆公开信息），属于在认知局限下追求真理的学术常规。
+          </p>
+          <p style="font-size: 0.94rem; color: var(--secondary); font-weight: 500; margin: 0;">
+            <strong>法理结论（合理怀疑）：</strong> 依据《刑诉法》第55条与《刑法》第16条，主观不明知且对多元思想持批判存疑态度，依法生成“疑罪从无”的出罪屏障。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 2: 4-Category Evidence Matrix -->
+      <div class="panel-leaf">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">涉案四类文本检视器：斯宾诺莎认识论与可证伪性解剖</h3>
+            <p class="panel-desc">
+              案卷所列“犯罪证据”大致涵盖人类精神活动的四个维度。按类别筛选检视：前三大类根本不具备“真假事实”的科学评判标准，将之“梳理”为“虚假信息”在认识论上属于典型的范畴错误。
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="涉案文本分类筛选">
+            <button type="button" class="btn active" id="ev-btn-all" onclick="filterEvidence('all')">全部四类（4）</button>
+            <button type="button" class="btn" id="ev-btn-art" onclick="filterEvidence('art')">一、艺术作品</button>
+            <button type="button" class="btn" id="ev-btn-emotion" onclick="filterEvidence('emotion')">二、主观情感</button>
+            <button type="button" class="btn" id="ev-btn-theory" onclick="filterEvidence('theory')">三、理论评论</button>
+            <button type="button" class="btn" id="ev-btn-history" onclick="filterEvidence('history')">四、史料事实</button>
+          </div>
+        </div>
+        <div id="evidence-grid" class="evidence-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION III: Theory of Affects & Conatus -->
+    <section id="sec-affects" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">第三部分 · 情感物理学与自我保存努力（THEORY OF AFFECTS &amp; CONATUS）</div>
+        <h2>公理三：被恐惧奴役的强权，与“不笑不哭而理解”的精神自由</h2>
+        <p class="section-sub">
+          斯宾诺莎指出：“人被激情奴役时，是最大的奴隶；人被理性引导时，才是真正的自由人。”恐惧是一种源于不确定性的被动痛苦，而每个生命保持并提升自身存在的冲动（Conatus），正是理性战胜暴力奴役的力量源泉。
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          在斯宾诺莎的情感力学中，行为可分为<strong>主动情感（Actions）</strong>与<strong>被动激情（Passions）</strong>。审视本案的侦查与审理细节：十余名警察在“零证据”状态下强行破门、仅以“你做了什么自己清楚”作答；审讯室二十四小时施压索取账号密码；检察官在“量刑提审”中训斥非中共党员的陈京元“违反党章党规、吃党饭砸党锅”；法官在庭审中粗暴打断被告自我辩护；乃至一位检察官私下向辩护律师坦言此等“小屁事连违法都算不上”，只因“上层领导特别指示非置其于死地不可”。在斯宾诺莎看来，这整套暴力与谎言链条并非强权理性的体现，而是<strong>恐惧、傲慢、顺从与道德推脱（如比拉多当众洗手）</strong>等被动激情的集中爆发——施压者自以为掌握生杀大权，实则早已沦为自身恐惧与上级意志的奴隶。
+        </p>
+        <p>
+          与此形成鲜明对比的，是陈京元在狱中展现的双重哲学品格：在伦理意志上，他如<strong>苏格拉底</strong>般拒绝“认罪换减刑”的奴役式妥协，把法庭辩护反转为对违法公权力的严厉审问；在认知方法上，他则恪守<strong>斯宾诺莎</strong>“不笑、不哭、也不诅咒，而是理解”的几何学戒律，将加诸自身的压迫客体化为复杂系统与司法心理学的解剖样本，借由近三万字的科学推演将外在苦难转化为心灵自主的明证。
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 3: More Geometrico Proposition Stepper -->
+      <div class="panel-leaf">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">依几何学方式证明（More Geometrico）：情感与自由的四重命题</h3>
+            <p class="panel-desc">
+              仿照斯宾诺莎《伦理学》“定义—命题—证明—附释”的几何公理体例，逐步推演本案中“强权恐惧”与“理性自主”的深层动力学结构。
+            </p>
+          </div>
+        </div>
+
+        <div class="geo-tabs" role="tablist" aria-label="几何命题选择">
+          <button type="button" class="btn active" id="geo-tab-0" role="tab" aria-selected="true" onclick="selectGeoProp(0)">命题 I · Conatus 与求知</button>
+          <button type="button" class="btn" id="geo-tab-1" role="tab" aria-selected="false" onclick="selectGeoProp(1)">命题 II · 恐惧的制度化</button>
+          <button type="button" class="btn" id="geo-tab-2" role="tab" aria-selected="false" onclick="selectGeoProp(2)">命题 III · 比拉多式奴役</button>
+          <button type="button" class="btn" id="geo-tab-3" role="tab" aria-selected="false" onclick="selectGeoProp(3)">命题 IV · 理智之爱与自由</button>
+        </div>
+
+        <div id="geo-stage" class="geo-stage" aria-live="polite"></div>
+
+        <div class="geo-footer">
+          <span id="geo-counter" style="font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant); font-variant-numeric: tabular-nums;">第 1 / 4 命题</span>
+          <div class="btn-row">
+            <button type="button" class="btn" id="geo-prev" onclick="stepGeoProp(-1)">上一命题</button>
+            <button type="button" class="btn btn-primary" id="geo-next" onclick="stepGeoProp(1)">下一命题</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: Social Contract & Legal Boundaries -->
+    <section id="sec-contract" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">第四部分 · 《神学政治论》与国家权力的边界（SOCIAL CONTRACT &amp; RULE OF LAW）</div>
+        <h2>公理四：法律的目的在于“扩大自由”，而非充当选择性入罪的陷阱</h2>
+        <p class="section-sub">
+          斯宾诺莎在《神学政治论》第二十章奠定了现代言论自由的基石：公民让渡部分自然权利组建国家，目的绝非变为行尸走肉的奴隶，而是免于恐惧、安全地运用理性。“思想自由是天赋的，是任何人都不能转让的。”
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          在斯宾诺莎的国家学说中，真正的法律必须是<strong>“理性的普遍命令（universal command of reason）”</strong>——像几何学公理一样清晰、确定、对一切公民平等适用。倘若法律失去了确定性，沦为“寻衅滋事罪”这样连执法者都承认“不靠谱”、全凭主观“觉得”来填补的口袋罪，它就不再是公民和平共存的保障，而变成了制造普遍虚伪与恐慌的晦涩神谕。
+        </p>
+        <p>
+          案卷文书中的两处结构性裂痕，最直观地暴露了公权力对契约边界的僭越：其一是<strong>文书内部的法条与事实“跃迁”</strong>——西山区检察院起诉书在事实部分仅认定“扰乱社会秩序”，到了指控结论部分却毫无新增证据地跃迁为“造成公共秩序严重混乱”；其二是<strong>极端的选择性执法</strong>——陈京元所转发的多篇帖文至今公开留存网络，部分甚至曾刊载于新浪网、央视、《光明日报》或源自美国驻华使领馆官方账号，成千上万转发者与原创者均安然无恙，唯独粉丝不足百人的边缘学者成为“没有同案犯的唯一罪人”。
+        </p>
+      </div>
+
+      <!-- Case Chronology & Legal Mutation Table -->
+      <div class="table-wrap" aria-label="案件司法程序与文书逻辑演变对照表">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>时间与节点</th>
+              <th>主体 / 文书编号</th>
+              <th>案卷实际表述与程序特征</th>
+              <th>斯宾诺莎法哲与程序原则检视</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-cell">2022.09.06–09.07</td>
+              <td>昆明市公安局西山分局（前卫派出所）</td>
+              <td>十余名便衣“零证据”入室抓捕，未示搜查证，扣押全部电子设备含废弃硬盘，审讯24小时索要账号密码，后以刑事拘留立案（10.14批捕）。</td>
+              <td><span class="stamp alert">违背自然权利与无罪推定</span><br>先抓捕后从私人账号“梳理”证据，属于斯宾诺莎所斥的“以强权制造恐惧、侵占心灵私人领地”。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023.01.12</td>
+              <td>西山区人民检察院<br>西检刑诉【2023】Z1号</td>
+              <td>事实查明部分仅写“散布虚假言论，<strong>扰乱社会秩序</strong>”；“本院认为”部分直接升格为“造成公共秩序<strong>严重混乱</strong>”，提起公诉。</td>
+              <td><span class="stamp alert">因果跃迁 / 主观归罪</span><br>从“日常扰动”到“严重混乱”属本质跃迁；检察官“觉得是谣言、不打算核实”是以想象替代理性实证。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023.04.03</td>
+              <td>西山区人民法院<br>（2023）云0112刑初57号</td>
+              <td><strong>不公开开庭审理</strong>，打断被告自我辩护；以“高学历和知识水平应辨别是非”认定“明知”，判处有期徒刑1年8个月。</td>
+              <td><span class="stamp alert">违反“理性普遍命令”</span><br>禁止当事人自辩违背公开理性辩论原则；以“领导核心”“政治体制”等政治语汇替代法律明晰性要件。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023.04.10</td>
+              <td>陈京元（看守所）<br>《上诉书申请书》</td>
+              <td>引用柏拉图“洞穴囚徒”、Shannon 信息熵与 Kolmogorov 度量熵质疑传播因果，指出数以万计同转网友与原创者均未被追责。</td>
+              <td><span class="stamp positive">理性自主与普遍性诉求</span><br>在承认认知局限的前提下诉诸实证科学标准，呼吁法律回归“同案同责”的普遍公平。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023.05.12 &amp; 07</td>
+              <td>昆明市中级人民法院<br>（2023）云01刑终310号</td>
+              <td><strong>决定不开庭审理</strong>，直接称“证据已形成锁链”驳回上诉维持原判；入狱后撰写近三万字《自辩暨控告血书》，遭狱警拒绝转达。</td>
+              <td><span class="stamp alert">权力的自我封闭</span><br>拒绝回应科学因果反驳并截留控告文书，印证斯宾诺莎论断：审查压制只能掩盖问题，无法消灭理性判断。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Selective Enforcement Asymmetry Panel -->
+      <div class="panel-leaf">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">“选择性执法”悖论：同一信息生态中不同传播节点的司法待遇反差</h3>
+            <p class="panel-desc">
+              依据《神学政治论》对法律普遍性的要求，若同一内容真能“严重扰乱公共秩序”，其因果责任与法律约束应首先落于超级传播节点。本案却呈现完全倒置的追责分布。
+            </p>
+          </div>
+        </div>
+        <div class="asymmetry-chart-wrap" role="region" aria-label="传播节点影响力与刑事追责反差示意">
+          <div class="bar-row">
+            <div>
+              <strong>国内门户与党媒刊载</strong>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">新浪网、央视、《光明日报》等（超级枢纽）</div>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill official" style="width: 96%;"></div>
+            </div>
+            <div><span class="stamp positive">0 人被追责</span></div>
+          </div>
+          <div class="bar-row">
+            <div>
+              <strong>外交官方与热帖原创者</strong>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">如美国驻华使领馆 2020.07.25 贴文及原创作者</div>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill context" style="width: 78%;"></div>
+            </div>
+            <div><span class="stamp positive">未见辟谣或立案</span></div>
+          </div>
+          <div class="bar-row">
+            <div>
+              <strong>同转同评的成千上万网友</strong>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">公开网络空间广泛互动人群</div>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill context" style="width: 58%;"></div>
+            </div>
+            <div><span class="stamp positive">无同案被告</span></div>
+          </div>
+          <div class="bar-row">
+            <div>
+              <strong>陈京元个人社交账号</strong>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">粉丝 &lt; 100人，二十年总转发 &lt; 100次，互动趋零</div>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill focal" style="width: 4%;"></div>
+            </div>
+            <div><span class="stamp alert">唯一被判 20 个月</span></div>
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: var(--space-md) 0 0;">
+          斯宾诺莎式洞察：当“边缘微弱扰动”被判处重刑，而“超级枢纽”与公开原帖安然留存时，刑罚已不再是维护客观公共秩序的理性工具，而异化为制造寒蝉效应与政治威慑的随机惩罚。真正积累系统性“雪崩”风险的，正是这种侵蚀法治公信力的恣意执法本身。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION V: Synthesis & Conclusion -->
+    <section id="sec-synthesis" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">第五部分 · 法哲合议与理性见证（SYNTHESIS &amp; CONCLUSION）</div>
+        <h2>公理五：当权力放弃理性时，理性如何依然完整地言说</h2>
+        <p class="section-sub">
+          综合多位现代法哲学与跨学科研究视角对斯宾诺莎与本案的交汇评估：陈京元的抗辩未能在封闭法庭内逆转刑期，却在理性史与法哲学史上完成了一次极具穿透力的“几何学证明”。
+        </p>
+      </div>
+
+      <div class="table-wrap" aria-label="斯宾诺莎哲学维度对本案的系统评估总表">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>斯宾诺莎哲学维度</th>
+              <th>核心哲学命题</th>
+              <th>控方与审判机关的行为特征</th>
+              <th>陈京元自辩的理性回应</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>形而上学与决定论</strong><br><span style="font-size:0.82rem; color:var(--on-surface-variant);">《伦理学》第一部</span></td>
+              <td>神即自然，心与物遵循同一客观因果律。</td>
+              <td>脱离传播链实证，采用“危险性推定 → 结果归责”，以主观宣告代替客观因果。</td>
+              <td>以 Galton-Watson 分支过程与涨落—耗散定理证明边缘节点引发“严重混乱”物理上不可能。</td>
+            </tr>
+            <tr>
+              <td><strong>认识论与自由观</strong><br><span style="font-size:0.82rem; color:var(--on-surface-variant);">《伦理学》第二、五部</span></td>
+              <td>区分想象与理性；自由是对必然性的认识。</td>
+              <td>以“我觉得是谣言”拒不核实，用“高学历应知”的身份标签强行推定主观恶意。</td>
+              <td>援引洞穴隐喻、哥德尔定理与可证伪性原则，承认认知有限性，坚持审慎存疑的学术自主。</td>
+            </tr>
+            <tr>
+              <td><strong>情感物理学</strong><br><span style="font-size:0.82rem; color:var(--on-surface-variant);">《伦理学》第三、四部</span></td>
+              <td>被动激情奴役心灵；主动理性（Conatus）使人自由。</td>
+              <td>零证据破门、逼交密码、不公开庭审与“上层指示”下的道德推脱，受恐惧与威权支配。</td>
+              <td>以“不笑不哭而理解”的态度将压迫客体化为研究对象，在狱中拒绝屈服并完成理性剖析。</td>
+            </tr>
+            <tr>
+              <td><strong>政治哲学与法治</strong><br><span style="font-size:0.82rem; color:var(--on-surface-variant);">《神学政治论》第20章</span></td>
+              <td>法律应是理性的普遍命令；思想自由不可转让。</td>
+              <td>扩张适用口袋罪，文书前后事实跃迁，并出现极端的选择性执法。</td>
+              <td>诉诸罪刑法定、无罪推定与同案同责原则，揭示恣意司法才是侵蚀系统稳定的真正隐患。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>
+          “自由的人只因理性而行动；他理解，而非指责……法律的目的不是废除或限制自由，而是保护和扩大自由；因为思想自由是天赋的，是任何人都不能转让的。”
+        </blockquote>
+        <cite>—— 巴鲁赫·斯宾诺莎《伦理学》第四部 &amp; 《神学政治论》第二十章</cite>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          从斯宾诺莎的永恒视角（<em>sub specie aeternitatis</em>）回望此案：司法暴力可以限制一个学者二十个月的人身自由，可以扣押他的硬盘与手机，可以拒绝转达他的狱中控告信；但正如斯宾诺莎在十七世纪所论证的，“人心不可能完全由他人掌控”。当陈京元把一次荒诞的政治归罪转化为复杂系统科学、认识论与法律语言学的精密反驳时，他已用行动印证了斯宾诺莎的终极信念——<strong>被恐惧与偏见驱使的裁决者在精神上是奴隶，而遵循必然因果与理性之光去理解世界的人，即使身陷囹圄，依然是不可被征服的自由人。</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Sources & Methodology Attribution -->
+    <footer class="sources-footer">
+      <h2>文献依据与分析说明</h2>
+      <p>
+        本专论所引案件事实、程序时间线、文书编号（西检刑诉【2023】Z1号、（2023）云0112刑初57号、（2023）云01刑终310号）及量化数据（粉丝数不足百人、总转发不超百次、刑期20个月等），均严格取材于公开汇编之原案法律文书、《上诉书申请书》及陈京元博士所撰《狱中自辩暨控告血书》。
+      </p>
+      <p>
+        哲学框架与跨学科评估参考巴鲁赫·斯宾诺莎《伦理学》（Ethica）、《神学政治论》（Tractatus Theologico-Politicus）及《政治论》核心理论，并综合法理学、复杂网络动力学与多维度哲学专题分析档案之核心共识整理呈现。页面中所有交互推演仅用于直观展示案情文书中的因果逻辑与数理模型关系。
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Galton-Watson Branching Process Simulator (Defensive JS: backticks, hoisted functions, null guards)
+    function applyBranchPreset(key) {
+      const muSlider = document.getElementById('slider-mu');
+      const dampSlider = document.getElementById('slider-damping');
+      if (!muSlider || !dampSlider) return;
+
+      const btns = ['preset-chen', 'preset-critical', 'preset-hub'];
+      btns.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+
+      if (key === 'chen') {
+        muSlider.value = '0.06';
+        dampSlider.value = '0.70';
+        const b = document.getElementById('preset-chen');
+        if (b) b.classList.add('active');
+      } else if (key === 'critical') {
+        muSlider.value = '1.80';
+        dampSlider.value = '0.45';
+        const b = document.getElementById('preset-critical');
+        if (b) b.classList.add('active');
+      } else if (key === 'hub') {
+        muSlider.value = '2.30';
+        dampSlider.value = '0.25';
+        const b = document.getElementById('preset-hub');
+        if (b) b.classList.add('active');
+      }
+      updateBranchModel();
+    }
+
+    function computeExtinctionProb(muEff) {
+      if (muEff <= 1.0) return 1.0;
+      // Poisson branching extinction root q = exp(muEff * (q - 1))
+      let q = 0.2;
+      for (let i = 0; i < 40; i++) {
+        q = Math.exp(muEff * (q - 1));
+      }
+      return Math.min(1.0, Math.max(0.0, q));
+    }
+
+    function updateBranchModel() {
+      const muSlider = document.getElementById('slider-mu');
+      const dampSlider = document.getElementById('slider-damping');
+      if (!muSlider || !dampSlider) return;
+
+      const mu = parseFloat(muSlider.value);
+      const gamma = parseFloat(dampSlider.value);
+      const muEff = mu * (1 - gamma);
+      const pExt = computeExtinctionProb(muEff);
+
+      const valMu = document.getElementById('val-mu');
+      const valDamp = document.getElementById('val-damping');
+      const outMuEff = document.getElementById('out-mueff');
+      const outPext = document.getElementById('out-pext');
+      const outScale = document.getElementById('out-scale');
+      const outPhase = document.getElementById('out-phase');
+      const verdictBox = document.getElementById('verdict-compare');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictText = document.getElementById('verdict-text');
+
+      if (valMu) valMu.textContent = mu.toFixed(2);
+      if (valDamp) valDamp.textContent = gamma.toFixed(2);
+      if (outMuEff) outMuEff.textContent = muEff.toFixed(2);
+      if (outPext) outPext.textContent = (pExt * 100).toFixed(1) + '%';
+
+      if (outScale) {
+        if (muEff < 0.98) {
+          const expTotal = 1 / (1 - muEff);
+          outScale.textContent = expTotal.toFixed(2) + ' 次（有限收敛）';
+        } else {
+          outScale.textContent = '发散（指数级级联）';
+        }
+      }
+
+      if (outPhase && verdictBox && verdictTitle && verdictText) {
+        if (muEff < 0.95) {
+          outPhase.textContent = `深度亚临界（必然灭绝）`;
+          verdictBox.classList.remove('supercritical');
+          verdictTitle.textContent = `斯宾诺莎自然因果律判定：客观无因果关联（亚临界态）`;
+          verdictText.textContent = `当前有效分支数 μ_eff = ${muEff.toFixed(2)} < 1。根据 Galton-Watson 灭绝定理，传播在发生瞬间即被网络本底阻尼平抑归零。在斯宾诺莎“神即自然”的统一因果秩序下，该转发在物理与社会维度均无法产生“严重混乱”；判决书强行归责属于“以主观意志对抗自然律”。`;
+        } else if (muEff <= 1.05) {
+          outPhase.textContent = `相变临界阈值边缘`;
+          verdictBox.classList.remove('supercritical');
+          verdictTitle.textContent = `处于临界相变边界：微小扰动仍不足以单独归责`;
+          verdictText.textContent = `当前有效分支数接近临界点 1.00。即便系统处于脆弱边缘，依据《刑法》第十六条及斯宾诺莎决定论，“压垮骆驼的最后一根稻草”并非系统崩溃的根因，真正决定系统状态的乃是整个舆论场的结构性临界态势。`;
+        } else {
+          outPhase.textContent = `超临界态（可引发级联雪崩）`;
+          verdictBox.classList.add('supercritical');
+          verdictTitle.textContent = `超级枢纽节点模式（对比参照：官方/大型门户）`;
+          verdictText.textContent = `仅当传播主体拥有极高连接度（μ_eff = ${muEff.toFixed(2)} > 1）且系统阻尼较低时，才可能触发幂律分布的级联雪崩。耐人寻味的是，本案中真正处于此区间的大型门户与官方账号均未受追责，受刑者却是远低于阈值的边缘节点。`;
+        }
+      }
+
+      renderBranchSVG(muEff);
+    }
+
+    function renderBranchSVG(muEff) {
+      const edgesG = document.getElementById('branch-edges');
+      const nodesG = document.getElementById('branch-nodes');
+      const labelsG = document.getElementById('branch-labels');
+      if (!edgesG || !nodesG || !labelsG) return;
+
+      edgesG.innerHTML = '';
+      nodesG.innerHTML = '';
+      labelsG.innerHTML = '';
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const levelsY = [36, 108, 182, 254];
+      const genLabels = ['第0代（原始转发）', '第1代转发', '第2代转发', '第3代传播'];
+
+      // Build deterministic visual tree (max 1 -> 3 -> 6 -> 9 slots) showing active vs damped paths
+      const activeCount1 = muEff < 0.25 ? 0 : (muEff < 0.75 ? 1 : (muEff < 1.15 ? 2 : 3));
+      const activeCount2 = muEff < 0.55 ? 0 : (muEff < 1.0 ? 1 : (muEff < 1.4 ? 3 : 6));
+      const activeCount3 = muEff < 0.98 ? 0 : (muEff < 1.3 ? 2 : 9);
+
+      const gen0 = [{ x: 280, y: levelsY[0], active: true, parent: null }];
+      const gen1 = [
+        { x: 140, y: levelsY[1], active: activeCount1 >= 1, parent: 0 },
+        { x: 280, y: levelsY[1], active: activeCount1 >= 2, parent: 0 },
+        { x: 420, y: levelsY[1], active: activeCount1 >= 3, parent: 0 }
+      ];
+      const gen2 = [
+        { x: 95, y: levelsY[2], active: activeCount2 >= 1, parent: 0 },
+        { x: 185, y: levelsY[2], active: activeCount2 >= 4, parent: 0 },
+        { x: 245, y: levelsY[2], active: activeCount2 >= 2, parent: 1 },
+        { x: 315, y: levelsY[2], active: activeCount2 >= 5, parent: 1 },
+        { x: 385, y: levelsY[2], active: activeCount2 >= 3, parent: 2 },
+        { x: 465, y: levelsY[2], active: activeCount2 >= 6, parent: 2 }
+      ];
+      const gen3 = [
+        { x: 70, y: levelsY[3], active: activeCount3 >= 1, parent: 0 },
+        { x: 120, y: levelsY[3], active: activeCount3 >= 4, parent: 0 },
+        { x: 175, y: levelsY[3], active: activeCount3 >= 7, parent: 1 },
+        { x: 225, y: levelsY[3], active: activeCount3 >= 2, parent: 2 },
+        { x: 280, y: levelsY[3], active: activeCount3 >= 5, parent: 3 },
+        { x: 335, y: levelsY[3], active: activeCount3 >= 8, parent: 3 },
+        { x: 385, y: levelsY[3], active: activeCount3 >= 3, parent: 4 },
+        { x: 440, y: levelsY[3], active: activeCount3 >= 6, parent: 5 },
+        { x: 495, y: levelsY[3], active: activeCount3 >= 9, parent: 5 }
+      ];
+
+      function drawLayer(children, parents) {
+        children.forEach(function (child) {
+          const p = parents[child.parent];
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', String(p.x));
+          line.setAttribute('y1', String(p.y));
+          line.setAttribute('x2', String(child.x));
+          line.setAttribute('y2', String(child.y));
+          if (child.active && p.active) {
+            line.setAttribute('stroke', muEff > 1.05 ? 'var(--error)' : 'var(--data-1)');
+            line.setAttribute('stroke-width', '2');
+          } else {
+            line.setAttribute('stroke', 'var(--data-context)');
+            line.setAttribute('stroke-width', '1.2');
+            line.setAttribute('stroke-dasharray', '4 4');
+          }
+          edgesG.appendChild(line);
+        });
+      }
+
+      drawLayer(gen1, gen0);
+      drawLayer(gen2, gen1);
+      drawLayer(gen3, gen2);
+
+      // Draw horizontal subtle guide lines and generation labels
+      levelsY.forEach(function (y, idx) {
+        const txt = document.createElementNS(svgNS, 'text');
+        txt.setAttribute('x', '8');
+        txt.setAttribute('y', String(y + 4));
+        txt.setAttribute('font-size', '11');
+        txt.setAttribute('fill', 'var(--on-surface-variant)');
+        txt.textContent = genLabels[idx];
+        labelsG.appendChild(txt);
+      });
+
+      function drawNodes(list, radius) {
+        list.forEach(function (n) {
+          const c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', String(n.x));
+          c.setAttribute('cy', String(n.y));
+          c.setAttribute('r', String(radius));
+          if (n.active) {
+            c.setAttribute('fill', muEff > 1.05 ? 'var(--error)' : 'var(--data-1)');
+            c.setAttribute('stroke', 'var(--surface-container-low)');
+            c.setAttribute('stroke-width', '2');
+          } else {
+            c.setAttribute('fill', 'var(--background)');
+            c.setAttribute('stroke', 'var(--data-context)');
+            c.setAttribute('stroke-width', '1.5');
+          }
+          nodesG.appendChild(c);
+        });
+      }
+
+      drawNodes(gen0, 8);
+      drawNodes(gen1, 6.5);
+      drawNodes(gen2, 5.5);
+      drawNodes(gen3, 4.5);
+
+      const statusTxt = document.createElementNS(svgNS, 'text');
+      statusTxt.setAttribute('x', '552');
+      statusTxt.setAttribute('y', '38');
+      statusTxt.setAttribute('text-anchor', 'end');
+      statusTxt.setAttribute('font-size', '12');
+      statusTxt.setAttribute('font-weight', '700');
+      statusTxt.setAttribute('fill', muEff > 1.05 ? 'var(--error)' : 'var(--secondary)');
+      statusTxt.textContent = muEff > 1.05 ? '状态：级联扩散' : (muEff < 0.25 ? '状态：瞬时耗散归零' : '状态：有限衰减收敛');
+      labelsG.appendChild(statusTxt);
+    }
+
+    // 2. Evidence Epistemology Matrix Data & Filter
+    const evidenceData = [
+      {
+        category: 'art',
+        catLabel: `一、艺术与审美类`,
+        title: `香港“雨伞”漫画及旧手机缓存绘画`,
+        samples: `香港“撑伞女孩”漫画；从多年前旧手机网页缓存中提取的涉政讽刺绘画（警方亦无法确认其曾被被告转发，且源账号早已注销）。`,
+        verdictClaim: `经“梳理”认定为“侮辱、攻击国家领导核心”的虚假信息，并作为“重大刑事案件铁证”。`,
+        spinozaEpistemology: `属于审美象征与艺术虚构，完全不具备“事实真假”之科学可证伪性（解释学循环）。强行将其归为“谣言”，如同将“白发三千丈”判为欺诈，是典型的范畴错误与意见妄断。`,
+        lawDefect: `缓存图片仅证明曾链接网页，不构成“主动散布”；且侮辱罪属主观体验与自诉范畴，公诉人越俎代庖。`
+      },
+      {
+        category: 'emotion',
+        catLabel: `二、主观情感表达类`,
+        title: `烛光纪念图、私密朋友圈与零转发旧感叹`,
+        samples: `某年6月4日转发烛光图；十余亲友可见微信朋友圈感叹“看来华为要被打回原形了”；十多年前QQ说说谈俾斯麦；日本援华项目贴下零转发零点赞评论。`,
+        verdictClaim: `将个人一时兴起的情绪体验、历史感叹与私人牢骚统统定性为“在信息网络上散布虚假言论”。`,
+        spinozaEpistemology: `情绪与心理体验乃人类自然样式之必然呈现，既非经验命题亦非客观陈述。将拥有主观情感视为犯罪，正如斯宾诺莎所批判的“压制人心不可控制之自然天性”。`,
+        lawDefect: `多为仅十余熟人可见或完全无人问津（转发量 = 0）的历史旧文，毫无《刑法》第293条所要求的“公共场所/秩序混乱”法益侵害性。`
+      },
+      {
+        category: 'theory',
+        catLabel: `三、理论思想与时政评述类`,
+        title: `政治光谱、智库报告与政要公开演讲`,
+        samples: `政治光谱学术推文、许章润教授文章、热帖《客观评价习近平》、川普批判共产主义演讲视频、彭培奥演讲及美国政府公开报告（乃至仅浏览未转发的 YouTube 观看记录）。`,
+        verdictClaim: `将学者收藏、跟踪不同政治经济流派观点的行为，指控为“流窜式”传播“攻击现行政治体制”谣言。`,
+        spinozaEpistemology: `斯宾诺莎认为思想探索与学术争鸣属公民不可转让之自然权利（第二类理性知识）。历史上对马克思主义与自由主义的争论早已进入教科书，压制此类讨论即是否定人类理性进步本身。`,
+        lawDefect: `观点与价值判断无绝对真假标准，不属于刑法意义上的“虚假事实信息”；将“浏览记录”列为罪证更属典型的“思想入罪”。`
+      },
+      {
+        category: 'history',
+        catLabel: `四、历史资料与公共新闻类`,
+        title: `官媒曾刊文章、史料与驻华使馆推文`,
+        samples: `《毛泽东选集》修订史料、离休老干部工资单、《深圳青年报》旧文、新浪网中乌军事合作文章、美国驻华使领馆2020年7月25日推文、央视及《光明日报》曾刊文章转发。`,
+        verdictClaim: `公诉人庭审承认“没有核实过这些帖子，也不打算去核实，我觉得是谣言”，法院径行采信定罪。`,
+        spinozaEpistemology: `此类文本原则上具有波普尔“可证伪性”，属于可通过实证检验的范畴；但控方放弃举证责任，以第一类知识（“我觉得”）掩盖实证缺位，在认识论上彻底失效。`,
+        lawDefect: `贴文至今公开可查且从未被官方辟谣；即便存在不实之处，普通转发者亦属不知情受众而非造谣主体，完全不符合《刑法》第14条“明知”要件。`
+      }
+    ];
+
+    function filterEvidence(cat) {
+      const btnIds = {
+        all: 'ev-btn-all',
+        art: 'ev-btn-art',
+        emotion: 'ev-btn-emotion',
+        theory: 'ev-btn-theory',
+        history: 'ev-btn-history'
+      };
+      Object.keys(btnIds).forEach(function (k) {
+        const b = document.getElementById(btnIds[k]);
+        if (b) {
+          if (k === cat) b.classList.add('active');
+          else b.classList.remove('active');
+        }
+      });
+
+      const grid = document.getElementById('evidence-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const items = cat === 'all' ? evidenceData : evidenceData.filter(function (d) { return d.category === cat; });
+      items.forEach(function (item) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'card-wrapper';
+        wrapper.innerHTML = `
+          <article class="evidence-card">
+            <div class="evidence-card-meta">
+              <span class="stamp">${item.catLabel}</span>
+              <span class="stamp alert">不构成“明知虚假”</span>
+            </div>
+            <h4>${item.title}</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0;">
+              <strong>涉案样本：</strong>${item.samples}
+            </p>
+            <div class="evidence-detail-grid">
+              <div class="evidence-sub-box">
+                <span class="evidence-sub-label">控方“梳理”与认识论谬误</span>
+                <p style="margin: 0;">${item.spinozaEpistemology}</p>
+              </div>
+              <div class="evidence-sub-box">
+                <span class="evidence-sub-label">刑法要件断裂点</span>
+                <p style="margin: 0;">${item.lawDefect}</p>
+              </div>
+            </div>
+          </article>
+        `;
+        grid.appendChild(wrapper);
+      });
+    }
+
+    // 3. More Geometrico Stepper Data & Controls
+    let currentGeoIndex = 0;
+    const geoPropositions = [
+      {
+        def: `<strong>定义（Definitio）：</strong> “努力（Conatus）”指每个事物就其自身而言力图保持其存在、并增进其理性行动能力的内在力量（《伦理学》第三部命题六）。`,
+        prop: `<strong>命题 I：</strong> 学者在信息网络中浏览、收藏与转发多元学术及社会评论，是人类理性 Conatus 的自然实现；以刑罚剥夺其人身自由，乃非理性强权对生命理智活力的直接压抑。`,
+        demo: `<strong>证明（Demonstratio）：</strong> 陈京元博士长期从事跨学科复杂系统研究，其转发哈耶克、政治光谱分析或美国政府公开报告，目的在于比对不同思想以“完善认识”。法院未见任何损害事实即判刑二十个月，实则是以肉体监禁削减一个理智主体的存在力量（《伦理学》第三部命题九附释）。`,
+        scholium: `<strong>附释（Scholium）：</strong> 司法文书竟将被告“具有很高学历和知识水平”列为入罪依据，甚至办案人员公开宣称“知识越多越反动”。这恰证明当权力陷入非理性时，它所恐惧的并不是某个具体贴文，而是独立思考的 Conatus 本身。`
+      },
+      {
+        def: `<strong>定义（Definitio）：</strong> “恐惧（Metus）”是一种不稳定的痛苦，源于对未来某件不确定事物之结果的想象（《伦理学》第三部情感定义十三）。`,
+        prop: `<strong>命题 II：</strong> 当公权力放弃确定性的法律规范，转而依赖模糊口袋罪与选择性执法时，其行为必定源于掌权者自身的被动恐惧，并将这种痛苦情绪制度化为全社会的寒蝉效应。`,
+        demo: `<strong>证明（Demonstratio）：</strong> 在本案中，警方从十余人“零证据破门”，到“不公开开庭”及“二审不开庭”，全程回避对“严重混乱”的量化举证，且放任同一文本在党媒与官号留存。斯宾诺莎指出，依赖审查与恐怖维持秩序的政权，恰恰暴露了其对理性辩论的极度恐慌。`,
+        scholium: `<strong>附释（Scholium）：</strong> 法律若像晦涩的神谕般令人无所适从，公民便不得不陷入自我审查与普遍虚伪——这在斯宾诺莎看来是比言论争鸣更具毁灭性的国家衰败之兆。`
+      },
+      {
+        def: `<strong>定义（Definitio）：</strong> “奴役（Servitus）”指人在控制和抑制情感方面的无力，即受外部原因与被动激情支配而身不由己的状态（《伦理学》第四部序言）。`,
+        prop: `<strong>命题 III：</strong> 办案人员在明知案件证据不足的情况下，仍依附“上层指示”强行罗织重罪，他们不仅是强权的执行者，更是自身恐惧与顺从激情的“双重奴隶”。`,
+        demo: `<strong>证明（Demonstratio）：</strong> 案件中曾有检察官私下向辩护律师坦言，涉案转发“连违法都算不上，更遑论刑事犯罪”，但因“上层领导特别指示非置其于死地不可”，不得不昧良心办案。陈京元在《自辩书》中精准将其比拟为《马太福音》中“当众洗手”的彼拉多——外在掌握生杀之权，内在却毫无独立理性意志。`,
+        scholium: `<strong>附释（Scholium）：</strong> 斯宾诺莎提醒我们：对沦为被动激情奴隶的裁判者，理性人应当看清其因果局限（受教育水平、官僚体制压力与道德推脱），从而超越单纯的个人仇恨。`
+      },
+      {
+        def: `<strong>定义（Definitio）：</strong> “对神的理智之爱（Amor Dei Intellectualis）”指心灵通过第三类直观知识理解万物运行的永恒必然性，从而获得的最高平静与自由（《伦理学》第五部）。`,
+        prop: `<strong>命题 IV：</strong> 理性人面对强权冤狱时，通过将外部迫害客体化为客观规律的研究对象，使心灵免于怨恨与绝望的侵蚀，从而实现任何监禁都无法剥夺的精神自由。`,
+        demo: `<strong>证明（Demonstratio）：</strong> 陈京元博士在遭拒转控告信的高墙之内，践行了斯宾诺莎“不笑、不哭、也不诅咒，而是理解”的原则，不仅运用物理学相变模型与形式逻辑全面拆解判决书，更预言恣意司法本身才是累积社会雪崩风险的“枢纽节点”。`,
+        scholium: `<strong>附释（Scholium）：</strong> 肉体的枷锁只能作用于广延属性，却无法改变思维属性中的真理性推导。当迫害者被历史与必然性遗忘时，这份以理性写就的《自辩书》仍将作为文明的几何刻度留存。`
+      }
+    ];
+
+    function selectGeoProp(idx) {
+      if (idx < 0 || idx >= geoPropositions.length) return;
+      currentGeoIndex = idx;
+
+      for (let i = 0; i < geoPropositions.length; i++) {
+        const tab = document.getElementById('geo-tab-' + i);
+        if (tab) {
+          if (i === idx) {
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+          } else {
+            tab.classList.remove('active');
+            tab.setAttribute('aria-selected', 'false');
+          }
+        }
+      }
+
+      const stage = document.getElementById('geo-stage');
+      const counter = document.getElementById('geo-counter');
+      const prevBtn = document.getElementById('geo-prev');
+      const nextBtn = document.getElementById('geo-next');
+      const item = geoPropositions[idx];
+
+      if (stage && item) {
+        stage.innerHTML = `
+          <div class="geo-block">
+            <span class="geo-role">DEFINITIO · 几何定义</span>
+            <p>${item.def}</p>
+          </div>
+          <div class="geo-block prop">
+            <span class="geo-role">PROPOSITIO · 核心命题</span>
+            <p>${item.prop}</p>
+          </div>
+          <div class="geo-block demo">
+            <span class="geo-role">DEMONSTRATIO · 案情实证证明</span>
+            <p>${item.demo}</p>
+          </div>
+          <div class="geo-block scholium">
+            <span class="geo-role">SCHOLIUM · 哲学附释</span>
+            <p>${item.scholium}</p>
+          </div>
+        `;
+      }
+      if (counter) counter.textContent = `第 ${idx + 1} / ${geoPropositions.length} 命题`;
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === geoPropositions.length - 1);
+    }
+
+    function stepGeoProp(delta) {
+      const next = currentGeoIndex + delta;
+      if (next >= 0 && next < geoPropositions.length) {
+        selectGeoProp(next);
+      }
+    }
+
+    // 4. Scroll reveal & navigation active state
+    function initPage() {
+      updateBranchModel();
+      filterEvidence('all');
+      selectGeoProp(0);
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { obs.observe(el); });
+
+        // Highlight active nav item on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.doc-nav a');
+        const navObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                else link.classList.remove('active');
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(function (sec) { navObs.observe(sec); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
