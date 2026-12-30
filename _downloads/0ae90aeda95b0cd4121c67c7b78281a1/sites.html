@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>没有推导的判决号：弗雷格分析哲学视域下的陈京元案逻辑—语义审查</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Simplified Chinese paired with Broadsheet faces) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape (Square broadsheet geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.325rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .prose-wide p {
+      max-width: 72ch;
+    }
+
+    /* Masthead (Treatment 1) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.3125rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+
+    .latin-mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Column hairlines (Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value.is-claret {
+      color: var(--primary);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    .stat-delta.is-ink {
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Top Rule & Claret Label (Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Bare Teal Tags (Treatment 5) - on --background ONLY */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .tag-claret {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Asymmetric Editorial Grid for Prose + Aside/Visual */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    /* Rare filled panels (Asides & Interactive Labs) */
+    .panel-filled {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    .panel-aside {
+      background: var(--surface-container);
+      border-top: var(--rule-section);
+      padding: var(--space-lg);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .panel-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Broadsheet Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Buttons (Square Broadsheet Buttons) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-bs {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .btn-bs:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-bs.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-bs-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-bs-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Pull Quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Interactive 1: Category Matrix Output */
+    .matrix-detail {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .matrix-field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .matrix-field-value {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .verdict-stamp {
+      display: inline-block;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive 2: Begriffsschrift Notation Canvas */
+    .begriff-canvas {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .begriff-svg-box {
+      width: 100%;
+      min-height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+    }
+
+    .begriff-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .begriff-breakdown > div {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-md);
+    }
+
+    .begriff-breakdown > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Interactive 4: 4-Step Syllogism Auditor */
+    .syllogism-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-btn {
+      min-height: 44px;
+      padding: var(--space-md) var(--space-sm);
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-btn:first-child {
+      border-left: 0;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .step-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .step-modal-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .step-btn.is-active .step-modal-badge {
+      color: var(--on-primary-container);
+    }
+
+    .audit-readout {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive 5: 5-Argument Function Evaluator */
+    .fn-formula-bar {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .fn-args-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .fn-arg-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .fn-arg-card.state-true {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .fn-arg-card.state-false {
+      border-top: 3px solid var(--primary);
+    }
+
+    .fn-arg-card.state-gap {
+      border-top: 3px solid var(--warning);
+    }
+
+    .fn-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .fn-result-strip {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .fn-verdict-big {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .fn-verdict-big.is-valid {
+      color: var(--secondary);
+    }
+
+    /* Collapsible methodology note */
+    details.inline-note {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+
+    details.inline-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      list-style: none;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.inline-note summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.inline-note[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .columns > :nth-child(4) {
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .split-grid,
+      .split-grid-equal,
+      .matrix-detail,
+      .begriff-breakdown,
+      .fn-result-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .begriff-breakdown > div {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .begriff-breakdown > div:first-child {
+        border-top: 0;
+      }
+      .syllogism-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .syllogism-steps > :nth-child(3) {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .syllogism-steps > :nth-child(4) {
+        border-top: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .syllogism-steps {
+        grid-template-columns: 1fr;
+      }
+      .syllogism-steps > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .syllogism-steps > :first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>逻辑—语义司法审查报告 · <span class="latin-mono">FREGEAN ANALYTIC AUDIT</span></span>
+        <nav aria-label="章节导航">
+          <ul class="masthead-nav">
+            <li><a href="#sec-facts">事实与文本</a></li>
+            <li><a href="#sec-begriff">概念文字与断言杠</a></li>
+            <li><a href="#sec-sinn">涵义、指称与空名</a></li>
+            <li><a href="#sec-psych">反心理主义审查</a></li>
+            <li><a href="#sec-function">函数、语境与边界</a></li>
+            <li><a href="#sec-limits">方法边界</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-kicker">分析哲学专题档案 · 陈京元网络言论案（2022—2024）</div>
+        <h1>没有推导的判决号：弗雷格分析哲学视域下的逻辑—语义审查</h1>
+        <p class="standfirst">
+          戈特洛布·弗雷格（<span class="latin-mono">Gottlob Frege, 1848—1925</span>）毕生只做一件事：让思想的逻辑结构从语言的迷雾中显形。判决书本质上是一串从“行为事实”到“有罪断定”的推理链；若将其置于弗雷格的逻辑显微镜下，本案暴露的并非观点的分歧，而是未经推导落下的断言杠、缺乏现实指称的空名称，以及用心理猜测冒充客观真理的推理断裂。
+        </p>
+        <div class="byline-row">
+          <span>审查文书：<span class="latin-mono">西检刑诉〔2023〕Z1号</span> · <span class="latin-mono">（2023）云0112刑初57号</span> · <span class="latin-mono">（2023）云01刑终516号</span></span>
+          <span>适用规范：《刑法》第293条 · 《两高网络解释》（法释〔2013〕21号）第5条第2款</span>
+        </div>
+      </div>
+
+      <!-- KEY FIGURES STRIP (Hairline columns, no filled boxes) -->
+      <div class="columns" aria-label="核心案情与证据量化对照">
+        <div>
+          <div class="stat-label">一审判处实刑</div>
+          <div class="stat-value">20 个月</div>
+          <div class="stat-delta">有期徒刑一年八个月（羁押至 2024.05.06）</div>
+        </div>
+        <div>
+          <div class="stat-label">涉案账号影响力量级</div>
+          <div class="stat-value">&lt; 100 粉</div>
+          <div class="stat-delta is-ink">边缘节点，多僵尸粉，互动与二次转发趋近于零</div>
+        </div>
+        <div>
+          <div class="stat-label">“严重混乱”客观实证</div>
+          <div class="stat-value is-claret">0 份</div>
+          <div class="stat-delta">无警情、无舆情报告、无群体事件记录</div>
+        </div>
+        <div>
+          <div class="stat-label">法定五要件实际满足</div>
+          <div class="stat-value is-claret">0 / 5 <span style="font-size:0.6em;font-weight:400;">完全成立</span></div>
+          <div class="stat-delta is-ink">仅证实“转发浏览”行为，非“编造”亦无“混乱”</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: METHOD & CASE LEDGER -->
+    <section id="sec-facts" class="section-open reveal">
+      <div class="section-label">
+        <span>01 / 方法前提与案件事实还原</span>
+        <span class="tag">逻辑审查无关政治立场</span>
+      </div>
+      <h2>为什么用一位不问世事的数学逻辑学家检验刑事判决书？</h2>
+
+      <div class="split-grid">
+        <div class="prose-wide">
+          <p>
+            弗雷格不是政治思想家，也从未撰写过任何法理学著作。作为现代一阶谓词逻辑与分析哲学的奠基人，他一生的全部工作集中在数学基础、概念边界与语言真值。初看之下，用《概念文字》与《论涵义与指称》去审视一份基层刑事判决，似乎存在学科错位。
+          </p>
+          <p>
+            然而，<strong>判决书本身就是一套语言构成的演绎机器</strong>：它必须从“某人做了某事”的经验命题出发，经由法律概念的涵摄，推导出“该行为满足犯罪构成要件”的判断，最终落下“有罪”的断定。只要存在推理，就存在结构；只要存在结构，就可以检查语词是否有指称、概念是否有边界、前提能否推出结论。这是一套连维持原判的控方与审判者也无法回避的最低理性门槛。
+          </p>
+          <p>
+            客观还原案卷事实（依据当事人整理之起诉书、一二审裁判文书及狱中自辩材料，如与原始官方卷宗有出入应以卷宗为准）：被告人陈京元，男，1976年生，理学博士（系统动力学与复杂系统方向），独立学者。2019年7月至2022年4月间，其在境外社交平台（Twitter/X）转发、浏览非原创帖文。2022年9月被昆明市西山区公安分局以“寻衅滋事罪”刑拘，一审不公开开庭判刑一年八个月，二审未开庭书面裁定维持原判。刑满释放后其逐一检索证实：所有被指控帖文至今仍可公开访问，未引发任何现实社会反响。
+          </p>
+        </div>
+
+        <aside class="panel-aside">
+          <div class="panel-title">案件关键程序节点</div>
+          <div class="panel-caption">基于起诉书、一二审文书及自辩材料整理</div>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>司法程序与事实要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="latin-mono" style="white-space:nowrap;">2019.07–2022.04</td>
+                  <td>在境外平台转发、浏览非原创帖文（含艺术漫画、情绪图片、时政评论及公开历史文献）。</td>
+                </tr>
+                <tr>
+                  <td class="latin-mono">2022.09.06</td>
+                  <td>昆明西山分局以涉嫌寻衅滋事罪刑事拘留；同年10月14日逮捕。</td>
+                </tr>
+                <tr>
+                  <td class="latin-mono">2023.01.12</td>
+                  <td>西山区检察院提起公诉（西检刑诉〔2023〕Z1号），未附具体内容摘要或混乱后果实证。</td>
+                </tr>
+                <tr>
+                  <td class="latin-mono">2023.04.03</td>
+                  <td>西山区法院不公开开庭一审（未见法定不公开理由），判刑1年8个月；“经审理查明”照抄起诉书。</td>
+                </tr>
+                <tr>
+                  <td class="latin-mono">2023.05.12</td>
+                  <td>昆明中院书面审理裁定维持原判，以“未提交新证据”驳回上诉。</td>
+                </tr>
+                <tr>
+                  <td class="latin-mono">2024.05.06 后</td>
+                  <td>刑满释放；狱中《自辩暨控告血书》曾被拒转；核实涉案帖文仍在线且零讨论。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE 1: CASE POSTS SEMANTIC MATRIX -->
+      <div class="panel-filled" style="margin-top: var(--space-lg);">
+        <div class="panel-title">交互检视一：司法“打包定性”与弗雷格语义分类矩阵</div>
+        <p class="panel-caption">选择案件卷宗涉及的四类转发内容，对比司法机关的“梳理”标签与弗雷格语言哲学的真值—语境诊断。</p>
+
+        <div class="btn-row" role="tablist" aria-label="涉案转发内容类别">
+          <button type="button" class="btn-bs is-active" onclick="selectCategory(0)" id="cat-btn-0">01 / 艺术与隐喻（如“撑伞女孩”漫画）</button>
+          <button type="button" class="btn-bs" onclick="selectCategory(1)" id="cat-btn-1">02 / 主观情感表达（如烛光悼念图片）</button>
+          <button type="button" class="btn-bs" onclick="selectCategory(2)" id="cat-btn-2">03 / 时政评论与理论（含官方账号及公开讲话）</button>
+          <button type="button" class="btn-bs" onclick="selectCategory(3)" id="cat-btn-3">04 / 历史文献与资料（如历史选集修订、外交合作资料）</button>
+        </div>
+
+        <div class="matrix-detail" id="matrix-detail-box">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BEGRIFFSSCHRIFT & ASSERTION STROKE -->
+    <section id="sec-begriff" class="section-open reveal">
+      <div class="section-label">
+        <span>02 / 《概念文字》（1879）与判断的结构</span>
+        <span class="tag">内容杠 — p 与判断杠 ⊢ p</span>
+      </div>
+      <h2>把“借书存档”篡改为“登台立论”：断言杠（⊢）的双重错置</h2>
+
+      <p>
+        1879年，弗雷格在划时代的《概念文字》中提出了一项看似微小却摧毁无数日常语言谬误的区分：<strong>“把握或呈现一个思想”与“断定该思想为真”是两件在逻辑上完全不同的事。</strong>
+      </p>
+      <p>
+        为此，他创造了分析哲学史上最著名的符号装置：在命题 <em>p</em> 之前，一条水平线 <strong>“— p”</strong> 称为<strong>内容杠（Inhaltstrich）</strong>，表示仅仅把命题 <em>p</em> 作为可被思考、记录或讨论的内容呈现出来，说话者对其真假不做任何担保；只有在水平线左端加上一条垂直线，组成 <strong>“⊢ p”</strong>，那条竖线才是<strong>判断杠/断言杠（Urteilsstrich）</strong>，标志着说话者以理性担保并明确断言“<em>p</em> 在客观世界中为真”。
+      </p>
+
+      <div class="split-grid">
+        <div class="panel-filled">
+          <div class="panel-title">交互实验：《概念文字》二维判断符号检验台</div>
+          <p class="panel-caption">切换以下三种行为与文书场景，观察垂直“断言杠（|）”是否存在，以及真值承诺的逻辑边界。</p>
+
+          <div class="btn-row" role="tablist" aria-label="概念文字判断场景切换">
+            <button type="button" class="btn-bs is-active" onclick="selectBegriff(0)" id="beg-btn-0">场景 A：无附言“一键转发”</button>
+            <button type="button" class="btn-bs" onclick="selectBegriff(1)" id="beg-btn-1">场景 B：学者文献留存与存疑检视</button>
+            <button type="button" class="btn-bs" onclick="selectBegriff(2)" id="beg-btn-2">场景 C：原审《判决书》定罪宣告</button>
+          </div>
+
+          <div class="begriff-canvas">
+            <div class="begriff-svg-box" id="begriff-svg-container" aria-live="polite">
+              <!-- Inline SVG rendered dynamically -->
+            </div>
+            <div class="begriff-breakdown" id="begriff-text-container">
+              <!-- Breakdown populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-wide">
+          <h3>第一重错置：从“信息中转”到“虚假断言”</h3>
+          <p>
+            在数字空间中，无任何肯定性附言的“一键转发”，在逻辑形式上接近“从图书馆借一本书回家留存”，属于典型的 <strong>— p（无判断杠的内容呈现）</strong>。行为人可能是为了存档比对、研究社会情绪或记录不同声音，并未向公共领域签发真值担保。然而，公诉书与判决书将“转发”直接等同于“编造并传播虚假信息”，等于在法律文本中强行给 <strong>— p</strong> 补画了一条竖线，将其伪造为 <strong>⊢ p</strong>。
+          </p>
+          <h3>第二重错置：没有前提推导的判决号</h3>
+          <p>
+            在弗雷格的公理演绎系统中，断言杠 <strong>⊢</strong> 绝不能凭空落下，它必须位于一串无跳跃的推导链条末端。对照本案文书：一审判决书“经审理查明”部分几乎逐字复制起诉书，未独立列示任何单条帖文内容、转发链条或混乱事实；二审裁定书在未开庭且未审查实体争点的情况下维持原判。这在逻辑上意味着：<strong>推理栏一片空白，结论栏却重重盖下了“⊢ 有罪”的印章。</strong>弗雷格称这种行为为“判断的僭越”——它不是一个有效的逻辑判断，只是一道披着语法外衣的权力声响。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SINN, BEDEUTUNG & EMPTY NAME -->
+    <section id="sec-sinn" class="section-open reveal">
+      <div class="section-label">
+        <span>03 / 《论涵义与指称》（1892）与空名称困境</span>
+        <span class="tag">Sinn（涵义） vs Bedeutung（指称 / 真值）</span>
+      </div>
+      <h2>“造成公共秩序严重混乱”：一个有涵义却无指称的空名称</h2>
+
+      <p>
+        1892年，弗雷格发表《论涵义与指称》，提出了现代语言哲学最核心的二元区分：任何有意义的表达式都包含<strong>涵义（Sinn）</strong>——即对象被呈现的方式、公共可理解的思想内容；以及<strong>指称（Bedeutung）</strong>——即表达式在客观世界中所指向的实际对象。当表达式是一个完整句子时，它的涵义是所表达的“思想”，而它的指称则是它的<strong>真值（真或假）</strong>。
+      </p>
+
+      <div class="split-grid-equal">
+        <div>
+          <h3>一、空名称（Empty Name）如何使判决沦为“无真值”</h3>
+          <p>
+            弗雷格以荷马史诗中的“奥德修斯”为例指出：这类词语语法完备，听者都能明白其意思（具有清晰的<strong>涵义</strong>），但在现实经验世界中根本找不到对应的实体（缺乏<strong>指称</strong>），因此被称为<strong>空名称</strong>。弗雷格据此确立了一条铁律：<strong>如果一个句子的组成部分缺乏指称，那么整个句子就没有指称——也就是说，该句子既不真也不假，根本无法被赋予真值。</strong>
+          </p>
+          <p>
+            依据《两高网络解释》第5条第2款，“造成公共秩序严重混乱”是寻衅滋事罪与一般言论或行政违法之间的核心界碑。在本案中，该词组具有完全清晰的字面涵义（人们能想象街道瘫痪、群体恐慌或公共服务中断的景象）。但当我们翻遍侦查与审判卷宗寻找其客观指称时，却发现它指向一片真空：
+          </p>
+          <ul>
+            <li><strong>无实害记录：</strong>零警情记录、零舆情监测报告、零群体性事件或现实经济损失数据。</li>
+            <li><strong>边缘节点拓扑：</strong>发帖账号关注者不足百人（且含大量僵尸账号），互动量与二次转发趋近于零，在无标度网络渗流理论与分支过程（Galton-Watson 模型）中处于绝对亚临界态，物理上不具备触发宏观级联雪崩的条件。</li>
+            <li><strong>事后自然对照实验：</strong>当事人刑满后公开检视确认，涉案帖文至今仍留存于网络平台，依然“无人关注、无转发、无讨论”。</li>
+          </ul>
+          <p>
+            因此，判决书中的核心小前提“陈京元的行为造成了公共秩序严重混乱”在语义学上包含了一个<strong>空名称</strong>。它不是“证明不足的真命题”，而是一个<strong>根本不具备真值的非合法命题</strong>。
+          </p>
+        </div>
+
+        <div>
+          <h3>二、“转发”涵义的暴力单向化与范畴错误</h3>
+          <p>
+            弗雷格著名的“晨星与暮星”说明：同一个客观指称（金星），可以拥有截然不同的涵义（认知呈现方式）。在本案中，“点击转发”这一物理操作（指称相同）在人类语言实践中可以承载批评、警示、学术存档、反讽或哀悼等多元涵义。司法文书通过未公开标准的“梳理”，强行剥除其全部语用涵义，将其暴力统一为单一的“攻击、破坏秩序”，是对语言客观多义性的抹杀。
+          </p>
+          <p>
+            更严重的是，把“撑伞女孩”艺术漫画、烛光悼念图片以及政治哲学讨论打包归入“虚假信息”，构成了典型的<strong>语义范畴错误</strong>：只有可经验核验的事实陈述才具备“真/假”二值属性；审美隐喻、主观情感与价值评论根本不在“真/假”谓词的定义域之内。将它们强行宣布为“虚假”，犹如宣称“一首诗在算术上等于错误”。
+          </p>
+
+          <aside class="panel-aside" style="margin-top: var(--space-lg);">
+            <div class="panel-title">逻辑延伸：弗雷格与罗素对“空名称”的双重否定</div>
+            <p style="font-size:0.95rem; margin-bottom: var(--space-sm);">
+              对于包含无指称表达的命题（如“造成严重混乱”），分析哲学两位奠基人虽然技术路径不同，却给出了同样毁灭性的裁判结论：
+            </p>
+            <p style="font-size:0.95rem; margin-bottom: var(--space-sm);">
+              <strong>弗雷格路径（真值缺口）：</strong>组成部分无指称 → 整句<strong>既不真也不假（无真值）</strong> → 无法作为有效三段论的小前提，定罪推理自始不成立。
+            </p>
+            <p style="font-size:0.95rem; margin-bottom: 0;">
+              <strong>罗素路径（摹状词拆解）：</strong>将句子还原为“存在一个实体 <em>x</em>，<em>x</em> 是由转发引发的严重混乱” → 现实中不存在这样的 <em>x</em> → 该断言<strong>直接为假（False）</strong>，依法应宣告无罪。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ANTI-PSYCHOLOGISM & SYLLOGISM AUDITOR -->
+    <section id="sec-psych" class="section-open reveal">
+      <div class="section-label">
+        <span>04 / 反心理主义（1884 / 1918）与“明知”推定审查</span>
+        <span class="tag">真理的规律 vs 思维的规律</span>
+      </div>
+      <h2>“高学历必然明知”：用心理表象冒充客观真理的两次非法跨越</h2>
+
+      <p>
+        弗雷格是哲学史上最坚决的<strong>反心理主义（Anti-Psychologism）</strong>斗士。在《算术基础》与《思想》中，他划下了一道不容逾越的界线：<strong>真理的规律（Gesetze der Wahrheit）</strong>是规范性的客观逻辑律，不因任何人的主观信念而转移；而<strong>思维的规律（Gesetze des Fürwahrhaltens）</strong>只是心理学意义上描述人类通常如何思考的经验概括。同时，他严格区分私人头脑中主观、流变的<strong>表象（Vorstellung）</strong>与公共、客观、可验证的<strong>思想（Gedanke）</strong>。
+      </p>
+      <p>
+        一审判决书论证被告人构成“明知是虚假信息”的核心推论是：“被告人具有很高的学历和知识水平……应当能够辨别是非……故其明知系虚假信息”。在弗雷格看来，这条推论把办案人员头脑中的主观心理联想（“博士那么聪明，肯定知道这是谣言”）当成了客观证据，犯下了典型的心理主义谬误，并在四步演绎中掩盖了<strong>两次非法的范畴跨越</strong>。
+      </p>
+
+      <!-- INTERACTIVE 3: 4-STEP SYLLOGISM AUDITOR -->
+      <div class="panel-filled" style="margin: var(--space-lg) 0;">
+        <div class="panel-title">交互审计二：“以学历推定明知”四步演绎链逐阶审查器</div>
+        <p class="panel-caption">点击下方的司法推理阶梯，检验每一步的模态属性与弗雷格逻辑—语义审查结论。</p>
+
+        <div class="syllogism-steps" role="tablist" aria-label="判决书演绎步骤">
+          <button type="button" class="step-btn is-active" onclick="selectSyllogism(0)" id="syl-btn-0">
+            <span class="step-num">STEP 01 · 前提一</span>
+            <strong>具有很高学历与知识水平</strong>
+            <span class="step-modal-badge">模态：实然事实（Sein）</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectSyllogism(1)" id="syl-btn-1">
+            <span class="step-num">STEP 02 · 前提二</span>
+            <strong>应当能够辨别是非真伪</strong>
+            <span class="step-modal-badge">模态：规范期待（Sollen）</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectSyllogism(2)" id="syl-btn-2">
+            <span class="step-num">STEP 03 · 隐含结论</span>
+            <strong>因此，被告人能够辨别</strong>
+            <span class="step-modal-badge">模态：潜在能力（Können）</span>
+          </button>
+          <button type="button" class="step-btn" onclick="selectSyllogism(3)" id="syl-btn-3">
+            <span class="step-num">STEP 04 · 终局跳跃</span>
+            <strong>因此，被告人明知虚假</strong>
+            <span class="step-modal-badge">模态：特定认知（Wissen）</span>
+          </button>
+        </div>
+
+        <div class="audit-readout" id="syllogism-readout" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="split-grid-equal">
+        <div>
+          <h3>间接语境下的真值隔离：<em>p</em> 为假 ≠ <em>Kₐ(¬p)</em> 为真</h3>
+          <p>
+            弗雷格在分析“相信”“知道”“认为”等<strong>命题态度（间接语境）</strong>时指出：外部命题 <em>p</em> 在客观上是否为真，与行为人 <em>a</em> 在特定时刻是否知道 <em>p</em> 为假（即认知命题 <em>Kₐ(¬p)</em>），属于两个完全不同逻辑层次的命题。即便控方能够证明某条信息事后被认定为不实，也绝不能未经额外客观举证（如曾送达辟谣通知、存在知假造假笔记或聊天记录），直接从行为人的学历背景倒推其转发瞬间即处于“明知”状态。更何况涉案转发中还包含美国驻华使领馆等官方认证账号发布之公开材料，按常人认知标准反而构成“合理信赖”。
+          </p>
+        </div>
+        <div>
+          <h3>反身性悖论：被选择性采信的“博士智力”</h3>
+          <p>
+            更具有逻辑讽刺意味的是，司法机关对陈京元“高学历”的采信陷入了彻底的自反性矛盾：控方断言“正因为你是理学博士，所以你应当能看穿这些帖文是谣言”；但陈京元在自辩中正是运用其系统动力学博士的专业训练，通过无标度网络拓扑、Cohen 渗流阈值公式与自组织临界（SOC）雪崩模型，推导出粉丝不足百人的边缘节点在物理上绝无可能引爆宏观秩序混乱——甚至他依据哥德尔不完备性定理与学术怀疑精神，认为人类对诸多观点命题本就应保持存疑。司法机关单方面征用其“博士头衔”作为有罪推定的工具，却对同一博士头衔所承载的科学理性分析置若罔闻。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONCEPT/OBJECT, FUNCTION & CONTEXT PRINCIPLE -->
+    <section id="sec-function" class="section-open reveal">
+      <div class="section-label">
+        <span>05 / 概念与对象、函数与论元、语境原则</span>
+        <span class="tag">《函数与概念》（1891）· 《算术基础》（1884）</span>
+      </div>
+      <h2>当“口袋概念”失去边界，法律函数便无法对任何行为求值</h2>
+
+      <p>
+        弗雷格将逻辑世界划分为两个截然不同的实体：<strong>对象（Gegenstand）</strong>是完整、饱和的个体（如陈京元具体的某一次转发点击）；<strong>概念（Begriff）</strong>则是“不饱和的”谓词函数——它像一个带有空位的数学函数 <em>F(x)</em>，只有把具体对象代入空位，整个表达式才会输出一个确定的真值（真或假）。
+      </p>
+      <p>
+        因此，弗雷格对一切合法概念提出了一项铁律：<strong>概念必须拥有绝对清晰的边界（sharp boundaries）。</strong>对于领域内的每一个对象，它必须明确回答“落入概念之下（True）”还是“不落入（False）”。如果“寻衅滋事”的边界被允许随着行政注意力无限伸缩，既可以指涉线下殴打起哄，又可以指涉转发一幅漫画或一段公开历史文献，那么在弗雷格看来，它就不再是一个逻辑概念，而是一个吞噬理性的“语义黑洞”——<strong>一个什么都适用的概念，在逻辑上等于什么都不适用。</strong>
+      </p>
+
+      <!-- INTERACTIVE 4: 5-ARGUMENT CRIME FUNCTION EVALUATOR -->
+      <div class="panel-filled" style="margin: var(--space-lg) 0;">
+        <div class="panel-title">交互检视三：《两高网络解释》五元合取函数真值模拟器</div>
+        <p class="panel-caption">
+          依据弗雷格《函数与概念》模型，《两高网络解释》第5条第2款是一个必须五项同时为真的合取函数。切换预设情景或手动调整各法定要件状态，观察最终裁判函数的逻辑输出。
+        </p>
+
+        <div class="btn-row" role="group" aria-label="函数预设情景">
+          <button type="button" class="btn-bs is-active" onclick="applyFnPreset('actual')" id="fn-pre-actual">预设一：本案卷宗实况（证据链断裂）</button>
+          <button type="button" class="btn-bs" onclick="applyFnPreset('prosecution')" id="fn-pre-pros">预设二：控方“梳理+推定”替代理性模式</button>
+          <button type="button" class="btn-bs" onclick="applyFnPreset('strict')" id="fn-pre-strict">预设三：满足入罪门槛的理想法定条件</button>
+        </div>
+
+        <div class="fn-formula-bar" id="fn-formula-display" aria-live="polite">
+          <!-- Formula updated by JS -->
+        </div>
+
+        <div class="fn-args-grid">
+          <div class="fn-arg-card" id="fn-card-0">
+            <div>
+              <div class="matrix-field-label">论元 F₁ · 行为客体</div>
+              <strong>编造虚假信息</strong>
+              <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">需属于编造且可证伪之事实陈述</p>
+            </div>
+            <div>
+              <label for="fn-sel-0" class="matrix-field-label" style="display:block;">状态赋值</label>
+              <select id="fn-sel-0" class="fn-select" onchange="updateFnEvaluator()">
+                <option value="false">False（非原创转发 + 含艺术/观点，无真伪属性）</option>
+                <option value="gap">空名称 / 范畴错误（未经证伪即打包“梳理”）</option>
+                <option value="true">True（有实证证明系编造之虚假事实）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fn-arg-card" id="fn-card-1">
+            <div>
+              <div class="matrix-field-label">论元 F₂ · 主观要件</div>
+              <strong>明知系虚假信息</strong>
+              <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">间接语境 <em>Kₐ(¬p)</em> 须有客观证据支撑</p>
+            </div>
+            <div>
+              <label for="fn-sel-1" class="matrix-field-label" style="display:block;">状态赋值</label>
+              <select id="fn-sel-1" class="fn-select" onchange="updateFnEvaluator()">
+                <option value="false">False（无任何知假证据，反有合理信赖与科学存疑）</option>
+                <option value="gap">心理主义推定（以“博士学历”非法替代举证）</option>
+                <option value="true">True（有辟谣送达或客观知情记录）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fn-arg-card" id="fn-card-2">
+            <div>
+              <div class="matrix-field-label">论元 F₃ · 客观行为</div>
+              <strong>信息网络上散布</strong>
+              <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">区隔内容呈现 <em>— p</em> 与主动断言 <em>⊢ p</em></p>
+            </div>
+            <div>
+              <label for="fn-sel-2" class="matrix-field-label" style="display:block;">状态赋值</label>
+              <select id="fn-sel-2" class="fn-select" onchange="updateFnEvaluator()">
+                <option value="gap">不完整（仅存在无附言转发 — p，且未区分浏览/缓存）</option>
+                <option value="false">False（无公开传播行为）</option>
+                <option value="true">True（明确加盖断言杠 ⊢ 主动散布）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fn-arg-card" id="fn-card-3">
+            <div>
+              <div class="matrix-field-label">论元 F₄ · 方式要件</div>
+              <strong>起哄闹事</strong>
+              <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">须具备破坏公共秩序的主动煽动性</p>
+            </div>
+            <div>
+              <label for="fn-sel-3" class="fn-select-label matrix-field-label" style="display:block;">状态赋值</label>
+              <select id="fn-sel-3" class="fn-select" onchange="updateFnEvaluator()">
+                <option value="false">False（零星低频转发，无动员、无纠集、无煽动）</option>
+                <option value="gap">语境剥离（仅以“态度/敏感”拟制起哄）</option>
+                <option value="true">True（存在煽动、围攻或刻意挑动骚乱行为）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fn-arg-card" id="fn-card-4">
+            <div>
+              <div class="matrix-field-label">论元 F₅ · 结果要件</div>
+              <strong>公共秩序严重混乱</strong>
+              <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">须有现实可验证的指称对象与相当因果</p>
+            </div>
+            <div>
+              <label for="fn-sel-4" class="matrix-field-label" style="display:block;">状态赋值</label>
+              <select id="fn-sel-4" class="fn-select" onchange="updateFnEvaluator()">
+                <option value="gap">空名称（0份实害证据，粉丝&lt;100且事后零反响）</option>
+                <option value="false">False（已证伪未发生任何现实混乱）</option>
+                <option value="true">True（有警情、瘫痪或群体事件实证且具因果）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="fn-result-strip" id="fn-result-box" aria-live="polite">
+          <!-- Output populated by JS -->
+        </div>
+      </div>
+
+      <h3>语境原则的双重背叛：微观去语境化与法体系碎片化</h3>
+      <p>
+        弗雷格在《算术基础》确立了与反心理主义并列的第二条方法论基石——<strong>语境原则（Context Principle）</strong>：“切勿孤立地询问词语的意义，唯有在命题的联系与整体语境中，词语才具有确切的意义。”
+      </p>
+      <p>
+        本案对语境原则的违背发生在两个尺度上：在<strong>微观语义尺度</strong>，公诉机关的“梳理”是一种系统性的去语境化切割，将单张漫画或单段引述从学者检索文献、跨学科思考与社交媒体互动流中生硬剥离，使原本作为“讨论素材”的符号异化为孤立的“罪证”；在<strong>宏观法体系尺度</strong>，判决将《刑法》第293条从《宪法》第35条（言论自由）、《刑法》第3条（罪刑法定）与《刑事诉讼法》第55条（排除合理怀疑、疑罪从无）所共同构成的规范语境中孤立出来。一个旨在保障公民自由与秩序平衡的法律系统，因此产出了逻辑上自相矛盾的“畸形语句”。
+      </p>
+    </section>
+
+    <!-- SECTION 6: LIMITS & CONCLUSION -->
+    <section id="sec-limits" class="section-open reveal">
+      <div class="section-label">
+        <span>06 / 弗雷格审查的边界与最终结论</span>
+        <span class="tag-claret">能力边界声明</span>
+      </div>
+      <h2>这套逻辑手术刀能做什么，不能做什么</h2>
+
+      <div class="split-grid-equal">
+        <div>
+          <h3>一、方法论的自我限定</h3>
+          <p>
+            遵循分析哲学自身的理性谦卑，我们必须明确弗雷格工具在本案中的能力边界：
+          </p>
+          <ul>
+            <li><strong>它不能替代原始案卷的证据核查：</strong>本审查依据当事人整理之文书材料展开，不能取代执业律师阅看完整侦查卷宗后的实体质证。</li>
+            <li><strong>它不充当政治或道德裁判官：</strong>弗雷格的逻辑滤网不回答“某种政治言论是否应当被批评”，也不讨论抽象的制度优劣；它只回答一个前置于一切立场之上的技术问题——这份判决书的句子是否符合最低限度的逻辑有效性。</li>
+            <li><strong>它不能单独触发法定再审程序：</strong>在现行诉讼法框架下，哲学诊断须转化为《刑事诉讼法》第238条（程序违法发回重审）、第253条（新证据再审）及第192条（申请专家辅助人就网络传播动力学出庭）等法定程序抓手。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>二、逻辑法庭上的最终判词</h3>
+          <p>
+            综合《概念文字》《算术基础》《论涵义与指称》与《思想》的四重检验，本案在形式逻辑与语义学上呈现四项系统性坍塌：以<strong>内容杠（—）</strong>当成<strong>断言杠（⊢）</strong>，且判决自身的断定号背后全无推导；以缺乏现实指称的<strong>空名称</strong>填充核心结果要件，使定罪小前提失去真值；以或然的<strong>心理概括</strong>跨越“是—应当—能力—明知”的模态鸿沟；以模糊无界的<strong>口袋概念</strong>与去语境化“梳理”破坏法律系统的一致性。
+          </p>
+          <p>
+            当国家以“虚假信息”之名剥夺一个公民二十个月的人身自由时，那句指控至少必须先是一个拥有确定边界、客观指称和真实前提的有意义句子。陈京元在狱中写下的系统动力学反证与自辩，本质上是一个崇尚逻辑清晰的头脑，在面对反逻辑的语言秩序时发出的理性抗议。
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “如果没有明确的边界，人们就不可能有公正的判断。因为一个概念如果什么都适用，它就什么都不适用；一个命题如果无法被赋予真值，它就不能成为判决的依据；一个断言如果没有根据，它就只是一个声音。而在一个法治社会中，一个声音不能变成二十个月的牢狱——除非它背后有一个真正的判断。本案所缺的，正是这个判断。”
+        <cite>—— 弗雷格分析哲学视域下对本案逻辑—语义缺陷的总结论断</cite>
+      </blockquote>
+
+      <details class="inline-note">
+        <summary>学术参考与文献口径说明（点击展开）</summary>
+        <p style="font-size:0.93rem; color:var(--on-surface-variant); margin-bottom: var(--space-xs);">
+          <strong>弗雷格原典依据：</strong>《概念文字》（Begriffsschrift，1879，内容杠与判断杠理论）；《算术基础》（Die Grundlagen der Arithmetik，1884，反心理主义与语境原则）；《函数与概念》（Funktion und Begriff，1891）；《论涵义与指称》（Über Sinn und Bedeutung，1892，涵义、指称、空名称与间接语境）；《概念与对象》（Über Begriff und Gegenstand，1892）；《思想》（Der Gedanke，1918，思想的客观性与第三王国）。
+        </p>
+        <p style="font-size:0.93rem; color:var(--on-surface-variant); margin-bottom: 0;">
+          <strong>案件与规范依据：</strong>西检刑诉〔2023〕Z1号起诉书、（2023）云0112刑初57号一审刑事判决书、（2023）云01刑终516号二审刑事裁定书、当事人《狱中自辩暨控告血书》及释后补记；《中华人民共和国刑法》第3条、第293条；《中华人民共和国刑事诉讼法》第51条、第55条、第177条、第192条、第238条、第253条；最高人民法院、最高人民检察院《关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》（法释〔2013〕21号）第5条第2款。本页面为跨学科分析哲学与法理学术评析，不构成正式法律意见书。
+        </p>
+      </details>
+
+      <footer class="sources-footer">
+        <strong>资料来源说明：</strong>本页面全部事实细节、司法文书编号、时间线及跨学科理论分析均整理自所附案件法律评估档案（0.case）、法医学与科学反证档案（1.forensic、2.physic）、英美分析哲学与科学哲学评析档案（3.english）及哲学思想综述档案（5.west、6.others）。
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         Interactive 1: Four-Category Semantic Matrix Data
+         --------------------------------------------------------- */
+      var categoryData = [
+        {
+          title: `艺术作品与政治讽刺漫画（如“撑伞女孩”等视觉符号）`,
+          judicialLabel: `经公安机关“梳理”，统一打包认定为“虚假信息（谣言）”，称其旨在攻击体制、扰乱秩序。`,
+          truthApt: `不具备二值真假属性（非真值适格）`,
+          fregeDiagnosis: `语义范畴错误（Category Mistake）。漫画的功能在于审美、隐喻、反讽或抗议，既不指称特定经验事件，也无法通过事实核查判定为“真”或“假”。将其强行归入“虚假信息”，如同宣称一幅油画在算术上不成立。`,
+          strokeStatus: `仅属于艺术符号呈现（— p），行为人未对其签发任何“事实断言杠（⊢）”。`
+        },
+        {
+          title: `个人主观情感表达（如烛光悼念图片及情绪抒发帖文）`,
+          judicialLabel: `被视为具有政治敏感性的负面符号，直接合并计入“散布虚假信息”的犯罪事实总数。`,
+          truthApt: `表达心理情感与纪念意愿，无客观真值条件`,
+          fregeDiagnosis: `混淆私人表象/情感色彩（Vorstellung / Färbung）与客观命题思想（Gedanke）。弗雷格明确指出，悲伤、纪念或感叹不构成可检验真值的陈述句；且即便情绪带有倾向，也不改变其作为宪法保护下公民表达的语境本质。`,
+          strokeStatus: `情感流露不包含真值承诺，亦无任何客观现实指称（Bedeutung）指向“公共秩序瘫痪”。`
+        },
+        {
+          title: `时政观点评论与理论探讨（含政治光谱分类、公开演讲及官方认证账号引述）`,
+          judicialLabel: `不加区分地认定为“攻击侮辱核心与体制的虚假信息”，并推定理学博士“应当能够辨别是非”。`,
+          truthApt: `价值判断与开放性学理观点，非经验事实谣言`,
+          fregeDiagnosis: `违反语境原则与反心理主义。政治评论与学理分类属于无唯一标准答案的思想交流（Sinn 的多元碰撞）；此外，转引美国驻华使领馆等官方认证账号之公开内容，在常识与语用上具有高度“合理信赖”，无法推出主观“明知虚假”。`,
+          strokeStatus: `学者对争议观点进行信息中转与留存，逻辑形式为“— p（待考察的思想）”，而非“⊢ p”。`
+        },
+        {
+          title: `历史文献与公开资料（如选集修订考据、历史人物赞文、公开外交合作资料）`,
+          judicialLabel: `未逐条进行历史考据与证伪，即笼统纳入“虚假信息”清单，作为定罪量刑材料。`,
+          truthApt: `部分为可公开检索之历史档案或已刊发文献`,
+          fregeDiagnosis: `真值核验完全缺位与“空名化”定性。弗雷格要求任何断言句子为假的判断必须基于客观指称与可验证的真值条件。对历史文献未经任何经验比对与证伪（事后亦证实多条内容系公开材料且至今仍在网），直接宣告为“虚假”，属典型主观武断。`,
+          strokeStatus: `历史文献转引属于典型的文献索引行为（— p），不构成对当代公共秩序的事实造谣。`
+        }
+      ];
+
+      function selectCategory(idx) {
+        for (var i = 0; i < categoryData.length; i++) {
+          var btn = document.getElementById('cat-btn-' + i);
+          if (btn) {
+            if (i === idx) btn.classList.add('is-active');
+            else btn.classList.remove('is-active');
+          }
+        }
+        var item = categoryData[idx];
+        var box = document.getElementById('matrix-detail-box');
+        if (!box || !item) return;
+
+        box.innerHTML =
+          `<div>
+            <div class="matrix-field-label">涉案内容类别</div>
+            <div class="matrix-field-value"><strong>` + item.title + `</strong></div>
+            <div class="matrix-field-label" style="margin-top:var(--space-md);">原审司法“梳理”结论</div>
+            <div class="matrix-field-value">` + item.judicialLabel + `</div>
+            <div class="verdict-stamp">` + item.truthApt + `</div>
+          </div>
+          <div>
+            <div class="matrix-field-label">弗雷格逻辑—语义审查结论</div>
+            <div class="matrix-field-value">` + item.fregeDiagnosis + `</div>
+            <div class="matrix-field-label" style="margin-top:var(--space-md);">断言杠与指称状态</div>
+            <div class="matrix-field-value">` + item.strokeStatus + `</div>
+          </div>`;
+      }
+      window.selectCategory = selectCategory;
+
+      /* ---------------------------------------------------------
+         Interactive 2: Begriffsschrift Assertion Stroke Simulator
+         --------------------------------------------------------- */
+      var begriffScenarios = [
+        {
+          hasJudgeStroke: false,
+          symbolLabel: `— p`,
+          propText: `“原发帖文所载之图像、评论或历史材料 (p)”`,
+          roleTag: `思想呈现 · 无真值担保`,
+          meaningCol: `仅包含水平“内容杠（—）”，表示将命题 p 的内容呈现在意识或社交时间线上，供个人留存或公共浏览。`,
+          commitmentCol: `无垂直“判断杠（|）”。转发者如同从图书馆借阅文献或剪报存档，并未承诺 p 在客观世界中必然为真。`,
+          legalCol: `《两高网络解释》要求“编造”或“明知虚假而散布”。将无附言的 — p 强行涂改为 ⊢ p，构成了刑法归责上的逻辑伪造。`
+        },
+        {
+          hasJudgeStroke: false,
+          symbolLabel: `— (p ?)`,
+          propText: `“以独立学者立场对跨学科观点与争议信息进行存疑检视 (p)”`,
+          roleTag: `认识论谦逊 · 悬置判断`,
+          meaningCol: `依然仅有“内容杠（—）”。在复杂系统研究与学术怀疑论语境下，对命题保持开放考察是理性探索的前提。`,
+          commitmentCol: `判断被有意识地“悬置”。行为人既未断言 p 为真，亦未在存在合理信赖的公开来源面前虚构事实。`,
+          legalCol: `司法机关把“高学历研究者的存疑搜集”扭曲为“明知虚假的恶意犯罪”，在逻辑上压制了一切思想中转与学术探索空间。`
+        },
+        {
+          hasJudgeStroke: true,
+          missingPremises: true,
+          symbolLabel: `⊢ q`,
+          propText: `“被告人明知虚假、造成严重混乱、构成寻衅滋事罪 (q)”`,
+          roleTag: `没有推导的断言杠 · 判断僭越`,
+          meaningCol: `裁判文书重重落下了垂直的“判断杠（|）”与水平“内容杠（—）”，正式以国家名义宣告命题 q 为真。`,
+          commitmentCol: `在《概念文字》公理体系中，任何 ⊢ 之前必须有清晰前提与无跳跃推导。而本案一审照抄起诉书、二审不开庭维持原判，前提栏为空。`,
+          legalCol: `在没有证据推导支撑的情况下强行加盖 ⊢，弗雷格称之为“判断的僭越”——形式上看似司法判决，逻辑上只是未经证成的声音。`
+        }
+      ];
+
+      function selectBegriff(idx) {
+        for (var i = 0; i < begriffScenarios.length; i++) {
+          var btn = document.getElementById('beg-btn-' + i);
+          if (btn) {
+            if (i === idx) btn.classList.add('is-active');
+            else btn.classList.remove('is-active');
+          }
+        }
+        var sc = begriffScenarios[idx];
+        var svgBox = document.getElementById('begriff-svg-container');
+        var textBox = document.getElementById('begriff-text-container');
+        if (!svgBox || !textBox || !sc) return;
+
+        var judgeStrokeSvg = sc.hasJudgeStroke
+          ? `<line x1="28" y1="26" x2="28" y2="86" stroke="var(--primary)" stroke-width="4" />
+             <text x="28" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">判断杠 |（断言为真）</text>`
+          : `<line x1="28" y1="26" x2="28" y2="86" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+             <text x="28" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)">无判断杠（未做真值承诺）</text>`;
+
+        var premiseBox = sc.missingPremises
+          ? `<rect x="14" y="102" width="540" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1" />
+             <text x="24" y="122" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">前提推导栏：[ 实害证据 = 0 ] [ 明知证据 = 0 ] [ 复核照抄起诉书 ] → 推导链缺失</text>`
+          : `<rect x="14" y="102" width="540" height="32" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+             <text x="24" y="122" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">符号状态：` + sc.symbolLabel + `（` + sc.roleTag + `）</text>`;
+
+        svgBox.innerHTML =
+          `<svg viewBox="0 0 600 144" width="600" height="144" role="img" aria-label="弗雷格概念文字判断符号示意图" style="max-width:100%; height:auto;">
+            ` + judgeStrokeSvg + `
+            <line x1="28" y1="56" x2="146" y2="56" stroke="var(--on-surface)" stroke-width="3" />
+            <text x="87" y="46" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">内容杠 —</text>
+            <text x="160" y="61" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-surface)">` + sc.propText + `</text>
+            ` + premiseBox + `
+          </svg>`;
+
+        textBox.innerHTML =
+          `<div>
+            <div class="matrix-field-label">概念文字句法结构</div>
+            <div class="matrix-field-value">` + sc.meaningCol + `</div>
+          </div>
+          <div>
+            <div class="matrix-field-label">真值与认识论承诺</div>
+            <div class="matrix-field-value">` + sc.commitmentCol + `</div>
+          </div>
+          <div>
+            <div class="matrix-field-label">本案司法定性后果</div>
+            <div class="matrix-field-value">` + sc.legalCol + `</div>
+          </div>`;
+      }
+      window.selectBegriff = selectBegriff;
+
+      /* ---------------------------------------------------------
+         Interactive 3: 4-Step Syllogism Auditor
+         --------------------------------------------------------- */
+      var syllogismSteps = [
+        {
+          heading: `Step 01：客观事实命题 —— “被告人具有很高学历和知识水平”`,
+          modal: `实然命题（Sein）· 逻辑值：真`,
+          analysis: `这是一项可被经验核实的客观事实（陈京元确系理学博士、独立学者）。在弗雷格的逻辑结构中，“理学博士”是一个具备明确指称的身份事实，但其认知“涵义（Sinn）”仅仅是“受过特定科学领域的高阶训练”，绝对不包含“熟知一切网络时事真伪”或“具有犯罪故意”的外延。`,
+          defect: `尚未出现推理错误，但司法机关随即在下一步将“高学历”偷换为“刑事注意义务与必然知情”的替代品。`
+        },
+        {
+          heading: `Step 02：规范期待命题 —— “高学历者应当能够辨别是非”`,
+          modal: `应然命题（Sollen）· 第一次非法跨越（实然 → 应然）`,
+          analysis: `从 Step 01 的事实命题（是）直接跳向 Step 02 的价值/规范期待（应当），这跨越了休谟与弗雷格均严格区分的“实然与应然”鸿沟。即便在社会道德期待上“希望知识分子审慎辨别”，规范命题也永远无法充当事实命题的演绎前提；更何况什么是时政评论中的“是非”，本身就属于无定论的开放问题。`,
+          defect: `判决书实质上用道德期待（应然）替代了《刑诉法》第55条要求的事实举证（实然），构成了弗雷格警示的“混同规律”。`
+        },
+        {
+          heading: `Step 03：潜在能力命题 —— “因此，被告人能够辨别涉案信息虚假”`,
+          modal: `或然心理学概括（Können）· 反心理主义警示`,
+          analysis: `司法文书把“应当能够”当成了“实际上具备能力”的证明。按弗雷格的反心理主义原则，“受过高等教育的人通常具备较强信息甄别力”至多是一条经验性的“思维规律（心理学概括）”，充满了无数例外（例如系统动力学博士未必掌握涉外政治消息或历史传闻的一手核实渠道）。或然的经验概括绝不能满足刑事定罪“排除合理怀疑”的必然演绎标准。`,
+          defect: `以或然的心理学经验法则冒充必然的“真理的规律”，且完全忽略陈博士正因专业能力而推知自身转发不致混乱的反向事实。`
+        },
+        {
+          heading: `Step 04：具体认知命题 —— “因此，被告人明知涉案信息系虚假信息”`,
+          modal: `特定认知状态（Wissen）· 第二次非法跨越（能力 → 实际明知）`,
+          analysis: `“具备潜在的辨别能力（Können）”与“在转发某一具体帖文的瞬间，实际上已经核实并确切知道其为假（Wissen）”，在逻辑上相隔十万八千里。弗雷格的间接语境分析表明，外部命题 p 为假（即便成立），绝不能自动推出行为人主观上知道 ¬p（Kₐ(¬p)）。在无任何辟谣送达、聊天记录或笔记证据的情况下，这一步实质是非法倒置举证责任。`,
+          defect: `综合两次跨越：这是用办案人员头脑中的主观“表象（Vorstellung）”替代了客观公共的“思想证明”，推理链在逻辑上彻底断裂。`
+        }
+      ];
+
+      function selectSyllogism(idx) {
+        for (var i = 0; i < syllogismSteps.length; i++) {
+          var btn = document.getElementById('syl-btn-' + i);
+          if (btn) {
+            if (i === idx) btn.classList.add('is-active');
+            else btn.classList.remove('is-active');
+          }
+        }
+        var st = syllogismSteps[idx];
+        var box = document.getElementById('syllogism-readout');
+        if (!box || !st) return;
+
+        box.innerHTML =
+          `<div class="matrix-field-label" style="color:var(--primary);">` + st.modal + `</div>
+          <h3 style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">` + st.heading + `</h3>
+          <p style="margin-bottom:var(--space-sm); max-width:none;">` + st.analysis + `</p>
+          <div style="border-top:var(--rule-column); padding-top:var(--space-sm); font-size:0.94rem; color:var(--on-surface-variant);">
+            <strong style="color:var(--on-surface);">弗雷格诊断要点：</strong>` + st.defect + `
+          </div>`;
+      }
+      window.selectSyllogism = selectSyllogism;
+
+      /* ---------------------------------------------------------
+         Interactive 4: 5-Argument Crime Function Evaluator
+         --------------------------------------------------------- */
+      var fnPresets = {
+        actual: ['false', 'false', 'gap', 'false', 'gap'],
+        prosecution: ['gap', 'gap', 'gap', 'gap', 'gap'],
+        strict: ['true', 'true', 'true', 'true', 'true']
+      };
+
+      var fnNames = [
+        'F₁(编造虚假)',
+        'F₂(主观明知)',
+        'F₃(网络散布)',
+        'F₄(起哄闹事)',
+        'F₅(严重混乱)'
+      ];
+
+      function applyFnPreset(presetKey) {
+        var keys = ['actual', 'prosecution', 'strict'];
+        for (var k = 0; k < keys.length; k++) {
+          var b = document.getElementById('fn-pre-' + keys[k]);
+          if (b) {
+            if (keys[k] === presetKey) b.classList.add('is-active');
+            else b.classList.remove('is-active');
+          }
+        }
+        var vals = fnPresets[presetKey];
+        if (!vals) return;
+        for (var i = 0; i < vals.length; i++) {
+          var sel = document.getElementById('fn-sel-' + i);
+          if (sel) sel.value = vals[i];
+        }
+        updateFnEvaluator();
+      }
+      window.applyFnPreset = applyFnPreset;
+
+      function updateFnEvaluator() {
+        var vals = [];
+        var hasFalse = false;
+        var hasGap = false;
+        var trueCount = 0;
+
+        for (var i = 0; i < 5; i++) {
+          var sel = document.getElementById('fn-sel-' + i);
+          var card = document.getElementById('fn-card-' + i);
+          var v = sel ? sel.value : 'false';
+          vals.push(v);
+
+          if (card) {
+            card.classList.remove('state-true', 'state-false', 'state-gap');
+            if (v === 'true') card.classList.add('state-true');
+            else if (v === 'gap') card.classList.add('state-gap');
+            else card.classList.add('state-false');
+          }
+
+          if (v === 'true') trueCount++;
+          else if (v === 'gap') hasGap = true;
+          else hasFalse = true;
+        }
+
+        var keys = ['actual', 'prosecution', 'strict'];
+        for (var k = 0; k < keys.length; k++) {
+          var b = document.getElementById('fn-pre-' + keys[k]);
+          if (b) {
+            var pVals = fnPresets[keys[k]];
+            var matches = pVals && pVals.every(function (pv, idx) { return pv === vals[idx]; });
+            if (matches) b.classList.add('is-active');
+            else b.classList.remove('is-active');
+          }
+        }
+
+        var formulaEl = document.getElementById('fn-formula-display');
+        if (formulaEl) {
+          var parts = [];
+          for (var j = 0; j < 5; j++) {
+            var labelVal = vals[j] === 'true' ? 'TRUE' : (vals[j] === 'gap' ? '∅/未定' : 'FALSE');
+            var colorVar = vals[j] === 'true' ? 'var(--secondary)' : (vals[j] === 'gap' ? 'var(--warning)' : 'var(--primary)');
+            parts.push(fnNames[j] + `=<strong style="color:` + colorVar + `;">` + labelVal + `</strong>`);
+          }
+          formulaEl.innerHTML = `Crime(x) = ` + parts.join(`  ∧  `);
+        }
+
+        var resEl = document.getElementById('fn-result-box');
+        if (!resEl) return;
+
+        var verdictHtml = '';
+        var explainHtml = '';
+
+        if (!hasFalse && !hasGap && trueCount === 5) {
+          verdictHtml = `<div class="matrix-field-label">函数真值输出</div>
+            <div class="fn-verdict-big is-valid">TRUE · 构成要件逻辑闭合</div>`;
+          explainHtml = `<div class="matrix-field-label">弗雷格逻辑判定说明</div>
+            <div class="matrix-field-value">五个论元均在客观证据上获得确定指称且全部取值为真，合取函数成立，断言杠（⊢）方可合法落下。</div>`;
+        } else if (hasGap && !hasFalse) {
+          verdictHtml = `<div class="matrix-field-label">函数真值输出</div>
+            <div class="fn-verdict-big">真值缺口（无真值 · 非法断定）</div>`;
+          explainHtml = `<div class="matrix-field-label">弗雷格逻辑判定说明</div>
+            <div class="matrix-field-value">多个论元依赖空名称（无现实混乱指称）、心理主义推定（以学历代明知）与去语境“梳理”。依据弗雷格规则，只要任一组成部分缺乏确定边界与指称，整个复合判决便<strong>既不真也不假</strong>，依法不得定罪。</div>`;
+        } else {
+          verdictHtml = `<div class="matrix-field-label">函数真值输出</div>
+            <div class="fn-verdict-big">FALSE · 不构成寻衅滋事罪</div>`;
+          explainHtml = `<div class="matrix-field-label">弗雷格逻辑判定说明</div>
+            <div class="matrix-field-value">由于《两高网络解释》属于严格合取函数（∧），只要有至少一项论元为假（本案中非编造、无明知、无起哄，且“严重混乱”为空名称），整个函数即输出 <strong>FALSE</strong>。依《刑事诉讼法》第55条与疑罪从无原则，应当宣告无罪。</div>`;
+        }
+
+        resEl.innerHTML = `<div>` + verdictHtml + `</div><div>` + explainHtml + `</div>`;
+      }
+      window.updateFnEvaluator = updateFnEvaluator;
+
+      /* ---------------------------------------------------------
+         Scroll Reveal & Initialization
+         --------------------------------------------------------- */
+      function initPage() {
+        selectCategory(0);
+        selectBegriff(0);
+        selectSyllogism(0);
+        applyFnPreset('actual');
+
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries, obs) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                entries[i].target.classList.add('is-visible');
+                obs.unobserve(entries[i].target);
+              }
+            }
+          }, { threshold: 0.08 });
+          for (var j = 0; j < reveals.length; j++) {
+            observer.observe(reveals[j]);
+          }
+        } else {
+          for (var k = 0; k < reveals.length; k++) {
+            reveals[k].classList.add('is-visible');
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage);
+      } else {
+        initPage();
+      }
+    })();
+  </script>
+</body>
+</html>

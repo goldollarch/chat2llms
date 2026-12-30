@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>良知、机器与法度：基于梭罗哲学的陈京元案系统分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-input: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-wash: #e8f0f2;
+      --tertiary: #785008;
+      --tertiary-wash: #f5e6c4;
+      --error: #b42318;
+      --error-wash: #fbeae8;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans SC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Tokens */
+      --positive: #2b6e52;
+      --positive-wash: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Spine */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .prose-measure {
+      max-width: 65ch;
+    }
+
+    /* Dossier Bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .dossier-pill.zh-pill {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .masthead {
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+
+    /* Quick Jump TOC inside Header */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-input);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-note {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-deck {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 62ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Editorial Columns */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Pull Quote & Aside Callouts */
+    .pull-quote {
+      border-left: 3px solid var(--primary-container);
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: 0;
+    }
+    .pull-quote blockquote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .pull-quote cite {
+      font-style: normal;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-wash);
+      color: var(--tertiary);
+      line-height: 1.2;
+    }
+    .tag-slate {
+      background: var(--secondary-wash);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--error-wash);
+      color: var(--error);
+    }
+    .tag-positive {
+      background: var(--positive-wash);
+      color: var(--positive);
+    }
+
+    /* Interactive Controls & Segmented Buttons */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-input);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-tab[aria-pressed="true"],
+    .btn-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-tab.active .tab-code,
+    .btn-tab[aria-pressed="true"] .tab-code {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tab-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-xs);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .btn-toggle {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-input);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container);
+    }
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Inspector Panel */
+    .inspector-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 640px) {
+      .inspector-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .inspector-col {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .inspector-col.col-claim {
+      border-top: 3px solid var(--error);
+    }
+    .inspector-col.col-law {
+      border-top: 3px solid var(--secondary);
+    }
+    .inspector-col.col-thoreau {
+      border-top: 3px solid var(--primary-container);
+    }
+    .col-heading {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .col-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* SVG Chart Container */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .chart-viewport {
+      width: 100%;
+      min-height: 240px;
+    }
+    .chart-source {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Thoreau 4 Lenses Grid */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lens-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lens-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .lens-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lens-sub {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lens-case-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .lens-case-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Inversion Simulator */
+    .inversion-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inversion-rows {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inversion-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .inversion-item.mode-thoreau {
+      background: var(--secondary-wash);
+      border-color: var(--secondary);
+    }
+    .inversion-item-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .inversion-item-val {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .inversion-item-desc {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Lineage Stepper & Table */
+    .lineage-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lineage-meta-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lineage-meta-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .lineage-meta-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+    }
+    .lineage-meta-val {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Data Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    .briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .briefing-table tbody tr.row-highlight {
+      background: var(--secondary-wash);
+    }
+
+    /* Collapsible Details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .summary-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .details-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-hidden {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 820px) {
+      .split-grid,
+      .two-col-equal,
+      .lineage-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .inspector-card,
+      .chart-card,
+      .lens-card,
+      .lineage-detail {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING</span>
+          <span class="dossier-pill zh-pill">哲学与法理专案简报</span>
+        </div>
+        <span class="dossier-meta">案号 (2023) 云 0112 刑初 57 号 / (2023) 云 01 刑终 310 号 · 梭罗思想镜鉴</span>
+      </div>
+
+      <h1 class="title">良知、机器与法度：基于梭罗核心哲学的陈京元案系统分析</h1>
+      <p class="standfirst">当一位独立学者的网络转发与万言《血书》，遭遇“口袋罪”扩张与程序空转——从亨利·大卫·梭罗《论公民的不服从》到现代宪政法治的跨维审视。</p>
+
+      <nav class="toc-strip" aria-label="专案章节导航">
+        <a class="toc-link" href="#sec-01"><span class="toc-num">01</span> 哲学原点</a>
+        <a class="toc-link" href="#sec-02"><span class="toc-num">02</span> 四维断裂检验</a>
+        <a class="toc-link" href="#sec-03"><span class="toc-num">03</span> 梭罗四重透镜</a>
+        <a class="toc-link" href="#sec-04"><span class="toc-num">04</span> 科学论证边界</a>
+        <a class="toc-link" href="#sec-05"><span class="toc-num">05</span> 百年谱系演进</a>
+        <a class="toc-link" href="#sec-06"><span class="toc-num">06</span> 法理终局之问</a>
+      </nav>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="figure-label">司法裁定刑期</span>
+          <span class="figure-value">20 个月</span>
+          <span class="figure-note">以《刑法》第 293 条“寻衅滋事罪”判处有期徒刑一年八个月，二审未开庭维持原判。</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">账号实际传播力</span>
+          <span class="figure-value">&lt; 100 次</span>
+          <span class="figure-note">粉丝数不足 100 人，总转发量低于 100 次，远未及司法解释 500 转发 / 5,000 浏览门槛。</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">“捏造”与线下混乱</span>
+          <span class="figure-value">0 例</span>
+          <span class="figure-note">指控内容全系“一键转发”或浏览缓存，卷宗未列明任何现实群体事件或社会损害数据。</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">狱中自辩与控告</span>
+          <span class="figure-value">约 30,000 字</span>
+          <span class="figure-note">陈京元博士在狱中撰成《血书》，融合哥德尔定理与复杂系统理论回击归责逻辑。</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01 -->
+    <section id="sec-01" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">道德主权与法律边界</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">“人首先是人，其次才是公民”：超越实定法的良知尺度</h2>
+        <p class="section-deck">梭罗《论公民的不服从》的核心并非鼓吹无政府混乱，而是划定国家权力的道德边界——当法律沦为压制思考的工具，个体良知便成为判断是非的最高权威。</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-measure">
+          <p>1849 年，美国超验主义哲学家亨利·大卫·梭罗（Henry David Thoreau）发表《论公民的不服从》（<em>Civil Disobedience</em>，原题 <em>Resistance to Civil Government</em>）。这篇诞生于其因抗议奴隶制与美墨战争而拒缴人头税、并因此入狱一夜后的短论，确立了现代非暴力抗争与政治伦理的基石：<strong>合法性（Legality）并不天然等同于正当性（Legitimacy）</strong>。政府的强制力（might）永远不能自动转化为正义（right）。</p>
+          <p>一百七十余年后，在二十一世纪的中国昆明，一位早已退出所有公职、潜心跨学科复杂性研究的独立学者<strong>陈京元博士</strong>，因在境外社交平台（Twitter）零星转发讽刺漫画、历史纪念图片与政论观点，被以“寻衅滋事罪”判处有期徒刑一年八个月。在梭罗的哲学坐标系中，这起案件并非简单的法律条文适用争议，而是一场典型的<strong>个体道德良知与国家机械权力之间的正面冲突</strong>。</p>
+          <p>陈京元在狱中撰写的近三万字《狱中自辩与控告书》（下称《血书》）中，将自己的转发行为界定为“作为一个独立学者的我的艰辛的学术和心灵探索之路的一个小小的记录和见证”。这一自我定位精准呼应了梭罗的“良心主权”原则：学者追求真理、接触多元学说（从波普尔、哈耶克到建构与解构主义）的求知本能，受自然正义与人类良知的庇护；而以模糊的“口袋罪”对思想表达与浏览行为施以刑罚，正是梭罗所批判的“以服从为德，以思考为罪”的体制异化。</p>
+        </div>
+
+        <div class="section-block" style="gap: var(--space-md);">
+          <figure class="pull-quote">
+            <blockquote>“政府若不能代表正义，便失去了服从的理由……在一个囚禁正义之士的政府统治下，正直之士唯一的去处就是监狱。”</blockquote>
+            <cite>—— 亨利·大卫·梭罗，《论公民的不服从》（1849）</cite>
+          </figure>
+          <aside class="aside-box">
+            <h3 class="aside-title">梭罗理论的五大法理支柱</h3>
+            <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.92rem; line-height: 1.65;">
+              <li><strong>合法性与正当性分离：</strong>实定法的程序外壳不保证其道德正当性。</li>
+              <li><strong>良心主权（人先于公民）：</strong>个人道德判断高于多数意志与国家命令。</li>
+              <li><strong>“撤回合作”的非暴力路径：</strong>拒绝成为不义机器的齿轮，切断与恶的共谋。</li>
+              <li><strong>承担后果的严肃性：</strong>坦然受罚以暴露法律荒谬，将牢狱转化为道德高地。</li>
+              <li><strong>少数派的唤醒效应：</strong>道德责任不可外包，少数人的抵抗旨在打破社会冷漠。</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 -->
+    <section id="sec-02" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">实体法与程序法实证解构</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">“言—意—果—序”四维断裂：司法归责逻辑的全面检验</h2>
+        <p class="section-deck">陈京元案的深层荒诞在于，定罪不仅违背梭罗的道德自然法，甚至在现行《刑法》《刑事诉讼法》及《两高解释》的实证框架内亦完全不能成立。</p>
+      </div>
+
+      <!-- Visual 1: Statutory Threshold vs Actual Case Data SVG -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">法定入罪量化门槛 vs. 本案实证传播数据落差</h3>
+            <p class="chart-subtitle">依据《两高关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》第 5 条与卷宗事实对比</p>
+          </div>
+          <span class="tag tag-error">结果要件处于“完全未证明状态”</span>
+        </div>
+
+        <div class="chart-viewport">
+          <svg viewBox="0 0 820 265" width="100%" height="auto" role="img" aria-label="两高解释入罪门槛与陈京元案实际数据的对比柱状图以及因果链条断裂示意图">
+            <!-- Grid lines -->
+            <line x1="190" y1="30" x2="770" y2="30" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="190" y1="150" x2="770" y2="150" stroke="var(--outline-variant)" stroke-width="1" />
+
+            <!-- Row 1: Views -->
+            <text x="12" y="54" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">信息实际浏览量（次）</text>
+            <text x="12" y="72" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">两高解释阈值: ≥ 5,000</text>
+            <rect x="190" y="42" width="520" height="20" fill="var(--data-context)" rx="2" />
+            <text x="718" y="57" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" font-weight="600">5,000+</text>
+            <rect x="190" y="66" width="10" height="14" fill="var(--data-4)" rx="2" />
+            <text x="208" y="77" fill="var(--data-4)" font-family="var(--font-body)" font-size="12" font-weight="600">卷宗未统计（极低影响力 / 无人问津）</text>
+
+            <!-- Row 2: Retweets -->
+            <text x="12" y="112" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">信息被转发次数（次）</text>
+            <text x="12" y="130" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">两高解释阈值: ≥ 500</text>
+            <rect x="190" y="100" width="320" height="20" fill="var(--data-context)" rx="2" />
+            <text x="518" y="115" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12" font-weight="600">500+</text>
+            <rect x="190" y="124" width="60" height="14" fill="var(--data-1)" rx="2" />
+            <text x="258" y="135" fill="var(--data-1)" font-family="var(--font-body)" font-size="12" font-weight="600">粉丝 &lt; 100 且总转发量 &lt; 100</text>
+
+            <!-- Causal Chain Collapse Schematic -->
+            <text x="12" y="182" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">刑法正常因果链 vs. 判决书逻辑跳跃（NON SEQUITUR）</text>
+
+            <!-- Step 1 -->
+            <rect x="12" y="198" width="160" height="50" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" rx="4" />
+            <text x="92" y="220" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">1. 一键转发行为</text>
+            <text x="92" y="238" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="11">事实存在（无捏造）</text>
+
+            <line x1="172" y1="223" x2="206" y2="223" stroke="var(--outline)" stroke-width="1.5" />
+            <polygon points="204,218 214,223 204,228" fill="var(--outline)" />
+
+            <!-- Step 2 (Missing) -->
+            <rect x="216" y="198" width="176" height="50" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" rx="4" />
+            <text x="304" y="220" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="13" font-weight="600">2. 虚假性鉴定与明知</text>
+            <text x="304" y="238" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11">缺失（以高学历推定）</text>
+
+            <line x1="392" y1="223" x2="426" y2="223" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polygon points="424,218 434,223 424,228" fill="var(--error)" />
+
+            <!-- Step 3 (Missing) -->
+            <rect x="436" y="198" width="176" height="50" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" rx="4" />
+            <text x="524" y="220" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="13" font-weight="600">3. 传播规模与社会影响</text>
+            <text x="524" y="238" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11">缺失（0 舆情 / 0 事件）</text>
+
+            <line x1="612" y1="223" x2="646" y2="223" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polygon points="644,218 654,223 644,228" fill="var(--error)" />
+
+            <!-- Step 4 (Asserted) -->
+            <rect x="656" y="198" width="152" height="50" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" rx="4" />
+            <text x="732" y="220" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">4. 公共秩序严重混乱</text>
+            <text x="732" y="238" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">空洞宣示（政治定性）</text>
+          </svg>
+        </div>
+        <div class="chart-source">
+          数据与法理依据：陈京元案一审判决书、二审裁定书分析报告及《两高解释》第 5 条第 2 款；转发内容分为讽刺漫画、纪念图片、政见评论及未辟谣报道四类。
+        </div>
+      </div>
+
+      <!-- Interactive 4-Dimension Inspector -->
+      <div class="inspector-card card-wrapper">
+        <div>
+          <h3 class="chart-title" style="margin-bottom: var(--space-xs);">交互式案件解构检验台：点击切换四个核心争议维度</h3>
+          <p class="prose-measure" style="margin: 0 0 var(--space-md) 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            逐一检视司法文书的推论修辞、现行刑法与刑诉法的客观要求，以及梭罗政治哲学对该环节的伦理定性。
+          </p>
+          <div class="control-bar" role="group" aria-label="四维争议切换">
+            <button type="button" class="btn-tab active" data-dim="speech" aria-pressed="true" onclick="selectDimension('speech', this)">
+              <span class="tab-code">言</span> 客观行为与“虚假信息”
+            </button>
+            <button type="button" class="btn-tab" data-dim="intent" aria-pressed="false" onclick="selectDimension('intent', this)">
+              <span class="tab-code">意</span> 主观“明知”与身份推定
+            </button>
+            <button type="button" class="btn-tab" data-dim="result" aria-pressed="false" onclick="selectDimension('result', this)">
+              <span class="tab-code">果</span> “公共秩序严重混乱”
+            </button>
+            <button type="button" class="btn-tab" data-dim="procedure" aria-pressed="false" onclick="selectDimension('procedure', this)">
+              <span class="tab-code">序</span> 侦审程序与救济剥夺
+            </button>
+          </div>
+        </div>
+
+        <div id="dim-panel" class="inspector-grid" aria-live="polite">
+          <!-- Populated dynamically on load & interaction -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 -->
+    <section id="sec-03" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">梭罗政治哲学四重透镜</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">思想表达、机器之恶与监狱的道德反转</h2>
+        <p class="section-deck">沿着梭罗对政府、服从、惩罚与少数派的思考，陈京元案的每一个细节都呈现出与官方判决截然相反的伦理意义。</p>
+      </div>
+
+      <div class="lens-grid">
+        <!-- Lens 1 -->
+        <article class="lens-card">
+          <div class="lens-header">
+            <h3 class="lens-title">03.1 良知高于法律：求真探索 vs. 思想入罪</h3>
+            <span class="tag">道德主权</span>
+          </div>
+          <p class="lens-sub">梭罗主张，人首先作为拥有良知的道德主体存在，其次才是公民；当法律惩罚求知与表达，法律本身便退化为不道德的暴力外壳。</p>
+          <div class="lens-case-box">
+            <span class="lens-case-label">本案映射</span>
+            陈京元转发政论、艺术漫画并留存 Google/YouTube 观看记录，是独立学者批判性追踪各家学说的认知本能。司法人员却斥其“知识越多越反动”“吃党饭、砸党锅”，将政治敏感度直接等价于刑事“虚假性”，这正是梭罗警示的“国家偶像崇拜”——以权力意志覆盖公民思想自由。
+          </div>
+        </article>
+
+        <!-- Lens 2 -->
+        <article class="lens-card">
+          <div class="lens-header">
+            <h3 class="lens-title">03.2 拒绝“机器的恶”：非暴力不合作与《血书》抗争</h3>
+            <span class="tag tag-slate">撤回合作</span>
+          </div>
+          <p class="lens-sub">梭罗深恶那些放弃个人思考、只知机械执行命令的官僚，称其将公民降格为“没有灵魂的机器”。拒绝服从不义，是公民的积极道德义务。</p>
+          <div class="lens-case-box">
+            <span class="lens-case-label">本案映射</span>
+            从庭审中“闭嘴！问你什么回答什么！”的粗暴压制，到起诉书、一审判决书、二审裁定书的高度文本复制粘贴，均显现出体制机器“去说理化”的平庸之恶。陈京元拒绝认罪妥协，以万言《血书》逐条驳斥归责逻辑，正是彻底的非暴力“撤回合作”。
+          </div>
+        </article>
+
+        <!-- Lens 3 -->
+        <article class="lens-card">
+          <div class="lens-header">
+            <h3 class="lens-title">03.3 监狱的道德反转：自由灵魂 vs. 体制囚徒</h3>
+            <span class="tag">受难见证</span>
+          </div>
+          <p class="lens-sub">在梭罗看来，当国家将恪守良知者投入牢狱，监狱关押的不是罪犯，而是国家自身的耻辱；抵抗者虽身陷囹圄，灵魂却保持绝对自由。</p>
+          <div class="lens-case-box">
+            <span class="lens-case-label">本案映射</span>
+            一年八个月的有期徒刑未能摧毁陈京元，反而将监狱变成了控诉司法黑箱的讲坛。他接受刑罚的物理事实，但绝不承认惩罚的正当性——在道德层面上，真正受困于自身偏见、顺从惯性与终身追责恐惧的，反而是制造冤案的执法者。
+          </div>
+        </article>
+
+        <!-- Lens 4 -->
+        <article class="lens-card">
+          <div class="lens-header">
+            <h3 class="lens-title">03.4 少数派的“摩擦力”：以个体苦难丈量道德底线</h3>
+            <span class="tag tag-positive">唤醒社会</span>
+          </div>
+          <p class="lens-sub">梭罗认为改变不义无需等待多数人的投票，只要一个正直的人撤回支持，就足以成为让庞大机器嘎吱作响的“摩擦力”，迫使社会直面问题。</p>
+          <div class="lens-case-box">
+            <span class="lens-case-label">本案映射</span>
+            陈京元案的直接价值并不在于能否即时改判，而在于他以一人之智识与苦难，将那些被“口袋罪”掩盖的程序漏洞与逻辑谬误暴露在历史聚光灯下，为未来的中国法治文明刻下一道不可磨灭的理性刻度。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Moral Inversion Switcher -->
+      <div class="inversion-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 class="chart-title" style="margin: 0 0 var(--space-xs) 0;">价值坐标切换器：对比“体制实证视角”与“梭罗良知视角”的语义反转</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">切换视角，观察同一组案件要素如何产生截然相反的定性。</p>
+          </div>
+          <div class="control-bar" role="group" aria-label="价值视角切换">
+            <button type="button" class="btn-toggle active" id="btn-view-state" onclick="setPerspective('state')">体制归罪视角</button>
+            <button type="button" class="btn-toggle" id="btn-view-thoreau" onclick="setPerspective('thoreau')">梭罗良知视角</button>
+          </div>
+        </div>
+        <div id="inversion-grid" class="inversion-rows" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 -->
+    <section id="sec-04" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">《血书》跨学科辩护评估</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">对话层级的错位：当科学理性撞上权力修辞</h2>
+        <p class="section-deck">陈京元博士试图用哥德尔不完备性定理与复杂系统动力学与执法者讲道理——这一罕见的辩护策略既构成了降维式的智性清算，也暴露了其进入司法实务的边界。</p>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="figure-card" style="gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="tag tag-slate">对“明知”推定的哲学证伪</span>
+            <span class="figure-label">COGNITIVE DEFENSE</span>
+          </div>
+          <h3 class="lens-title">哥德尔定理与怀疑主义认识论</h3>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.65;">
+            针对判决书“高学历应明辨是非，故属明知”的推论，陈京元援引<strong>哥德尔不完备性定理</strong>（形式主义与逻辑系统的内在极限）以及洛克、贝克莱、休谟的<strong>经验论怀疑传统</strong>，指出：受过严格学术训练的学者对人类一切知识天然抱持批判性存疑，而非盲目确信。高学历恰恰削弱了“武断认定某帖文必然为真或必然为假”的心理状态。
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <strong>法理评估与限度：</strong>该抗辩有力揭露了“身份推定故意”的荒谬，显著削弱“明知”的确定性；但从刑法教义学看，“人类无法获知绝对真理”在逻辑上不能完全排除个体对特定事实的认知，真正致命的反击仍在于<strong>控方未能提供任何直接供述或沟通记录证据</strong>。
+          </div>
+        </div>
+
+        <div class="figure-card" style="gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="tag tag-slate">对“严重混乱”的科学证伪</span>
+            <span class="figure-label">COMPLEXITY SCIENCE</span>
+          </div>
+          <h3 class="lens-title">CAP 定理与亚临界区级联灭绝</h3>
+          <p style="margin: 0; font-size: 0.9375rem; line-height: 1.65;">
+            针对“造成公共秩序严重混乱”的结果要件，陈京元引入社交网络的无标度特性、<strong>CAP 定理</strong>及<strong>自组织临界性理论</strong>：复杂系统具备技术架构决定的内禀鲁棒性，粉丝不足百人的边缘节点在亚临界区进行的零星转发，在传播动力学上根本不具备触发系统“相变”或“雪崩效应”的阈值条件，因而不存在刑法意义上的因果关系。
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <strong>法理评估与限度：</strong>科学论证成功将“因果关系”转化为可证伪命题，把举证责任精准回推给控方；但在现行司法实务中，法官往往将模型视为“学术观点”而非案件直接证据，需将其置于<strong>“举证责任—客观归责—疑罪从无”</strong>的刑法主轴下作为辅助论证，方具最高穿透力。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 -->
+    <section id="sec-05" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">从瓦尔登湖到现代宪政</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">公民不服从的百年演化：从孤独退隐到制度自我纠偏</h2>
+        <p class="section-deck">梭罗播下的种子在二十至二十一世纪经历了四次重大跃迁——从个人良知坚守，演变为甘地与马丁·路德·金的集体唤醒，最终在罗尔斯与当代运动中融入现代宪政秩序与制度博弈。</p>
+      </div>
+
+      <!-- Interactive Lineage Stepper -->
+      <div class="inspector-card" style="gap: var(--space-md);">
+        <div class="control-bar" role="group" aria-label="思想谱系演进阶段">
+          <button type="button" class="btn-tab active" data-stage="thoreau" aria-pressed="true" onclick="selectLineage('thoreau', this)">
+            <span class="tab-code">1849</span> 梭罗 · 个体良知
+          </button>
+          <button type="button" class="btn-tab" data-stage="gandhi" aria-pressed="false" onclick="selectLineage('gandhi', this)">
+            <span class="tab-code">1906–1947</span> 甘地 · 真理力量
+          </button>
+          <button type="button" class="btn-tab" data-stage="king" aria-pressed="false" onclick="selectLineage('king', this)">
+            <span class="tab-code">1963</span> 马丁·路德·金 · 道德张力
+          </button>
+          <button type="button" class="btn-tab" data-stage="rawls" aria-pressed="false" onclick="selectLineage('rawls', this)">
+            <span class="tab-code">1971</span> 罗尔斯 · 公共理性
+          </button>
+          <button type="button" class="btn-tab" data-stage="modern" aria-pressed="false" onclick="selectLineage('modern', this)">
+            <span class="tab-code">当代</span> 平权与环保直接行动
+          </button>
+        </div>
+
+        <div id="lineage-panel" class="lineage-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Core Evolution Matrix Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>1. 梭罗：个体良知抵抗</th>
+              <th>2. 甘地：真理力量不合作</th>
+              <th>3. 马丁·路德·金：民权行动</th>
+              <th>4. 现代宪政法治包容机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>最高权威</strong></td>
+              <td>个体超验良知（良知高于法律）</td>
+              <td>神圣真理（Satyagraha）</td>
+              <td>道德律与宪法平等精神</td>
+              <td>宪法体系与实质正义原则</td>
+            </tr>
+            <tr>
+              <td><strong>抗争主体</strong></td>
+              <td>孤独的思想者 / 个体公民</td>
+              <td>被压迫的全民族</td>
+              <td>受歧视的民权群体与良知大众</td>
+              <td>诉诸“公共理性”的任何公民</td>
+            </tr>
+            <tr>
+              <td><strong>抵抗方式</strong></td>
+              <td>消极撤回合作、拒绝纳税</td>
+              <td>全民抵制、食盐长征等不合作</td>
+              <td>公开、非暴力的直接抗议行动</td>
+              <td>合宪性审查、程序抗辩与和平抗争</td>
+            </tr>
+            <tr>
+              <td><strong>对法律的态度</strong></td>
+              <td>否认违背良知之法的效力</td>
+              <td>瓦解非正义法律的统治基础</td>
+              <td>尊重正义之法，坚决抵制恶法</td>
+              <td>维护法律整体权威，修正局部非正义</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>牢狱与惩罚意义</strong></td>
+              <td>正直者的道德避难所</td>
+              <td>彰显真理的自我牺牲</td>
+              <td>制造建设性道德张力，唤醒公众</td>
+              <td>检验公权合法性，防范司法滥用</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 06 -->
+    <section id="sec-06" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">法理学终局对照与制度启示</span>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">“恶法非法”与“恶法亦法”之外：当司法背离自身的成文法</h2>
+        <p class="section-deck">无论是站在梭罗与富勒的自然正义立场，还是站在哈特“忠实于明确法律规则”的实证主义立场，陈京元案的定罪逻辑都面临双重瓦解。</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-measure">
+          <p>1958 年，法理学家 H.L.A. 哈特（H.L.A. Hart）与朗·富勒（Lon Fuller）在《哈佛法学评论》围绕“纳粹告密者案”展开经典交锋。哈特坚持实证主义的“分离命题”，主张“法律的实存是一回事，法律的优劣是另一回事”，警示不能轻易以道德借口破坏法律的确定性；而富勒则强调法律必须具备程序正义等“内在道德”，并结合“拉德布鲁赫公式”指出，当实定法极度违背正义至不可容忍的程度时，便丧失了法律效力（恶法非法）。</p>
+          <p>然而，审视陈京元案会发现一个更为尖锐的制度悖论：<strong>本案甚至尚未上升到“良知对抗一部明确而严酷的恶法”之层面，而是执法者本身架空了现行成文法的明确边界</strong>。中国《宪法》第 35 条与第 47 条明确保障言论与学术自由，《刑法》第 3 条确立了罪刑法定原则，《两高解释》第 5 条严格限定了网络寻衅滋事的量化与现实混乱要件，《刑事诉讼法》亦明文规定了公开审判、保障辩护与二审应当开庭的条件。</p>
+          <p>这意味着，无论是从梭罗的<strong>“良知至上”</strong>出发，还是从现代宪政法治要求的<strong>“程序正当与罪刑法定”</strong>出发，两条路径在本案中达成了罕见的汇流——将低影响力的边缘思想表达强行入罪，既是对个体道德主权的侵犯，也是对成文法自身确定性的破坏。健康的现代法治并非通过监禁“摩擦力”来维持秩序，而是将非暴力的良知表达吸纳为<strong>防止官僚失灵与权力滥用的内生纠偏机制</strong>。</p>
+        </div>
+
+        <div class="section-block" style="gap: var(--space-md);">
+          <details class="dossier-details">
+            <summary>
+              <span>附注 A：针对“口袋罪”刑事化的再审与救济框架</span>
+              <span class="summary-badge">点击展开</span>
+            </summary>
+            <div class="details-body">
+              <ul style="margin: 0; padding-left: var(--space-lg);">
+                <li><strong>实体法教义学解构：</strong>紧扣《刑法》第 293 条及《两高解释》第 5 条，严格区分“价值评论/艺术讽刺”与“可证伪的虚假事实”，坚持结果犯必须证明可量化的现实危害，禁止基于学历与身份的客观归罪。</li>
+                <li><strong>程序法与证据排除：</strong>依据《刑诉法》第 54 条主张排除非法取证（无证搜查、缓存图片），依据第 188 条、第 234 条与第 236 条质疑一审不当秘密审判及二审违法书面审理。</li>
+                <li><strong>法定救济路径：</strong>可依据《刑事诉讼法》第 253 条以“原判决认定事实不清、证据不足”及“违反法定诉讼程序，可能影响公正审判”为由申请再审，或向检察机关申请启动审判监督程序。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="dossier-details">
+            <summary>
+              <span>附注 B：本案暴露的四类典型非形式逻辑谬误</span>
+              <span class="summary-badge">点击展开</span>
+            </summary>
+            <div class="details-body">
+              <ul style="margin: 0; padding-left: var(--space-lg);">
+                <li><strong>范畴错误（Category Mistake）：</strong>将“政治冒犯性/意识形态不合”直接等同于刑法意义上的“事实虚假性”。</li>
+                <li><strong>诉诸身份谬误（Ad Hominem / Guilt by Status）：</strong>以“具有很高学历”推定“必然明知虚假”，跳过主观故意直接证据。</li>
+                <li><strong>不相干结论（Non Sequitur）：</strong>由“零星转发”直接跳跃至“造成公共秩序严重混乱”，省略传播数据与因果链条。</li>
+                <li><strong>循环论证（Begging the Question）：</strong>以“证据已形成锁链”“与查明事实不符”等自我封闭的宣告，代替对上诉争议的逐一说理。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="dossier-footer">
+      <strong>资料来源与分析边界说明：</strong>本专案分析基于陈京元博士《狱中自辩与控告书》（《血书》）节选文本、云南省昆明市西山区人民法院（2023）云 0112 刑初 57 号及昆明市中级人民法院（2023）云 01 刑终 310 号相关法律文书分析摘要，并结合亨利·大卫·梭罗《论公民的不服从》（1849）、甘地与马丁·路德·金非暴力抗争文献、约翰·罗尔斯《正义论》、1958 年《哈佛法学评论》哈特—富勒之争法理档案，以及当代环保（Extinction Rebellion）与平权（ACT UP）直接行动研究资料整理构建。分析聚焦法理逻辑与政治哲学对照，原始侦查卷宗与完整庭审笔录未公开。
+    </footer>
+
+  </div>
+
+  <script>
+    const DIMENSIONS_DATA = {
+      speech: {
+        claimTitle: `司法文书主张与逻辑谬误`,
+        claimBody: `判决将转发的政治讽刺漫画（如“撑伞女孩”等）、纪念烛光图片及政见评论打包定性为“捏造并散布虚假信息”，甚至将 Google/YouTube 浏览记录视为罪证。犯了将“冒犯性/政治敏感”等同于“事实虚假”的范畴错误。`,
+        lawTitle: `现行刑法与证据规则底线`,
+        lawBody: `涉案内容全系“一键转发”，无一例“捏造”。漫画与观点评论属于不可证伪的价值判断，受《宪法》第 35、47 条保护，并非《刑法》第 293 条规制的“虚假事实”；极少数事实陈述亦未见官方辟谣。单纯“观看”更属思想与信息获取自由核心。`,
+        thoreauTitle: `梭罗《公民的不服从》视角`,
+        thoreauBody: `梭罗指出，不义体制惯于将独立思考与批判表达刑事化。陈京元博士将转发界定为“独立学者的学术和心灵探索记录”，这是对自身良知与真理追求的忠实履行，远高于以模糊罪名钳制思想的实定法条文。`
+      },
+      intent: {
+        claimTitle: `司法文书主张与逻辑谬误`,
+        claimBody: `判决核心推理为：“被告具有很高学历和知识水平 → 应明辨是非 → 明知虚假仍转发 → 构成故意”。属于典型的诉诸身份（Ad Hominem）与客观归罪，甚至出现“知识越多越反动”的反智指责。`,
+        lawTitle: `现行刑法与证据规则底线`,
+        lawBody: `违反《刑法》第 14 条主客观相统一原则及《刑诉法》第 55 条证据裁判原则。“明知”必须由供述、聊天记录或反复传播模式等直接证据证明，严禁以道德期待（“应知”）偷换刑事故意（“明知”）。`,
+        thoreauTitle: `梭罗《公民的不服从》视角`,
+        thoreauBody: `以学者身份作为“有罪推定”的依据，恰恰印证了梭罗所批判的“以服从为德，以思考为罪”。真正的知识探索必然伴随怀疑与审视（如陈博士援引休谟与哥德尔），而非盲从单一官方叙事的机械顺从。`
+      },
+      result: {
+        claimTitle: `司法文书主张与逻辑谬误`,
+        claimBody: `起诉书与判决书仅用一句空洞宣示“造成公共秩序严重混乱”带过，未列明任何点击量、转发链条或线下事件。属于典型的“言—意—果”三层强行压扁、不相干结论（Non Sequitur）与循环论证。`,
+        lawTitle: `现行刑法与证据规则底线`,
+        lawBody: `网络寻衅滋事属于“结果犯”而非“行为犯”。《两高解释》第 5 条要求达到 5,000 次浏览或 500 次转发，或引发群体性事件等现实后果。本案账号粉丝与总转发均不足 100，刑满后帖文仍无人问津，因果链条彻底断裂。`,
+        thoreauTitle: `梭罗《公民的不服从》视角`,
+        thoreauBody: `既然微弱个体的表达在物理现实中未产生任何破坏，惩罚的真正目的便不是维护公共秩序，而是消除异议的“摩擦力”并制造寒蝉效应。梭罗警示，这种不义的惩罚恰恰暴露了权力自身的虚弱与恐惧。`
+      },
+      procedure: {
+        claimTitle: `司法文书主张与逻辑谬误`,
+        claimBody: `侦查期涉嫌无证搜查、强迫交出密码、24 小时轮番讯问；一审秘密开庭（“闭嘴！问你什么回答什么！”）、剥夺自辩与亲属旁听权；二审未开庭仅书面审理，以一句“不符”敷衍五项上诉理由；狱中控告信被拒转达。`,
+        lawTitle: `现行刑法与证据规则底线`,
+        lawBody: `构成系统性程序违法：违反《刑诉法》第 11 条（审判公开）、第 14 条（辩护权）、第 54 条（非法证据排除）、第 176 条（事实清楚）、第 188 条（公开审理例外限制）、第 196 条（判决说理）及第 234、236 条（二审应当开庭与全面审查），以及《监狱法》第 22、23 条。`,
+        thoreauTitle: `梭罗《公民的不服从》视角`,
+        thoreauBody: `拒绝理性对话与程序审视的法庭，正是梭罗所痛斥的“没有良心、只知按指令运转的体制机器”。陈京元在程序闭环中坚持不认罪、撰写《血书》，是在程序失灵下以非暴力方式守住人的尊严与自由。`
+      }
+    };
+
+    const INVERSION_DATA = {
+      state: [
+        {
+          kicker: `01 · 转发行为定性`,
+          val: `“寻衅滋事”犯罪`,
+          desc: `以政治敏感度覆盖法律构成要件，将讽刺漫画、纪念图片与政论评论打包归类为“散布虚假信息”。`
+        },
+        {
+          kicker: `02 · 学者高学历背景`,
+          val: `“明知故犯”铁证`,
+          desc: `推定高学历者“理应明辨是非”，将学术训练与跨学科阅读异化为加重政治与刑事责任的依据。`
+        },
+        {
+          kicker: `03 · 1年8个月监禁`,
+          val: `对“犯罪者”的惩戒`,
+          desc: `试图通过剥夺人身自由与拒绝转达狱中控告信，迫使异议个体认罪伏法、回归沉默。`
+        },
+        {
+          kicker: `04 · 拒绝认罪与《血书》`,
+          val: `“不服管教”的抗拒`,
+          desc: `在闭合的司法程序内被视作“缺乏悔罪态度”，成为阻断理性辩护与二审纠偏的理由。`
+        }
+      ],
+      thoreau: [
+        {
+          kicker: `01 · 转发行为定性`,
+          val: `良知与求真记录`,
+          desc: `独立学者践行思想自由与学术探索的自然权利；遵守的是高于不义条文的自然法与道德律。`
+        },
+        {
+          kicker: `02 · 学者高学历背景`,
+          val: `批判性存疑的本能`,
+          desc: `真正受过科学训练的头脑天然警惕盲从；无法“机械服从”单一叙事，恰是独立人格的体现。`
+        },
+        {
+          kicker: `03 · 1年8个月监禁`,
+          val: `正直者的道德高地`,
+          desc: `牢房里关押的不是罪犯，而是体制自身的耻辱；抵抗者灵魂依然自由，真正受困的是麻木的执行者。`
+        },
+        {
+          kicker: `04 · 拒绝认罪与《血书》`,
+          val: `非暴力“撤回合作”`,
+          desc: `拒绝成为不义机器的齿轮，以万言理性剖析制造“摩擦力”，将个人受难转化为唤醒社会的公共刻度。`
+        }
+      ]
+    };
+
+    const LINEAGE_DATA = {
+      thoreau: {
+        title: `亨利·大卫·梭罗（1849）：超验主义个体良知的道德奠基`,
+        summary: `在《论公民的不服从》中，梭罗面对美国蓄奴制与美墨战争，拒绝通过漫长的投票等待妥协，选择个人拒缴人头税并入狱一夜。他确立了“良知高于法律”的终极前提：个体不能外包自己的道德判断，阻止不义的最直接方式，就是个人立即撤回合作，让机器停转。`,
+        mapping: `陈京元案映射：陈博士作为无公职的独立学者，在面临“口袋罪”挤压时坚持“不认罪、不认罚”，在狱中以《血书》守住独立人格，正体现出梭罗式的孤独士大夫风骨与良知坚守。`,
+        items: [
+          { key: `规范基础`, val: `个人内心的超验道德直觉与自然正义` },
+          { key: `核心行动`, val: `消极撤回合作（拒税）、拒绝成为不义机器的齿轮` },
+          { key: `对牢狱的定位`, val: `“正直之士唯一的去处”——暴露法律荒谬的道德避难所` }
+        ]
+      },
+      gandhi: {
+        title: `圣雄甘地（1906–1947）：从个体退隐升华为全民“真理力量”`,
+        summary: `甘地在南非抗争期间研读梭罗著作，借用并拓展了“公民不服从”概念，将其与印度传统哲学结合，锻造出“真理坚固”（Satyagraha）与“非暴力不合作”（Ahimsa）的集体策略。甘地证明，不合作不仅是个人道德洁癖，更可以组织化为瓦解殖民统治合法性的全民政治力量。`,
+        mapping: `陈京元案映射：由个体道义抵抗转向对系统合法性的追问——当司法公信力因“去证据化”与“选择性执法”而流失时，惩罚不仅无法树立权威，反而会消解自身的正当性基础。`,
+        items: [
+          { key: `规范基础`, val: `神圣真理（Satyagraha）与彻底的非暴力伦理` },
+          { key: `核心行动`, val: `全民抵制、食盐长征等大规模有组织的和平不合作` },
+          { key: `对牢狱的定位`, val: `以主动承受苦难来感召对手、彰显真理的自我牺牲` }
+        ]
+      },
+      king: {
+        title: `马丁·路德·金（1963）：制造“建设性道德张力”唤醒法治`,
+        summary: `在著名的《伯明翰监狱来信》中，马丁·路德·金继承梭罗的良知原则并融合甘地技术，精辟区分了“正义之法”（提升人类人格）与“非正义之法”（贬低人类人格）。他强调，公开、非暴力地违反恶法并坦然入狱，旨在“制造一种建设性的道德张力”，迫使长期回避正义议题的多数派无法继续装睡。`,
+        mapping: `陈京元案映射：陈博士以微弱的个体影响力，通过万言自辩书将隐蔽的司法程序违法公开化，正是试图打破社会冷漠，制造迫使制度反思“什么是真秩序”的道德张力。`,
+        items: [
+          { key: `规范基础`, val: `道德律与美国宪法所宣示的平等公民权` },
+          { key: `核心行动`, val: `公开、非暴力的民权直接抗议与自愿接受法定惩罚` },
+          { key: `对牢狱的定位`, val: `把监禁转化为逼视社会良心、推动民权立法的公共讲坛` }
+        ]
+      },
+      rawls: {
+        title: `约翰·罗尔斯（1971）：重构为宪政民主的“自我纠偏稳定器”`,
+        summary: `罗尔斯在《正义论》中完成了“公民不服从”的现代宪政化改造。他将其定义为“一种公开的、非暴力的、出于良知的但属于政治性的违法行为，通常旨在带来法律或政府政策的改变”。抵抗理由不再仅凭主观良心，而必须诉诸社会共享的“公共理性”与“平等基本自由原则”。`,
+        mapping: `陈京元案映射：陈博士的辩护不仅诉诸个人良心，更精准锚定宪法言论自由、罪刑法定与证据裁判等“公共理性”准则——这表明健康的宪政体系应将此类批评吸纳为纠偏动力，而非视作敌对颠覆。`,
+        items: [
+          { key: `规范基础`, val: `公共理性（Public Reason）与正义第一原则` },
+          { key: `核心行动`, val: `在忠于整体宪政秩序的前提下，以公开非暴力方式纠正局部不义` },
+          { key: `对牢狱的定位`, val: `自愿受罚证明抗争者并非投机破坏法治，而是唤醒多数派的宪政忠诚` }
+        ]
+      },
+      modern: {
+        title: `当代运动（ACT UP 与 XR）：专业化直接行动与“抗争者的困境”`,
+        summary: `二十一世纪的平权与环保运动（如 ACT UP 艾滋平权运动、灭绝叛乱 Extinction Rebellion）将梭罗策略推向高度组织化：ACT UP 摒弃无休止共识辩论，从“乞求者”转变为精通医学与政策的“专家”，提供可落地的制度解方；环保运动则把法庭转化为科学讲坛。然而当代抗争也直面“舆论反噬”（激进侧翼效应双刃剑）以及公权力以“口袋罪”全面刑事化的严峻挑战。`,
+        mapping: `陈京元案映射：陈博士以复杂系统科学家身份展开“专家式辩护”，恰似 ACT UP 式的知识赋能抗争；但当司法闭环完全拒绝科学证据与公开审理时，个人非暴力抗争便遭遇了比民主社会更极端的程序封锁。`,
+        items: [
+          { key: `规范基础`, val: `科学共识、基本健康权与生存危机伦理` },
+          { key: `核心行动`, val: `专家级制度干预、高能见度视觉抗争与非共识行动模型` },
+          { key: `核心挑战`, val: `公权力的“口袋罪”刑事化压制、程序正义失陷与注意力反噬` }
+        ]
+      }
+    };
+
+    function selectDimension(dimKey, btnEl) {
+      const panel = document.getElementById('dim-panel');
+      if (!panel) return;
+      const data = DIMENSIONS_DATA[dimKey];
+      if (!data) return;
+
+      const tabs = document.querySelectorAll('[data-dim]');
+      tabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+
+      panel.innerHTML = `
+        <div class="inspector-col col-claim">
+          <h4 class="col-heading">${data.claimTitle}</h4>
+          <p class="col-body">${data.claimBody}</p>
+        </div>
+        <div class="inspector-col col-law">
+          <h4 class="col-heading">${data.lawTitle}</h4>
+          <p class="col-body">${data.lawBody}</p>
+        </div>
+        <div class="inspector-col col-thoreau">
+          <h4 class="col-heading">${data.thoreauTitle}</h4>
+          <p class="col-body">${data.thoreauBody}</p>
+        </div>
+      `;
+    }
+
+    function setPerspective(mode) {
+      const grid = document.getElementById('inversion-grid');
+      const btnState = document.getElementById('btn-view-state');
+      const btnThoreau = document.getElementById('btn-view-thoreau');
+      if (!grid) return;
+
+      if (btnState && btnThoreau) {
+        if (mode === 'state') {
+          btnState.classList.add('active');
+          btnThoreau.classList.remove('active');
+        } else {
+          btnThoreau.classList.add('active');
+          btnState.classList.remove('active');
+        }
+      }
+
+      const items = INVERSION_DATA[mode] || INVERSION_DATA.state;
+      const extraClass = mode === 'thoreau' ? ' mode-thoreau' : '';
+
+      grid.innerHTML = items.map(function (item) {
+        return `
+          <div class="inversion-item${extraClass}">
+            <div class="inversion-item-kicker">${item.kicker}</div>
+            <div class="inversion-item-val">${item.val}</div>
+            <p class="inversion-item-desc">${item.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLineage(stageKey, btnEl) {
+      const panel = document.getElementById('lineage-panel');
+      if (!panel) return;
+      const data = LINEAGE_DATA[stageKey];
+      if (!data) return;
+
+      const tabs = document.querySelectorAll('[data-stage]');
+      tabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+
+      const listHtml = data.items.map(function (it) {
+        return `
+          <li class="lineage-meta-item">
+            <span class="lineage-meta-key">${it.key}</span>
+            <span class="lineage-meta-val">${it.val}</span>
+          </li>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div>
+          <h3 class="lens-title" style="margin-bottom: var(--space-sm);">${data.title}</h3>
+          <p class="lens-sub" style="margin-bottom: var(--space-md);">${data.summary}</p>
+          <div class="lens-case-box">
+            <span class="lens-case-label">与本案的法理及哲学映射</span>
+            ${data.mapping}
+          </div>
+        </div>
+        <ul class="lineage-meta-list">
+          ${listHtml}
+        </ul>
+      `;
+    }
+
+    function initScrollReveal() {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nodes = document.querySelectorAll('.reveal-item');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        return;
+      }
+      nodes.forEach(function (el) {
+        el.classList.add('is-hidden');
+      });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-hidden');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const defaultDimBtn = document.querySelector('[data-dim="speech"]');
+      selectDimension('speech', defaultDimBtn);
+      setPerspective('state');
+      const defaultStageBtn = document.querySelector('[data-stage="thoreau"]');
+      selectLineage('thoreau', defaultStageBtn);
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

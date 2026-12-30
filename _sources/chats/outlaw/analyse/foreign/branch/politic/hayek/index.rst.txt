@@ -96,6 +96,6 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
+- `Policing Truth: Chen Jingyuan and Hayek <https://youtu.be/gafQKiGX3vc>`_ 
 - `The Digital Dissident <https://youtu.be/_gDPOX9oQfE>`_ 
 - `物理学家与转发 <https://youtu.be/CaqAqA307vE>`_ 
-- `title <https>`_ 

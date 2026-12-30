@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>以言行事的崩塌：从奥斯丁言语行为理论审视陈京元案</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #82520c;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6b4e;
+      --warning: #82520c;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      text-align: left;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .en-term {
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    .en-upper {
+      font-family: 'Source Sans 3', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Treatment 1: Masthead rules */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xl);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead-nav a.active-link {
+      color: var(--primary);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Treatment 3: Column hairlines for key figures */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > .figure-col {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > .figure-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .figure-val {
+      font-family: 'Bitter', 'Noto Serif SC', serif;
+      font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-val.claret { color: var(--primary); }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .figure-delta.ink-note {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Treatment 4: Section top rule & claret label */
+    .section-block {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Treatment 5: Bare teal tags (only on --background!) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Editorial layout split: prose + side margin note */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-column {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .aside-box p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    /* Broadsheet pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-md) 0;
+      max-width: 58ch;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.55rem);
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Broadsheet Tables (no vertical rules, no zebra fills) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table td.num, table.broadsheet-table th.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Interactive Tool Panels (Square Broadsheet Controls) */
+    .interactive-workbench {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-sm) 0;
+      container-type: inline-size;
+    }
+    .workbench-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .workbench-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .control-group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .broadsheet-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .broadsheet-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .broadsheet-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .broadsheet-btn.is-power.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-column);
+    }
+
+    /* Tripartite Output Columns */
+    .tripartite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      padding: var(--space-lg) 0;
+      border-bottom: var(--rule-column);
+    }
+    .tripartite-col {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-lg);
+    }
+    .tripartite-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .tripartite-col:last-child {
+      padding-right: 0;
+    }
+    .tripartite-step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .tripartite-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    .tripartite-body {
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--on-surface);
+    }
+
+    .diagnostic-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      align-items: start;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .verdict-badge.misfire {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Felicity Audit Ledger */
+    .audit-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-ink);
+    }
+    .audit-tally {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .audit-tally strong {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .felicity-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .felicity-item {
+      border-bottom: var(--rule-column);
+    }
+    .felicity-item:last-child {
+      border-bottom: 0;
+    }
+    .felicity-trigger {
+      width: 100%;
+      min-height: 52px;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1.3fr) minmax(0, 1fr) 120px 36px;
+      gap: var(--space-md);
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .felicity-trigger:hover {
+      background: var(--surface-container-low);
+    }
+    .felicity-code {
+      font-family: 'Bitter', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .felicity-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .felicity-summary {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .felicity-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: right;
+    }
+    .status-misfire { color: var(--error); }
+    .status-abuse { color: var(--warning); }
+    .felicity-chevron {
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-align: right;
+      color: var(--on-surface-variant);
+    }
+    .felicity-detail {
+      display: none;
+      padding: 0 0 var(--space-lg) 88px;
+      border-top: var(--rule-column);
+      background: transparent;
+    }
+    .felicity-item.is-open .felicity-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .detail-col h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-col p {
+      font-size: 0.94rem;
+      line-height: 1.58;
+      margin: 0;
+    }
+
+    /* Section 5: Dual-track SVG & Complex Systems comparator */
+    .dual-track-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .svg-frame {
+      width: 100%;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    .track-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .track-metric-item .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .track-metric-item .val {
+      font-family: 'Bitter', 'Noto Serif SC', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Resistance & Remedies strip */
+    .remedy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .remedy-col {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-lg);
+    }
+    .remedy-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .remedy-col:last-child { padding-right: 0; }
+    .remedy-num {
+      font-family: 'Bitter', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Colophon / Sources */
+    .sources-footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .sources-footer h3 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+    }
+
+    /* Container queries */
+    @container (max-width: 720px) {
+      .selector-grid { grid-template-columns: 1fr; }
+      .tripartite-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+      .tripartite-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0 0;
+      }
+      .tripartite-col:first-child { border-top: 0; padding-top: 0; }
+      .diagnostic-strip { grid-template-columns: 1fr; }
+      .dual-track-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .editorial-split { grid-template-columns: 1fr; }
+      .aside-column {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > .figure-col:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .felicity-trigger {
+        grid-template-columns: 56px minmax(0, 1fr) 90px 28px;
+      }
+      .felicity-summary { display: none; }
+      .felicity-item.is-open .felicity-detail {
+        grid-template-columns: 1fr;
+        padding-left: 0;
+      }
+      .remedy-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .remedy-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0 0;
+      }
+      .remedy-col:first-child { border-top: 0; padding-top: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > .figure-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > .figure-col:first-child { border-top: 0; padding-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>法理与日常语言哲学专题评估</span>
+        <span class="en-upper">J. L. AUSTIN · HOW TO DO THINGS WITH WORDS</span>
+        <span>案号：（2023）云0112刑初57号</span>
+      </div>
+      <h1>以言行事的崩塌：从奥斯丁言语行为理论审视陈京元案</h1>
+      <p class="lede">
+        当一名边缘节点的物理学者在境外平台按下“转发”，而司法机关在闭门庭审中宣告“有罪”——双方都在使用语言“做事”。然而依据约翰·朗肖·奥斯丁（John Langshaw Austin）的言语行为理论，前者在社会现实中归于“无效施事”，后者却因系统性违背适切条件而堕落为依赖制度暴力支撑的“伪施为”。
+      </p>
+      <nav class="masthead-nav" aria-label="章节导览">
+        <a href="#sec-constative" class="active-link">一、表述与施为的混同</a>
+        <a href="#sec-tripartite">二、言内/言外/言后解剖</a>
+        <a href="#sec-felicity">三、适切条件 A.1–Γ.2 核验</a>
+        <a href="#sec-semantics">四、日常语言与范畴错误</a>
+        <a href="#sec-synthesis">五、语言哲学 × 复杂系统</a>
+        <a href="#sec-resistance">六、血书、沉默与程序救济</a>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES STRIP -->
+    <section class="columns" aria-label="案件核心基线数据">
+      <div class="figure-col">
+        <span class="figure-label">一审实刑刑期</span>
+        <span class="figure-val">1年8个月</span>
+        <span class="figure-delta ink-note">2022.09.06 刑拘至 2024.05.06 刑满</span>
+      </div>
+      <div class="figure-col">
+        <span class="figure-label">节点传播基线</span>
+        <span class="figure-val">&lt; 100</span>
+        <span class="figure-delta">粉丝数与总转发量均低于百次</span>
+      </div>
+      <div class="figure-col">
+        <span class="figure-label">适切条件通过率</span>
+        <span class="figure-val claret">0 / 6</span>
+        <span class="figure-delta ink-note">4 项误行（Misfire）＋ 2 项滥用（Abuse）</span>
+      </div>
+      <div class="figure-col">
+        <span class="figure-label">刑满后存网状态</span>
+        <span class="figure-val">100%</span>
+        <span class="figure-delta">涉案帖文仍公开可查，零混乱实证</span>
+      </div>
+    </section>
+
+    <!-- SECTION I -->
+    <section id="sec-constative" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第一部分 · 理论基石与概念混同</span>
+        <span class="tag">表述谬误 vs. 权力施为</span>
+      </div>
+      <h2>语言不是中立的镜子：表述话语与施为话语的双重错位</h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            1955 年，牛津日常语言哲学家约翰·朗肖·奥斯丁在哈佛大学威廉·詹姆斯讲座（后结集为《如何以言行事》<span class="en-term">How to Do Things with Words</span>）中提出了一项颠覆传统逻辑实证主义的洞见：语言不仅用于“描述”世界，更是在“执行行动”。
+          </p>
+          <p>
+            奥斯丁最初区分了两种话语形态：<strong>表述性话语（Constatives）</strong>旨在陈述事实，接受“真与假”的经验检验；<strong>施为性话语（Performatives）</strong>则通过说出某些词语直接创设制度性现实——例如法官宣判“被告人有罪”、牧师主持婚礼或立遗嘱——它们本身无所谓真假，却受制于严格的<strong>适切条件（Felicity Conditions）</strong>，否则即归于无效或滥用。
+          </p>
+          <p>
+            陈京元博士案（被以《刑法》第 293 条“寻衅滋事罪”判处有期徒刑一年八个月）在哲学结构上的核心病灶，正是司法机关同时摧毁了这两套检验标尺：一方面，将不具备真假值的艺术象征、情感悼念与理论评论强行归类为可证伪的“虚假信息”；另一方面，将原本需要经验实证的危害后果（“造成公共秩序严重混乱”），用未经核实的行政性《梳理情况说明》与身份推定取而代之——以权力宣示取代事实真值，又以空洞宣示冒充有效施为。
+          </p>
+        </div>
+
+        <aside class="aside-column" aria-label="案件基本脉络">
+          <div class="aside-box">
+            <h4>档案实录：案件时间轴与程序节点</h4>
+            <p>
+              <strong>2019.07–2022.04：</strong> 理学博士、复杂系统学者陈京元（1976年生）通过境外社交账号 <span class="en-term">@_cenjoy</span> 零星转发艺术漫画、历史资料及政论文章。
+            </p>
+            <p>
+              <strong>2022.09.06 / 10.14：</strong> 昆明西山分局以寻衅滋事罪刑拘并逮捕。侦查卷宗无舆情监测报告、无群众举报、无传播链条数据。
+            </p>
+            <p>
+              <strong>2023.04.03：</strong> 西山区法院不公开开庭一审，未准充分自辩，判决书“经审理查明”几乎照抄起诉书，以“高学历”推定“明知”。
+            </p>
+            <p>
+              <strong>2023.05.12：</strong> 昆明中院二审书面不开庭裁定维持原判；狱中《控告血书》遭阻断转递。
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="表述性话语与施为性话语在陈京元案中的双重错位">
+          <thead>
+            <tr>
+              <th style="width: 18%;">案件核心环节</th>
+              <th style="width: 26%;">司法文书的运作方式</th>
+              <th style="width: 28%;">奥斯丁语用学定性</th>
+              <th style="width: 28%;">对应规范与证据断裂</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>涉案网络帖文</strong></td>
+              <td>将漫画、烛光悼念、学术评论与历史资料打包定性为“虚假信息”</td>
+              <td>把<strong>非表述性话语</strong>（表达/审美/评价）强行塞入真假二元框架</td>
+              <td>违反《刑法》第 3 条罪刑法定；非事实陈述不可证伪</td>
+            </tr>
+            <tr>
+              <td><strong>《梳理情况说明》</strong></td>
+              <td>侦查机关出具主观认定，直接取代事实调查与鉴定</td>
+              <td>以<strong>伪装成表述话语的行政断言</strong>冒充经验真值</td>
+              <td>违反《刑诉法解释》第 101 条（情况说明不得单独作为定案依据）</td>
+            </tr>
+            <tr>
+              <td><strong>主观“明知”认定</strong></td>
+              <td>因被告具有博士学历与高知识水平，推定其“应辨别是非”进而“明知”</td>
+              <td>从认知能力跳向意图事实，属于<strong>逻辑不衔接的语言拟制</strong></td>
+              <td>违反《刑法》第 14 条故意要件及《刑诉法》第 55 条排除合理怀疑</td>
+            </tr>
+            <tr>
+              <td><strong>定罪宣判行为</strong></td>
+              <td>不公开审理、禁止辩护、二审不开庭，宣示“造成严重混乱”</td>
+              <td>程序与真诚条件全面崩塌的<strong>“伪施为”（Pseudo-performative）</strong></td>
+              <td>违反《刑诉法》第 195、238 条；依法律施为标准应归于无效</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION II -->
+    <section id="sec-tripartite" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第二部分 · 言语行为三分解剖台</span>
+        <span class="tag">Locution · Illocution · Perlocution</span>
+      </div>
+      <h2>同为“以言行事”，何以个人转发无效、而司法宣判越界？</h2>
+      <p>
+        在《如何以言行事》第八讲起，奥斯丁放弃了早期“表述/施为”的简单二分，转而提出更精密的<strong>言语行为三分论</strong>：任何一次完整的说话行为都同时包含三个维度——<strong>言内行为（Locutionary Act）</strong>（发出字词与基本指称）、<strong>言外行为（Illocutionary Act）</strong>（在说话时所执行的常规语力，如提问、承诺、档案留存或宣判），以及<strong>言后行为（Perlocutionary Act）</strong>（在受众与社会中实际引发的心理或现实后果）。
+      </p>
+      <p>
+        将陈京元的“点击转发”与司法机关的“定罪宣判”置于同一台语用显微镜下，一种惊人的结构性非对称便浮出水面：选择下方任意一条涉案行为或司法话语，检视其在三个维度上的真实运作。
+      </p>
+
+      <!-- INTERACTIVE ANCHOR 1: TRIPARTITE DISSECTOR -->
+      <div class="interactive-workbench" id="tripartite-workbench">
+        <div class="workbench-header">
+          <div>
+            <span class="workbench-kicker">交互解剖台 · 点击切换话语样本</span>
+            <h3>言语行为三分结构对照仪</h3>
+          </div>
+          <span class="tag" id="tripartite-category-tag">个体端样本 · 艺术象征类</span>
+        </div>
+
+        <div class="selector-grid">
+          <div>
+            <span class="control-group-label">一、个体端：被追诉的网络转发行为（<span class="en-term">@_cenjoy</span>）</span>
+            <div class="btn-row" role="group" aria-label="个体端样本">
+              <button type="button" class="broadsheet-btn is-active" data-sample="art" onclick="selectSpeechSample('art', this)">1. 艺术漫画（撑伞女孩等）</button>
+              <button type="button" class="broadsheet-btn" data-sample="emotion" onclick="selectSpeechSample('emotion', this)">2. 情感表达（纪念烛光图）</button>
+              <button type="button" class="broadsheet-btn" data-sample="theory" onclick="selectSpeechSample('theory', this)">3. 学术政论（哈耶克/使馆文）</button>
+              <button type="button" class="broadsheet-btn" data-sample="history" onclick="selectSpeechSample('history', this)">4. 历史资料（毛选/外交史料）</button>
+            </div>
+          </div>
+          <div>
+            <span class="control-group-label">二、权力端：侦查、公诉与裁判的施为话语</span>
+            <div class="btn-row" role="group" aria-label="权力端样本">
+              <button type="button" class="broadsheet-btn is-power" data-sample="prosecutor" onclick="selectSpeechSample('prosecutor', this)">5. 公诉断言（“我觉得是谣言”）</button>
+              <button type="button" class="broadsheet-btn is-power" data-sample="verdict1" onclick="selectSpeechSample('verdict1', this)">6. 一审宣判（闭门庭审与“高学历”推定）</button>
+              <button type="button" class="broadsheet-btn is-power" data-sample="verdict2" onclick="selectSpeechSample('verdict2', this)">7. 二审裁定与血书阻断</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tripartite-grid" aria-live="polite">
+          <div class="tripartite-col">
+            <span class="tripartite-step-tag">01 · 言内行为 LOCUTIONARY ACT</span>
+            <div class="tripartite-title" id="tp-loc-title">符号转发与非命题视觉呈现</div>
+            <p class="tripartite-body" id="tp-loc-body"></p>
+          </div>
+          <div class="tripartite-col">
+            <span class="tripartite-step-tag">02 · 言外行为 ILLOCUTIONARY ACT</span>
+            <div class="tripartite-title" id="tp-ill-title">审美共鸣与个人备忘语力</div>
+            <p class="tripartite-body" id="tp-ill-body"></p>
+          </div>
+          <div class="tripartite-col">
+            <span class="tripartite-step-tag">03 · 言后行为 PERLOCUTIONARY ACT</span>
+            <div class="tripartite-title" id="tp-per-title">近乎零涟漪的经验静默</div>
+            <p class="tripartite-body" id="tp-per-body"></p>
+          </div>
+        </div>
+
+        <div class="diagnostic-strip">
+          <div>
+            <span class="verdict-badge" id="tp-badge">奥斯丁语用诊断</span>
+            <p id="tp-diagnosis" style="font-size: 0.96rem;"></p>
+          </div>
+          <div class="aside-box" style="margin: 0;">
+            <h4>对应刑事法理与证据落点</h4>
+            <p id="tp-legal"></p>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        这里揭示了一个在法哲学上极其锋利的悖论：个人转发之所以无法“造就严重混乱”，是因为它在言外层面缺乏煽动、号召或组织行动的常规语力，在社会语境中更缺乏动员所需的权力资格与枢纽传播位势——用奥斯丁的话说，若控方强行将其解释为“扰乱社会秩序的实施行为”，它在现实世界里恰恰是一次<strong>彻底失效的施事（Misfire）</strong>。与之相反，司法机关的定罪判决虽然成功制造了极其沉重的言后结果（剥夺二十个月人身自由），却不是通过<strong>合法、常效的言外施为</strong>实现的，而是绕过了程序规范，直接动用制度暴力强行完成了物理强制。
+      </p>
+    </section>
+
+    <!-- SECTION III -->
+    <section id="sec-felicity" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第三部分 · 适切条件核验账簿</span>
+        <span class="tag">Doctrine of Infelicities</span>
+      </div>
+      <h2>六项适切条件悉数失守：判决如何沦为“伪施为”</h2>
+      <p>
+        在《如何以言行事》第二至四讲中，奥斯丁系统列出了使施为性话语得以成立的<strong>六项适切条件（A.1, A.2, B.1, B.2, Γ.1, Γ.2）</strong>。前四项（A、B 类）涉及外在的程序与资格规则——一旦违背，行为根本未能发生，奥斯丁称之为<strong>“误行”（Misfires）</strong>；后两项（Γ 类）涉及内在的真诚态度与后续一致性——一旦违背，行为虽在形式上勉强宣告，却处于病态与虚伪之中，奥斯丁称之为<strong>“滥用”（Abuses）</strong>。
+      </p>
+      <p>
+        逐条核对本案一、二审诉讼记录与卷宗文书可以发现，司法机关的定罪施为在全部六项条件上无一达标。点击下方任意条目，可展开奥斯丁原典准则、卷宗实录与法律后果的对照分析。
+      </p>
+
+      <!-- INTERACTIVE ANCHOR 2: FELICITY AUDIT LEDGER -->
+      <div class="interactive-workbench" id="felicity-workbench">
+        <div class="audit-controls">
+          <div class="btn-row" role="group" aria-label="适切条件筛选">
+            <button type="button" class="broadsheet-btn is-active" data-filter="all" onclick="filterFelicity('all', this)">全部六项条件 (6)</button>
+            <button type="button" class="broadsheet-btn" data-filter="misfire" onclick="filterFelicity('misfire', this)">误行 Misfires · A/B 类 (4)</button>
+            <button type="button" class="broadsheet-btn" data-filter="abuse" onclick="filterFelicity('abuse', this)">滥用 Abuses · Γ 类 (2)</button>
+          </div>
+          <div class="audit-tally">
+            适切条件通过数：<strong>0 / 6</strong>（点击条目展开卷宗核验）
+          </div>
+        </div>
+
+        <div class="felicity-list" id="felicity-list">
+          <!-- Condition A.1 -->
+          <div class="felicity-item is-open" data-category="misfire">
+            <button type="button" class="felicity-trigger" aria-expanded="true" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">A.1</span>
+              <span class="felicity-name">常规程序存在性条件</span>
+              <span class="felicity-summary">须存在公认的常规法律程序以产生定罪效力</span>
+              <span class="felicity-status status-misfire">误行 · 违背</span>
+              <span class="felicity-chevron">收起 −</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>必须存在一个被公认的、具有特定常规效果的常规程序（Accepted conventional procedure），该程序包含由特定人在特定情境下说出特定词语。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>一审未具法定理由采用“不公开开庭”；二审应当开庭而改为“书面审理”；定罪核心依据《网络聊天平台梳理情况说明》系侦查机关单方主观书面意见，而非合法客观证据；电子数据未载明哈希校验与提取规程。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>公诉与审判脱离了《刑诉法》设定的公开对抗与证据裁判程序（违反《刑诉法解释》第 101 条与《刑诉法》第 238 条），程序本身丧失制度合法性，定罪施为在起点即构成“误行”。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition A.2 -->
+          <div class="felicity-item" data-category="misfire">
+            <button type="button" class="felicity-trigger" aria-expanded="false" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">A.2</span>
+              <span class="felicity-name">主体与情境适格条件</span>
+              <span class="felicity-summary">调用程序的官员须保持独立，且对象须落入管辖要件</span>
+              <span class="felicity-status status-misfire">误行 · 违背</span>
+              <span class="felicity-chevron">展开 +</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>在特定案件中，援引该常规程序的人与情境，必须是该程序所要求的“适格人选与适格情境”（Appropriate persons and circumstances）。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>据血书披露，办案人员坦言“有上层领导特别指示，一定要办成铁案”；同时，将境外平台粉丝不足百人的个人非暴力转发纳入传统应对现实骚乱的“寻衅滋事”范畴，属于情境错配。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>审判主体从独立司法仲裁者退化为行政指令的执行末端（“行政确认化”）；主权命令替代司法理性，使“法院判决”失去了独立裁决的制度语境。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition B.1 -->
+          <div class="felicity-item" data-category="misfire">
+            <button type="button" class="felicity-trigger" aria-expanded="false" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">B.1</span>
+              <span class="felicity-name">程序执行正确性条件</span>
+              <span class="felicity-summary">所有参与方必须正确无误地执行全部法定证明步骤</span>
+              <span class="felicity-status status-misfire">误行 · 违背</span>
+              <span class="felicity-chevron">展开 +</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>该常规程序必须被所有参与者<strong>正确地</strong>执行（Executed correctly），不得擅自篡改逻辑步骤或省略必要论证。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>起诉书未附具体证据摘要与证明事项；一审判决“经审理查明”段几乎全文复制起诉书；以“高学历、知识水平高”直接推定主观“明知”；二审以“未提交新证据”驳回上诉。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>犯下“诉诸身份”与“举证责任倒置”双重逻辑谬误，用“应知”偷换刑事故意要求的“明知”，证明链条在行为、结果、主观三环节全面断裂，违背《刑诉法》第 55 条。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition B.2 -->
+          <div class="felicity-item" data-category="misfire">
+            <button type="button" class="felicity-trigger" aria-expanded="false" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">B.2</span>
+              <span class="felicity-name">程序执行完整性条件</span>
+              <span class="felicity-summary">程序须完整走完辩护、质证与上诉救济全部环节</span>
+              <span class="felicity-status status-misfire">误行 · 违背</span>
+              <span class="felicity-chevron">展开 +</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>程序必须被<strong>完整地</strong>执行（Executed completely）；残缺、中断或被单方面截断的仪式无法完成有效施为。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>庭审中直接斥责被告“闭嘴！”，强行剥夺其关于认知分类与复杂系统因果的五点系统性抗辩；判决书以一句“不予采纳”敷衍全部实质辩护；狱方拒绝转递《控告血书》。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>剥夺对抗式质证与申诉通道，使两审终审制沦为空转的半截仪式。依奥斯丁标准，未容受试者完整回应的裁决属于未完成的“残缺施为”。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition Gamma 1 -->
+          <div class="felicity-item" data-category="abuse">
+            <button type="button" class="felicity-trigger" aria-expanded="false" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">Γ.1</span>
+              <span class="felicity-name">内在真诚性条件</span>
+              <span class="felicity-summary">执行者须真正秉持求真查实与忠于法律的内心信念</span>
+              <span class="felicity-status status-abuse">滥用 · 空洞</span>
+              <span class="felicity-chevron">展开 +</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>当程序要求参与者抱持某种特定思想或意图时，执行者必须<strong>真诚地</strong>拥有该思想或意图（例如宣判须出于对事实与法律的真实确信）。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>检察官直言“我觉得是谣言就是谣言，不打算核实”；判决书在零舆情数据、零现实损害的情况下，用模板化套话空洞宣称“造成公共秩序严重混乱”。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>构成奥斯丁所说的“不真诚的施为滥用”（Insincere Abuse）：裁判文书只借用法律的外壳与修辞，内心却以政治态度与维稳惯性代替证据审查。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition Gamma 2 -->
+          <div class="felicity-item" data-category="abuse">
+            <button type="button" class="felicity-trigger" aria-expanded="false" onclick="toggleFelicityRow(this)">
+              <span class="felicity-code">Γ.2</span>
+              <span class="felicity-name">后续一致性条件</span>
+              <span class="felicity-summary">参与者须在后续行动中履行该施为所承诺的法律后果</span>
+              <span class="felicity-status status-abuse">滥用 · 违背</span>
+              <span class="felicity-chevron">展开 +</span>
+            </button>
+            <div class="felicity-detail">
+              <div class="detail-col">
+                <h4>奥斯丁原典准则</h4>
+                <p>参与者在施为作出之后，必须按照该行为所蕴含的规范要求去继续行动（Must actually so conduct themselves subsequently）。</p>
+              </div>
+              <div class="detail-col">
+                <h4>卷宗实录核验</h4>
+                <p>若该批帖文真如判决所称“造成严重混乱的虚假信息”，依法应由平台及网信部门第一时间清理溯源；然而陈京元刑满释放后，全部涉案帖文仍完好存留于公开网络，无人问津。</p>
+              </div>
+              <div class="detail-col">
+                <h4>法理与语用后果</h4>
+                <p>现实处置与定罪理由自相矛盾，直接证伪了“严重危害”的宣称；同时阻断监督追责回路，背离了《刑事诉讼法》“有错必纠”的后续承诺。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>
+          “当程序性条件（A）、执行完备性（B）与内在真诚性（Γ）同步崩塌，宣判这一施为行为在语用逻辑上已然失效；它对自由的剥夺，并非来自常效的法律语力，而是来自赤裸的制度强制。”
+        </blockquote>
+        <cite>—— 基于 J. L. 奥斯丁“适切条件学说”对（2023）云0112刑初57号判决的语用定性</cite>
+      </div>
+    </section>
+
+    <!-- SECTION IV -->
+    <section id="sec-semantics" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第四部分 · 日常语言与范畴错误</span>
+        <span class="tag">Category Mistake · Language Games</span>
+      </div>
+      <h2>当“语言游戏”被暴力改写：寻衅滋事罪的语义飘移</h2>
+      <div class="editorial-split">
+        <div>
+          <p>
+            奥斯丁与维特根斯坦（晚期）、赖尔同属牛津—剑桥日常语言哲学传统。这一学派的核心警世在于：<strong>绝大多数概念混乱与实质不公，源于把属于甲类“生活形式”和“语言游戏”的词语，强行抽离出日常语境，硬塞进乙类规则之中</strong>。
+          </p>
+          <p>
+            在日常汉语与 1997 年《刑法》修订的立法原意中，“寻衅滋事”原本指涉街头殴打、追逐拦截、强拿硬要或起哄闹事等<strong>物理性、现场性、破坏直接生活秩序的行为</strong>。而当《两高网络解释》将其延伸至信息网络空间时，司法解释严苛地设置了五重限定要件：编造虚假信息、明知虚假、在信息网络上散布、起哄闹事、造成公共秩序严重混乱。
+          </p>
+          <p>
+            然而在本案裁判文书中，法律语言发生了三重的结构性堕落：第一是<strong>语义泛化与范畴错误</strong>，将没有真假属性的政治漫画、情感蜡烛与思想争论，整体划归为“虚假信息”，使“虚假”失去事实核查的边界，沦为单纯的否定性修辞；第二是<strong>“真”的指示锚定脱钩</strong>——按照奥斯丁 1950 年《真理》（<span class="en-term">Truth</span>）一文的标准，一个陈述为真，取决于“描述性惯例”与“指示性惯例”共同锁定了一个真实的经验情境，而本案“造成公共秩序严重混乱”这一断言在经验世界中找不到任何对应物，属于<strong>指称缺失的伪命题</strong>；第三是<strong>学术游戏遭遇司法暴力入侵</strong>，学者本着认识论谦逊进行的资料保存与理性探讨，被单边翻译成敌对性的政治挑衅。
+          </p>
+        </div>
+
+        <aside class="aside-column" aria-label="奥斯丁与名家、弗雷格的呼应">
+          <div class="aside-box">
+            <h4>语言哲学互证：弗雷格“判断杠”与名家“辨名”</h4>
+            <p>
+              <strong>弗雷格的“断言杠（⊢）”：</strong> 区分“把握一个思想”（转发、记录、呈现待探讨命题）与“断言一个思想为真”。互联网“一键转发”往往只是传递或存档一个思想，而非发出真理断言。
+            </p>
+            <p>
+              <strong>古代名家“白马非马”：</strong> 公孙龙严分概念内涵与外延；司法机关却“以属混类”，将“批评/敏感内容”直接混同于“虚假谣言”，犯下名家竭力反对的概念偷换。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION V -->
+    <section id="sec-synthesis" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第五部分 · 跨学科汇通</span>
+        <span class="tag">语用失效 × 动力学亚临界灭绝</span>
+      </div>
+      <h2>语义失效与动力学灭绝：语言哲学与复杂系统科学的同向判决</h2>
+      <p>
+        陈京元作为系统动力学理学博士，在狱中自辩时不仅援引语言哲学，更引入了无标度网络拓扑、涨落—耗散定理（FDT）、Galton–Watson 分支过程与自组织临界性（SOC）。如果将<strong>奥斯丁的言语行为理论</strong>（关注“语义与制度资格”）与<strong>复杂系统科学</strong>（关注“能量与网络传导”）并置，二者在截然不同的维度上给出了完全同向的清算结论：
+      </p>
+
+      <!-- INTERACTIVE ANCHOR 3: DUAL-TRACK COMPARATOR + SVG VISUAL -->
+      <div class="interactive-workbench" id="synthesis-workbench">
+        <div class="workbench-header">
+          <div>
+            <span class="workbench-kicker">双轨汇通模型 · 切换观测视角</span>
+            <h3>微观节点“无效施事”与枢纽权力“伪施为”对比图谱</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="双轨视角切换">
+            <button type="button" class="broadsheet-btn is-active" id="btn-mode-node" onclick="setSynthesisMode('node', this)">视角一：个人转发（边缘微扰）</button>
+            <button type="button" class="broadsheet-btn is-power" id="btn-mode-hub" onclick="setSynthesisMode('hub', this)">视角二：司法滥权（枢纽失范）</button>
+          </div>
+        </div>
+
+        <div class="dual-track-panel">
+          <div>
+            <div class="svg-frame">
+              <svg id="synthesis-svg" viewBox="0 0 560 280" width="100%" height="auto" role="img" aria-label="言语语力与网络信号衰减对比曲线图" style="display:block; max-height: 280px;">
+                <!-- Horizontal gridlines -->
+                <line x1="56" y1="40" x2="536" y2="40" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="56" y1="100" x2="536" y2="100" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="56" y1="160" x2="536" y2="160" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3" />
+                <!-- Threshold / Noise Band -->
+                <rect x="56" y="182" width="480" height="48" fill="var(--surface-container-low)" />
+                <line x1="56" y1="182" x2="536" y2="182" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5,3" />
+                <text x="64" y="175" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">社交平台日活本底噪声基线（10³–10⁵ 量级） / 社会秩序稳定阈值</text>
+
+                <!-- Zero / X Axis -->
+                <line x1="56" y1="230" x2="536" y2="230" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="56" y1="25" x2="56" y2="230" stroke="var(--on-surface)" stroke-width="1" />
+
+                <!-- Axis labels -->
+                <text x="48" y="44" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">临界相变</text>
+                <text x="48" y="104" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">显性扩散</text>
+                <text x="48" y="186" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">噪声阈值</text>
+                <text x="48" y="234" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">0</text>
+                <text x="56" y="252" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">t = 0（发出/宣判）</text>
+                <text x="296" y="252" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">传播代数 n = 1–2 代</text>
+                <text x="536" y="252" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">长期稳态（刑满后复核）</text>
+
+                <!-- Dynamic curves group -->
+                <g id="svg-mode-node">
+                  <!-- Subcritical exponential decay inside noise band -->
+                  <path d="M 56 196 Q 110 218, 175 227 T 536 229" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+                  <circle cx="56" cy="196" r="4" fill="var(--primary)" />
+                  <circle cx="175" cy="227" r="3.5" fill="var(--primary)" />
+                  <!-- Context critical curve (unreached) -->
+                  <path d="M 56 196 C 160 150, 280 85, 536 38" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4,4" />
+                  <text x="380" y="60" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">控方臆想的“雪崩曲线”（无实证支撑）</text>
+                  <text x="72" y="200" font-family="'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="var(--primary)">δX(t) ∝ e^(-γt) · 1–2 代内指数归零</text>
+                  <text x="340" y="216" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">信噪比 SNR ≪ 1 · 不可分辨</text>
+                </g>
+
+                <g id="svg-mode-hub" style="display: none;">
+                  <!-- Institutional shockwave from hub abuse -->
+                  <path d="M 56 135 C 140 120, 260 88, 536 52" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+                  <circle cx="56" cy="135" r="4" fill="var(--primary)" />
+                  <circle cx="536" cy="52" r="4" fill="var(--primary)" />
+                  <text x="74" y="124" font-family="'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="var(--primary)">司法枢纽节点“伪施为”引发的公信力侵蚀与寒蝉效应</text>
+                  <path d="M 56 222 L 536 222" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4,4" />
+                  <text x="296" y="212" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="var(--on-surface-variant)">原涉案帖文实际扰动量（仍处于噪声基底之下）</text>
+                </g>
+              </svg>
+            </div>
+            <p class="svg-caption" id="syn-caption">
+              依据涨落—耗散定理（FDT）与分支过程灭绝定理：当系统处于亚临界态且耗散率 γ ≫ 0 时，边缘节点（粉丝 &lt; 100）的微弱输入被本底耗散瞬间吞没，互信息 I(X;Y) ≈ 0；在奥斯丁语用学上，对应“缺乏适切语境的无效施事”。
+            </p>
+          </div>
+
+          <div>
+            <span class="tag" id="syn-tag">双重解码 · 边缘个体端点</span>
+            <h3 id="syn-title" style="margin-top: var(--space-xs);">语义上的“无效施事” ＝ 物理上的“亚临界微扰”</h3>
+            <p id="syn-body" style="font-size: 0.96rem;"></p>
+
+            <div class="track-metrics">
+              <div class="track-metric-item">
+                <span class="label" id="syn-m1-label">奥斯丁语用定性</span>
+                <span class="val" id="syn-m1-val">无效施事 (Misfire)</span>
+              </div>
+              <div class="track-metric-item">
+                <span class="label" id="syn-m2-label">复杂系统动力学指标</span>
+                <span class="val" id="syn-m2-val">m &lt; 1 · SNR ≪ 1</span>
+              </div>
+              <div class="track-metric-item">
+                <span class="label" id="syn-m3-label">宏观因果可归责性</span>
+                <span class="val" id="syn-m3-val">相当因果关系断裂</span>
+              </div>
+              <div class="track-metric-item">
+                <span class="label" id="syn-m4-label">刑诉法举证归属</span>
+                <span class="val" id="syn-m4-val">控方须证明超临界态</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="奥斯丁言语行为理论与复杂系统科学跨学科汇通矩阵">
+          <thead>
+            <tr>
+              <th style="width: 18%;">分析维度</th>
+              <th style="width: 28%;">奥斯丁语言哲学（言语行为理论）</th>
+              <th style="width: 28%;">复杂系统科学与网络动力学</th>
+              <th style="width: 26%;">跨学科汇通对控方逻辑的清算</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>理论核心工具</strong></td>
+              <td>言语行为三分论（言内 / 言外 / 言后）与六项适切条件</td>
+              <td>无标度网络、渗流阈值、FDT 涨落—耗散、Galton–Watson 分支</td>
+              <td>将模糊的政治修辞转化为可检验、可证伪的理性命题</td>
+            </tr>
+            <tr>
+              <td><strong>个人转发定性</strong></td>
+              <td><strong>无效施事（Infelicitous Act）</strong>：非事实断言，缺乏社会动员资格与语力</td>
+              <td><strong>亚临界边缘扰动</strong>：长尾节点度数极低，分支数 m &lt; 1，灭绝概率趋近 1</td>
+              <td>从语用资格与物理传导双重证明：行为本身无力产生危险</td>
+            </tr>
+            <tr>
+              <td><strong>“混乱后果”定性</strong></td>
+              <td><strong>指称缺失的伪命题</strong>：在经验世界中无法锚定真实损害实体</td>
+              <td><strong>系统内禀背景噪声与热涨落</strong>：网络分布式演化下的常态无序</td>
+              <td>切断因果归因：拒绝将系统本底熵增归罪于微观边缘个体</td>
+            </tr>
+            <tr>
+              <td><strong>司法文书定性</strong></td>
+              <td><strong>伪施为（Pseudo-performative）</strong>：破坏 A/B/Γ 条件，仅靠暴力支撑宣告</td>
+              <td><strong>枢纽节点（Hub）破坏性干扰</strong>：公权力越界才是累积制度失稳风险的源头</td>
+              <td>倒置举证：证明系统已处于超临界相变的责任完全在控方</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION VI -->
+    <section id="sec-resistance" class="section-block reveal-section">
+      <div class="section-header-row">
+        <span class="section-label">第六部分 · 制度反思与法定救济</span>
+        <span class="tag">捍卫语言的本真性</span>
+      </div>
+      <h2>拒绝认罪作为“反施为”：当言语成为制度最后的良知防线</h2>
+      <p>
+        在奥斯丁看来，制度性语言之所以能运转，建立在一种深层的社会契约之上：人们必须能够信赖话语背后的规则、真诚性与可问责性。陈京元在庭审被喝令“闭嘴”后选择保持沉默、拒绝签署认罪悔过文书，并在服刑期间写下《狱中自辩暨控告血书》，从言语行为理论的角度审视，这并非消极退缩，而是一场极度清醒的<strong>“反施为”（Counter-performative Act）</strong>。
+      </p>
+      <p>
+        如果说强迫认罪是一场要求被告以自身话语背书“伪施为判决”的语言驯服，那么拒绝认罪与沉默便是对无效法律仪式的直接撤回；而《血书》在被狱警拒绝转递后依然留存，则将个体的受难转化为一种持久的<strong>见证型言外行为</strong>——它拒绝接受“罪犯”的强制符号编码，坚持要求公权力回到“以事实为依据、以法律为准绳”的共同语言规则之中。
+      </p>
+      <p>
+        法治的危机，本质上首先是语言的危机。当一个司法体系不再尊重“虚假”“明知”“严重混乱”等法律概念的清晰语义边界，将证据裁判替换为“我觉得就是”的权力宣告时，受损的不仅是单个学者的自由，更是整个社会凭借理性语言达成公正共识的根基。从规范救济的路径而言，本案的纠错并不缺乏制度工具，而在于是否启动既有法定程序：
+      </p>
+
+      <div class="remedy-grid">
+        <div class="remedy-col">
+          <span class="remedy-num">路径 01 · 检察监督与申诉再审</span>
+          <h3>恢复程序适切条件 A 与 B</h3>
+          <p style="font-size: 0.95rem;">
+            依《刑事诉讼法》第 253 条第（二）（三）（四）项向云南省高级人民法院提出申诉，并向云南省人民检察院申请检察监督。以“刑满后涉案帖文仍完好存网且零混乱”作为新的客观反证，同时直指一审不公开与二审不开庭的程序违法（第 238 条）。
+          </p>
+        </div>
+        <div class="remedy-col">
+          <span class="remedy-num">路径 02 · 引入专家辅助人</span>
+          <h3>以第 192 条转化跨学科证明</h3>
+          <p style="font-size: 0.95rem;">
+            依《刑事诉讼法》第 192 条申请具备网络科学与统计物理背景的专家辅助人出庭，就“网络传播效果的量化评估方法”与控方“《梳理情况说明》”展开技术质证，迫使法庭面对因果门槛与经验数据。
+          </p>
+        </div>
+        <div class="remedy-col">
+          <span class="remedy-num">路径 03 · 追责与监督闭环</span>
+          <h3>修复后续一致性条件 Γ.2</h3>
+          <p style="font-size: 0.95rem;">
+            就违法办案、阻断控告信转递等待查事实向监察机关申请调查，打通被切断的法定救济回路，落实办案质量终身负责制，使法律言说重新回到权责对等、可检验、可纠正的轨道。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="sources-footer">
+      <h3>材料来源与学术说明</h3>
+      <p>
+        本专题分析严格依据案件卷宗与法律评估摘要（含云南省昆明市西山区人民法院一审刑事判决书（2023）云0112刑初57号、昆明市中级人民法院二审裁定书、西山区人民检察院起诉书及《狱中自辩暨控告血书》相关纪要）、跨学科科学反证与心理学评估档案，以及围绕约翰·朗肖·奥斯丁（J. L. Austin）《如何以言行事》（How to Do Things with Words）构建的言语行为哲学专题研究汇编而成。文中法律条文引述对应《中华人民共和国刑法》第 3、14、293 条，《中华人民共和国刑事诉讼法》第 51、55、176、177、192、195、238、253 条，最高人民法院《关于适用刑事诉讼法的解释》第 101 条及 2013 年《两高网络解释》第 5 条第 2 款。
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Defensive JS: Backtick template literals, no trailing commas, hoisted function declarations, DOM null guards.
+
+    var speechSamples = {
+      art: {
+        tag: `个体端样本 · 艺术象征类`,
+        locTitle: `视觉符号转发（非命题图像）`,
+        locBody: `陈京元在个人账号 @_cenjoy 转发“撑伞女孩”漫画及政治讽刺画作。这类内容由线条、隐喻与艺术意象构成，不提供可核查的经验事实陈述，在语义结构上不具备“真”或“假”的逻辑二值条件。`,
+        illTitle: `审美表达与象征性共情`,
+        illBody: `在言外层面，转发艺术图像属于审美欣赏、象征性思考或对公共议题的隐喻性关切，并非向公众发出“此乃客观新闻事实”的断言，更不具备煽动、指挥或组织群体行动的指令语力。`,
+        perTitle: `零线下效应与边缘静态留存`,
+        perBody: `账号粉丝不足百人且多为非活跃账号，转发量与互动量均极低，未引发任何网络热议、群体聚集或公共服务紊乱；刑满释放后相关图像仍可公开检索，未造成丝毫现实扰动。`,
+        badge: `奥斯丁诊断：非真值载体 / 动员维度无效施事`,
+        badgeType: `misfire`,
+        diagnosis: `将审美符号划入“虚假信息”犯了典型的“范畴错误”（Category Mistake）。在奥斯丁框架下，这类艺术转发既不是虚假的“表述”，也不满足社会动员所需的任何“适切条件”。`,
+        legal: `对应《刑法》第 3 条罪刑法定原则：刑法意义上的“虚假信息”仅限于可证伪的客观事实陈述，将艺术象征纳入“谣言”属于非法类推解释。`
+      },
+      emotion: {
+        tag: `个体端样本 · 主观情感类`,
+        locTitle: `纪念性意象与心理情绪记录`,
+        locBody: `转发蜡烛纪念图或表达个人哀悼、感慨与忧思的短句。其字面符号指向说话者自身的内心体验与情感姿态，属于日常语言中的“表情达意”用法。`,
+        illTitle: `情绪抒发与私人记忆留存`,
+        illBody: `按照奥斯丁对“表述（Behabitives / Expressives）”类言语行为的界定，此类发言的言外语力在于表达同情、悼念或感怀，其适用尺度是“真诚与否”，而非“事实真假”。`,
+        perTitle: `封闭微观池内的自然耗散`,
+        perBody: `微弱的情感信号在发送后即淹没于社交平台的巨大背景流中，没有产生任何情绪传染级联或跨平台共振，现实社会秩序未受任何可测量的影响。`,
+        badge: `奥斯丁诊断：表情类话语被强行扭曲为政治断言`,
+        badgeType: `misfire`,
+        diagnosis: `司法机关剥离了说话者“记录情感”的真实语用语境，强行把私人情绪体验转译为公共空间内的“起哄闹事”，构成了对日常语言生活形式的粗暴歪曲。`,
+        legal: `对应《宪法》第 35 条言论自由保护边界：内心情感抒发不属于刑事犯罪规制的危害行为，缺乏《刑法》第 293 条要求的“起哄闹事”方式要件。`
+      },
+      theory: {
+        tag: `个体端样本 · 学术政论与公开外交类`,
+        locTitle: `思想观点、理论摘编与官方公开推文`,
+        locBody: `转发包括哈耶克理论评述、许章润文章片段以及美国驻华使领馆、外国政要公开账号的政治言论。此类文本或为价值判断，或为第三方公开机构已发布的原始信息。`,
+        illTitle: `学术存盘、开放怀疑与观点比对`,
+        illBody: `作为系统动力学学者，陈京元的言外行为属于“把握与检视一个思想”（对比不同视角以供研究讨论），而非对特定论断签署“绝对真实担保”；对官方认证账号的信赖更属常人合理信赖。`,
+        perTitle: `信息网络内部零级联扩散`,
+        perBody: `既未触发专家或大众争议，也未在国内引发舆情事件或秩序波动，反而是同类内容长期存在于国内门户或境外公共空间而无人问津。`,
+        badge: `奥斯丁诊断：混淆“引述/研读”与“恶意编造”`,
+        badgeType: `misfire`,
+        diagnosis: `奥斯丁与弗雷格共同指出：转述或检视他人观点不等于作出虚假事实断言。缺乏“明知虚假且意图欺骗”的真诚性前提，控方“明知”指控完全悬空。`,
+        legal: `对应《刑诉法》第 51、55 条：普通公民对转发学术探讨及公开认证账号内容无专家级核实义务；强求公民自证“为何不知”构成举证责任倒置。`
+      },
+      history: {
+        tag: `个体端样本 · 历史文献与史料考据类`,
+        locTitle: `历史版本对比与既往文献摘录`,
+        locBody: `转发涉及《毛选》编辑修订史实、改革开放历史文献及中乌外交历史互动的公开资料。此类文本指向可查证的历史文献档案，本身具有明确的出处。`,
+        illTitle: `史料求真与历史语境核查`,
+        illBody: `言外行为旨在保存、对照历史演变轨迹，体现学者的知识探究动机，与“无中生有编造谣言扰乱现实秩序”风马牛不相及。`,
+        perTitle: `静默归档与事后可检索验证`,
+        perBody: `陈京元出狱后核查确认，包括此部分在内的全部涉案帖文仍可公开检索，有的甚至在公开文献或门户中亦有对应记载，未在社会上造成任何恐慌或失序。`,
+        badge: `奥斯丁诊断：以历史文献作为“扰乱现实”的错误指称`,
+        badgeType: `misfire`,
+        diagnosis: `在历史资料的真实性未经证伪、且社会端零反响的情况下，司法文书宣称其“虚假并致严重混乱”，导致判决命题自身沦为“经验空洞”。`,
+        legal: `对应实证证据缺失：卷宗中没有任何针对历史材料真伪的学术鉴定或事实证伪报告，完全未达“证据确实、充分”标准。`
+      },
+      prosecutor: {
+        tag: `权力端样本 · 侦查与公诉环节`,
+        locTitle: `《梳理情况说明》与“我觉得是谣言”断言`,
+        locBody: `公安机关出具主观性的《网络聊天平台梳理情况说明》，起诉书未列明具体证据摘要；面对辩方质询，公诉人坦言“我觉得是谣言就是谣言，不打算核实”。`,
+        illTitle: `以行政威权替代真值调查的“伪表述”`,
+        illBody: `本应履行客观查证义务的公诉语言，退化为不愿受事实约束的主观武断；“梳理认定”表面像是在陈述事实，实质是在动用追诉权强行命名“谁是虚假”。`,
+        perTitle: `把个体直接推入刑事羁押与起诉程序`,
+        perBody: `尽管在逻辑与证据法上毫无说服力，但凭借国家追诉机器的制度惯性，直接造成了长达数月的审前羁押与后续刑事定罪后果。`,
+        badge: `奥斯丁诊断：严重违背 A.1 与 Γ.1 的滥用施为`,
+        badgeType: `abuse`,
+        diagnosis: `“我觉得是”彻底背叛了表述话语须经经验核查的底线，也击穿了施为话语所需的内在真诚性条件（Γ.1）——执行者从一开始就拒绝履行核实意图。`,
+        legal: `违反《刑诉法解释》第 101 条（情况说明不得单独作为定案依据）及《刑诉法》第 176、177 条（证据不足本应作出不起诉决定）。`
+      },
+      verdict1: {
+        tag: `权力端样本 · 一审裁判宣判`,
+        locTitle: `“高学历应辨别是非”与“造成严重混乱”宣示`,
+        locBody: `（2023）云0112刑初57号判决书照抄起诉书，声称“转发的内容经梳理均属于虚假信息”、“具有很高学历……明知是虚假信息”、“造成公共秩序严重混乱”。`,
+        illTitle: `在闭门“闭嘴”命令下作出的失格裁决`,
+        illBody: `司法宣判是典型的“宣告型施为”（Verdictives / Exercitives），其合法语力完全仰赖公开审理、独立查明与充分说理；当庭禁止自辩并全盘“不予采纳”，宣告了裁判语力的内在解体。`,
+        perTitle: `以物理监禁达成“非预期强制取效”`,
+        perBody: `判决成功剥夺了被告人一年八个月的人身自由，但这种结果并非源自令人信服的法律语力，而是源自法庭背后的看守所与监狱物理强制力。`,
+        badge: `奥斯丁诊断：A/B/Γ 全面崩塌的“伪施为”`,
+        badgeType: `abuse`,
+        diagnosis: `一审判决是一个教科书级的“失败施为”（Infelicitous Act）：既无证据支撑其表述命题，又违背了公开、听证、独立说理等全部适切仪式要件。`,
+        legal: `违反《刑诉法》第 195 条（独立裁判）与不公开审理的法定限制；“高学历推定明知”构成被现代刑法严禁的客观归罪与身份归罪。`
+      },
+      verdict2: {
+        tag: `权力端样本 · 二审裁定与狱中阻断`,
+        locTitle: `“未提交新证据”驳回裁定与拒转血书`,
+        locBody: `昆明中院 2023 年 5 月 12 日以书面不开庭方式裁定维持原判，理由为上诉人“未提交新证据”；服刑期间，狱警拒绝依法转递陈京元控告违法的《血书》。`,
+        illTitle: `以程序修辞回避实体审查，切断监督回路`,
+        illBody: `二审借“无新证据”这一表面中立的程序性术语，将本应由控方承担的证明责任偷偷转移给被告；拒绝转递控告材料则直接扼杀了公民行使救济权的施为通道。`,
+        perTitle: `两审终审制实质空转与创伤延续`,
+        perBody: `使一审冤错得以固化和执行完毕，同时制造了制度性的沟通断裂，迫使被告将原本属于法庭内的法律辩论，转写为以肉身与历史为受众的控告《血书》。`,
+        badge: `奥斯丁诊断：B.2 完整性彻底破产与后续背诺`,
+        badgeType: `abuse`,
+        diagnosis: `二审以“权力宣告”替代“法律论证”，使两审终审沦为机械复读；拒转控告更是直接封闭了施为体系的自我纠错反馈回路。`,
+        legal: `违反《刑诉法》第 238 条（应当开庭而未开庭，依法应撤销原判发回重审）及公民依法控告、申诉的基本宪法权利。`
+      }
+    };
+
+    function selectSpeechSample(key, btnEl) {
+      var data = speechSamples[key];
+      if (!data) return;
+
+      var allBtns = document.querySelectorAll('#tripartite-workbench .broadsheet-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove('is-active');
+      }
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+      }
+
+      var tagEl = document.getElementById('tripartite-category-tag');
+      var locTitleEl = document.getElementById('tp-loc-title');
+      var locBodyEl = document.getElementById('tp-loc-body');
+      var illTitleEl = document.getElementById('tp-ill-title');
+      var illBodyEl = document.getElementById('tp-ill-body');
+      var perTitleEl = document.getElementById('tp-per-title');
+      var perBodyEl = document.getElementById('tp-per-body');
+      var badgeEl = document.getElementById('tp-badge');
+      var diagEl = document.getElementById('tp-diagnosis');
+      var legalEl = document.getElementById('tp-legal');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (locTitleEl) locTitleEl.textContent = data.locTitle;
+      if (locBodyEl) locBodyEl.textContent = data.locBody;
+      if (illTitleEl) illTitleEl.textContent = data.illTitle;
+      if (illBodyEl) illBodyEl.textContent = data.illBody;
+      if (perTitleEl) perTitleEl.textContent = data.perTitle;
+      if (perBodyEl) perBodyEl.textContent = data.perBody;
+      if (badgeEl) {
+        badgeEl.textContent = data.badge;
+        badgeEl.className = data.badgeType === 'misfire' ? 'verdict-badge misfire' : 'verdict-badge';
+      }
+      if (diagEl) diagEl.textContent = data.diagnosis;
+      if (legalEl) legalEl.textContent = data.legal;
+    }
+
+    function filterFelicity(category, btnEl) {
+      var work = document.getElementById('felicity-workbench');
+      if (!work) return;
+
+      var filterBtns = work.querySelectorAll('.audit-controls .broadsheet-btn');
+      for (var i = 0; i < filterBtns.length; i++) {
+        filterBtns[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      var items = work.querySelectorAll('.felicity-item');
+      for (var j = 0; j < items.length; j++) {
+        var item = items[j];
+        var itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      }
+    }
+
+    function toggleFelicityRow(triggerBtn) {
+      if (!triggerBtn) return;
+      var item = triggerBtn.parentElement;
+      if (!item) return;
+
+      var isOpen = item.classList.contains('is-open');
+      var chevron = triggerBtn.querySelector('.felicity-chevron');
+      if (isOpen) {
+        item.classList.remove('is-open');
+        triggerBtn.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.textContent = '展开 +';
+      } else {
+        item.classList.add('is-open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.textContent = '收起 −';
+      }
+    }
+
+    var synthesisModes = {
+      node: {
+        tag: `双重解码 · 边缘个体端点`,
+        title: `语义上的“无效施事” ＝ 物理上的“亚临界微扰”`,
+        body: `在无标度网络拓扑中，粉丝不足百人的 @_cenjoy 属于典型长尾边缘节点。根据涨落—耗散定理（ΔX = χ·δF）与渗流理论，在常规亚临界区间（响应函数 χ 有限且耗散率 γ ≫ 0）内，微小输入在 1 至 2 代内指数衰减至本底噪声以下，既跨不过尺度屏障，也不满足奥斯丁言语行为“引发社会秩序变动”的任何适切语境。`,
+        caption: `依据涨落—耗散定理（FDT）与分支过程灭绝定理：当系统处于亚临界态且耗散率 γ ≫ 0 时，边缘节点（粉丝 < 100）的微弱输入被本底耗散瞬间吞没，互信息 I(X;Y) ≈ 0；在奥斯丁语用学上，对应“缺乏适切语境的无效施事”。`,
+        m1Label: `奥斯丁语用定性`,
+        m1Val: `无效施事 (Misfire)`,
+        m2Label: `复杂系统动力学指标`,
+        m2Val: `m < 1 · SNR ≪ 1`,
+        m3Label: `宏观因果可归责性`,
+        m3Val: `相当因果关系断裂`,
+        m4Label: `刑诉法举证归属`,
+        m4Val: `控方须证明超临界态`
+      },
+      hub: {
+        tag: `双重解码 · 司法枢纽端点`,
+        title: `法律上的“伪施为” ＝ 系统中的“枢纽强干扰”`,
+        body: `真正具备改变社会宏观状态、累积系统级不稳定性潜能的，并非微弱的边缘信息转发，而是占据制度枢纽（Hub）位置的公权力机构。当公检法绕开证据裁判、公然违背全部六项适切条件作出“伪施为判决”时，这种强行干预反而破坏了全社会的行为预期与法治韧性，将可自我耗散的言论微扰人为制造成了制度信任危机。`,
+        caption: `对比视图：真正冲击社会规范秩序的并非处于噪声基底以下的微观转发，而是占据制度核心枢纽位置、却脱离适切条件运作的“伪施为”司法输出。`,
+        m1Label: `奥斯丁语用定性`,
+        m1Val: `伪施为 (A/B/Γ 皆失)`,
+        m2Label: `网络拓扑位置`,
+        m2Val: `高连接度制度枢纽 Hub`,
+        m3Label: `对公共秩序的实际影响`,
+        m3Val: `侵蚀法治预期与公信力`,
+        m4Label: `规范矫正路径`,
+        m4Val: `启动第 192 / 253 条再审`
+      }
+    };
+
+    function setSynthesisMode(mode, btnEl) {
+      var data = synthesisModes[mode];
+      if (!data) return;
+
+      var nodeBtn = document.getElementById('btn-mode-node');
+      var hubBtn = document.getElementById('btn-mode-hub');
+      if (nodeBtn) nodeBtn.classList.remove('is-active');
+      if (hubBtn) hubBtn.classList.remove('is-active');
+      if (btnEl) btnEl.classList.add('is-active');
+
+      var svgNode = document.getElementById('svg-mode-node');
+      var svgHub = document.getElementById('svg-mode-hub');
+      if (svgNode && svgHub) {
+        if (mode === 'node') {
+          svgNode.style.display = 'inline';
+          svgHub.style.display = 'none';
+        } else {
+          svgNode.style.display = 'none';
+          svgHub.style.display = 'inline';
+        }
+      }
+
+      var tagEl = document.getElementById('syn-tag');
+      var titleEl = document.getElementById('syn-title');
+      var bodyEl = document.getElementById('syn-body');
+      var capEl = document.getElementById('syn-caption');
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (capEl) capEl.textContent = data.caption;
+
+      var ids = [
+        ['syn-m1-label', data.m1Label],
+        ['syn-m1-val', data.m1Val],
+        ['syn-m2-label', data.m2Label],
+        ['syn-m2-val', data.m2Val],
+        ['syn-m3-label', data.m3Label],
+        ['syn-m3-val', data.m3Val],
+        ['syn-m4-label', data.m4Label],
+        ['syn-m4-val', data.m4Val]
+      ];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i][0]);
+        if (el) el.textContent = ids[i][1];
+      }
+    }
+
+    // Initialize default views & scroll reveals safely
+    (function initPage() {
+      var firstSampleBtn = document.querySelector('#tripartite-workbench .broadsheet-btn[data-sample="art"]');
+      selectSpeechSample('art', firstSampleBtn);
+
+      var nodeModeBtn = document.getElementById('btn-mode-node');
+      setSynthesisMode('node', nodeModeBtn);
+
+      // Progressive reveal using IntersectionObserver
+      if ('IntersectionObserver' in window) {
+        var sections = document.querySelectorAll('.reveal-section');
+        var observer = new IntersectionObserver(function(entries, obs) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.remove('will-animate');
+              entries[i].target.classList.add('is-visible');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (var j = 0; j < sections.length; j++) {
+          var rect = sections[j].getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            sections[j].classList.add('will-animate');
+          }
+          observer.observe(sections[j]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

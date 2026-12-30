@@ -1,9 +1,13 @@
 Henry David Thoreau
-=================
+=======================
 
 根据亨利·大卫·梭罗（Henry David Thoreau）公民不服从的现代理论。
 
--------
+------------------------------------
+
+:download:`良知、机器与法度：基于梭罗哲学的陈京元案系统分析 </chats/outlaw/analyse/foreign/branch/politic/thoreau/sites.html>`
+
+---------------------------------
 
 亨利·大卫·梭罗的《论公民的不服从》虽然写于1849年，但其思想极具现代性，为20世纪乃至今天的非暴力抗争运动奠定了理论基础。以下是对其公民不服从理论的简要介绍。
 
@@ -80,6 +84,6 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `title <https>`_ 
+- `Conscience Against Statute: Chen Jingyuan and Thoreau <https://youtu.be/DVKM3VmQYPo>`_ 
 - `title <https>`_ 
 - `title <https>`_ 
