@@ -1,9 +1,13 @@
 Friedrich Hayek
 ================
 
-基于弗里德里希·哈耶克（Friedrich Hayek）的政治经济学思想。
+弗里德里希·哈耶克的核心哲学思想。
 
------------
+------------------------------------
+
+:download:`知识之僭妄与法治的崩塌：基于哈耶克核心思想的陈京元案法哲学解构 </chats/outlaw/analyse/foreign/branch/politic/hayek/sites.html>`
+
+---------------------------------
 
 弗里德里希·哈耶克是20世纪最具影响力的政治经济学家和哲学家之一，他是自由市场资本主义和古典自由主义最杰出的捍卫者。其核心思想体系宏大而深刻，可以概括为：**人类理性是有限且分散的，试图通过中央计划来设计社会秩序是一种“致命的自负”，只会导致奴役和贫困；唯有依赖自发的市场秩序和普适的法治，才能最大限度地利用分散的知识，保障个人自由，并促成文明的不断扩展。**
 
@@ -85,3 +89,13 @@ Friedrich Hayek
 【:doc:`哈耶克的理性思想 </chats/outlaw/analyse/foreign/branch/politic/hayek/ration>`】
 【:doc:`哈耶克vs凯恩斯 </chats/outlaw/analyse/foreign/branch/politic/hayek/keynes>`】
 
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `The Digital Dissident <https://youtu.be/_gDPOX9oQfE>`_ 
+- `物理学家与转发 <https://youtu.be/CaqAqA307vE>`_ 
+- `title <https>`_ 
