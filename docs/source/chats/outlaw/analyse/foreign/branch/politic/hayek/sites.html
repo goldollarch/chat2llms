@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>知识之僭妄与法治的崩塌：基于哈耶克核心思想的陈京元案法哲学解构</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin Chinese first, Broadsheet serif/sans pairing) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .masthead-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    /* Navigation Bar in Masthead */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .toc-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover, .toc-link:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Key Figures Row (Column Hairlines) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .fig-value.accent {
+      color: var(--primary);
+    }
+
+    .fig-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    .fig-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Two-column editorial layout for narrative + aside */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .editorial-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Bare Teal Tags (only on --background) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tag-sep {
+      color: var(--outline-variant);
+      margin-inline: var(--space-xs);
+    }
+
+    /* Interactive Panels (Rare filled newsprint object) */
+    .dossier-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+      container-type: inline-size;
+    }
+
+    .dossier-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Buttons (Square, Broadsheet style) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Interactive 1: Document Comparison Grid */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .doc-col {
+      border-left: var(--rule-column);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .doc-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .doc-col-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .doc-col-title.primary-voice {
+      color: var(--primary);
+    }
+
+    .doc-col p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .doc-quote-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    /* Interactive 2: 4-Category Evidence Classifier */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .evidence-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .evidence-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .evidence-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .evidence-detail {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    .audit-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    .audit-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .audit-box-label.ink {
+      color: var(--on-surface);
+    }
+
+    /* Interactive 3: Complex Systems & Spontaneous Order Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .control-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 92px;
+      height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .sim-readout > div {
+      padding-right: var(--space-md);
+    }
+
+    .sim-readout > div:last-child {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+      padding-right: 0;
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Tables (Broadsheet rules: top/bottom ink rule, row hairlines, no vertical lines) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    td.col-dim {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    td.col-highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Interactive 4: 5-Dimension Hayekian Diagnostic Scorecard */
+    .audit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .audit-view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--outline);
+    }
+
+    .audit-view-toggle button {
+      border: 0;
+      border-right: 1px solid var(--outline);
+    }
+
+    .audit-view-toggle button:last-child {
+      border-right: 0;
+    }
+
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    .scorecard-col h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .scorecard-col.case-reality h4 {
+      color: var(--primary);
+    }
+
+    .verdict-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Collapsible Appendix for Primary Case Chronology */
+    details.case-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    details.case-details summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    details.case-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .details-body {
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 680px) {
+      .doc-grid,
+      .evidence-split,
+      .sim-layout,
+      .scorecard-grid,
+      .audit-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .doc-col,
+      .evidence-detail {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+
+      .doc-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-aside {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .columns > * {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-sm);
+      }
+
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .dossier-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>法哲学与政治经济学专题档案 · 弗里德里希·哈耶克思想镜鉴</span>
+        <span class="masthead-meta">案号：(2023) 云 0112 刑初 57 号 · (2023) 云 01 刑终 310 号</span>
+      </div>
+      <div style="margin-top: var(--space-lg);">
+        <div class="masthead-kicker">自由秩序、分散知识与法治边界个案剖析</div>
+        <h1>知识之僭妄与法治的崩塌：从哈耶克哲学重审陈京元博士案</h1>
+        <p class="lede">
+          当国家公权力自诩为“真理的唯一仲裁者”，将分散于个体生活中的艺术漫画、主观情绪、学术探讨与公开新闻“梳理”为谣言，并以定义模糊的口袋罪替代清晰可预期的普遍规则——这不仅是一起个案的错判，更是弗里德里希·哈耶克在《通往奴役之路》中所警示的：从“法治（Rule of Law）”滑向“以法专政（Rule by Law）”的微观标本。
+        </p>
+      </div>
+      <nav class="toc-strip" aria-label="专题章节导览">
+        <a class="toc-link" href="#sec-facts">一、案情与封闭权力链</a>
+        <a class="toc-link" href="#sec-knowledge">二、知识分散性与致命自负</a>
+        <a class="toc-link" href="#sec-order">三、自发秩序与亚临界传播</a>
+        <a class="toc-link" href="#sec-ruleoflaw">四、法治原则与以法专政</a>
+        <a class="toc-link" href="#sec-audit">五、五维哲学诊断与警示</a>
+      </nav>
+    </header>
+
+    <!-- Key Figures Strip -->
+    <section aria-label="案件核心事实对照指标">
+      <div class="columns">
+        <div>
+          <div class="fig-label">一审及终审刑期</div>
+          <div class="fig-value accent">20 个月</div>
+          <div class="fig-delta neutral">有期徒刑一年八个月（2022.09.07 – 2024.05.06）</div>
+        </div>
+        <div>
+          <div class="fig-label">社交账号网络位置</div>
+          <div class="fig-value">&lt; 100 粉丝</div>
+          <div class="fig-delta">二十年总转发不足百次 · 深度亚临界边缘节点</div>
+        </div>
+        <div>
+          <div class="fig-label">《两高解释》量化门槛</div>
+          <div class="fig-value">500 / 5,000 次</div>
+          <div class="fig-delta">法定转发或浏览严重混乱标准 · 本案无一贴文达标</div>
+        </div>
+        <div>
+          <div class="fig-label">涉案贴文属性分类</div>
+          <div class="fig-value">4 类非谣言</div>
+          <div class="fig-delta neutral">艺术讽刺、主观情感、学术评论、公开历史资料</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Case Facts & Closed Power Chain -->
+    <section id="sec-facts" class="section-open reveal-section">
+      <div class="section-label">第一部分 · 事实基础与程序审查</div>
+      <h2>“零证据启动”与封闭的权力链条：程序正义如何在诉讼各阶段逐级失守</h2>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            本案当事人陈京元，1976 年生于云南保山，2005 年获物理学（非线性复杂系统方向）理学博士学位，曾长期在国内研究机构从事国防高技术、天体物理及认知科学研发，2019 年返乡侍奉双亲并作为独立学者从事跨学科研究。2022 年 9 月 6 日，昆明市公安局西山分局前卫派出所十余名民警在未出示具体违法物品的情况下入室带走陈京元，扣押其手机、电脑与废旧硬盘，经 24 小时审讯迫使其交出社交账号登录密码后，在旧手机缓存及二十余年零星网络记录中采集数条非原创转发帖文，以“寻衅滋事罪”刑事拘留并正式批捕。
+          </p>
+          <p>
+            从哈耶克的法哲学视域来看，程序并非形式主义的繁文缛节，而是<strong>约束公权力任意强制、防止国家机器蜕变为专断工具的第一道屏障</strong>。本案从侦查、起诉到一审、二审，呈现出一个完全封闭且缺乏外部制衡的权力闭环：侦查阶段“先抓人后找证据”；一审采取不公开开庭审理，粗暴打断被告自我辩护；二审则拒绝开庭，仅以书面阅卷裁定维持原判；甚至在陈京元入狱后撰写《狱中自辩暨控告血书》揭发司法违纪时，相关控告信亦被狱警拒绝转达。
+          </p>
+        </div>
+
+        <aside class="editorial-aside">
+          <span class="tag">哈耶克警示</span>
+          <div class="pull-quote" style="margin-top: var(--space-sm);">
+            “法治的意思就是政府在一切行动中都受到事前规定并宣布的规则的约束——这种规则使得人们有可能十分肯定地预见到当局在某一情况中会怎样使用它的强制权力。”
+            <cite>—— 弗里德里希·哈耶克《通往奴役之路》</cite>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+            当公检法跨越诉讼阶段高度协同地推动“无据案件”，并截留当事人的申诉控告渠道时，系统便彻底失去了哈耶克所强调的“自我纠错机制”。
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Component 1: Legal Document vs Factual Reality -->
+      <div class="dossier-panel" aria-label="法律文书与哈耶克解构对照仪">
+        <div class="dossier-panel-header">
+          <div>
+            <div class="section-label" style="margin-bottom: var(--space-xs);">交互式卷宗审查</div>
+            <h3 style="margin: 0;">诉讼五阶段：司法文书表述、事实缺口与哈耶克诊断</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="选择诉讼阶段">
+            <button type="button" class="btn doc-step-btn" data-step="0" aria-pressed="true" onclick="selectDocStep(0)">1. 侦查取证</button>
+            <button type="button" class="btn doc-step-btn" data-step="1" aria-pressed="false" onclick="selectDocStep(1)">2. 附件一 · 起诉书</button>
+            <button type="button" class="btn doc-step-btn" data-step="2" aria-pressed="false" onclick="selectDocStep(2)">3. 附件二 · 一审判决</button>
+            <button type="button" class="btn doc-step-btn" data-step="3" aria-pressed="false" onclick="selectDocStep(3)">4. 附件三 · 上诉状</button>
+            <button type="button" class="btn doc-step-btn" data-step="4" aria-pressed="false" onclick="selectDocStep(4)">5. 二审裁定与血书</button>
+          </div>
+        </div>
+
+        <div id="doc-inspector-body" class="doc-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Epistemology & Dispersed Knowledge -->
+    <section id="sec-knowledge" class="section-open reveal-section">
+      <div class="section-label">第二部分 · 认识论解构</div>
+      <h2>“觉得是谣言”的认识论荒谬：分散知识、理性局限与权力的“致命自负”</h2>
+
+      <div class="prose-col">
+        <p>
+          哈耶克全部社会哲学的认识论基石，在于其对<strong>“知识的分散性（Dispersed Knowledge）”</strong>与<strong>“人类理性的必然局限（Necessary Ignorance）”</strong>的深刻洞察。在《知识在社会中的运用》及《致命的自负》中，哈耶克反复指出：社会运行所依赖的知识并非集中存储在某个中央大脑中，而是以碎片化、情境化、往往不可言传的“默会知识”形式分散在千百万个体手里。任何中央权威若坚信自己能掌握全部信息、并有资格预先裁定一切观点的真伪与价值，便犯了认识论上的<strong>“知识的僭妄（The Pretense of Knowledge）”</strong>与<strong>“致命的自负（The Fatal Conceit）”</strong>。
+        </p>
+        <p>
+          陈京元案以近乎戏剧化的方式暴露了这种认识论傲慢。在庭审中，当辩护律师出示明确证据，证明警方列为“犯罪铁证”的多篇涉案网帖实际上曾刊载于新浪网乃至央视、《光明日报》等官方媒体并广为流传时，公诉人葛斌竟当庭回应称其<strong>“没有核实过这些帖子，也不打算去核实，因为他觉得这些帖子是谣言，应该是谣言”</strong>。紧接着，西山区法院审判长普会峻在毫无直接证据证明被告主观明知的情况下，在判决书中发明了一条反认识论的推定逻辑：因被告<strong>“具有很高的学历和知识水平，应能明辨是非”</strong>，故认定其<strong>“明知是虚假信息而转发”</strong>。
+        </p>
+        <p>
+          这构成了典型的“建构理性主义”暴政。恰恰相反，正如陈博士在《上诉书》与《狱中自辩》中援引柏拉图“洞穴囚徒”隐喻、哥德尔不完备性定理与卡尔·波普尔的“可证伪性”原则所指出的：真正的科学训练与理性成熟（即哈耶克所倡导的“进化理性主义”），培养的绝不是对某套唯一官方标准答案的盲目服从，而是对人类认知局限的深刻谦逊——保持存疑、批判审视与多元比对。法院将“高学历带来的批判性视野”曲解为“应当知道官方所认定的真伪”，是将“身份预期”偷换为“刑事心理事实”，不仅违背了《刑法》第十四条关于“明知”须经客观证据证明的铁律，更是以公权力强行替代个体独立理性。
+        </p>
+      </div>
+
+      <!-- Interactive Component 2: 4-Category Evidence Classifier -->
+      <div class="dossier-panel" aria-label="涉案贴文四分法与范畴错误诊断矩阵">
+        <div class="dossier-panel-header">
+          <div>
+            <div class="section-label" style="margin-bottom: var(--space-xs);">认识论与逻辑诊断</div>
+            <h3 style="margin: 0;">涉案四类贴文解剖：法院如何把非事实命题“梳理”为谣言</h3>
+          </div>
+          <span class="tag" style="color: var(--on-surface-variant);">点击左侧类别查看解构</span>
+        </div>
+
+        <div class="evidence-split">
+          <div class="evidence-list" role="group" aria-label="涉案贴文类别列表">
+            <button type="button" class="evidence-btn" data-cat="0" aria-pressed="true" onclick="selectEvidenceCat(0)">
+              <span>一、艺术创作与政治讽刺漫画</span>
+              <span>范畴错误</span>
+            </button>
+            <button type="button" class="evidence-btn" data-cat="1" aria-pressed="false" onclick="selectEvidenceCat(1)">
+              <span>二、个人主观情感与情绪表达</span>
+              <span>心理归罪</span>
+            </button>
+            <button type="button" class="evidence-btn" data-cat="2" aria-pressed="false" onclick="selectEvidenceCat(2)">
+              <span>三、学术理论与时政评论文章</span>
+              <span>垄断真理</span>
+            </button>
+            <button type="button" class="evidence-btn" data-cat="3" aria-pressed="false" onclick="selectEvidenceCat(3)">
+              <span>四、历史资料与公开事实描述</span>
+              <span>举证倒置</span>
+            </button>
+          </div>
+
+          <div id="evidence-detail-pane" class="evidence-detail">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Spontaneous Order vs Constructed Order -->
+    <section id="sec-order" class="section-open reveal-section">
+      <div class="section-label">第三部分 · 秩序观与复杂系统耦合</div>
+      <h2>“自生自发秩序（Cosmos）”与“强制秩序（Taxis）”：为何边缘节点的转发无法触发社会混乱</h2>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            在《法律、立法与自由》中，哈耶克借用古希腊哲学词汇，严格区分了两种截然不同的社会秩序：<strong>“人造指令秩序（Taxis）”</strong>与<strong>“自生自发秩序（Cosmos）”</strong>。前者是由特定权威为实现单一目的而自上而下设计的组织（如军队、行政科层）；后者则是千百万个体在遵循抽象普遍规则的前提下，通过分散互动、试错与自由交流自发演化而成的复杂协调系统——语言、市场价格体系、普通法以及现代互联网上的“思想市场”皆属此类。哈耶克警告：企图用管理“人造组织（Taxis）”的强制命令去统管整个大社会的“自发秩序（Cosmos）”，必然将正常的多元波动误读为“混乱”，最终摧毁文明赖以自我调节的纠错引擎。
+          </p>
+          <p>
+            令人惊叹的是，作为非线性复杂系统专业博士，陈京元在自辩状中完成了<strong>哈耶克自发秩序哲学与现代复杂网络科学</strong>的无缝对接。他指出：社交网络本质上是处于“有序”与“混沌”边缘的复杂适应系统，微观粒子的局部涨落（如热力学涨落或个人零星转发）是系统维持活性的基线常态，而非病态破坏。根据统计物理学的<strong>“涨落-耗散定理”</strong>以及复杂网络中的<strong>Galton-Watson 分支过程灭绝定理</strong>：信息传播能否演变为宏观“雪崩”，取决于其平均分支数是否跨越临界阈值（<em>R</em> &gt; 1）。
+          </p>
+          <p>
+            陈京元的推特账号粉丝不足百人且多为僵尸号，近二十年累计转发总量亦不过百次，互动量趋近于零，属于连接度极低的“长尾边缘节点”。其平均分支数远小于 1，处于深度“亚临界区”，级联灭绝概率几乎为 100%。相比之下，真正对“公共秩序”构成结构性侵蚀的，恰恰是居于网络“超级枢纽节点”位置的司法机关本身——当他们无视事实因果链，凭空宣布“造成严重混乱”并炮制冤狱时，才是向社会系统注入破坏可预期性的真正震荡源。
+          </p>
+        </div>
+
+        <aside class="editorial-aside">
+          <div class="section-label">双重视角交叉印证</div>
+          <h3 style="margin-top: 0;">哈耶克与复杂系统科学的共鸣</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            哈耶克早在 20 世纪中叶便直觉到“复杂现象”的不可完全计算性。在本案中：
+          </p>
+          <ul style="padding-left: 1.1rem; font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">
+            <li style="margin-bottom: var(--space-sm);"><strong>耗散与吸收：</strong>边缘节点的微弱发声在瞬间即被舆论场巨大的背景阻尼吸收，未跨越法定 500/5000 次阈值。</li>
+            <li style="margin-bottom: var(--space-sm);"><strong>系统鲁棒性：</strong>Cohen 无标度网络临界公式证明，移除长尾边缘节点不会改变网络宏观拓扑。</li>
+            <li><strong>幽灵因果：</strong>检方用“规范性危险推定”替代“事实因果证明”，实为“指称缺失的伪命题”。</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Interactive Component 3: Branching Process & Critical Threshold Simulator -->
+      <div class="dossier-panel" aria-label="复杂网络信息级联与亚临界消散模拟器">
+        <div class="dossier-panel-header">
+          <div>
+            <div class="section-label" style="margin-bottom: var(--space-xs);">复杂网络因果律定量模型</div>
+            <h3 style="margin: 0;">Galton-Watson 分支传播模拟：验证边缘转发能否引发“严重秩序混乱”</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="预设传播场景">
+            <button type="button" class="btn preset-btn active" data-preset="chen" aria-pressed="true" onclick="applySimPreset('chen')">本案实际：陈京元边缘节点</button>
+            <button type="button" class="btn preset-btn" data-preset="threshold" aria-pressed="false" onclick="applySimPreset('threshold')">临界边缘 (R = 1.0)</button>
+            <button type="button" class="btn preset-btn" data-preset="hub" aria-pressed="false" onclick="applySimPreset('hub')">超级枢纽节点 (官媒/大V)</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="slider-branch">平均有效分支数 R（单次转发引发的二次转发均值）</label>
+              <div class="control-row">
+                <input type="range" id="slider-branch" min="0.02" max="3.20" step="0.02" value="0.06" oninput="syncBranchFromSlider(this.value)">
+                <input type="number" id="input-branch" min="0.02" max="3.20" step="0.02" value="0.06" oninput="syncBranchFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-damping">舆论场背景耗散率（平台衰减与注意力过滤强度 %）</label>
+              <div class="control-row">
+                <input type="range" id="slider-damping" min="5" max="90" step="5" value="75" oninput="syncDampingFromSlider(this.value)">
+                <input type="number" id="input-damping" min="5" max="90" step="5" value="75" oninput="syncDampingFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="sim-readout">
+              <div>
+                <div class="fig-label">预测累计扩散规模</div>
+                <div id="sim-total-reach" class="fig-value" style="font-size: 1.5rem;">1.0 次</div>
+                <div id="sim-threshold-status" class="fig-delta">远低于 500 次法定入罪阈值</div>
+              </div>
+              <div>
+                <div class="fig-label">级联灭绝概率 / 系统相态</div>
+                <div id="sim-state" class="fig-value" style="font-size: 1.5rem;">深度亚临界</div>
+                <div id="sim-extinction" class="fig-delta neutral">灭绝概率 ~100%（零宏观扰动）</div>
+              </div>
+            </div>
+
+            <p id="sim-interpretation" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-md); margin-bottom: 0;">
+              在本案实证参数下（粉丝不足百人、互动趋零），单次转发处于深度亚临界区，信息波澜在第一代即被舆论场耗散机制完全吸收，物理上不可能引发“公共秩序严重混乱”。
+            </p>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <canvas id="cascadeChart" aria-label="信息级联传播代际演化折线图"></canvas>
+            </div>
+            <div class="chart-caption">
+              横轴为信息传播代际（第 0 代至第 6 代），纵轴为当期活跃转发次数；虚线标注《两高解释》第 500 次法定转发参照规模。模型基于分支过程均值演化及环境阻尼衰减构建。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Rule of Law vs Rule by Law -->
+    <section id="sec-ruleoflaw" class="section-open reveal-section">
+      <div class="section-label">第四部分 · 法治与自由的制度边界</div>
+      <h2>从“法治（Rule of Law）”蜕变为“以法专政（Rule by Law）”：口袋罪、身份法与选择性执法</h2>
+
+      <div class="prose-col">
+        <p>
+          哈耶克对现代政治哲学的另一项核心贡献，在于严格区分了<strong>“法治（Rule of Law）”</strong>与形式主义的<strong>“依法而治／法制（Rule by Law）”</strong>。在哈耶克看来，专制政体同样可以制定无数条文并“依法”惩处公民，但这绝非法治。真正的法治是一项限制政府权力的“元法律原则（meta-legal doctrine）”，它要求法律规则必须满足三大刚性标准：<strong>普遍性（适用于所有人而不针对特定对象）、抽象性（禁止特定行为而非指令特定结果）、以及可预期性（边界清晰，使公民免于对任意强制的恐惧）</strong>。
+        </p>
+        <p>
+          对照哈耶克的标尺，本案对《刑法》第二百九十三条“寻衅滋事罪”的适用，构成了一场系统性的法治背叛：
+        </p>
+        <p>
+          其一，<strong>法律可预期性的彻底丧失</strong>。由于“虚假信息”与“严重混乱”缺乏客观边界，执法人得以用“觉得是谣言”（葛斌）或“经梳理均属虚假”（普会峻）等主观裁量填补构成要件，法律从保护私域的盾牌异化为随时可以发动的“政策工具”。其二，<strong>前现代“身份法（Rule of Status）”的复辟</strong>。判决书以“高学历”直接推定“明知”，实质上是根据行为人“是谁”（知识分子）而非“客观做了什么、造成了何种实证后果”来定罪。其三，<strong>法律面前人人平等原则的坍塌</strong>。陈京元转发的美国驻华使领馆推文、央视与《光明日报》曾刊载的历史报道、以及成千上万网友共同关注的内容，原作者、官媒超级节点与其余转发者均安然无恙，唯独一名边缘学者被单独追责——这印证了哈耶克的论断：选择性执法标志着规则已被替换为针对特定个体的政治指令。
+        </p>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">分析维度</th>
+              <th style="width: 41%;">哈耶克的法治原则（Rule of Law / Cosmos）</th>
+              <th style="width: 41%;">本案司法运作实况（Rule by Law / 行政控制逻辑）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-dim">认识论前提</td>
+              <td>进化理性主义：人类理性有限，知识高度分散，任何中央权威对全盘真理处于“必然无知”。</td>
+              <td class="col-highlight">建构理性主义与知识僭妄：宣称公权力拥有裁决真伪的终极能力，“觉得是谣言”即可定罪。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">法律核心定位</td>
+              <td>约束公权力、划定个体受保护私域的抽象普遍禁令，确保行动边界可预期。</td>
+              <td class="col-highlight">将模糊“口袋罪”降格为执行政治指令的工具，公民无法预知何种浏览或转发会招致刑罚。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">定罪归责依据</td>
+              <td>严格依客观行为与实证因果链裁判；禁止以人格或社会属性替代犯罪构成要件。</td>
+              <td class="col-highlight">“高学历应知 = 犯罪明知”的身份法推定，以及“危险性推定 → 结果归责”的幽灵因果。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">平等与普遍性</td>
+              <td>规则平等适用于一切主体，包括政府自身与权威机构，严厉禁止选择性执法。</td>
+              <td class="col-highlight">党媒、门户网站及万千转评网友均未被追责，仅将零粉丝边缘学者作为孤立靶标重判。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">程序制衡机制</td>
+              <td>公开审理、充分辩护与独立审查，程序正义是防止实质不公与权力闭环的底线。</td>
+              <td class="col-highlight">“零证据启动”、24 小时审讯逼交密码、不公开一审、打断自辩、二审不开庭、截留狱中血书。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Hayekian 5-Dimension Audit & Conclusion -->
+    <section id="sec-audit" class="section-open reveal-section">
+      <div class="section-label">第五部分 · 制度诊断与历史警示</div>
+      <h2>《通往奴役之路》的微观演练：哈耶克五维法治诊断仪</h2>
+
+      <div class="prose-col">
+        <p>
+          综合哈耶克在《通往奴役之路》《自由的宪章》与《法律、立法与自由》中的核心思想，陈京元案并非偶发的技术性错判，而是极权主义倾向在微观司法领域的一次完整演练：以抽象的“政治秩序”为名，取消个体在思想市场中的探索权，并将公安、检察与法院锻造为不受规则约束的封闭权力链条。点击下方五个核心维度，可逐一对照“哈耶克法治标准”与“本案司法实践”的制度落差。
+        </p>
+      </div>
+
+      <!-- Interactive Component 4: 5-Dimension Hayekian Scorecard -->
+      <div class="dossier-panel" aria-label="哈耶克法治五维诊断仪">
+        <div class="dossier-panel-header">
+          <div>
+            <div class="section-label" style="margin-bottom: var(--space-xs);">五维制度检验</div>
+            <h3 style="margin: 0;">逐项审视本案如何系统性偏离自由社会法治底线</h3>
+          </div>
+          <div class="audit-tabs" role="group" aria-label="选择诊断维度">
+            <button type="button" class="btn audit-dim-btn active" data-dim="0" aria-pressed="true" onclick="selectAuditDim(0)">1. 规则可预期性</button>
+            <button type="button" class="btn audit-dim-btn" data-dim="1" aria-pressed="false" onclick="selectAuditDim(1)">2. 知识谦逊度</button>
+            <button type="button" class="btn audit-dim-btn" data-dim="2" aria-pressed="false" onclick="selectAuditDim(2)">3. 法律平等性</button>
+            <button type="button" class="btn audit-dim-btn" data-dim="3" aria-pressed="false" onclick="selectAuditDim(3)">4. 比例与因果链</button>
+            <button type="button" class="btn audit-dim-btn" data-dim="4" aria-pressed="false" onclick="selectAuditDim(4)">5. 权力制衡与程序</button>
+          </div>
+        </div>
+
+        <div id="audit-scorecard-content">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Closing Synthesis -->
+      <div class="prose-col" style="margin-top: var(--space-xl);">
+        <h3>结语：以秩序之名压制自由，终将毁灭真正的秩序</h3>
+        <p>
+          哈耶克曾精辟地指出：“我们文明的创造力，源于我们对未知的探索，而非对已知的服从。”陈京元博士作为长期研究非线性复杂系统的学者，在社交网络上阅读、收藏与转发不同政治光谱、艺术讽刺与历史资料的贴文，本质上是参与人类思想“自发秩序”的正常探索行为。恰如哈耶克在《通往奴役之路》中的忠告：“在一个把统一的计划强加于一切活动的制度中，少数人的观点是注定要被压制的。”
+        </p>
+        <p>
+          本案最深层的警示在于：当公权力为了追求表象上的绝对整齐与安全感，不惜将模糊罪名扩张至公民的私人阅读、艺术鉴赏与学术思考领域，并用“身份推定”与“闭门审判”替代严格举证时，社会便失去了吸收异见、纠正错误与自发演进的生命力。以摧毁法治可预期性为代价换取的强制服从，不仅无法缔造长久的公共秩序，反而正一步步验证哈耶克的预言——通往奴役之路，往往正是从对独立思考与微弱声音的惩罚开始的。
+        </p>
+      </div>
+
+      <details class="case-details">
+        <summary>
+          <span>展开查阅：本案涉案主要法律文书与当事人关键时间线索引</span>
+          <span class="tag">参考档案</span>
+        </summary>
+        <div class="details-body">
+          <ul style="margin: 0; padding-left: 1.2rem; line-height: 1.75;">
+            <li><strong>2022 年 9 月 6 日：</strong>陈京元在昆明市西山区住所被前卫派出所民警抓获，个人电脑、手机及多年前废旧硬盘遭扣押；次日（9 月 7 日）被刑事拘留。</li>
+            <li><strong>2022 年 10 月 14 日：</strong>经昆明市西山区人民检察院批准，正式以涉嫌“寻衅滋事罪”执行逮捕。</li>
+            <li><strong>2023 年 1 月 12 日：</strong>昆明市西山区人民检察院出具《起诉书》（西检刑诉【2023】Z1 号），检察官葛斌、助理李振武提起公诉。</li>
+            <li><strong>2023 年 4 月 3 日：</strong>昆明市西山区人民法院不公开开庭审理后作出《刑事判决书》（(2023) 云 0112 刑初 57 号），审判长普会峻等判处有期徒刑一年八个月。</li>
+            <li><strong>2023 年 4 月 10 日：</strong>陈京元于西山区看守所提交《上诉书申请书》，从刑法构成要件、认识论局限、复杂系统定量计算及选择性执法四方面提出上诉。</li>
+            <li><strong>2023 年 5 月 12 日：</strong>昆明市中级人民法院决定不开庭审理，作出终审《刑事裁定书》（(2023) 云 01 刑终 310 号），审判长李湘云等驳回上诉、维持原判。</li>
+            <li><strong>2023 年 7 月后：</strong>陈京元被投入昆明监狱服刑，期间撰写《狱中自辩暨控告血书》，系统控告办案人员程序违法与滥用职权，但遭狱警拒绝转达；2024 年 5 月刑满释放。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Sources Attribution Footer -->
+    <footer class="sources-footer">
+      <strong>资料来源与分析依据说明：</strong>本页面事实、引文与法哲学分析严格取材于用户提供之案件原始卷宗及专题研究文献，包括：《昆明市西山区人民检察院起诉书》（西检刑诉【2023】Z1号）、《云南省昆明市西山区人民法院刑事判决书》（(2023)云0112刑初57号）、陈京元《上诉书申请书》、《云南省昆明市中级人民法院刑事裁定书》（(2023)云01刑终310号）、陈京元《狱中自辩暨控告血书》，以及 Chat2LLMs 研究文献库中基于弗里德里希·哈耶克《通往奴役之路》《自由的宪章》《法律、立法与自由》《致命的自负》等著述对陈京元案作出的法哲学、认识论与复杂系统科学专题解析。
+    </footer>
+  </main>
+
+  <script>
+    // Data: Legal Document Steps (backtick template literals for safe string escaping)
+    const DOC_STEPS = [
+      {
+        stage: `1. 侦查与“零证据启动”（2022.09.06 – 10.14）`,
+        official: `前卫派出所十余名便衣民警入室搜查并扣押全部电子设备，审讯 24 小时后称从旧手机缓存及社交账号中发现“犯罪铁证”，认定其“长期流窜作案”“故意大规模传播谣言”，经西山区检察院批准逮捕。`,
+        reality: `入室抓捕时未查获任何实体违法物品，亦未立即出示明确立案依据，仅以“你做了什么你自己清楚”带离。所谓“铁证”系迫使交出密码后对二十年零星非原创转帖及旧手机缓存图片的事后“梳理”。`,
+        hayek: `违背哈耶克“免于武断强制”的自由基石。以事后搜检替代事前可预期的明确禁令，是将公安行政强制凌驾于个人私域之上的典型“警察国家”特征。`,
+        quote: `当事人陈述：“先射箭再画靶心，所有所谓犯罪证据均从被捕后被迫公开的账号中事后采集。”`
+      },
+      {
+        stage: `2. 附件一 · 西山区检察院起诉书（2023.01.12）`,
+        official: `西检刑诉【2023】Z1 号起诉书认定：2019 年 7 月至 2022 年 4 月期间，被告人通过翻墙软件使用聊天工具散布虚假言论，【事实部分】写“扰乱社会秩序”，【本院认为】部分跃迁为“明知是虚假信息……造成公共秩序严重混乱”。`,
+        reality: `当辩方指出多篇贴文曾见诸新浪网乃至央视、《光明日报》时，公诉人葛斌在庭上表示“没有核实过，也不打算去核实，因为觉得是谣言”；对《两高解释》量化门槛则称“觉得相关条文不靠谱，以我认为为准”。`,
+        hayek: `暴露“知识的僭妄（Pretense of Knowledge）”与“以言代法”。检察官拒绝实证核查、以个人主观“觉得”替代抽象法律标准，正是哈耶克批判的计划式主观专断。`,
+        quote: `起诉书跨段跃迁：从事实栏“扰乱社会秩序”直接拔高为定罪栏“造成公共秩序严重混乱”，缺乏中间实证因果链。`
+      },
+      {
+        stage: `3. 附件二 · 西山区法院一审判决书（2023.04.03）`,
+        official: `(2023) 云 0112 刑初 57 号判决书采用不公开开庭审理，认定陈京元“具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非”，对明知侮辱攻击领导核心及体制的图文进行转发，判刑一年八个月。`,
+        reality: `庭审期间法官多次粗暴打断被告自我辩护；判决书对“严重秩序混乱”毫无实证数据支撑，反而用“高学历＝应辨别是非＝明知虚假”完成主观归罪的逻辑跳跃。`,
+        hayek: `哈耶克明确批判“身份法（Rule of Status）”：法律应审判特定行为，而非根据“你是谁（高学历学者）”来推定内心罪意。这同时彻底背离了进化理性主义对知识分散性的敬畏。`,
+        quote: `法理矛盾：一方面宣称被告“高学历能明辨是非”，另一方面又判决被告全盘错判“没有明辨能力”，陷入逻辑自悖。`
+      },
+      {
+        stage: `4. 附件三 · 上诉书申请书（2023.04.10）`,
+        official: `陈京元在看守所提交上诉状，系统反驳定罪两要件：其一，引用柏拉图洞穴隐喻阐明人类对信息真伪的认知有限；其二，运用复杂系统传输指标说明自身极低连接度不可能引发传播雪崩。`,
+        reality: `上诉状同时质问量刑与选择性执法：同样浏览、转发或创作相关内容的上万网友及原作者均未获罪，唯独自己作为无同案犯的唯一被告被判实刑 20 个月，严重违背法律面前人人平等原则。`,
+        hayek: `上诉状的核心论点与哈耶克高度同构：以个体有限理性对抗中央全知幻想，以复杂自发秩序对抗强制平面管制，以“法律普遍平等性”质询选择性执法。`,
+        quote: `陈京元上诉词：“和我同样观看转发评论过同样内容的成千上万网友及原创者均未获罪，唯独我一人受审入狱。”`
+      },
+      {
+        stage: `5. 附件四 · 二审裁定与附件五 · 狱中血书（2023.05.12 及之后）`,
+        official: `(2023) 云 01 刑终 310 号终审裁定决定“不开庭审理”，称一审证据“已形成锁链”，上诉意见“与查明事实和法律规定不符”，全面驳回上诉、维持原判。`,
+        reality: `二审书面走过场，彻底剥夺上诉人在二审阶段当庭质证与辩护的权利；陈京元服刑期间撰写的《狱中自辩暨控告血书》系统控告公检法程序违法，亦遭监狱扣留未予转递。`,
+        hayek: `哈耶克在《通往奴役之路》中警告：当行政主导、司法背书并切断一切纠错与申诉通道时，权力便实现了无制衡闭环，社会由此真正滑向极权式“有秩序的奴役”。`,
+        quote: `终审结果：从公安、检察院到一审、二审与监狱管理，全流程封闭运作，程序救济机制完全失灵。`
+      }
+    ];
+
+    // Data: 4 Evidence Categories
+    const EVIDENCE_CATS = [
+      {
+        title: `一、艺术创作与政治讽刺漫画`,
+        examples: `例如香港“雨伞”运动时期流传的“撑伞女孩”漫画，以及从被告多年前旧手机网页缓存中提取的涉及领导人题材的讽刺绘画图片。`,
+        judicialClaim: `公安“梳理”并被法院全盘采信为“侮辱、攻击国家领导核心的虚假信息”，作为证明被告“长期故意传播谣言”的铁证。`,
+        popperAudit: `犯下根本性的“范畴错误（Category Mistake）”。艺术创作运用象征、夸张与隐喻表达主观审美与政治讽刺，根本不具备波普尔意义上的“可证伪性”（无所谓真假事实命题）。`,
+        hayekDeconstruction: `审美感受与艺术隐喻是分散在个体心灵中的高度主观体验。中央权威强行以单一行政标准为艺术品加盖“虚假谣言”的印章，并凭手机缓存（仅代表曾加载网页而非主动传播）定罪，是典型的以强制命令粗暴践踏精神自发领域的暴政。`
+      },
+      {
+        title: `二、个人主观情感与情绪表达`,
+        examples: `包括转发六月四日烛光纪念图片、转发清华大学许章润教授新闻报道，以及私人微信朋友圈感叹华为芯片、十年前 QQ 说说议论俾斯麦历史经验等（零转发、零点赞）。`,
+        judicialClaim: `司法机关忽略帖子几乎无人问津的客观事实，将这些个人情绪感怀与私密生活碎片统统纳入“散布虚假言论、扰乱社会秩序”罪证清单。`,
+        popperAudit: `情绪与心理体验属于主观价值或情感表露（“我很悲伤”或“我感到担忧”），既不是客观新闻报道，也不存在真假检验标准，以“传谣”定罪完全混淆了情感与事实。`,
+        hayekDeconstruction: `哈耶克将自由定义为“不受他人武断意志强制的私人领域”。连私密朋友圈感叹与零互动往日说说都被当作刑事罪证，意味着国家权力彻底消除了公私边界，将思想与情绪本身刑事化。`
+      },
+      {
+        title: `三、学术理论与时政评论文章`,
+        examples: `涵盖政治光谱分类推文、许章润教授理论分析文章、川普批判共产主义演讲、彭佩奥谈中美关系、以及美国政府发布的中国相关国情报告等；甚至包括 YouTube 仅观看未转发的视频记录。`,
+        judicialClaim: `一审判决将其统称为“攻击我国现行政治体制的虚假信息”，并认为被告作为高学历学者“应明辨是非”却仍转发，属于“故意寻衅滋事”。`,
+        popperAudit: `学术争鸣与政客演讲属于公共观念交锋，本身即是多元观点而非事实陈述（川普演讲确有发生，本身亦非假新闻）。将不同意识形态讨论定性为谣言，等于否定整个人类思想史的批判传统。`,
+        hayekDeconstruction: `思想市场是典型的“自发秩序（Cosmos）”。真理与有效制度只能在各种偏见与真知灼见的自由碰撞、筛选中演进。把跨学科研究者跟踪、收藏、比对异质文献的本职学术工作当作“犯罪铁证”，正是哈耶克所痛斥的对文明纠错机制的窒息。`
+      },
+      {
+        title: `四、历史资料与公开事实描述`,
+        examples: `包括《毛泽东选集》编辑修订历史资料、反映离休老干部工资单的养老金资料、《深圳青年报》旧文《我赞成小平同志退休》、以及新浪网刊载的中乌军事合作历史文章。`,
+        judicialClaim: `警方与检方未对上述公开资料或党媒旧闻做任何真伪鉴定或官方辟谣，直接“打包扣帽”认定为虚假信息；公诉人更公然拒绝当庭核实。`,
+        popperAudit: `此类贴文属于唯一原则上具有“可证伪性”的事实陈述类资料，且绝大多数早经新浪网、央视或《光明日报》公开传播。办案机关放弃法定举证责任，形成荒谬的“举证倒置”。`,
+        hayekDeconstruction: `退一步讲，即便海量公开资讯中偶有失实，分散的普通个体也绝无可能亦无义务先验核查一切历史与新闻真伪。要求公民在“信息全知”前提下才被允许转发，是强加给个体的不可能之重，暴露了公权力自我豁免核查义务的致命傲慢。`
+      }
+    ];
+
+    // Data: 5-Dimension Hayekian Audit
+    const AUDIT_DIMS = [
+      {
+        title: `1. 规则可预期性与非任意性（Predictability vs. Vagueness）`,
+        standard: `哈耶克认为，法治的核心在于法律必须是事前公布的、边界清晰的普遍规则。只有当公民能够明确预见自己行为的法律后果时，才享有免于恐惧的自由。`,
+        reality: `本案适用的“寻衅滋事罪”及网络司法解释中“严重混乱”标准被执法者随意架空，公诉人以“觉得是谣言”“条文不靠谱”替代法定边界，公民根本无法预知何种浏览或转发会招致牢狱之灾。`,
+        verdict: `制度偏离诊断：法律从“可预期的行动边界”异化为“随时可套用的口袋武器”，直接摧毁了公民心理安全预期。`
+      },
+      {
+        title: `2. 知识分散性与认知谦逊（Dispersed Knowledge vs. Pretense of Knowledge）`,
+        standard: `没有任何中央机关或少数官员能够垄断分散在全社会的知识与真理。公权力必须在认识论上保持谦逊，允许不同观点在自由交互中试错演进。`,
+        reality: `公安、检方与法院自封为全知全能的“真理裁决者”，将艺术讽刺、学术论文与外交报告一概贴上“虚假信息”标签，拒绝核查党媒公开出处，强制以单一政治标准覆盖个体独立判断。`,
+        verdict: `制度偏离诊断：极端的建构理性主义与“致命的自负”，以权力意志强行规划思想市场，必然导致社会认知僵化。`
+      },
+      {
+        title: `3. 法律面前人人平等（Rule of Law vs. Rule of Status & Selective Enforcement）`,
+        standard: `哈耶克指出，法治绝对排斥“身份法”与特权豁免。规则必须平等地约束所有个人、组织与政府机关，不得针对特定主体制定或执行惩罚。`,
+        reality: `一方面，法院以“高学历、博士身份”倒推犯罪故意，实质是前现代的“身份定罪”；另一方面，发表同样文章的官方媒体与数万名转发网友毫发无损，唯独陈京元被作为无同案犯的孤例重判。`,
+        verdict: `制度偏离诊断：选择性执法与身份归罪彻底瓦解了规则的普遍性，法律蜕变为针对特定个人的惩罚命令。`
+      },
+      {
+        title: `4. 比例原则与客观因果链（Proportionality vs. Presumed Causation）`,
+        standard: `自由社会仅在行为确实对他人或公共秩序造成具体、可验证的损害时才允许国家动用强制力，且严禁将微观不可控的假设后果归咎于无恶意个体。`,
+        reality: `陈京元账号粉丝不足百人，转发量未达《两高解释》500/5000 次门槛，所有贴文至今无实质波澜。法院在毫无损害证据的情况下，采用“危险性推定 → 结果归责”直接判刑 20 个月。`,
+        verdict: `制度偏离诊断：以毫无实证依据的“幽灵因果”取代客观损害证明，彻底背离现代刑法谦抑性与自由社会最小侵害原则。`
+      },
+      {
+        title: `5. 程序正义与权力制衡（Checks & Balances vs. Closed Power Loop）`,
+        standard: `程序正义是防止实质不公与专断权力的制度防线。独立公正的司法审查必须保障公开审理、充分辩护权以及有效的救济渠道。`,
+        reality: `本案“零证据”入室搜查、24 小时突审逼交密码、一审不公开审理并剥夺自辩、二审拒绝开庭书面驳回、监狱拒转控告血书，形成公检法监一体化的无制衡闭环。`,
+        verdict: `制度偏离诊断：所有程序屏障逐一失灵，司法权沦为行政意志的附庸，完美再现了《通往奴役之路》的制度滑坡轨迹。`
+      }
+    ];
+
+    // Global Chart instance
+    let cascadeChartInstance = null;
+
+    // 1. Document Inspector Handler
+    function selectDocStep(stepIndex) {
+      const buttons = document.querySelectorAll('.doc-step-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', idx === stepIndex ? 'true' : 'false');
+      });
+
+      const container = document.getElementById('doc-inspector-body');
+      const data = DOC_STEPS[stepIndex];
+      if (!container || !data) return;
+
+      container.innerHTML = `
+        <div class="doc-col">
+          <div class="doc-col-title">司法机关表述（${data.stage}）</div>
+          <p>${data.official}</p>
+          <div class="doc-quote-box">${data.quote}</div>
+        </div>
+        <div class="doc-col">
+          <div class="doc-col-title">客观事实与程序核查</div>
+          <p>${data.reality}</p>
+        </div>
+        <div class="doc-col">
+          <div class="doc-col-title primary-voice">哈耶克哲学与法治诊断</div>
+          <p>${data.hayek}</p>
+        </div>
+      `;
+    }
+
+    // 2. Evidence Category Classifier Handler
+    function selectEvidenceCat(catIndex) {
+      const buttons = document.querySelectorAll('.evidence-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', idx === catIndex ? 'true' : 'false');
+      });
+
+      const pane = document.getElementById('evidence-detail-pane');
+      const item = EVIDENCE_CATS[catIndex];
+      if (!pane || !item) return;
+
+      pane.innerHTML = `
+        <h3 style="margin-top: 0;">${item.title}</h3>
+        <p style="margin: 0 0 var(--space-sm) 0;"><strong>卷宗涉案样本：</strong>${item.examples}</p>
+        <p style="margin: 0; color: var(--on-surface-variant);"><strong>司法机关认定：</strong>${item.judicialClaim}</p>
+        <div class="audit-pair">
+          <div>
+            <div class="audit-box-label ink">波普尔可证伪性与逻辑核查</div>
+            <p style="margin: 0; font-size: 0.94rem;">${item.popperAudit}</p>
+          </div>
+          <div>
+            <div class="audit-box-label">哈耶克认识论与秩序观解构</div>
+            <p style="margin: 0; font-size: 0.94rem;">${item.hayekDeconstruction}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Complex Network Cascade Simulator Handlers
+    function computeCascadeData(branchRatio, dampingPct) {
+      const dampingFactor = Math.max(0.05, 1 - dampingPct / 100);
+      const effectiveR = branchRatio * dampingFactor;
+      const generations = [`第0代(初始)`, `第1代`, `第2代`, `第3代`, `第4代`, `第5代`, `第6代`];
+      const activeCounts = [1];
+      let cumulative = 1;
+
+      for (let i = 1; i < generations.length; i++) {
+        const nextVal = activeCounts[i - 1] * effectiveR;
+        activeCounts.push(Number(nextVal.toFixed(2)));
+        cumulative += nextVal;
+      }
+
+      return {
+        generations: generations,
+        activeCounts: activeCounts,
+        effectiveR: effectiveR,
+        cumulative: cumulative
+      };
+    }
+
+    function updateSimulator() {
+      const sliderBranch = document.getElementById('slider-branch');
+      const sliderDamping = document.getElementById('slider-damping');
+      if (!sliderBranch || !sliderDamping) return;
+
+      const branchVal = parseFloat(sliderBranch.value) || 0.06;
+      const dampingVal = parseFloat(sliderDamping.value) || 75;
+      const sim = computeCascadeData(branchVal, dampingVal);
+
+      const reachEl = document.getElementById('sim-total-reach');
+      const statusEl = document.getElementById('sim-threshold-status');
+      const stateEl = document.getElementById('sim-state');
+      const extEl = document.getElementById('sim-extinction');
+      const interpEl = document.getElementById('sim-interpretation');
+
+      const reachStr = sim.cumulative >= 1000
+        ? Math.round(sim.cumulative).toLocaleString('zh-CN') + ` 次`
+        : sim.cumulative.toFixed(1) + ` 次`;
+
+      if (reachEl) reachEl.textContent = reachStr;
+
+      if (sim.effectiveR < 0.85) {
+        if (stateEl) {
+          stateEl.textContent = `深度亚临界`;
+          stateEl.className = `fig-value`;
+        }
+        if (extEl) extEl.textContent = `灭绝概率 ~100%（热涨落立即耗散）`;
+        if (statusEl) {
+          statusEl.textContent = `远低于 500 次法定阈值（仅 ${sim.cumulative.toFixed(1)} 次）`;
+          statusEl.style.color = `var(--secondary)`;
+        }
+        if (interpEl) {
+          interpEl.textContent = `当前有效分支系数 R_eff = ${sim.effectiveR.toFixed(2)} < 1。依照 Galton-Watson 灭绝定理与涨落-耗散机制，传播链在最初一两代即彻底归零，对社会秩序不构成任何物理扰动。`;
+        }
+      } else if (sim.effectiveR <= 1.05) {
+        if (stateEl) {
+          stateEl.textContent = `临界边缘态`;
+          stateEl.className = `fig-value`;
+        }
+        if (extEl) extEl.textContent = `传播高度脆弱，依赖系统自组织临界性`;
+        if (statusEl) {
+          statusEl.textContent = sim.cumulative >= 500 ? `接近或超越 500 次阈值` : `仍低于 500 次法定入罪阈值`;
+          statusEl.style.color = `var(--warning)`;
+        }
+        if (interpEl) {
+          interpEl.textContent = `当前有效分支系数 R_eff = ${sim.effectiveR.toFixed(2)} ≈ 1。系统处于自发波动临界点，局部节点的影响仍极其有限，远未达到宏观失序程度。`;
+        }
+      } else {
+        if (stateEl) {
+          stateEl.textContent = `超临界级联`;
+          stateEl.className = `fig-value accent`;
+        }
+        if (extEl) extEl.textContent = `指数级放大 · 典型“超级枢纽节点”特征`;
+        if (statusEl) {
+          statusEl.textContent = sim.cumulative >= 500 ? `超过 500 次法定参照阈值` : `呈几何级扩散趋势`;
+          statusEl.style.color = `var(--primary)`;
+        }
+        if (interpEl) {
+          interpEl.textContent = `当前有效分支系数 R_eff = ${sim.effectiveR.toFixed(2)} > 1。这正对应官方媒体、门户网站或握有公权力的超级枢纽节点；而在本案中，所有大枢纽节点均未受追责，唯独边缘节点被强行定罪。`;
+        }
+      }
+
+      renderCascadeChart(sim.generations, sim.activeCounts);
+    }
+
+    function renderCascadeChart(labels, seriesData) {
+      const canvas = document.getElementById('cascadeChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorPrimary = styles.getPropertyValue('--data-1').trim();
+      const colorContext = styles.getPropertyValue('--data-context').trim();
+      const colorGrid = styles.getPropertyValue('--outline-variant').trim();
+      const colorText = styles.getPropertyValue('--on-surface-variant').trim();
+      const colorInk = styles.getPropertyValue('--on-surface').trim();
+      const colorTeal = styles.getPropertyValue('--data-2').trim();
+
+      const thresholdLine = labels.map(function () { return 500; });
+
+      if (cascadeChartInstance) {
+        cascadeChartInstance.data.labels = labels;
+        cascadeChartInstance.data.datasets[0].data = seriesData;
+        cascadeChartInstance.data.datasets[1].data = thresholdLine;
+        cascadeChartInstance.update();
+        return;
+      }
+
+      cascadeChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `当期有效转发规模（次）`,
+              data: seriesData,
+              borderColor: colorPrimary,
+              backgroundColor: colorPrimary,
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointStyle: 'rect',
+              tension: 0.15
+            },
+            {
+              label: `《两高解释》500 次参照线`,
+              data: thresholdLine,
+              borderColor: colorTeal,
+              borderWidth: 1.5,
+              borderDash: [5, 5],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 240 },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: colorInk,
+                boxWidth: 14,
+                font: { size: 12, weight: 'bold' }
+              }
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: colorInk },
+              ticks: { color: colorText, font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 550,
+              border: { color: colorInk },
+              grid: { color: colorGrid },
+              ticks: { color: colorText, font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function syncBranchFromSlider(val) {
+      const num = document.getElementById('input-branch');
+      if (num) num.value = val;
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function syncBranchFromNumber(val) {
+      const parsed = Math.min(3.2, Math.max(0.02, parseFloat(val) || 0.06));
+      const slider = document.getElementById('slider-branch');
+      if (slider) slider.value = parsed;
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function syncDampingFromSlider(val) {
+      const num = document.getElementById('input-damping');
+      if (num) num.value = val;
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function syncDampingFromNumber(val) {
+      const parsed = Math.min(90, Math.max(5, parseFloat(val) || 75));
+      const slider = document.getElementById('slider-damping');
+      if (slider) slider.value = parsed;
+      clearPresetActive();
+      updateSimulator();
+    }
+
+    function clearPresetActive() {
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+    }
+
+    function applySimPreset(presetKey) {
+      const sliderB = document.getElementById('slider-branch');
+      const numB = document.getElementById('input-branch');
+      const sliderD = document.getElementById('slider-damping');
+      const numD = document.getElementById('input-damping');
+      if (!sliderB || !numB || !sliderD || !numD) return;
+
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        const isMatch = b.dataset.preset === presetKey;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      if (presetKey === 'chen') {
+        sliderB.value = 0.06; numB.value = 0.06;
+        sliderD.value = 75;   numD.value = 75;
+      } else if (presetKey === 'threshold') {
+        sliderB.value = 1.40; numB.value = 1.40;
+        sliderD.value = 30;   numD.value = 30;
+      } else if (presetKey === 'hub') {
+        sliderB.value = 3.20; numB.value = 3.20;
+        sliderD.value = 10;   numD.value = 10;
+      }
+      updateSimulator();
+    }
+
+    // 4. Hayekian 5-Dimension Audit Scorecard Handler
+    function selectAuditDim(dimIdx) {
+      const buttons = document.querySelectorAll('.audit-dim-btn');
+      buttons.forEach(function (btn, idx) {
+        const active = idx === dimIdx;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const target = document.getElementById('audit-scorecard-content');
+      const dim = AUDIT_DIMS[dimIdx];
+      if (!target || !dim) return;
+
+      target.innerHTML = `
+        <h3 style="margin-bottom: var(--space-sm);">${dim.title}</h3>
+        <div class="scorecard-grid">
+          <div class="scorecard-col">
+            <h4>哈耶克自由秩序与法治标准</h4>
+            <p style="margin: 0; font-size: 0.96rem;">${dim.standard}</p>
+          </div>
+          <div class="scorecard-col case-reality">
+            <h4>陈京元案司法机关实务运作</h4>
+            <p style="margin: 0; font-size: 0.96rem;">${dim.reality}</p>
+          </div>
+        </div>
+        <div class="verdict-banner">${dim.verdict}</div>
+      `;
+    }
+
+    // Initialize sections and scroll observer
+    document.addEventListener('DOMContentLoaded', function () {
+      selectDocStep(0);
+      selectEvidenceCat(0);
+      selectAuditDim(0);
+      updateSimulator();
+
+      const reveals = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        reveals.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      } else {
+        reveals.forEach(function (sec) {
+          sec.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
