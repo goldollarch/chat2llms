@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>语言失范与语法坍塌：基于维特根斯坦哲学的陈京元案系统分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic & Focus */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Fonts (Non-Latin Chinese first, matching Broadsheet hierarchy) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-block: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead-nav a.is-current {
+      color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Hairline Columns */
+    .columns {
+      display: flex;
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      flex: 1 1 0;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Prose & Editorial Layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose p {
+      margin: 0;
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Bare teal tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tag-claret,
+    .panel-instrument .tag {
+      color: var(--primary);
+    }
+
+    /* Aside / Newsprint Panel (rare, strictly used as an analytical instrument) */
+    .panel-instrument {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-instrument-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .panel-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons (Broadsheet: square, no shadows, min 44px touch target) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Inspector Readout */
+    .readout-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .readout-cell {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .readout-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      justify-self: start;
+    }
+    .verdict-badge.is-sense {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Tables (Broadsheet: ink rule over header & under last row, hairlines between rows) */
+    .broadsheet-table-wrap {
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table th:last-child,
+    table.broadsheet-table td:last-child {
+      padding-right: 0;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .row-highlight {
+      background-color: var(--primary-container);
+    }
+
+    /* SVG Diagram Frames */
+    .diagram-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    svg.broadsheet-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Two-column Comparison Cards (Hairline separated) */
+    .compare-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .compare-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .compare-col + .compare-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      padding-right: 0;
+    }
+    .compare-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Rule-following Audit Matrix */
+    .audit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .audit-menu {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .audit-btn {
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-left: 3px solid var(--outline-variant);
+      border-bottom: var(--rule-column);
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-btn:hover {
+      background-color: var(--surface-container-low);
+      border-left-color: var(--outline);
+    }
+    .audit-btn.is-active {
+      border-left-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .audit-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .audit-btn-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Therapy Switcher */
+    .therapy-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .therapy-item {
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .therapy-item:last-child {
+      border-bottom: var(--rule-ink);
+    }
+    .therapy-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .therapy-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xs);
+    }
+    .therapy-box {
+      padding: var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .therapy-box.is-pathology {
+      border-left-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .therapy-box.is-cured {
+      border-left-color: var(--secondary);
+      background-color: var(--surface-container-low);
+    }
+    .therapy-box.is-dimmed {
+      opacity: 0.45;
+    }
+
+    /* Collapsible Case Timeline / Dossier Details */
+    details.dossier-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      padding-block: var(--space-xs);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.dossier-details summary:hover {
+      color: var(--on-surface);
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-block.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @media (max-width: 820px) {
+      .editorial-split,
+      .audit-layout,
+      .compare-columns,
+      .therapy-compare,
+      .readout-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-col {
+        padding: var(--space-md) 0;
+      }
+      .compare-col + .compare-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        flex-direction: column;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-block">
+      <div class="masthead-line">
+        <div class="masthead-meta">
+          <span>法哲学专论 · 维特根斯坦研究档案</span>
+          <span>卷宗编号：（2023）云0112刑初57号</span>
+        </div>
+        <nav class="masthead-nav" aria-label="章节导航">
+          <a href="#sec-early" class="is-current">一、图像论与无意义命题</a>
+          <a href="#sec-games">二、语言游戏与生活形式</a>
+          <a href="#sec-private">三、私人语言与规则坍塌</a>
+          <a href="#sec-command">四、语用暴政</a>
+          <a href="#sec-therapy">五、哲学治疗与回归家园</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <p class="kicker">分析哲学与司法语言批判</p>
+        <h1>语言失范与语法坍塌：基于路德维希·维特根斯坦核心哲学思想对陈京元案的系统分析</h1>
+        <p class="lede">
+          从《逻辑哲学论》的“语言图像论”到《哲学研究》的“语言游戏”“生活形式”与“私人语言论证”，陈京元博士被控“寻衅滋事罪”一案不仅是一起刑事程序与证据争议，更是一场语言脱离经验事实、生活形式强行错位、私人主观臆断僭越公共规则的“语言灾难”。
+        </p>
+      </div>
+
+      <!-- KEY LEDGER COLUMNS -->
+      <div class="columns" aria-label="案件核心事实与语义坐标">
+        <div>
+          <p class="stat-label">涉案传播节点规模</p>
+          <p class="stat-value">粉丝 &lt; 100 · 互动 ≈ 0</p>
+          <p class="stat-delta">边缘节点微扰，无扩散级联</p>
+        </div>
+        <div>
+          <p class="stat-label">现实混乱实证记录</p>
+          <p class="stat-value">0 份舆情与警情报告</p>
+          <p class="stat-delta">经验指称缺失（Failure of Reference）</p>
+        </div>
+        <div>
+          <p class="stat-label">原审与终审裁判路径</p>
+          <p class="stat-value">1年8个月 · 二审不开庭</p>
+          <p class="stat-delta">一审照抄起诉书，拒转《血书》</p>
+        </div>
+        <div>
+          <p class="stat-label">刑满后自然对照实证</p>
+          <p class="stat-value">帖文至今全网可检</p>
+          <p class="stat-delta">零讨论、零转评、零社会反响</p>
+        </div>
+      </div>
+
+      <details class="dossier-details">
+        <summary>展开案件事实与司法程序时间轴（客观卷宗还原）</summary>
+        <div class="details-body">
+          <div class="broadsheet-table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>时间节点</th>
+                  <th>事实与司法程序动作</th>
+                  <th>涉案语言与文书特征</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2019.07 — 2022.04</td>
+                  <td>陈京元（1976年生，理学/系统动力学博士，独立学者）在境外平台（Twitter/X）浏览并转发部分非原创帖文。</td>
+                  <td>涵盖艺术漫画（如《撑伞女孩》）、主观情感抒发（烛光纪念图）、时政评论（川普演讲、哈耶克评述、许章润文章）、美国驻华使领馆公开帖文及《毛选》编辑史等历史资料。</td>
+                </tr>
+                <tr>
+                  <td>2022.09.06 / 10.14</td>
+                  <td>昆明市公安局西山分局民警上门刑拘，后于10月14日以“寻衅滋事罪”批准逮捕。</td>
+                  <td>公安机关出具《网络聊天平台梳理情况说明》，未区分“浏览/缓存/转发”性质，未列哈希校验与传播链数据，径直将其“梳理”为“虚假信息”。</td>
+                </tr>
+                <tr>
+                  <td>2023.01.12 / 04.03</td>
+                  <td>西山区检察院（检察官葛斌）提起公诉；西山区法院（法官普会峻）不公开开庭一审，判处有期徒刑一年八个月。</td>
+                  <td>起诉书仅列六类证据名称而无内容摘要；一审判决书“经审理查明”几乎全文照抄起诉书，并以“具有很高学历和知识水平，应辨别是非”推定“明知”；庭审中强令被告“闭嘴，回答是或不是”。</td>
+                </tr>
+                <tr>
+                  <td>2023.05.12 — 2024.05.06</td>
+                  <td>昆明中院书面审理裁定驳回上诉、维持原判；服刑期间狱警拒绝转递陈京元所撰《狱中自辩暨控告血书》。</td>
+                  <td>二审以“未提交新证据”回避实体审查；刑满释放后陈博士核查确认，所有被指控帖文至今仍可公开检索，未引发任何现实社会波澜。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <!-- SECTION I: EARLY WITTGENSTEIN -->
+    <section id="sec-early" class="section-open reveal-block">
+      <div class="section-header">
+        <p class="section-label">第一部分 · 早期维特根斯坦：《逻辑哲学论》与语言图像论</p>
+        <h2>司法指控为何不是“假命题”，而是缺乏真值条件的“无意义命题”</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose">
+          <p>
+            在早期代表作《逻辑哲学论》（<em>Tractatus Logico-Philosophicus</em>，1921）中，路德维希·维特根斯坦提出了一套严密的逻辑原子主义语义观：<strong>“世界是事实的总体，而非物的总体。”</strong>（1.1）而<strong>“语言是事实的图像。”</strong>（2.1）一个命题之所以具有认知意义，是因为它的逻辑结构能够映射到经验世界中的某种可能事态（Sachverhalt），从而具备“可证实或可证伪的真值条件”。
+          </p>
+          <p>
+            以此审视本案起诉书与（2023）云0112刑初57号一审判决书，司法机关的核心断言——“散布虚假信息”“寻衅滋事”“造成公共秩序严重混乱”——在早期维特根斯坦的尺度下暴露出双重语义溃败：
+          </p>
+          <p>
+            <strong>第一，指称缺失导致的“无意义（Unsinn）”。</strong>判决书未列举任何可观察、可量化的经验事态（无报警记录、无群体性事件、无舆情峰值、无公共服务中断），却直接宣称“造成公共秩序严重混乱”。从图像论看，没有对应经验事态的陈述并非“假（false）”，而是<strong>无意义（nonsense / meaningless）</strong>——它未能映照世界，只是权力语法中的噪音。
+          </p>
+          <p>
+            <strong>第二，强行将非事实语言纳入“真/假”二值范畴。</strong>涉案转发的《撑伞女孩》漫画、烛光纪念图、时政与学术评论属于审美象征、情感抒发与价值判断，根本不具备经验真值条件。判决书将它们统称为“虚假信息”，在逻辑上制造了一个不可被证伪的“伪命题”。
+          </p>
+        </div>
+
+        <div>
+          <blockquote class="pull-quote">
+            “对于不能言说之事，我们必须保持沉默。”
+            <cite>—— 路德维希·维特根斯坦，《逻辑哲学论》命题 7</cite>
+          </blockquote>
+          <p style="color: var(--on-surface-variant); margin-top: var(--space-md);">
+            早期维特根斯坦要求在“不可言说”的价值、情感与缺乏经验事实之处保持逻辑上的谦逊与沉默；而昆明司法机关却恰恰在缺乏事实支撑之处喋喋不休，在法庭上命令被告“闭嘴”，自己则用空洞符号构筑“严重混乱”的语言幻觉。
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 1: PROPOSITIONAL PICTURE INSPECTOR -->
+      <div class="panel-instrument" aria-labelledby="inspector-title">
+        <div class="panel-instrument-header">
+          <div>
+            <h3 id="inspector-title" class="panel-title">交互检验台：早期维特根斯坦“命题图像与真值条件”审查</h3>
+            <p class="panel-hint">选择卷宗中的涉案转发文本或司法核心断言，检验其逻辑类型、经验事态对应关系与《逻辑哲学论》判定。</p>
+          </div>
+          <span class="tag">逻辑实证检验</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="选择检验命题">
+          <button type="button" class="btn-tab is-active" id="prop-btn-0" onclick="selectProposition(0)">样本 A：艺术漫画（《撑伞女孩》等）</button>
+          <button type="button" class="btn-tab" id="prop-btn-1" onclick="selectProposition(1)">样本 B：主观情感表达（烛光纪念图等）</button>
+          <button type="button" class="btn-tab" id="prop-btn-2" onclick="selectProposition(2)">样本 C：学术与时政观点（许章润、哈耶克评述）</button>
+          <button type="button" class="btn-tab" id="prop-btn-3" onclick="selectProposition(3)">样本 D：公开外交与史料（美使馆、毛选编辑史）</button>
+          <button type="button" class="btn-tab" id="prop-btn-4" onclick="selectProposition(4)">司法断言：“造成公共秩序严重混乱”</button>
+        </div>
+
+        <div id="prop-readout" class="readout-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: LATE WITTGENSTEIN - LANGUAGE GAMES & FORMS OF LIFE -->
+    <section id="sec-games" class="section-open reveal-block">
+      <div class="section-header">
+        <p class="section-label">第二部分 · 晚期维特根斯坦：《哲学研究》与语用学错位</p>
+        <h2>两种“生活形式”的暴力碰撞：当学术讨论被拖入刑罚的语言游戏</h2>
+      </div>
+
+      <div class="prose" style="max-width: 72ch;">
+        <p>
+          在晚期著作《哲学研究》（<em>Philosophical Investigations</em>，1953）中，维特根斯坦放弃了静态的“图像论”，转而提出哲学史上最具革命性的命题：<strong>“一个词的意义在于它在语言中的使用。”</strong>（PI §43）语言并非悬浮于真空中的符号系统，而是深深根植于人类共同的社会实践——即<strong>“生活形式”（Forms of Life）</strong>与<strong>“语言游戏”（Language Games）</strong>之中。在《论确定性》中，他将支撑人们日常判断的共同体背景信念比作水流之下的<strong>“河床”（River Bed）</strong>。
+        </p>
+        <p>
+          一旦把陈京元案放入晚期维特根斯坦的语用学显微镜下，案件的实质立刻显现：<strong>这不是同一套规则下的合法或违法问题，而是两个互不通约的“语言游戏”之间的强行耦合与语义劫持。</strong>
+        </p>
+      </div>
+
+      <!-- SVG DIAGRAM: COLLISION OF TWO FORMS OF LIFE -->
+      <div class="diagram-frame">
+        <svg class="broadsheet-svg" viewBox="0 0 960 350" role="img" aria-label="两种语言游戏与生活形式错位示意图" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background grid framing -->
+          <line x1="0" y1="28" x2="960" y2="28" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="0" y1="322" x2="960" y2="322" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="480" y1="28" x2="480" y2="322" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Left Header: Academic & Public Discourse Form of Life -->
+          <text x="0" y="18" fill="var(--secondary)" font-family="var(--font-label)" font-size="13" font-weight="700">生活形式 A：学术探索与公共讨论的语言游戏（陈京元博士）</text>
+          <!-- Right Header: Penal Control Form of Life -->
+          <text x="500" y="18" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="700">生活形式 B：政治控制与刑罚规训的语言游戏（司法机关）</text>
+
+          <!-- Left boxes -->
+          <rect x="0" y="50" width="380" height="62" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="16" y="75" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">动作：浏览、存目与“一键转发”</text>
+          <text x="16" y="98" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="13">语用功能：收藏资料、提出议题、呈现多元视角（非原创断言）</text>
+
+          <rect x="0" y="136" width="380" height="62" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="16" y="161" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">河床规则：求真、存疑与认知开放</text>
+          <text x="16" y="184" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="13">高学历意味着对认知边界的谦逊与对多方信息源的审视</text>
+
+          <rect x="0" y="222" width="380" height="68" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="16" y="247" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="700">物理与经验结果：微观边缘节点微扰</text>
+          <text x="16" y="271" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="13">粉丝 &lt; 100，互动 ≈ 0；刑满后帖文仍存网而无人问津</text>
+
+          <!-- Right boxes -->
+          <rect x="500" y="50" width="460" height="62" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="516" y="75" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="16" font-weight="700">暴力转译：“起哄闹事”与“散布虚假信息”</text>
+          <text x="516" y="98" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13">语境剥离：把“转发符号”当作“线下暴力滋事”或“恶意造谣”</text>
+
+          <rect x="500" y="136" width="460" height="62" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="516" y="161" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="16" font-weight="700">惩罚语法：“高学历”推导出“必然明知”</text>
+          <text x="516" y="184" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13">将学术语言游戏的得分（博士头衔）扭曲为刑罚游戏的罪责铁证</text>
+
+          <rect x="500" y="222" width="460" height="68" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="516" y="247" fill="var(--primary)" font-family="var(--font-headline)" font-size="15" font-weight="700">语言游戏的强行接管：“闭嘴，回答是或不是”</text>
+          <text x="516" y="271" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13">拒绝多元生活形式并存，以单一命令话语取代事实质证</text>
+
+          <!-- Translation Arrows across the divide -->
+          <line x1="386" y1="81" x2="492" y2="81" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="492,76 500,81 492,86" fill="var(--primary)"/>
+          <text x="442" y="72" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">范畴错位</text>
+
+          <line x1="386" y1="167" x2="492" y2="167" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="492,162 500,167 492,172" fill="var(--primary)"/>
+          <text x="442" y="158" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">语法偷换</text>
+
+          <line x1="386" y1="256" x2="492" y2="256" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="492,251 500,256 492,261" fill="var(--primary)"/>
+          <text x="442" y="247" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">语用断裂</text>
+
+          <!-- Bottom annotation -->
+          <text x="0" y="342" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12">图 1：维特根斯坦语用学视域下的双语言游戏冲突。右栏对左栏的强行改写构成了“语言游戏的强制转换（Coercive Language Game）”。</text>
+        </svg>
+      </div>
+
+      <div class="compare-columns">
+        <div class="compare-col">
+          <span class="tag">概念家族相似性的崩溃</span>
+          <h3>从“街头骚乱”到“空口袋”的概念腐败</h3>
+          <p>
+            维特根斯坦认为，概念之所以能够清晰运作，依靠的是成员之间重叠交错的<strong>“家族相似性”（Family Resemblance）</strong>。“寻衅滋事”原本植根于公共场所殴打、辱骂、追逐拦截、强拿硬要等物理暴力的生活形式。但在本案中，这一词汇被彻底抽离了原本的生活土壤，丧失了家族相似性边界，沦为一个可以装入任何公权力不悦表达（艺术漫画、外媒报道、学术反思）的<strong>“空口袋”</strong>——法律概念由此发生语义腐败。
+          </p>
+        </div>
+        <div class="compare-col">
+          <span class="tag tag-claret">语用学错误</span>
+          <h3>“句子形式的存在” ≠ “语用功能的实现”</h3>
+          <p>
+            理解一句话，就是理解它在生活实践中的实际用法。要构成“利用信息网络散布虚假信息并造成严重混乱”，在语用学上必须显示出：听者确实受误导、信息产生了现实动员效果、说话者具有明确扰乱意图。然而法院将“网络账号上存在转发记录”这一<strong>静态文本形式</strong>，直接等同于“实现了扰乱社会秩序的<strong>动态语用效果</strong>”，犯下了典型的语用学断裂错误。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: RULE-FOLLOWING & PRIVATE LANGUAGE -->
+    <section id="sec-private" class="section-open reveal-block">
+      <div class="section-header">
+        <p class="section-label">第三部分 · 规则遵循悖论与私人语言论证</p>
+        <h2>“我觉得是谣言”与“高学历必明知”：当司法规则失去公共可检验性</h2>
+      </div>
+
+      <div class="prose" style="max-width: 72ch;">
+        <p>
+          法律之所以区别于赤裸的命令，在于它是一套<strong>公共规则</strong>。维特根斯坦在著名的<strong>“私人语言论证”（Private Language Argument）</strong>及“遵守规则（Rule-Following）”讨论中揭示：语言与规则不可能是私人内心的神秘体验。如果一个词的意义只能由某个人在内心私下确定（例如“我觉得疼”或“我觉得这是谣言”），并且缺乏独立于说话者之外的公共检验标准，那么“认为自己遵守了规则”与“真正遵守了规则”之间的区别就消失了——规则本身也就随之终结。
+        </p>
+        <p>
+          对照案卷材料，昆明司法机关在定罪的每一个核心要件上，恰恰退化为了这种不可被公共验证的<strong>“司法私人语言”</strong>：
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 2: RULE-FOLLOWING AUDIT -->
+      <div class="panel-instrument" aria-labelledby="audit-title">
+        <div class="panel-instrument-header">
+          <div>
+            <h3 id="audit-title" class="panel-title">交互审计器：法治公共规则 vs. 本案“司法私人语言”</h3>
+            <p class="panel-hint">点击左侧四项核心定罪要件，对照查看主体间可检验规则如何在本案中被私人主观臆断所取代。</p>
+          </div>
+          <span class="tag tag-claret">规则遵循检验</span>
+        </div>
+
+        <div class="audit-layout">
+          <div class="audit-menu" role="tablist" aria-label="定罪要件规则审计">
+            <button type="button" class="audit-btn is-active" id="audit-btn-0" onclick="selectAudit(0)">
+              <span class="audit-btn-title">01 · “虚假信息”的认定标准</span>
+              <span class="audit-btn-sub">公安《梳理情况说明》与主观定性</span>
+            </button>
+            <button type="button" class="audit-btn" id="audit-btn-1" onclick="selectAudit(1)">
+              <span class="audit-btn-title">02 · “明知”的主观故意推定</span>
+              <span class="audit-btn-sub">“博士高学历”与逻辑自反错误</span>
+            </button>
+            <button type="button" class="audit-btn" id="audit-btn-2" onclick="selectAudit(2)">
+              <span class="audit-btn-title">03 · “严重混乱”的因果归责</span>
+              <span class="audit-btn-sub">零舆情证据下的结果拟制</span>
+            </button>
+            <button type="button" class="audit-btn" id="audit-btn-3" onclick="selectAudit(3)">
+              <span class="audit-btn-title">04 · 程序抗辩与监督回路</span>
+              <span class="audit-btn-sub">照抄起诉书、不开庭与拒转《血书》</span>
+            </button>
+          </div>
+
+          <div id="audit-panel" class="readout-box" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="prose" style="max-width: 72ch;">
+        <p>
+          特别值得注意的是<strong>“高学历有罪论”</strong>在维特根斯坦哲学中的双重荒诞性。一审判决书推论：“陈京元具有很高学历和知识水平，应辨别是非，故明知是虚假信息”。这不仅犯了以“应知”偷换“明知”的逻辑跳跃，更是一种典型的<strong>语法混淆</strong>：它将学术生活形式中的能力指标（博士学位），强行嫁接到刑罚生活形式中的主观恶意要件上。恰如陈博士在狱中指出的：正因为他是系统动力学博士，他才能通过无标度网络与自组织临界性建模得出“边缘节点微扰不可能引发系统混乱”的专业判断——司法机关却选择性地用他的博士头衔去证明其“犯罪故意”，这正是“司法私人语言”任意裁剪规则的铁证。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION IV: LANGUAGE HIJACKED BY POWER -->
+    <section id="sec-command" class="section-open reveal-block">
+      <div class="section-header">
+        <p class="section-label">第四部分 · 语言“休假”与语用暴政</p>
+        <h2>当语言离开生活成为幽灵：从理性沟通滑向命令式话语霸权</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose">
+          <p>
+            维特根斯坦在《哲学研究》中发出警告：当人们忘记词语的具体使用情境、仅盯着抽象形式时，语言就开始“休假”（Language Idling）了——<strong>“当语言离开了生活，它变成了幽灵。”</strong>
+          </p>
+          <p>
+            在本案的司法文本与庭审现场中，“罪”“秩序”“稳定”“铁案”脱离了日常公共生活中的可感现实，沦为一套自我指涉的空洞符号。语言的功能由此发生根本逆转：它不再用于描述事实或协调不同生活形式之间的分歧，而是蜕变为单一的<strong>命令式言语行为（Commanding Speech Act）</strong>与<strong>语用暴政（Pragmatic Coercion）</strong>。
+          </p>
+          <p>
+            维特根斯坦并不认为各种语言游戏之上存在一个终极“元规则”，但他深知健康的人类社会必须允许<strong>多种语言游戏共存</strong>——学术的探究、艺术的讽喻、日常的哀悼与法律的裁断各有其语法。当权力强行只承认“服从/制裁”这一种语言游戏，甚至在公堂之上喝令学者“闭嘴，回答是或不是”时，它所做的不是维护规则，而是<strong>禁止语言的多样性</strong>。
+          </p>
+        </div>
+
+        <div>
+          <div class="broadsheet-table-wrap">
+            <table class="broadsheet-table" aria-label="维特根斯坦核心理论在本案中的综合映射">
+              <thead>
+                <tr>
+                  <th>哲学概念</th>
+                  <th>维特根斯坦核心主张</th>
+                  <th>陈京元案中的语言异化</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>图像论与意义界限</strong></td>
+                  <td>命题须对应经验事实，否则为无意义（Unsinn）。</td>
+                  <td>“严重混乱”无任何警情或舆情事实支撑，属无指称的伪命题。</td>
+                </tr>
+                <tr>
+                  <td><strong>意义即使用</strong></td>
+                  <td>词义取决于具体生活实践中的实际用途。</td>
+                  <td>将“转发/收藏”这一信息传递动作，篡改为“编造/挑衅”。</td>
+                </tr>
+                <tr>
+                  <td><strong>生活形式与河床</strong></td>
+                  <td>不同领域各有其共享的实践河床。</td>
+                  <td>政治—刑罚生活形式粗暴吞并学术—公共讨论生活形式。</td>
+                </tr>
+                <tr>
+                  <td><strong>家族相似性</strong></td>
+                  <td>概念依靠重叠特征维持合理外延。</td>
+                  <td>“寻衅滋事”脱离暴力语境，膨胀为无边际的“空口袋”。</td>
+                </tr>
+                <tr>
+                  <td><strong>私人语言批判</strong></td>
+                  <td>遵守规则必须具备公共可检验性。</td>
+                  <td>以“我觉得是谣言”和“高学历推定”取代客观证据质证。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: PHILOSOPHICAL THERAPY -->
+    <section id="sec-therapy" class="section-open reveal-block">
+      <div class="section-header">
+        <p class="section-label">第五部分 · 维特根斯坦的“哲学治疗”与法治复原</p>
+        <h2>给苍蝇指出飞出捕蝇瓶的出路：让法律语言回到它的本来家园</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose">
+          <p>
+            面对陷入概念混乱的“哲学病”，维特根斯坦在《哲学研究》中拒绝构建新的形而上学教条，而是把哲学定位为一种<strong>“治疗”（Therapy）</strong>：<strong>“哲学的任务不是提出理论，而是使语言回到其本来的家园。”</strong>（PI §116）——他将哲学的目标概括为<strong>“给苍蝇指出飞出捕蝇瓶的出路”</strong>（PI §309）。
+          </p>
+          <p>
+            陈京元博士在狱中撰写的自辩与控告文本，在哲学意义上正是一场艰难的“语言复原努力”：他逐一拆分艺术、情感、观点与事实的语法边界，用复杂网络指标为“混乱”重新锚定经验刻度，试图把失控的法律语言拉回可检验的事实世界。真正彻底的司法纠错，不是换一套政治修辞，而是对裁判文书与诉讼程序实施一场维特根斯坦式的“语言治疗”。
+          </p>
+        </div>
+
+        <div>
+          <blockquote class="pull-quote">
+            “你在哲学中的目标是什么？——给苍蝇指出飞出捕蝇瓶的出路。”
+            <cite>—— 路德维希·维特根斯坦，《哲学研究》第 309 节</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3: PHILOSOPHICAL THERAPY MATRIX -->
+      <div class="panel-instrument" aria-labelledby="therapy-title">
+        <div class="panel-instrument-header">
+          <div>
+            <h3 id="therapy-title" class="panel-title">交互治疗清单：司法“哲学病”诊断与语言复原处方</h3>
+            <p class="panel-hint">切换审视角度，对比“捕蝇瓶中的病态司法话语”与“回归法治家园后的清明表述”。</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="视图模式切换">
+            <button type="button" class="btn-secondary is-active" id="view-both" onclick="setTherapyView('both')">对照全览</button>
+            <button type="button" class="btn-secondary" id="view-pathology" onclick="setTherapyView('pathology')">聚焦病灶（捕蝇瓶内）</button>
+            <button type="button" class="btn-secondary" id="view-cured" onclick="setTherapyView('cured')">聚焦处方（回归家园）</button>
+          </div>
+        </div>
+
+        <div class="therapy-list" id="therapy-list">
+          <div class="therapy-item">
+            <div class="therapy-top">
+              <h3>处方一 · 恢复经验可证伪锚点，清除“指称缺失”的伪命题</h3>
+              <span class="tag">对应《逻辑哲学论》真值检验</span>
+            </div>
+            <div class="therapy-compare">
+              <div class="therapy-box is-pathology" data-role="pathology">
+                <p class="readout-kicker">捕蝇瓶内的病态话语</p>
+                <p>起诉书与判决书无任何报警记录、舆情监测或传播链条，却直接断言“造成公共秩序严重混乱”，并拒绝回应控辩双方的无危害证据。</p>
+              </div>
+              <div class="therapy-box is-cured" data-role="cured">
+                <p class="readout-kicker">治疗后的清明规则</p>
+                <p>任何对“严重混乱”的指控必须指向可观察、可量化的经验事态（《刑诉法》第55条）；凡无法通过经验核验的抽象宣称，在司法裁判中不具备真值，必须依法予以排除。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="therapy-item">
+            <div class="therapy-top">
+              <h3>处方二 · 厘清概念语法边界，杜绝事实与价值的“范畴错误”</h3>
+              <span class="tag">对应《哲学研究》语法描述</span>
+            </div>
+            <div class="therapy-compare">
+              <div class="therapy-box is-pathology" data-role="pathology">
+                <p class="readout-kicker">捕蝇瓶内的病态话语</p>
+                <p>依据公安《梳理情况说明》，将《撑伞女孩》漫画、烛光图、时政评论、学术文章与历史资料统一打包为“虚假信息（谣言）”，令“虚假”失去语义边界。</p>
+              </div>
+              <div class="therapy-box is-cured" data-role="cured">
+                <p class="readout-kicker">治疗后的清明规则</p>
+                <p>严格区分“可证伪的客观事实陈述”与“无真假值可言的艺术、情感与学术观点表达”。严守《刑法》第293条“家族相似性”边界，禁止将“寻衅滋事”异化为修辞口袋。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="therapy-item">
+            <div class="therapy-top">
+              <h3>处方三 · 废除“司法私人语言”，重建公共可检验的证明标准</h3>
+              <span class="tag">对应“私人语言论证”与规则遵循</span>
+            </div>
+            <div class="therapy-compare">
+              <div class="therapy-box is-pathology" data-role="pathology">
+                <p class="readout-kicker">捕蝇瓶内的病态话语</p>
+                <p>以“我觉得是谣言”“具有很高学历应辨别是非”替代客观举证，二审以“未提交新证据”回避审查，实质上将规则解释权私有化、封闭化。</p>
+              </div>
+              <div class="therapy-box is-cured" data-role="cured">
+                <p class="readout-kicker">治疗后的清明规则</p>
+                <p>确立“主体间可验证”的裁判语法：不得以身份标签推定“明知”，不得倒置举证责任；由控方就传播路径与明知状态承担实质证明义务，并公开审理接受公共质证。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="therapy-item">
+            <div class="therapy-top">
+              <h3>处方四 · 承认“生活形式”的多元性，停止对思想领域的语言殖民</h3>
+              <span class="tag">对应多元语言游戏共存</span>
+            </div>
+            <div class="therapy-compare">
+              <div class="therapy-box is-pathology" data-role="pathology">
+                <p class="readout-kicker">捕蝇瓶内的病态话语</p>
+                <p>法庭上强迫被告“闭嘴，回答是或不是”，狱警拒绝转递《控告血书》，将一切质疑与学术探究统一视为对权力的挑衅与冒犯。</p>
+              </div>
+              <div class="therapy-box is-cured" data-role="cured">
+                <p class="readout-kicker">治疗后的清明规则</p>
+                <p>尊重学术研究、艺术审美与公共批评各自独立的语言游戏规则；保障《宪法》第35条言论自由与公民控告申诉通道畅通，令法律回归护佑生活实践的理性尺度。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose" style="max-width: 72ch;">
+        <h3>结语：从语词的废墟回到生活的实践</h3>
+        <p>
+          综上所述，从路德维希·维特根斯坦的哲学视野审视，陈京元案揭示了一个比个案误判更为深层的警示：<strong>语言失效往往先于正义失效。</strong>当“虚假信息”“明知”“严重混乱”等法律语词脱离了经验事实的土壤与公共检验的河床，它们便不再是保障社会合作的规则，而沦为权力垄断解释、制造恐惧的幽灵。唯有启动彻底的再审纠错与裁判说理改革——把被权力劫持的词语逐一“带回家园”，让可证伪的事实归于证据，让多元的思想归于讨论——法治才能真正走出自我设限的捕蝇瓶，恢复其清晰、可预期与护佑人的理性格局。
+        </p>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <p>
+        <strong>文献与事实依据说明：</strong>本分析严格依据案件公开卷宗及评析档案整理撰写，包括案件事实与程序审查摘要（一审（2023）云0112刑初57号判决、昆明中院二审裁定及《狱中自辩暨控告血书》事实记载）、证据链与因果动力学评估，以及围绕维特根斯坦《逻辑哲学论》《哲学研究》《论确定性》展开的语言哲学与分析法学解构文本。
+      </p>
+      <p>
+        <strong>学术界定：</strong>文中哲学剖析旨在澄清法律语言的逻辑边界、语用规则与公共可检验性要求，属于法哲学与语言哲学研究范畴。
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const propositions = [
+      {
+        title: `样本 A：艺术漫画（如《撑伞女孩》、“川普跪习”漫画等）`,
+        category: `审美象征 / 非事实陈述`,
+        verdict: `非可证伪命题 · 不可判为“虚假信息”`,
+        isSense: false,
+        logicalForm: `图像性讽喻与艺术符号表达，不具备客观物理世界的“真/假”二值真值条件（Truth-aptness）。`,
+        empiricalState: `无须也无法在经验世界中寻找对应的“事件发生与否”作为校验参照系。`,
+        errorDiagnosis: `语义范畴错误（Category Mistake）：法院将不具备真假值的审美象征强行归入可证伪的“虚假信息”范畴，使其沦为政治修辞标签。`,
+        tractatusQuote: `《逻辑哲学论》2.1 / 4.022：命题展示如果它为真时事态是如何的；而艺术隐喻并不做出此类经验事实断言。`
+      },
+      {
+        title: `样本 B：主观情感表达（如烛光纪念图片、个人情绪抒发）`,
+        category: `情感表达 / 意向性体验`,
+        verdict: `表达性言语 · 逻辑上无所谓“谣言”`,
+        isSense: false,
+        logicalForm: `表达哀悼、怀念或个人心境的心理活动外化，属于“显示”（Showing）而非事实命题之“陈述”（Saying）。`,
+        empiricalState: `对应个体主观内心体验，不存在供外界证明其“内容造假”的客观事态。`,
+        errorDiagnosis: `伪命题强造：将公民纪念与抒情归为“编造散布虚假信息”，恰如要求一首诗或一幅素描在经验上“证明为真”，在逻辑语法上荒诞不经。`,
+        tractatusQuote: `《逻辑哲学论》6.522 / 7：对于不可言说的价值与情感体验，外部强权若强行以真假命题规训，只会制造无意义的噪音。`
+      },
+      {
+        title: `样本 C：学术与时政观点评论（如许章润文章、哈耶克评述、川普演讲评论）`,
+        category: `价值判断与理论争鸣`,
+        verdict: `非事实谎言 · 属于公共讨论范畴`,
+        isSense: false,
+        logicalForm: `规范性评价、经济哲学理论探讨与政治立场表达，遵循“论证强弱/合理与否”的规则，而非“事实真假”的规则。`,
+        empiricalState: `系社会科学、政治哲学领域的思想观点交锋，且多为公开言论或学者既有文本之转引。`,
+        errorDiagnosis: `去涵义化误读与“生活形式”错位：将“观点批评/思想异议”偷换为“客观事实虚假”，使法律语言脱离“言论自由”的宪法语境。`,
+        tractatusQuote: `《逻辑哲学论》4.112：哲学的目的是使思想在逻辑上清晰；而判决却用模糊的“敏感”标签抹平了一切认知层次。`
+      },
+      {
+        title: `样本 D：公开外交与史料（如美国驻华使领馆公开帖文、《毛选》编辑史）`,
+        category: `可核查公开信源 / 历史考据`,
+        verdict: `具备客观出处 · 未经证伪且可公开检索`,
+        isSense: true,
+        logicalForm: `具有明确来源或可考证文献依据的转述命题；即便涉及历史争议，亦须通过史料实证予以辨析。`,
+        empiricalState: `卷宗未出示任何证伪报告；相反，官方认证账号公开信息具备合理信赖基础，且相关帖文至今仍在网络公开留存。`,
+        errorDiagnosis: `未证伪即拟制为“假”：控方既未证明原帖与史实不符，也未解释为何官方渠道与公开历史讨论唯独在被告转发时变成“谣言”。`,
+        tractatusQuote: `《逻辑哲学论》2.223：要知道图像是真是假，必须将其与现实相比较。本案从未进行过这一客观比较。`
+      },
+      {
+        title: `司法核心断言：“转发行为造成公共秩序严重混乱”`,
+        category: `经验因果断言（判决核心大前提）`,
+        verdict: `指称缺失 · 逻辑与经验双重无意义（Unsinn）`,
+        isSense: false,
+        logicalForm: `形式上表现为经验因果命题，本应满足可观察、可量化的经验验证标准，接受“若无此行为则无此混乱”的反事实检验。`,
+        empiricalState: `粉丝不足百人、互动趋近于零；卷宗中警情记录、舆情监测、群众举报、传播链分析全部为零；刑满后原帖仍在却零讨论。`,
+        errorDiagnosis: `完全的经验真空：缺乏任何可观测事态作为指称对象，该判决断言并非“有待商榷”，而是在逻辑实证意义上沦为空洞的“伪命题”。`,
+        tractatusQuote: `《逻辑哲学论》5.4733 / 6.53：当一个命题的构成成分未能获得任何经验指称时，我们并没有给某些记号赋予任何意义。`
+      }
+    ];
+
+    const audits = [
+      {
+        title: `01 · “虚假信息”的认定标准`,
+        publicRule: `必须依据主体间可检验的客观参照系：先区分“事实陈述”与“观点/艺术表达”，再通过独立核查与可证伪证据链证明具体陈述与客观事实相悖。`,
+        privateLanguage: `依赖公安机关单方出具的《网络聊天平台梳理情况说明》——该文书属于侦查机关主观意见（依《刑诉法解释》第101条不得单独作为定案依据），检察官甚至坦言“我觉得是谣言”。`,
+        collapseNote: `当“何为虚假”的标准退缩为办案人员内心无法公开核验的“我觉得”或内部政治标签时，法律规则已堕落为维特根斯坦所批判的“私人语言”。`
+      },
+      {
+        title: `02 · “明知”的主观故意推定`,
+        publicRule: `须有客观外部证据（如当事人笔记、沟通记录、已接收的权威辟谣通知等）证明行为人在转发当下确实知晓某具体事实陈述为虚构，且举证责任完全在控方（《刑诉法》第51条）。`,
+        privateLanguage: `判决书跳过一切心理事实证据，仅凭“具有很高学历和知识水平，应辨别是非”进行身份推定，要求博士自证“为什么不知道”，实行隐蔽的举证责任倒置。`,
+        collapseNote: `法官将“学术语言游戏”中的博士头衔，私自篡改为“刑罚语言游戏”中的故意铁证，构成对公共语法规则的任意创造与背叛。`
+      },
+      {
+        title: `03 · “严重混乱”的因果归责`,
+        publicRule: `作为结果犯，必须在经验世界展示“现实危害后果”（群体事件、服务瘫痪、舆情数据），并证明边缘节点的微弱信号跨越了系统耗散阈值，满足相当因果关系。`,
+        privateLanguage: `公安无任何混乱调查、起诉书事实部分仅写“扰乱社会秩序”，到“本院认为”段突然跳升为“造成公共秩序严重混乱”——完全用文书内部的自我宣称生产出“法律事实”。`,
+        collapseNote: `语词不再指向生活世界中的实际危害，而是在公文闭环内部空转，成为维特根斯坦所谓的“语言休假”与自足幽灵。`
+      },
+      {
+        title: `04 · 程序抗辩与监督回路`,
+        publicRule: `遵守规则要求公开审理、实质回应辩方抗辩、二审依法开庭查明事实，并保障公民依法控告与申诉的公共纠错通道（“否定反馈机制”）。`,
+        privateLanguage: `一审无正当理由不公开审理、法庭喝令“闭嘴”、判决书“经审理查明”全文照抄起诉书、二审不开庭并以“未提交新证据”驳回、狱警拒转《控告血书》。`,
+        collapseNote: `切断一切外部公共检视与纠错回路，标志着系统彻底封闭为权力的独白——规则不再约束裁判者自身，“遵守规则”宣告终结。`
+      }
+    ];
+
+    function selectProposition(index) {
+      const item = propositions[index];
+      if (!item) return;
+
+      for (let i = 0; i < propositions.length; i++) {
+        const btn = document.getElementById(`prop-btn-${i}`);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add(`is-active`);
+            btn.setAttribute(`aria-selected`, `true`);
+          } else {
+            btn.classList.remove(`is-active`);
+            btn.setAttribute(`aria-selected`, `false`);
+          }
+        }
+      }
+
+      const readout = document.getElementById(`prop-readout`);
+      if (!readout) return;
+
+      const badgeClass = item.isSense ? `verdict-badge is-sense` : `verdict-badge`;
+      readout.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+          <h4 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">${item.title}</h4>
+          <span class="${badgeClass}">${item.verdict}</span>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-cell">
+            <span class="readout-kicker">话语范畴与逻辑形式</span>
+            <p style="margin:0;"><strong>${item.category}</strong>：${item.logicalForm}</p>
+          </div>
+          <div class="readout-cell">
+            <span class="readout-kicker">经验世界对应事态</span>
+            <p style="margin:0;">${item.empiricalState}</p>
+          </div>
+          <div class="readout-cell">
+            <span class="readout-kicker">司法语言谬误诊断</span>
+            <p style="margin:0;">${item.errorDiagnosis}</p>
+          </div>
+          <div class="readout-cell">
+            <span class="readout-kicker">《逻辑哲学论》命题坐标</span>
+            <p style="margin:0; color:var(--on-surface-variant);">${item.tractatusQuote}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAudit(index) {
+      const item = audits[index];
+      if (!item) return;
+
+      for (let i = 0; i < audits.length; i++) {
+        const btn = document.getElementById(`audit-btn-${i}`);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add(`is-active`);
+            btn.setAttribute(`aria-selected`, `true`);
+          } else {
+            btn.classList.remove(`is-active`);
+            btn.setAttribute(`aria-selected`, `false`);
+          }
+        }
+      }
+
+      const panel = document.getElementById(`audit-panel`);
+      if (!panel) return;
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+          <h4 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">${item.title}</h4>
+          <span class="tag tag-claret">公共可检验性对比</span>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-cell">
+            <span class="readout-kicker" style="color:var(--secondary);">公共规则遵循标准（法治语法）</span>
+            <p style="margin:0;">${item.publicRule}</p>
+          </div>
+          <div class="readout-cell">
+            <span class="readout-kicker" style="color:var(--primary);">本案“司法私人语言”运作</span>
+            <p style="margin:0;">${item.privateLanguage}</p>
+          </div>
+        </div>
+        <div style="border-top:var(--rule-column); padding-top:var(--space-sm);">
+          <span class="readout-kicker">维特根斯坦语法诊断</span>
+          <p style="margin:var(--space-xs) 0 0;">${item.collapseNote}</p>
+        </div>
+      `;
+    }
+
+    function setTherapyView(mode) {
+      const btnBoth = document.getElementById(`view-both`);
+      const btnPath = document.getElementById(`view-pathology`);
+      const btnCured = document.getElementById(`view-cured`);
+      if (btnBoth) {
+        btnBoth.classList.toggle(`is-active`, mode === `both`);
+        btnBoth.setAttribute(`aria-pressed`, mode === `both` ? `true` : `false`);
+      }
+      if (btnPath) {
+        btnPath.classList.toggle(`is-active`, mode === `pathology`);
+        btnPath.setAttribute(`aria-pressed`, mode === `pathology` ? `true` : `false`);
+      }
+      if (btnCured) {
+        btnCured.classList.toggle(`is-active`, mode === `cured`);
+        btnCured.setAttribute(`aria-pressed`, mode === `cured` ? `true` : `false`);
+      }
+
+      const pathBoxes = document.querySelectorAll(`[data-role="pathology"]`);
+      const curedBoxes = document.querySelectorAll(`[data-role="cured"]`);
+
+      pathBoxes.forEach(function (box) {
+        box.classList.toggle(`is-dimmed`, mode === `cured`);
+      });
+      curedBoxes.forEach(function (box) {
+        box.classList.toggle(`is-dimmed`, mode === `pathology`);
+      });
+    }
+
+    function initInteractions() {
+      selectProposition(0);
+      selectAudit(0);
+      setTherapyView(`both`);
+
+      const navLinks = document.querySelectorAll(`.masthead-nav a`);
+      navLinks.forEach(function (link) {
+        link.addEventListener(`click`, function () {
+          navLinks.forEach(function (item) {
+            item.classList.remove(`is-current`);
+          });
+          link.classList.add(`is-current`);
+        });
+      });
+
+      if (`IntersectionObserver` in window) {
+        const blocks = document.querySelectorAll(`.reveal-block`);
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove(`is-pending`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        blocks.forEach(function (block) {
+          const rect = block.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            block.classList.add(`is-pending`);
+            observer.observe(block);
+          }
+        });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initInteractions);
+  </script>
+</body>
+</html>

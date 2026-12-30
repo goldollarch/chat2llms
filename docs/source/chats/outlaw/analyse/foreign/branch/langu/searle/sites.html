@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>宣告的越界与实在的悬置：基于约翰·塞尔核心哲学的陈京元案系统分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts: Non-Latin CJK families listed first */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape: Strict square corners */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.16;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.24;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.32;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .latin-tag {
+      font-family: 'Source Sans 3', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .latin-serif {
+      font-family: 'Source Serif 4', serif;
+    }
+
+    /* Masthead (once per view) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .masthead-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      margin-top: var(--space-md);
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-weight: 400;
+    }
+
+    /* Navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .toc-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-nav a:hover,
+    .toc-nav a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Broadsheet Section Layout */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Two-column asymmetrical editorial grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .editorial-split-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    /* Broadsheet Hairline Columns (Key Figures) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-value.claret { color: var(--primary); }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.warn { color: var(--primary); }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-style: normal;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Aside / Newsprint Panel (rare filled object) */
+    .newsprint-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .newsprint-panel h3 {
+      margin-bottom: var(--space-sm);
+    }
+    .panel-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      align-items: stretch;
+    }
+    .bs-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .bs-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .bs-btn[aria-pressed="true"],
+    .bs-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .bs-btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .bs-btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .bs-btn-secondary.active {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    /* Tables (Broadsheet rule-only, no vertical lines, no zebra fills) */
+    .bs-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    .bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .bs-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    .bs-table tbody td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .bs-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .bs-table td.num,
+    .bs-table th.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .bs-table tr.row-highlight td {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Status Marks (no pills, bare ink/claret/teal text or flat square stamp) */
+    .status-stamp {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.125rem 0.375rem;
+      border: 1px solid currentColor;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .status-fail { color: var(--error); }
+    .status-pass { color: var(--secondary); }
+    .status-warn { color: var(--warning); }
+
+    /* Interactive Speech Act Lab Output */
+    .lab-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin-top: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+    .lab-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .lab-grid-3 > * {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-lg);
+    }
+    .lab-grid-3 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .lab-grid-3 > :last-child {
+      padding-right: 0;
+    }
+    .felicity-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      border-top: var(--rule-column);
+    }
+    .felicity-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 110px) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      align-items: baseline;
+      font-size: 0.9375rem;
+    }
+
+    /* Interactive X -> Y in C Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .toggle-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .condition-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .condition-card.is-present {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    .condition-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .condition-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .condition-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+    .toggle-btn {
+      min-height: 44px;
+      min-width: 112px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .toggle-btn.is-absent {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .sim-output {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+    }
+    .svg-box {
+      width: 100%;
+      margin: var(--space-md) 0;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Timeline / Procedural Closure List */
+    .closure-steps {
+      list-style: none;
+      margin: var(--space-md) 0;
+      padding: 0;
+      border-top: var(--rule-ink);
+    }
+    .closure-steps li {
+      display: grid;
+      grid-template-columns: minmax(0, 125px) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      align-items: baseline;
+    }
+    .step-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible deep-dive note */
+    details.bs-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    details.bs-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.bs-details .details-body {
+      padding-top: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 620px) {
+      .lab-grid-3 { grid-template-columns: 1fr; gap: var(--space-md); }
+      .lab-grid-3 > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-md) 0 0; }
+      .lab-grid-3 > :first-child { border-top: 0; padding-top: 0; }
+      .felicity-list li { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 760px) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) 0; }
+      .columns > :nth-child(odd) { border-left: 0; padding-left: 0; }
+      .editorial-split,
+      .editorial-split-even,
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .columns { grid-template-columns: 1fr; }
+      .columns > * { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .columns > :first-child { border-top: 0; }
+      .closure-steps li { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>法哲学专论 · 当代分析哲学与司法审查</span>
+        <span class="masthead-meta">JOHN SEARLE 思想谱系 · 陈京元案深度研究</span>
+      </div>
+      <div class="masthead">
+        <div class="masthead-kicker">言语行为 · 社会本体论 · 心智哲学 · 外部实在论</div>
+        <h1>宣告的越界与实在的悬置：基于约翰·塞尔核心哲学的陈京元案系统分析</h1>
+        <p class="standfirst">
+          当司法机关在“明知”与“严重混乱”两个法定语境要件均付之阙如的情况下，强行将一名边缘节点学者的非原创网络转发宣告为“寻衅滋事罪”时，判决书并未在描述既成的犯罪事实——它正在以强权语言单方面制造一个缺乏集体意向性支撑的“制度性幻觉”。
+        </p>
+      </div>
+      <nav class="toc-nav" aria-label="章节导航">
+        <a href="#sec-case" class="active">导论与案情基石</a>
+        <a href="#sec-speech-acts">一、言语行为与适切条件</a>
+        <a href="#sec-ontology">二、社会本体论与构成规则</a>
+        <a href="#sec-collective">三、集体意向性与道义权力</a>
+        <a href="#sec-mind">四、心智哲学与中文房间</a>
+        <a href="#sec-realism">五、实在论、论战与血书</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 0: CASE CONTEXT -->
+    <section id="sec-case" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">导论 · 事实基石与哲学切面</span>
+        <span class="tag">CASE BASELINE · 2019—2025</span>
+      </div>
+      <h2>司法文书如何用语言“制造”出原本不存在的社会事实</h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            当代分析哲学巨擘约翰·塞尔（John R. Searle）毕生致力于一项环环相扣的哲学工程：以<strong>言语行为理论</strong>为起点，经由<strong>心智哲学与意向性</strong>，最终阐明货币、产权、法律与判决等<strong>社会制度性实在</strong>是如何被人类语言与集体意向共同建构出来的。
+          </p>
+          <p>
+            陈京元博士案（2022–2023年昆明市西山区一审及昆明中院二审）为检验塞尔哲学体系提供了一个罕见的极端样本。被告人陈京元（1976年生，理学博士，复杂系统领域独立学者）因在2019年7月至2022年4月间通过境外社交平台（Twitter/X）转发或浏览非原创帖文——涵盖艺术讽刺漫画、主观情感表达、经济学评论及外国官方公开言论——于2022年9月6日被刑拘，最终以“寻衅滋事罪”被判处有期徒刑一年八个月。
+          </p>
+          <p>
+            在传统法教义学视角之外，塞尔哲学直击本案最深层的症结：法律争议的表面是《刑法》第293条的条文适用，其实质却是一场<strong>语言秩序与社会实在的构造危机</strong>——公权力通过扭曲言语行为的施事力量、悬空制度性事实的构成语境（C），并将语法化的机械审查凌驾于心智语义之上，摧毁了法治赖以成立的理性基础。
+          </p>
+        </div>
+
+        <aside class="newsprint-panel">
+          <h3>卷宗实证核验摘要</h3>
+          <ul class="closure-steps">
+            <li>
+              <span class="step-date">2019.07–2022.04</span>
+              <span>通过境外平台转发、浏览非原创内容，粉丝不足百人，交互量趋近于零。</span>
+            </li>
+            <li>
+              <span class="step-date">2022.09.06</span>
+              <span>昆明市西山区住所被民警以“寻衅滋事罪”刑拘；10月14日批准逮捕。</span>
+            </li>
+            <li>
+              <span class="step-date">2023.01.12</span>
+              <span>西山区检察院起诉；办案检察官曾称“我觉得是谣言就是谣言，不打算核实”。</span>
+            </li>
+            <li>
+              <span class="step-date">2023.04.03</span>
+              <span>一审不公开开庭判刑1年8个月；庭审禁止充分自辩，以高学历推定“明知”。</span>
+            </li>
+            <li>
+              <span class="step-date">2023.05.12</span>
+              <span>昆明中院二审不开庭书面维持；《狱中自辩暨控告血书》被狱警拒绝转达。</span>
+            </li>
+            <li>
+              <span class="step-date">刑满后观察</span>
+              <span>所有涉案帖文至今仍可公开检索，未引发任何社会波澜或秩序混乱。</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Key figures row -->
+      <div class="columns" aria-label="关键事实指标">
+        <div>
+          <div class="figure-kicker">一审实刑裁决</div>
+          <div class="figure-value claret">1年8个月</div>
+          <div class="figure-delta warn">羁押折抵至 2024.05.06</div>
+        </div>
+        <div>
+          <div class="figure-kicker">节点拓扑规模</div>
+          <div class="figure-value">&lt; 100 粉丝</div>
+          <div class="figure-delta">边缘节点 · 互动与级联趋零</div>
+        </div>
+        <div>
+          <div class="figure-kicker">现实秩序混乱证据</div>
+          <div class="figure-value claret">0 份</div>
+          <div class="figure-delta warn">无警情、无舆情报告、无群体事件</div>
+        </div>
+        <div>
+          <div class="figure-kicker">二审公开质证</div>
+          <div class="figure-value">不开庭</div>
+          <div class="figure-delta warn">以“未提交新证据”倒置举证责任</div>
+        </div>
+      </div>
+
+      <!-- Broadsheet Chart: Statutory Requirement vs Case Record -->
+      <div class="lab-frame">
+        <div class="lab-header">
+          <div>
+            <h3>法定入罪门槛与本案卷宗实证对照</h3>
+            <p class="panel-note" style="margin:0;">依据《刑法》第293条及《两高网络解释》第5条第2款五要素证明标准评估（规范要求满格 vs. 卷宗客观证据支撑度）</p>
+          </div>
+          <span class="tag">EVIDENTIARY AUDIT</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 860 270" role="img" aria-label="法定构成要件与本案实证支撑度对照图">
+            <!-- Horizontal Gridlines -->
+            <line x1="210" y1="26" x2="820" y2="26" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="210" y1="220" x2="820" y2="220" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="362" y1="26" x2="362" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="515" y1="26" x2="515" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="667" y1="26" x2="667" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="820" y1="26" x2="820" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <!-- Axis Ticks -->
+            <text x="210" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">0% 证明力</text>
+            <text x="362" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">25%</text>
+            <text x="515" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">50%</text>
+            <text x="667" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">75%</text>
+            <text x="820" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">100% 排除合理怀疑</text>
+
+            <!-- Row 1: 编造或客观虚假 -->
+            <text x="198" y="48" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">1. 内容属“虚假信息”</text>
+            <rect x="210" y="34" width="610" height="10" fill="var(--data-context)"/>
+            <rect x="210" y="46" width="35" height="12" fill="var(--data-1)"/>
+            <text x="253" y="56" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">仅公安《梳理说明》主观定性；混同艺术/观点与事实</text>
+
+            <!-- Row 2: 明知虚假 -->
+            <text x="198" y="88" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">2. 主观“明知”虚假</text>
+            <rect x="210" y="74" width="610" height="10" fill="var(--data-context)"/>
+            <rect x="210" y="86" width="24" height="12" fill="var(--data-1)"/>
+            <text x="242" y="96" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">无直接心理证据，仅以“博士高学历”推定“应知”</text>
+
+            <!-- Row 3: 信息网络散布 -->
+            <text x="198" y="128" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">3. 网络散布行为</text>
+            <rect x="210" y="114" width="610" height="10" fill="var(--data-context)"/>
+            <rect x="210" y="126" width="160" height="12" fill="var(--data-2)"/>
+            <text x="378" y="136" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">存在零星转发，但未区分浏览/缓存，且无传播链数据</text>
+
+            <!-- Row 4: 起哄闹事意图 -->
+            <text x="198" y="168" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">4. “起哄闹事”动机</text>
+            <rect x="210" y="154" width="610" height="10" fill="var(--data-context)"/>
+            <rect x="210" y="166" width="18" height="12" fill="var(--data-1)"/>
+            <text x="236" y="176" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">无组织动员证据；属个人存档、情感表达与学术探究</text>
+
+            <!-- Row 5: 严重混乱后果 -->
+            <text x="198" y="208" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">5. 公共秩序严重混乱</text>
+            <rect x="210" y="194" width="610" height="10" fill="var(--data-context)"/>
+            <rect x="210" y="206" width="4" height="12" fill="var(--data-1)"/>
+            <text x="222" y="216" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">实证归零：无任何混乱记录，帖文至今在线且无人问津</text>
+
+            <!-- Legend -->
+            <rect x="210" y="256" width="14" height="8" fill="var(--data-context)"/>
+            <text x="230" y="264" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">《刑诉法》第55条法定证明阈值</text>
+            <rect x="430" y="256" width="14" height="8" fill="var(--data-1)"/>
+            <text x="450" y="264" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">本案证据断裂/虚置项</text>
+            <rect x="615" y="256" width="14" height="8" fill="var(--data-2)"/>
+            <text x="635" y="264" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">部分存在但性质未区分项</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SPEECH ACT THEORY -->
+    <section id="sec-speech-acts" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">第一重剖析 · 语言哲学与言语行为理论</span>
+        <span class="tag">SPEECH ACT THEORY · AUSTIN &amp; SEARLE</span>
+      </div>
+      <h2>把“表达式”压缩为“虚假断言”，再把无实效判决伪装成“宣告”</h2>
+
+      <div class="editorial-split-even">
+        <div>
+          <p>
+            约翰·塞尔继承并系统化了其导师 J.L. 奥斯汀（J. L. Austin）的<strong>言语行为理论（Speech Act Theory）</strong>。塞尔在《言语行为》（1969）与《表达与意义》（1979）中指出，人类使用语言不仅是静态地描述世界，更是在社会中实施行动。任何言语行为都包含三个层面：<strong>言内行为</strong>（Locutionary Act，说出字面符号）、<strong>言外/施事行为</strong>（Illocutionary Act，说话者意图实现的语力，如陈述、命令、表达或宣告）以及<strong>言后/取效行为</strong>（Perlocutionary Act，在听者与现实中引发的因果效果）。
+          </p>
+          <p>
+            在《表达与意义》中，塞尔确立了著名的<strong>言外行为五大分类</strong>：<strong>断言式</strong>（Assertives，承诺命题为真）、<strong>指令式</strong>（Directives，促使听者行动）、<strong>承诺式</strong>（Commissives，约束说话者未来行动）、<strong>表达式</strong>（Expressives，表达心理态度与情感）以及<strong>宣告式</strong>（Declaratives，凭借制度权威通过言说直接改变世界状态，如“宣布有罪”）。
+          </p>
+        </div>
+        <div>
+          <p>
+            以塞尔这一精密坐标衡量陈京元案，司法错误呈现出双重结构性坍塌：首先，陈博士在社交网络上的转发并非同质化的“虚假陈述”。艺术漫画（如《撑伞女孩》）与纪念烛光属<strong>表达式</strong>或象征性审美行为，根本不具备可真伪验证的命题内容条件；转发哈耶克论述与使领馆公开声明则是<strong>非断言性的存档与信息引用</strong>（如“把握一个思想”而非“断言其为真”）。司法机关无视说话者的意向性与语力多样性，将其强行统一压扁为带有恶意真值承诺的“虚假断言”，甚至直接把言内转发等同于“严重混乱”的<strong>取效后果</strong>，犯下了典型的范畴错误与语用断裂。
+          </p>
+          <p>
+            其次，法院的定罪宣判本身是制度中最严肃的<strong>宣告式言语行为</strong>。塞尔指出，宣告式言语行为要成功生效，必须满足四大<strong>适切条件（Felicity Conditions）</strong>：命题内容条件、准备条件（符合法定程序与证据规则）、真诚条件（裁决者基于确信而非偏见或外部压力）以及本质条件。当办案人员拒绝核实证据、庭审喝止辩护、以学历推定故意并拒绝公开二审时，判决的准备条件与真诚条件彻底崩溃，沦为语言哲学意义上的<strong>失效宣告（Misfire）与言语滥用（Abuse）</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: SPEECH ACT & FELICITY AUDIT -->
+      <div class="lab-frame card-wrapper" id="speech-lab">
+        <div class="lab-header">
+          <div>
+            <h3>交互检验台：涉案言说与司法裁决的言语行为解码</h3>
+            <p class="panel-note" style="margin:0;">选择具体言说样本，实时对比行动者的言外意图、塞尔分类、司法强行重编码与适切条件（Felicity Conditions）诊断结果。</p>
+          </div>
+          <span class="tag">INTERACTIVE AUDIT · 5 CASES</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="选择言说样本">
+          <button type="button" class="bs-btn active" aria-pressed="true" onclick="selectSpeechCase(0, this)">1. 转发政治讽刺漫画</button>
+          <button type="button" class="bs-btn" aria-pressed="false" onclick="selectSpeechCase(1, this)">2. 转发烛光与情绪帖文</button>
+          <button type="button" class="bs-btn" aria-pressed="false" onclick="selectSpeechCase(2, this)">3. 转发学术评论与使馆推文</button>
+          <button type="button" class="bs-btn" aria-pressed="false" onclick="selectSpeechCase(3, this)">4. 法官庭审喝止“闭嘴！”</button>
+          <button type="button" class="bs-btn" aria-pressed="false" onclick="selectSpeechCase(4, this)">5. 宣判“寻衅滋事罪成立”</button>
+        </div>
+
+        <div id="speech-lab-output">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SOCIAL ONTOLOGY (X COUNTS AS Y IN C) -->
+    <section id="sec-ontology" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">第二重剖析 · 社会本体论与制度性实在</span>
+        <span class="tag">THE CONSTRUCTION OF SOCIAL REALITY</span>
+      </div>
+      <h2>当语境 C 彻底缺失：构成性规则 “X 算作 Y” 如何退化为强权虚构</h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            为什么一张纸片可以成为货币？一句誓言可以缔结婚姻？一段法槌落下的宣判能够让一个自由公民沦为“罪犯”？在《社会实在的建构》（1995）与《造就社会世界》（2010）中，塞尔区分了独立于人类观察者而存在的<strong>粗糙/自然事实（Brute Facts）</strong>（如地球绕太阳公转、某台服务器存储了转发记录）与依赖于人类制度而存在的<strong>制度性事实（Institutional Facts）</strong>（如“陈京元犯寻衅滋事罪”）。
+          </p>
+          <p>
+            塞尔将制度性事实的生成机制提炼为一条简洁而极具穿透力的<strong>构成性规则（Constitutive Rule）</strong>公式：<strong>X 在语境 C 中算作 Y（X counts as Y in C）</strong>。其中，X 是具体的物理事件或行为；Y 是共同体赋予 X 的全新<strong>地位功能（Status Function）</strong>；而 C 则是使这一地位功能得以合法生效的<strong>规范性背景语境</strong>。地位功能之所以重要，是因为它随之赋予了制度性的<strong>道义权力（Deontic Powers）</strong>——包括剥夺自由、施加刑罚的强制权。
+          </p>
+          <p>
+            在本案中，X 是客观存在的物理事实：陈博士在其个人 Twitter 账号上点击了“转发”键。然而，根据《刑法》第293条及《两高网络解释》第5条第2款，X 要合法地“算作” Y（即构成网络寻衅滋事罪），必须严格嵌入四重法定语境 C 之中：信息本身客观虚假（C₁）、行为人主观明知虚假（C₂）、在客观物理与社会空间造成公共秩序严重混乱（C₃）、且经由正当审理程序查证属实（C₄）。当 C₁、C₂、C₃ 与 C₄ 在卷宗中系统性缺失时，判决书强行宣布 X 算作 Y，在塞尔的社会本体论中便构成了<strong>制度性事实的暴力建构（Institutional Fabrication）</strong>——它并未揭示犯罪，而是利用强权语言“无中生有”地制造了一纸虚拟的罪犯身份。
+          </p>
+        </div>
+
+        <aside class="newsprint-panel">
+          <h3>塞尔公式在本案中的结构对照</h3>
+          <div class="bs-table-wrap" style="margin:0;">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th>公式要素</th>
+                  <th>规范法律制度要求</th>
+                  <th>本案卷宗客观实况</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>X（粗糙事实）</strong></td>
+                  <td>信息网络上的传播动作</td>
+                  <td>边缘账号零星转发非原创帖文（含未区分之浏览缓存）</td>
+                </tr>
+                <tr>
+                  <td><strong>C₁（真值语境）</strong></td>
+                  <td>可证伪之虚假事实陈述</td>
+                  <td>含艺术漫画、主观情绪、公开学术/外交言论，无真假之分</td>
+                </tr>
+                <tr>
+                  <td><strong>C₂（意向语境）</strong></td>
+                  <td>有客观证据证明“明知”</td>
+                  <td>无任何直接证据，以“博士学历”进行身份推定</td>
+                </tr>
+                <tr>
+                  <td><strong>C₃（后果语境）</strong></td>
+                  <td>现实公共秩序严重混乱</td>
+                  <td>无舆情、无警情、无群体事件；帖文至今在线且无人问津</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>Y（地位功能）</strong></td>
+                  <td>经排除合理怀疑后定罪</td>
+                  <td><strong>在 C 真空下被强行宣告为“罪犯”，属制度幻觉</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: X COUNTS AS Y IN C SIMULATOR -->
+      <div class="lab-frame" id="ontology-sim">
+        <div class="lab-header">
+          <div>
+            <h3>交互沙盘：构成性规则 “X 在语境 C 中算作 Y” 状态推演器</h3>
+            <p class="panel-note" style="margin:0;">切换预设场景或手动开关语境要件 C₁–C₄，观察“地位功能 Y”如何在有效制度实在与强权制度虚构之间发生相变。</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button type="button" class="bs-btn-secondary active" id="preset-actual" onclick="applyOntologyPreset('actual')">加载本案卷宗实况</button>
+            <button type="button" class="bs-btn-secondary" id="preset-threshold" onclick="applyOntologyPreset('threshold')">加载法定定罪门槛</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="toggle-stack">
+            <div class="condition-card is-present">
+              <div class="condition-top">
+                <span class="condition-label">X：边缘账号网络转发动作（粗糙事实）</span>
+                <span class="status-stamp status-pass">客观存在</span>
+              </div>
+              <p class="condition-desc">物理与数字层面的基础事实：账号粉丝 &lt; 100，点击转发非原创推文，交互与二次传播近乎零。</p>
+            </div>
+
+            <div class="condition-card" id="card-c1">
+              <div class="condition-top">
+                <span class="condition-label">C₁：涉案文本属可证伪之客观虚假事实</span>
+                <button type="button" class="toggle-btn is-absent" id="btn-c1" aria-pressed="false" onclick="toggleOntologyCond('c1')">当前：缺失</button>
+              </div>
+              <p class="condition-desc" id="desc-c1">实况：涉案内容含政治漫画、情绪抒发、学术观点及外国官方演讲，无法适用真值二元检验，仅凭《梳理说明》打包定性。</p>
+            </div>
+
+            <div class="condition-card" id="card-c2">
+              <div class="condition-top">
+                <span class="condition-label">C₂：具备直接证据证明行为人主观“明知”</span>
+                <button type="button" class="toggle-btn is-absent" id="btn-c2" aria-pressed="false" onclick="toggleOntologyCond('c2')">当前：缺失</button>
+              </div>
+              <p class="condition-desc" id="desc-c2">实况：无聊天记录、批注或辟谣告知证据，法院以“博士研究生高学历应辨别是非”替代事实举证。</p>
+            </div>
+
+            <div class="condition-card" id="card-c3">
+              <div class="condition-top">
+                <span class="condition-label">C₃：客观引发公共秩序严重混乱（实害结果）</span>
+                <button type="button" class="toggle-btn is-absent" id="btn-c3" aria-pressed="false" onclick="toggleOntologyCond('c3')">当前：缺失</button>
+              </div>
+              <p class="condition-desc" id="desc-c3">实况：无警情记录、无群体事件、无舆情报告；物理上为亚临界边缘节点，且至今帖文可查却无人问津。</p>
+            </div>
+
+            <div class="condition-card" id="card-c4">
+              <div class="condition-top">
+                <span class="condition-label">C₄：程序合法性（公开质证与客观核实）</span>
+                <button type="button" class="toggle-btn is-absent" id="btn-c4" aria-pressed="false" onclick="toggleOntologyCond('c4')">当前：缺失</button>
+              </div>
+              <p class="condition-desc" id="desc-c4">实况：一审不公开且喝止辩护，检方称“不打算核实”，二审不开庭书面维持，控告血书被阻断。</p>
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="svg-box" style="margin-top:0;">
+              <svg id="ontology-svg" viewBox="0 0 540 215" role="img" aria-label="塞尔构成性规则公式实时图解">
+                <!-- X box -->
+                <rect x="10" y="25" width="130" height="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="75" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)" text-anchor="middle">X · 粗糙事实</text>
+                <text x="75" y="68" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="middle">零星网络转发</text>
+                <text x="75" y="86" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)" text-anchor="middle">边缘节点 · 粉丝&lt;100</text>
+
+                <!-- Arrow X to C -->
+                <line x1="140" y1="61" x2="178" y2="61" stroke="var(--outline)" stroke-width="1.5"/>
+                <polygon points="178,56 188,61 178,66" fill="var(--outline)"/>
+
+                <!-- C box -->
+                <rect id="svg-c-box" x="188" y="15" width="164" height="122" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="270" y="36" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)" text-anchor="middle">C · 规范性语境要件</text>
+                <text id="svg-c1" x="200" y="58" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">✕ C₁ 客观虚假事实</text>
+                <text id="svg-c2" x="200" y="78" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">✕ C₂ 主观明知证据</text>
+                <text id="svg-c3" x="200" y="98" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">✕ C₃ 严重混乱实害</text>
+                <text id="svg-c4" x="200" y="118" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">✕ C₄ 公正审理程序</text>
+
+                <!-- Arrow C to Y -->
+                <line id="svg-arrow-cy" x1="352" y1="61" x2="388" y2="61" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon id="svg-head-cy" points="388,56 398,61 388,66" fill="var(--primary)"/>
+
+                <!-- Y box -->
+                <rect id="svg-y-box" x="398" y="25" width="132" height="72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text id="svg-y-tag" x="464" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)" text-anchor="middle">Y · 地位功能失败</text>
+                <text id="svg-y-title" x="464" y="68" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-primary-container)" text-anchor="middle">制度性幻觉</text>
+                <text id="svg-y-sub" x="464" y="86" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)" text-anchor="middle">强权硬造“寻衅滋事”</text>
+
+                <!-- Bottom equation summary -->
+                <line x1="10" y1="162" x2="530" y2="162" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text id="svg-summary" x="10" y="185" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">诊断：语境 C 满足 0/4 项 — 判决不构成合法制度事实，属强制性地位功能僭越。</text>
+                <text id="svg-sub-summary" x="10" y="205" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">塞尔律令：脱离法定语境 C 而强行宣告 X = Y，摧毁的是法律本身的社会本体论根基。</text>
+              </svg>
+            </div>
+            <div id="sim-diagnosis-text">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COLLECTIVE INTENTIONALITY -->
+    <section id="sec-collective" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">第三重剖析 · 集体意向性与道义权力危机</span>
+        <span class="tag">COLLECTIVE INTENTIONALITY &amp; DEONTIC POWER</span>
+      </div>
+      <h2>从“我们意向”到“伪集体独白”：当司法放弃公共理由，只剩物理强制</h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            在塞尔的社会哲学中，一个关键问题是：制度性事实与粗糙暴力的根本区别在哪里？答案在于<strong>集体意向性（Collective Intentionality）</strong>。人类社会之所以能够共享货币、语言与法治，是因为社会成员在“我们意向”（We-intentions）的层面上达成了一种共同接受或承认——我们共同认同“满足证据裁判与排除合理怀疑的判决才具有剥夺公民自由的道义权力”。
+          </p>
+          <p>
+            因此，任何正当的刑事定罪都必须嵌入公共理性共同体的承认结构之中。然而，检视陈京元案的全流程，司法机关呈现出一种彻底的<strong>“去集体意向性”封闭结构</strong>：办案人员不是作为公共理性的代表去查明真相，而是退化为一套仅对上级权威与既定叙事负责的“伪集体（Pseudo-collective）”运作机制。
+          </p>
+          <p>
+            正如学者对本案的贝叶斯法理学与系统程序审查所指出的，司法系统在本案中不再进行“基于证据的概率更新”（本案先验概率接近于零、控方证据似然比接近于一，综合后验有罪概率仍趋近于零），而是转而执行<strong>“基于预设叙事的结论更新”</strong>：
+          </p>
+          <p>
+            同平台、同内容的大批转发网友未受任何追究，唯独针对特定知识分子采取选择性追诉；一审不公开开庭并剥夺自辩；二审不开庭并拒绝审查科学因果模型；狱中撰写的《控告血书》被狱警截留。塞尔在《社会实在的建构》中曾发出严厉警告：当制度性语言脱离了社会共同体的集体意向性来源时，它便不再构造真实的社会实在，而是在制造一种依靠暴力维持的幻觉。此时，法律所拥有的不再是令人信服的<strong>道义权威（Deontic Authority）</strong>，而只是令人恐惧的<strong>裸露强制力（Brute Force）</strong>。
+          </p>
+        </div>
+
+        <div>
+          <div class="pull-quote">
+            “社会世界是由我们共同建构的，而非单方面强加于我们的。当制度性语言脱离其社会意向性来源，它不再构造现实，而是构造幻觉。”
+            <cite>—— 约翰·塞尔《社会实在的建构》核心命题在本案中的回响</cite>
+          </div>
+
+          <div class="newsprint-panel">
+            <h3>共同体承认 vs. 封闭官僚循环（程序对比）</h3>
+            <div class="bs-table-wrap" style="margin:0;">
+              <table class="bs-table">
+                <thead>
+                  <tr>
+                    <th>制度维系环节</th>
+                    <th>集体意向性司法（理应）</th>
+                    <th>本案伪集体独白（实况）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>事实核查</strong></td>
+                    <td>公开查证，排除合理怀疑</td>
+                    <td>“我觉得是谣言，不打算核实”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>规则普遍性</strong></td>
+                    <td>法律面前人人平等</td>
+                    <td>同内容网友未究，唯针对学者定罪</td>
+                  </tr>
+                  <tr>
+                    <td><strong>法庭对话</strong></td>
+                    <td>允许“理由的给予与索取”</td>
+                    <td>不公开审理，当庭训斥“闭嘴！”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>上诉与纠错</strong></td>
+                    <td>二审开庭回应核心异议</td>
+                    <td>书面审理，要求被告自证无罪</td>
+                  </tr>
+                  <tr>
+                    <td><strong>救济与监督</strong></td>
+                    <td>申诉控告通道畅通</td>
+                    <td>《狱中自辩暨控告血书》被拒转达</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PHILOSOPHY OF MIND & CHINESE ROOM -->
+    <section id="sec-mind" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">第四重剖析 · 心智哲学、中文房间与背景能力</span>
+        <span class="tag">BIOLOGICAL NATURALISM &amp; BACKGROUND</span>
+      </div>
+      <h2>司法的“中文房间”化：只做句法匹配的官僚机器与被抹杀的背景能力</h2>
+
+      <p>
+        塞尔哲学的第二大支柱是其心智哲学——<strong>生物自然主义（Biological Naturalism）</strong>与举世闻名的<strong>“中文房间”论证（Chinese Room Argument, 1980）</strong>。在“中文房间”思想实验中，一个完全不懂中文的人待在封闭房间里，仅凭一本精密的符号规则手册，根据门缝递入的汉字形状机械地拼出正确的回复。房间外的人以为屋里的人懂中文，但事实上屋里的人对汉字的含义一无所知。由此塞尔得出铁律：<strong>纯粹的句法形式操作（Syntax）永远无法等同于真实的语义理解与心智意向性（Semantics &amp; Intentionality）</strong>。
+      </p>
+      <p>
+        令人震撼的是，昆明司法机关在本案中的运作方式，恰恰构成了一个现实版的<strong>“司法中文房间”</strong>。同时，塞尔强调，任何言语行为的正确理解都高度依赖行动者的<strong>背景能力（Background Capacities）</strong>——即个体所处的文化、学科训练与日常认知图式，以及意识不可还原的<strong>第一人称本体论（First-person Ontology）</strong>。
+      </p>
+
+      <!-- Dual Schematic SVG: Chinese Room Judicial Machine vs Scholar's Background -->
+      <div class="lab-frame">
+        <div class="lab-header">
+          <div>
+            <h3>机制图解：司法系统的“中文房间”句法匹配 vs. 学者的真实背景能力</h3>
+            <p class="panel-note" style="margin:0;">对比机械化的办案模板（仅处理符号外观，无视真实语义）与陈京元作为复杂系统研究者的意向性背景结构</p>
+          </div>
+          <span class="tag">SYNTAX ≠ SEMANTICS</span>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 880 315" role="img" aria-label="司法中文房间机制与学者背景能力对比示意图">
+            <!-- Left Panel: Judicial Chinese Room -->
+            <rect x="0" y="10" width="420" height="295" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="20" y="36" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">A. 司法“中文房间”：无语义理解的纯句法操作</text>
+            <line x1="20" y1="46" x2="400" y2="46" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Input -->
+            <rect x="20" y="62" width="380" height="52" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="32" y="82" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">输入符号（Syntax Tokens）</text>
+            <text x="32" y="100" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">[境外平台] + [政治漫画/敏感词] + [理学博士头衔]</text>
+
+            <line x1="210" y1="114" x2="210" y2="136" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="205,134 210,142 215,134" fill="var(--outline)"/>
+
+            <!-- Rulebook -->
+            <rect x="20" y="142" width="380" height="72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="32" y="164" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">房间内规则手册：《梳理情况说明》与模板推理</text>
+            <text x="32" y="184" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">若“涉及批评/敏感” → 映射为“虚假信息”</text>
+            <text x="32" y="202" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">若“学历 = 博士” → 自动推导“主观明知”</text>
+
+            <line x1="210" y1="214" x2="210" y2="236" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="205,234 210,242 215,234" fill="var(--outline)"/>
+
+            <!-- Output -->
+            <rect x="20" y="242" width="380" height="48" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="32" y="262" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">输出判决结论（无真实意向性）</text>
+            <text x="32" y="279" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">“犯罪事实清楚，证据确实充分”——完全忽略真实动机与后果</text>
+
+            <!-- Right Panel: Scholar Intentionality & Background -->
+            <rect x="450" y="10" width="430" height="295" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="470" y="36" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--secondary)">B. 学者心智意向性与背景能力（被裁判系统抹杀）</text>
+            <line x1="470" y1="46" x2="860" y2="46" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Layer 1 -->
+            <rect x="470" y="62" width="390" height="62" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="482" y="82" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">复杂系统科学背景能力（Background Capacities）</text>
+            <text x="482" y="100" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">以无标度网络幂律、Cohen阈值、SOC雪崩动力学评估信息传播：</text>
+            <text x="482" y="116" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">边缘节点微扰耗散归零（ΔH ≈ 0），物理上不可能致乱。</text>
+
+            <!-- Layer 2 -->
+            <rect x="470" y="138" width="390" height="62" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="482" y="158" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">认知与认识论动机（Epistemic Intentionality）</text>
+            <text x="482" y="176" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">援引哥德尔不完备性与洞穴隐喻：对多元观点存疑、存档与探究；</text>
+            <text x="482" y="192" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">高学历体现的是“认识论谦逊”，而非“明知故犯之恶意”。</text>
+
+            <!-- Layer 3 -->
+            <rect x="470" y="214" width="390" height="76" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="482" y="234" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">第一人称本体论与人格尊严（First-Person Ontology）</text>
+            <text x="482" y="252" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">认罪意味着强迫一个求真者公开否定自身心智结构（人格解体）；</text>
+            <text x="482" y="269" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">拒不认罪与《血书》申诉，是对内在心智自主性与语义真实的捍卫。</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="editorial-split-even" style="margin-top: var(--space-lg);">
+        <div>
+          <h3>高学历推定“明知”的哲学倒置</h3>
+          <p>
+            一审判决书最具争议的逻辑之一，是“被告具有很高学历和知识水平，应辨别是非……故主观上具有明知”。在塞尔看来，这不仅违反了《刑诉法》的证明标准，更粗暴地撕裂了行动者的<strong>背景能力</strong>。作为系统动力学与物理学研究者，陈博士的真实背景能力恰恰引导他得出相反的理性认知：一方面，他对外国使领馆等公开信源具有常人水平的合理信赖，对多元思潮保持学术存疑；另一方面，他运用无标度网络渗流理论与涨落-耗散定理清晰地知道，自己这个不足百粉的边缘节点不可能引发任何社会秩序相变。判决书抽空了“高学历”背后的真实科研背景，只将其保留为一个用来加重道义谴责的空洞标签。
+          </p>
+        </div>
+        <div>
+          <h3>认罪要求与“第一人称本体论”的冲突</h3>
+          <p>
+            塞尔坚决反对将主观意识经验完全还原为第三人称的物理或官僚记录——痛苦、信念与探究意图具有不可消除的<strong>第一人称本体论（First-person Ontology）</strong>。对于陈博士而言，自由探究、理性怀疑与诚实表达构成其自我实现的核心机制。司法系统在缺乏客观危害证据的情况下要求其“认罪认罚”，本质上是试图用第三人称的外部制度标签（“寻衅滋事犯”），强行覆盖并摧毁其第一人称的心智真实。他在狱中拒绝认罪并坚持撰写《血书》，在心智哲学意义上正是对主体意向性自主权的最后坚守。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REALISM, DERRIDA DEBATE & THE BLOOD LETTER -->
+    <section id="sec-realism" class="section-open reveal">
+      <div class="section-header-row">
+        <span class="section-label">第五重剖析 · 外部实在论、德里达论战与抗辩归旨</span>
+        <span class="tag">EXTERNAL REALISM &amp; THE RESISTANCE</span>
+      </div>
+      <h2>超越“塞尔式假设”的伪装：外部实在的证伪与《血书》的语言复位</h2>
+
+      <p>
+        在《社会实在的建构》后半部及《心智、语言与社会》（1998）中，塞尔为整套制度哲学锚定了一块坚硬的基石：<strong>外部世界现实主义（External Realism）</strong>与<strong>真理符合论（Correspondence Theory of Truth）</strong>。即便货币和法律是人类社会建构的，但一切言语、判断与社会实在最终都坐落在一个独立于人类主观意愿和权力表征的客观世界之上。判断一个断言是否为真，必须看它是否与独立存在的外部事实相符合。
+      </p>
+
+      <div class="editorial-split">
+        <div>
+          <h3>自然对照实验对“严重混乱”的直接证伪</h3>
+          <p>
+            陈博士刑满释放后核实确认，所有涉案帖文至今仍完整留存于互联网上，且处于“无人关注、无转发、无讨论”的静默状态。这构成了一个近乎完美的自然对照实验：在外部实在世界中，“公共秩序严重混乱”这一被判决书反复宣告的能指，从未指称过任何真实发生的物理或社会事件。从塞尔的真理符合论来看，建立在与外部实在彻底脱节之上的定罪命题，既不是事实描述，也不是有效制度建构，而是单纯的语义悬空。
+          </p>
+
+          <h3>厘清“德里达—塞尔论战”在本案中的双重启示</h3>
+          <p>
+            值得在法哲学上作精细辨析的是：20世纪70年代，解构主义哲学家雅克·德里达（Jacques Derrida）曾围绕奥斯汀的言语行为理论，与塞尔展开著名的“意图与语境”大论战（详见《签名 事件 上下文》与《Limited Inc》）。在这场论战中，塞尔捍卫“说话者的主观意图”与“可确定的语境”；而德里达则指出，符号具有脱离原初意图的“可重复性/可引用性（Iterability）”，“语境永远不可饱和（Context is never saturated）”，任何宣称彻底掌握了唯一意图和封闭语境的举动，都潜藏着形而上学的暴力。
+          </p>
+          <p>
+            审视昆明司法机关的判决逻辑，我们必须严格区分<strong>“权力的修辞盗用”</strong>与<strong>“塞尔的真实哲学”</strong>。判决书表面上摆出了一种极端的“塞尔式姿态”——假定法庭可以在闭环语境中绝对锁定转发者的单一恶性意图。但塞尔本人绝不可能背书这种判决，因为：第一，判决书恰恰用“学历标签”篡改了说话者真实的学术意图，违背了塞尔的“真诚条件”与“背景能力”理论；第二，真正的塞尔哲学同时要求制度事实经受外部实在论与公共合理性（Reason-giving）的检验，而这正是本案判决最缺乏的根基。
+          </p>
+        </div>
+
+        <div>
+          <div class="newsprint-panel">
+            <h3>《狱中自辩暨控告血书》的言语行为反切</h3>
+            <p style="font-size:0.95rem;">
+              耐人寻味的是，陈京元博士在狱中撰写的《血书》中，直接援引了奥斯汀与塞尔的言语行为理论来解构司法文书的合法性：
+            </p>
+            <p style="font-size:0.95rem;">
+              <strong>1. 自我定位为“无效施事”：</strong>陈博士指出，一个粉丝稀疏、无组织动员力的个人账号，其网络转发在物理与语用上仅是“无关紧要的无效施事（Infelicitous Act）”，根本无法创设社会危害；
+            </p>
+            <p style="font-size:0.95rem;">
+              <strong>2. 揭露判决的“述行暴力”：</strong>真正具备强力塑造社会现实、实施话语暴力的，恰恰是公诉书与判决书这类带有制度强制授权的官方“述行语/宣告行为”；
+            </p>
+            <p style="font-size:0.95rem;">
+              <strong>3. 阻断后的身体性剩余：</strong>当狱警拒绝转达《血书》、法庭关闭“理由的空间”时，以血书形式进行的控诉，成为拒绝被强权语言同化的最后理性见证——它以理性重申了语言与外部实在的自然联系。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <details class="bs-details">
+        <summary>展开：约翰·塞尔四大哲学支柱与陈京元案系统对照总表</summary>
+        <div class="details-body">
+          <div class="bs-table-wrap">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th>塞尔哲学维度</th>
+                  <th>核心命题与代表作</th>
+                  <th>本案司法实践表现</th>
+                  <th>系统性法哲学诊断</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>言语行为理论</strong></td>
+                  <td>五大言外分类；适切条件（准备、命题内容、真诚、本质条件）《言语行为》《表达与意义》</td>
+                  <td>将艺术、情感、学术转发统一压扁为“虚假断言”；庭审喝止辩护，检方拒不核实证据</td>
+                  <td>犯下言类范畴错误；判决这一宣告式言语行为因程序与真诚条件破产而“失效/滥用”</td>
+                </tr>
+                <tr>
+                  <td><strong>社会本体论</strong></td>
+                  <td>构成性规则 <code>X counts as Y in C</code>；制度性事实与地位功能《社会实在的建构》</td>
+                  <td>在“虚假性”“明知”“严重混乱”等语境 C 缺失时，强行宣告“转发算作寻衅滋事”</td>
+                  <td>制度性事实建构失败，以强权单方面虚构替代事实认定，侵蚀法律制度的本体实在</td>
+                </tr>
+                <tr>
+                  <td><strong>集体意向性</strong></td>
+                  <td>道义权力依赖于共同体的集体承认（We-intentions）《造就社会世界》</td>
+                  <td>选择性执法（同内容网友未究）；不公开一审；二审不开庭；阻断《血书》申诉</td>
+                  <td>以局部官僚“伪集体”的权力独白僭越公共理性共识，道义权威退化为裸露强制</td>
+                </tr>
+                <tr>
+                  <td><strong>心智与背景</strong></td>
+                  <td>生物自然主义；中文房间（句法≠语义）；背景能力与第一人称本体论《意向性》</td>
+                  <td>模板式《梳理说明》匹配敏感标签；将博士科研背景反转为“必然明知故意”</td>
+                  <td>司法系统堕落为机械的“中文房间”；粗暴抹杀学者背景能力与内在心智自主性</td>
+                </tr>
+                <tr>
+                  <td><strong>外部实在论</strong></td>
+                  <td>存在独立于表征的客观世界；真理符合论与理性行动《心智、语言与社会》</td>
+                  <td>所有涉案帖文至今在线且无人关注，却在无现实混乱证据下判定“造成严重混乱”</td>
+                  <td>定罪命题脱离外部客观实在，在真理符合论上完全落空，违背法治的客观理性根基</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <div class="pull-quote" style="margin-top: var(--space-lg);">
+        “一个健康的社会，法律不应是单向度权力的独白，而应是集体意向性与公共理性的制度表达。当真理与秩序不再经由外部实在与自由说理来证成，而只靠宣告来维系时，制度本身便已陷入语言的虚空。”
+        <cite>—— 基于约翰·塞尔语言哲学与社会本体论的综合评估结语</cite>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer reveal">
+      <div class="section-header-row" style="margin-bottom: var(--space-sm);">
+        <span class="section-label" style="color: var(--on-surface);">资料来源与理论依据说明</span>
+      </div>
+      <p style="max-width: 85ch; margin-bottom: var(--space-sm);">
+        <strong>案件事实与法理依据：</strong> 整理自陈京元案一审判决书（（2023）云0112刑初57号）、二审裁定书及程序审查档案（2019–2025年时间线）、《中华人民共和国刑法》第293条、《两高关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》第5条第2款、《刑事诉讼法》第51条与第55条，以及复杂系统动力学（无标度网络、Cohen渗流阈值、SOC雪崩动力学、香农信息熵）与司法心理学论证评估。
+      </p>
+      <p style="max-width: 85ch;">
+        <strong>哲学文献支撑：</strong> 约翰·塞尔（John R. Searle）核心著作：《言语行为》（<em>Speech Acts</em>, 1969）、《表达与意义》（<em>Expression and Meaning</em>, 1979）、《心智、大脑与程序》（<em>Minds, Brains, and Programs</em>, 1980）、《意向性》（<em>Intentionality</em>, 1983）、《社会实在的建构》（<em>The Construction of Social Reality</em>, 1995）、《心智、语言与社会》（<em>Mind, Language and Society</em>, 1998）、《行动中的理性》（<em>Rationality in Action</em>, 2001）与《造就社会世界》（<em>Making the Social World</em>, 2010），并结合 J.L. 奥斯汀言语行为理论及“德里达—塞尔论战”学术史料。
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // 1. Speech Act & Felicity Audit Data (all strings in backticks for defensive safety)
+    const SPEECH_CASES = [
+      {
+        title: `样本一：转发《撑伞女孩》《川普跪姿》等政治讽刺漫画`,
+        actor: `陈京元（普通公民 / 边缘节点账号）`,
+        searleType: `表达式（Expressives）与象征性美学转述`,
+        intention: `审美关注、讽刺意象留存或表达个人观点态度，不含有客观可验证的事实命题断言。`,
+        judicialRecode: `被侦查与裁判文书强行重编码为“散布虚假信息（谣言）”，视作承担刑事真值责任的“恶意断言（Assertives）”。`,
+        diagnosis: `范畴错误（Category Mistake）：艺术漫画根本不具备“真/假”二元物理属性。正如将李白诗句判定为“虚假信息”一样，判决剥夺了表达式言外力量的合法语境。`,
+        felicity: [
+          { name: `命题内容条件`, status: `不适用（非事实陈述）`, badge: `fail`, note: `漫画属象征与价值表达，无客观真值条件可供证伪。` },
+          { name: `准备条件（语境）`, status: `被司法强行剥离`, badge: `fail`, note: `忽略网络文化转发惯例，将个人艺术分享塞入“街头寻衅”语境。` },
+          { name: `取效后果（严重混乱）`, status: `零因果关联`, badge: `fail`, note: `粉丝不足百人，转发量微弱，未引发任何社会波澜。` }
+        ]
+      },
+      {
+        title: `样本二：转发蜡烛纪念图与主观情感抒发帖文`,
+        actor: `陈京元（独立学者 / 私人社交记录）`,
+        searleType: `表达式（Expressives）—— 内心历史记忆与情绪表露`,
+        intention: `表达悲悯、纪念或情绪共鸣等主观性心理活动，属于《宪法》第35条涵摄下的私人精神与表达空间。`,
+        judicialRecode: `打包归入“攻击核心和体制的虚假信息”，作为“起哄闹事”的客观罪证。`,
+        diagnosis: `意图归因谬误与语用断裂：将纯粹面向自身与极小圈层的情感表达，强行翻译成带有组织煽动力的公共骚乱行为，以政治不忠标签替代真值检验。`,
+        felicity: [
+          { name: `命题内容条件`, status: `无真假属性`, badge: `fail`, note: `主观情感与历史纪念表达不是事实报道，无法构成“造谣”。` },
+          { name: `真诚条件（说话者）`, status: `存在真诚情感意图`, badge: `pass`, note: `行动者意图为私人情感寄托，无恶意欺诈或制造恐慌之故意。` },
+          { name: `取效后果（严重混乱）`, status: `实证归零`, badge: `fail`, note: `至今在线可查且无人讨论，不存在所谓“言后扰乱后果”。` }
+        ]
+      },
+      {
+        title: `样本三：转发哈耶克经济学评论与美国使领馆公开推文`,
+        actor: `陈京元（复杂系统与跨学科独立学者）`,
+        searleType: `非断言性信息存档（Non-assertoric Archiving / Quotation）`,
+        intention: `学术资料搜集、理论比较与认知开放（“保存到账号下以备进一步研究分析”），遵循“引用 ≠ 赞同，转发 ≠ 断言”。`,
+        judicialRecode: `视同“明知是虚假信息而故意传播”，并以“博士高学历”推定其必知虚假。`,
+        diagnosis: `对“命题态度（Propositional Attitude）”的粗暴抹杀：学术引用和研究存档是知识探索的常态，官方认证使领馆账号内容更属合理信赖范畴；判决将开放探究倒置为主观罪过。`,
+        felicity: [
+          { name: `命题内容条件`, status: `多为公开观点或官方发言`, badge: `fail`, note: `外国政要与经济学观点属公共话语样本，非捏造之虚假事实。` },
+          { name: `背景能力适配`, status: `被裁判者无视`, badge: `fail`, note: `裁判者未进入学者的“研究存档”背景能力，强加恶意指控。` },
+          { name: `取效后果（严重混乱）`, status: `零因果关联`, badge: `fail`, note: `无传播链、无舆情冲击、无任何现实公共服务瘫痪。` }
+        ]
+      },
+      {
+        title: `样本四：一审法官当庭喝止被告自辩（“闭嘴！”）`,
+        actor: `一审主审法官（制度性权力主体）`,
+        searleType: `指令式（Directives）—— 依托法庭强制权的程序压制`,
+        intention: `终止被告人运用复杂系统理论（如CAP定理、SOC模型）及法理进行实质性抗辩，封闭法庭内的“理由交换空间”。`,
+        judicialRecode: `形式上被包装为“维持法庭秩序的审判指挥权”。`,
+        diagnosis: `格赖斯合作原则与塞尔对话承诺的全面违背：司法庭审的核心功能是在理性博弈中查明真相；当权力指令直接封堵论证通道，法庭便从“理由的逻辑空间”退化为纯因果暴力装置。`,
+        felicity: [
+          { name: `准备条件（程序正当）`, status: `严重违反《刑诉法》`, badge: `fail`, note: `剥夺被告人法定辩护权与最后陈述权，破坏正当程序要件。` },
+          { name: `真诚条件（公正意愿）`, status: `意向性匮乏`, badge: `fail`, note: `反映出裁决前已预断结论，不愿听取并回应科学反证。` },
+          { name: `本质条件（法庭功能）`, status: `功能异化`, badge: `fail`, note: `审判指令本应服务于查明事实，此处却沦为压制理性的工具。` }
+        ]
+      },
+      {
+        title: `样本五：一审及二审宣告“陈京元犯寻衅滋事罪”`,
+        actor: `昆明市西山区法院 / 昆明市中院（国家司法机关）`,
+        searleType: `宣告式（Declaratives）—— 创设“罪犯”制度性事实的最高言语行为`,
+        intention: `通过权威宣判改变陈京元的法律身份与人身自由状态（将自由公民宣告为有期徒刑1年8个月罪犯）。`,
+        judicialRecode: `自称“事实清楚，证据确实充分，依法作出裁判”。`,
+        diagnosis: `制度性宣告的适切性崩溃（Infelicitous Misfire & Abuse）：宣告式行为无需真假验证，却极度依赖法定准备条件（充分证据、公开开庭）与真诚条件（确信排除合理怀疑）。二者全盘落空，使其成为“伪施事仪式”。`,
+        felicity: [
+          { name: `准备条件（法定证据链）`, status: `三大断裂 · 严重不足`, badge: `fail`, note: `无混乱记录、无明知证据、无电子数据完整性校验，仅凭《梳理说明》。` },
+          { name: `准备条件（审理程序）`, status: `程序虚置`, badge: `fail`, note: `一审不公开、二审不开庭并倒置举证责任（“未提交新证据”）。` },
+          { name: `真诚条件（司法确信）`, status: `被标签推定替代`, badge: `fail`, note: `检察官称“不打算核实”，法官以高学历代替客观故意证明，属言语滥用。` }
+        ]
+      }
+    ];
+
+    function selectSpeechCase(index, btnEl) {
+      const container = document.getElementById('speech-lab-output');
+      if (!container) return;
+
+      const btns = document.querySelectorAll('#speech-lab .bs-btn');
+      btns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+
+      const item = SPEECH_CASES[index];
+      if (!item) return;
+
+      let felicityHtml = '';
+      item.felicity.forEach(function(f) {
+        const cls = f.badge === 'pass' ? 'status-pass' : 'status-fail';
+        felicityHtml += `
+          <li>
+            <strong>${f.name}</strong>
+            <span><span class="status-stamp ${cls}">${f.status}</span></span>
+            <span>${f.note}</span>
+          </li>
+        `;
+      });
+
+      container.innerHTML = `
+        <div style="border-bottom: var(--rule-column); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+          <div class="figure-kicker" style="color: var(--primary);">${item.actor}</div>
+          <h3 style="margin-top: var(--space-xs);">${item.title}</h3>
+        </div>
+        <div class="lab-grid-3">
+          <div>
+            <div class="figure-kicker">塞尔言语行为归类与真实意图</div>
+            <p style="font-weight:700; color:var(--secondary); margin-bottom:var(--space-xs);">${item.searleType}</p>
+            <p style="font-size:0.9375rem;">${item.intention}</p>
+          </div>
+          <div>
+            <div class="figure-kicker">司法文书的强制重编码</div>
+            <p style="font-size:0.9375rem; color:var(--on-primary-container); background:var(--primary-container); padding:var(--space-sm);">${item.judicialRecode}</p>
+          </div>
+          <div>
+            <div class="figure-kicker">塞尔语用学核心诊断</div>
+            <p style="font-size:0.9375rem;">${item.diagnosis}</p>
+          </div>
+        </div>
+        <div style="margin-top: var(--space-lg);">
+          <div class="figure-kicker">适切条件（Felicity Conditions）逐项审计</div>
+          <ul class="felicity-list">
+            ${felicityHtml}
+          </ul>
+        </div>
+      `;
+    }
+
+    // 2. Social Ontology Simulator (X counts as Y in C)
+    const ontologyState = {
+      c1: false,
+      c2: false,
+      c3: false,
+      c4: false
+    };
+
+    const COND_META = {
+      c1: {
+        presentLabel: `当前：满足`,
+        absentLabel: `当前：缺失`,
+        presentDesc: `规范假设：涉案文本为具体可证伪的虚假事实陈述（而非艺术漫画、情感表达或学术观点）。`,
+        absentDesc: `实况：涉案内容含政治漫画、情绪抒发、学术观点及外国官方演讲，无法适用真值二元检验，仅凭《梳理说明》打包定性。`,
+        svgText: `C₁ 客观虚假事实`
+      },
+      c2: {
+        presentLabel: `当前：满足`,
+        absentLabel: `当前：缺失`,
+        presentDesc: `规范假设：控方出示了聊天记录、笔记或辟谣告知等直接证据，排除合理怀疑地证明其主观“明知”。`,
+        absentDesc: `实况：无聊天记录、批注或辟谣告知证据，法院以“博士研究生高学历应辨别是非”替代事实举证。`,
+        svgText: `C₂ 主观明知证据`
+      },
+      c3: {
+        presentLabel: `当前：满足`,
+        absentLabel: `当前：缺失`,
+        presentDesc: `规范假设：转发行为在现实中引发了可核查的群体事件、公共服务瘫痪或重大社会恐慌。`,
+        absentDesc: `实况：无警情记录、无群体事件、无舆情报告；物理上为亚临界边缘节点，且至今帖文可查却无人问津。`,
+        svgText: `C₃ 严重混乱实害`
+      },
+      c4: {
+        presentLabel: `当前：满足`,
+        absentLabel: `当前：缺失`,
+        presentDesc: `规范假设：庭审依法公开，充分听取科学专家辅助意见与自辩，二审实质开庭审查事实。`,
+        absentDesc: `实况：一审不公开且喝止辩护，检方称“不打算核实”，二审不开庭书面维持，控告血书被阻断。`,
+        svgText: `C₄ 公正审理程序`
+      }
+    };
+
+    function renderOntologySim() {
+      let satisfiedCount = 0;
+      const keys = ['c1', 'c2', 'c3', 'c4'];
+
+      keys.forEach(function(k) {
+        const isOn = ontologyState[k];
+        if (isOn) satisfiedCount += 1;
+
+        const card = document.getElementById('card-' + k);
+        const btn = document.getElementById('btn-' + k);
+        const desc = document.getElementById('desc-' + k);
+        const svgText = document.getElementById('svg-' + k);
+
+        if (card) {
+          if (isOn) card.classList.add('is-present');
+          else card.classList.remove('is-present');
+        }
+        if (btn) {
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          btn.textContent = isOn ? COND_META[k].presentLabel : COND_META[k].absentLabel;
+          if (isOn) btn.classList.remove('is-absent');
+          else btn.classList.add('is-absent');
+        }
+        if (desc) {
+          desc.textContent = isOn ? COND_META[k].presentDesc : COND_META[k].absentDesc;
+        }
+        if (svgText) {
+          svgText.textContent = (isOn ? '✓ ' : '✕ ') + COND_META[k].svgText;
+          svgText.setAttribute('fill', isOn ? 'var(--secondary)' : 'var(--primary)');
+        }
+      });
+
+      const cBox = document.getElementById('svg-c-box');
+      const arrowCy = document.getElementById('svg-arrow-cy');
+      const headCy = document.getElementById('svg-head-cy');
+      const yBox = document.getElementById('svg-y-box');
+      const yTag = document.getElementById('svg-y-tag');
+      const yTitle = document.getElementById('svg-y-title');
+      const ySub = document.getElementById('svg-y-sub');
+      const summary = document.getElementById('svg-summary');
+      const subSummary = document.getElementById('svg-sub-summary');
+      const diagBox = document.getElementById('sim-diagnosis-text');
+
+      const allMet = satisfiedCount === 4;
+
+      if (cBox) {
+        cBox.setAttribute('fill', allMet ? 'var(--surface-container-low)' : 'var(--primary-container)');
+        cBox.setAttribute('stroke', allMet ? 'var(--secondary)' : 'var(--primary)');
+      }
+      if (arrowCy) {
+        arrowCy.setAttribute('stroke', allMet ? 'var(--secondary)' : 'var(--primary)');
+        if (allMet) arrowCy.removeAttribute('stroke-dasharray');
+        else arrowCy.setAttribute('stroke-dasharray', '4,3');
+      }
+      if (headCy) headCy.setAttribute('fill', allMet ? 'var(--secondary)' : 'var(--primary)');
+
+      if (yBox) {
+        yBox.setAttribute('fill', allMet ? 'var(--surface-container-low)' : 'var(--primary-container)');
+        yBox.setAttribute('stroke', allMet ? 'var(--secondary)' : 'var(--primary)');
+      }
+      if (yTag) {
+        yTag.textContent = allMet ? `Y · 合法地位功能` : `Y · 地位功能失败`;
+        yTag.setAttribute('fill', allMet ? 'var(--secondary)' : 'var(--primary)');
+      }
+      if (yTitle) {
+        yTitle.textContent = allMet ? `有效制度性事实` : (satisfiedCount === 0 ? `制度性幻觉` : `残缺的制度建构`);
+        yTitle.setAttribute('fill', allMet ? 'var(--on-surface)' : 'var(--on-primary-container)');
+      }
+      if (ySub) {
+        ySub.textContent = allMet ? `X 在 C 下合法算作 Y` : `强权硬造“寻衅滋事”`;
+        ySub.setAttribute('fill', allMet ? 'var(--on-surface-variant)' : 'var(--on-primary-container)');
+      }
+
+      if (summary) {
+        summary.setAttribute('fill', allMet ? 'var(--secondary)' : 'var(--primary)');
+        summary.textContent = allMet
+          ? `诊断：语境 C 满足 4/4 项 — 构成性规则生效，X 在完整规范语境中合法算作制度事实 Y。`
+          : `诊断：语境 C 仅满足 ${satisfiedCount}/4 项 — 构成条件断裂，判决不构成合法制度事实，属强权地位虚构。`;
+      }
+      if (subSummary) {
+        subSummary.textContent = allMet
+          ? `塞尔律令：唯有当公共规则与客观事实均完备时，刑罚的道义权力才获得集体承认。`
+          : `塞尔律令：脱离法定语境 C 而强行宣告 X = Y，摧毁的是法律本身的社会本体论根基。`;
+      }
+
+      if (diagBox) {
+        if (allMet) {
+          diagBox.innerHTML = `
+            <p style="font-size:0.95rem; margin-top:var(--space-sm);">
+              <strong style="color:var(--secondary);">规范状态（合法建构）：</strong>当 C₁ 至 C₄ 全部具备实证支撑时，司法机关的宣告行为满足了“X 在 C 中算作 Y”的构成性规则，由此产生的道义权力（定罪与刑罚）具有客观合法性与共同体可接受性。
+            </p>
+          `;
+        } else if (satisfiedCount === 0) {
+          diagBox.innerHTML = `
+            <p style="font-size:0.95rem; margin-top:var(--space-sm);">
+              <strong style="color:var(--primary);">本案实况（零条件强制虚构）：</strong>四个构成性语境要件在本案卷宗中全面缺位。法院在仅有“粗糙物理转发（X）”的情况下，直接跳越整个语境层 C 宣告“有罪（Y）”。在塞尔社会本体论中，这不是发现犯罪，而是通过语言权力的单向施压制造了一张空壳的“罪犯”标签。
+            </p>
+          `;
+        } else {
+          diagBox.innerHTML = `
+            <p style="font-size:0.95rem; margin-top:var(--space-sm);">
+              <strong style="color:var(--primary);">部分缺失状态（要件断裂）：</strong>刑法构成性规则要求全部语境要件同时闭合（全称合取）。即便满足 ${satisfiedCount} 项，只要其余 ${4 - satisfiedCount} 项存在结构性断裂，依据《刑诉法》第55条与塞尔的构成规则理论，制度事实 Y 依然无法合法生成。
+            </p>
+          `;
+        }
+      }
+
+      // Sync preset button active states
+      const btnActual = document.getElementById('preset-actual');
+      const btnThreshold = document.getElementById('preset-threshold');
+      if (btnActual && btnThreshold) {
+        if (satisfiedCount === 0) {
+          btnActual.classList.add('active');
+          btnThreshold.classList.remove('active');
+        } else if (satisfiedCount === 4) {
+          btnThreshold.classList.add('active');
+          btnActual.classList.remove('active');
+        } else {
+          btnActual.classList.remove('active');
+          btnThreshold.classList.remove('active');
+        }
+      }
+    }
+
+    function toggleOntologyCond(key) {
+      if (!(key in ontologyState)) return;
+      ontologyState[key] = !ontologyState[key];
+      renderOntologySim();
+    }
+
+    function applyOntologyPreset(mode) {
+      const val = (mode === 'threshold');
+      ontologyState.c1 = val;
+      ontologyState.c2 = val;
+      ontologyState.c3 = val;
+      ontologyState.c4 = val;
+      renderOntologySim();
+    }
+
+    // 3. Scroll Reveal & Nav Active Observer
+    document.addEventListener('DOMContentLoaded', function() {
+      const firstBtn = document.querySelector('#speech-lab .bs-btn');
+      selectSpeechCase(0, firstBtn);
+      renderOntologySim();
+
+      // Reveal observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) { revObs.observe(el); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+
+      // Active section nav tracking
+      const navLinks = document.querySelectorAll('.toc-nav a');
+      const sections = document.querySelectorAll('section[id]');
+      if ('IntersectionObserver' in window && navLinks.length && sections.length) {
+        const navObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function(link) {
+                if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                else link.classList.remove('active');
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(function(sec) { navObs.observe(sec); });
+      }
+    });
+  </script>
+</body>
+</html>
