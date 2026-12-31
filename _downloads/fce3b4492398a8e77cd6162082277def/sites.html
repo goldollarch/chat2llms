@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>理由空间的封闭与道义记分的篡改：罗伯特·布兰顿语言哲学视域下的陈京元案系统分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .masthead-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .en-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'Source Sans 3', var(--font-label);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick Jump Navigation on Masthead Line */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .toc-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .toc-link {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      font-weight: 500;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Key Figures Hairline Row */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Narrative Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 30ch;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-flow {
+      max-width: 64ch;
+    }
+    .prose-flow p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-flow p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Two-column editorial layout for text + paired visual */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .editorial-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      max-width: 58ch;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Concept Quartet (4 Brandomian Pillars) */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-lg);
+    }
+    .concept-cell {
+      padding: var(--space-lg);
+      border-bottom: var(--rule-column);
+    }
+    .concept-cell:nth-child(odd) {
+      border-right: var(--rule-column);
+      padding-left: 0;
+    }
+    .concept-cell:nth-child(even) {
+      padding-right: 0;
+    }
+    .concept-cell:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+    .concept-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .concept-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .concept-desc {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Controls - Broadsheet Square Style */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      align-items: center;
+    }
+    .btn-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-tab:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-toggle:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-toggle.active {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-toggle.active-claret {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Stage Panel (Single Filled Aside/Object) */
+    .stage-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .stage-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .stage-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .stage-col-left {
+      border-right: var(--rule-column);
+      padding-right: var(--space-lg);
+    }
+    .stage-col-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stage-col-label.claret {
+      color: var(--primary);
+    }
+    .stage-diagnosis {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+      font-size: 0.96875rem;
+    }
+    .stage-diagnosis strong {
+      color: var(--primary);
+    }
+
+    /* Broadsheet Ruled Tables (No Zebra, No Vertical Gridlines) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.9375rem;
+    }
+    table.ledger-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.ledger-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.ledger-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.ledger-table tbody tr.row-highlight {
+      background-color: var(--primary-container);
+    }
+    table.ledger-table tbody tr.row-highlight td {
+      color: var(--on-surface);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .cell-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .status-claret { color: var(--primary); }
+    .status-teal { color: var(--secondary); }
+    .status-ink { color: var(--on-surface); }
+
+    /* SVG Figures */
+    .figure-block {
+      margin: var(--space-lg) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+    }
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-standfirst {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .figure-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+    .svg-container {
+      width: 100%;
+      min-height: 240px;
+      overflow: hidden;
+    }
+    .svg-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Four Discourse Categories Matrix */
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-md);
+    }
+    .taxonomy-card {
+      padding: var(--space-lg);
+      border-bottom: var(--rule-column);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .taxonomy-card:nth-child(odd) {
+      border-right: var(--rule-column);
+      padding-left: 0;
+    }
+    .taxonomy-card:nth-child(even) {
+      padding-right: 0;
+    }
+    .taxonomy-card:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+    .taxonomy-card.dimmed {
+      opacity: 0.32;
+    }
+    .taxonomy-card.focused {
+      background-color: var(--surface-container-low);
+      padding-left: var(--space-md);
+      padding-right: var(--space-md);
+    }
+    .taxonomy-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .taxonomy-example {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+    .taxonomy-row {
+      font-size: 0.9375rem;
+      padding-top: var(--space-xs);
+      border-top: var(--rule-column);
+      margin-top: var(--space-xs);
+    }
+
+    /* Collapsible Secondary Methodology / Philosophical Cross-Reference */
+    details.editorial-note {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+    }
+    details.editorial-note summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.editorial-note summary::-webkit-details-marker {
+      display: none;
+    }
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      margin-top: var(--space-sm);
+    }
+
+    /* Prescription List */
+    .prescription-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-md);
+    }
+    .prescription-item {
+      padding: var(--space-lg);
+      border-bottom: var(--rule-column);
+    }
+    .prescription-item:nth-child(odd) {
+      border-right: var(--rule-column);
+      padding-left: 0;
+    }
+    .prescription-item:nth-child(even) {
+      padding-right: 0;
+    }
+    .prescription-item:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    /* Colophon & Sources */
+    footer.colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      margin-top: var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Scroll reveal */
+    .reveal-block {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-block.pending {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .reveal-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 860px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .editorial-split,
+      .editorial-split-wide,
+      .stage-columns,
+      .colophon-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-col-left {
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-right: 0;
+        padding-bottom: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .concept-grid,
+      .taxonomy-grid,
+      .prescription-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .concept-cell,
+      .taxonomy-card,
+      .prescription-item {
+        border-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-bottom: var(--rule-column) !important;
+      }
+      .concept-cell:last-child,
+      .taxonomy-card:last-child,
+      .prescription-item:last-child {
+        border-bottom: 0 !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead" aria-label="专题导言与报头">
+      <div class="masthead-line">
+        <span>规范语用学与司法推理档案 · <span class="en-kicker">NORMATIVE PRAGMATICS DOSSIER</span></span>
+        <div class="masthead-meta-group">
+          <span>理论框架：罗伯特·布兰顿《使之清晰》（<span class="en-kicker">Making It Explicit</span>）</span>
+          <span>审查对象：陈京元博士“寻衅滋事”案</span>
+        </div>
+      </div>
+
+      <h1>理由空间的封闭与道义记分的篡改</h1>
+      <p class="standfirst">
+        从罗伯特·布兰顿（Robert Brandom）的推理主义语义学与规范语用学出发，陈京元博士案并非一场单纯的事实真伪或法条适用争议，而是一次“给出理由与索取理由的游戏”被物理强权暴力中止、四类异质话语的推理角色被强行压缩、以及个体在“道义记分板”被单向改写后以《狱中自辩暨控告血书》向未来共同体重新立下“道义存单”的哲学事件。
+      </p>
+
+      <nav class="toc-strip" aria-label="章节导览">
+        <span class="toc-label">卷宗索引：</span>
+        <a class="toc-link" href="#sec-1">01 理论标尺：理由的游戏</a>
+        <a class="toc-link" href="#sec-2">02 理由空间的清场</a>
+        <a class="toc-link" href="#sec-3">03 道义记分板篡改</a>
+        <a class="toc-link" href="#sec-4">04 推理暴力与实质断裂</a>
+        <a class="toc-link" href="#sec-5">05 物理殖民与道义存单</a>
+        <a class="toc-link" href="#sec-6">06 重启规范博弈</a>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES STRIP -->
+    <section class="columns" aria-label="核心案件事实与规范指标">
+      <div>
+        <div class="metric-label">一审实判刑期</div>
+        <div class="metric-value">1 年 8 个月</div>
+        <span class="tag">不公开审理 · 二审书面驳回</span>
+      </div>
+      <div>
+        <div class="metric-label">涉案内容异质类别</div>
+        <div class="metric-value">4 类话语</div>
+        <span class="tag">统一“梳理”为单一虚假信息</span>
+      </div>
+      <div>
+        <div class="metric-label">账号边缘节点量级</div>
+        <div class="metric-value">&lt; 100 粉丝</div>
+        <span class="tag">互动近零 · 信噪比 SNR ≪ 1</span>
+      </div>
+      <div>
+        <div class="metric-label">事后现实秩序验证</div>
+        <div class="metric-value">0 群体混乱</div>
+        <span class="tag">贴文仍公开可查 · 零社会波澜</span>
+      </div>
+    </section>
+
+    <!-- SECTION 01: THEORETICAL FOUNDATION -->
+    <section id="sec-1" class="section-open reveal-block">
+      <div class="section-label">第一章 · 理论坐标系 <span class="en-kicker">/ INFERENTIALISM &amp; NORMATIVE PRAGMATICS</span></div>
+      <h2>人是生活在“理由空间”中的存在者：布兰顿如何定义理性与法律</h2>
+
+      <div class="prose-flow">
+        <p>
+          当代分析哲学与“匹兹堡黑格尔学派”代表人物罗伯特·布兰顿（Robert Brandom）在代表作《使之清晰》（<em>Making It Explicit</em>）中完成了一场深刻的“推理转向”。他反对将语言的意义仅仅还原为词与物的静态指称或大脑内部的私密心理表象，主张意义、概念内容乃至人类理性本身，都生成于社会性的规范实践之中。
+        </p>
+        <p>
+          在布兰顿看来，一个司法裁判是否具备正当性，不仅取决于它是否形式上援引了刑法条文，更取决于它是否履行了“理由的逻辑空间”（Space of Reasons）中的规范义务——是否允许当事人给出理由、回应质询，并依据事实与逻辑规则动态更新公共账本上的承诺与资格。
+        </p>
+      </div>
+
+      <div class="concept-grid" aria-label="布兰顿哲学四大核心支柱">
+        <div class="concept-cell">
+          <div class="concept-index">支柱 01 · 规范语用学</div>
+          <h3 class="concept-title">给出理由与索取理由的游戏</h3>
+          <p class="concept-desc">
+            <span class="en-kicker">Game of Giving and Asking for Reasons</span>：说话即承担规范角色。人类不同于纯物理反应系统的标志，在于能够在公共空间中提出主张、为之提供理由（Giving），并对他人主张的前提提出质询（Asking）。剥夺这一资格，即是剥夺人的理性主体地位。
+          </p>
+        </div>
+        <div class="concept-cell">
+          <div class="concept-index">支柱 02 · 规范记分制</div>
+          <h3 class="concept-title">道义记分（Deontic Scorekeeping）</h3>
+          <p class="concept-desc">
+            语言的每一次交互都在更新参与者面前的“记分板”。做出断言意味着承担<strong>承诺（Commitment）</strong>——有义务在被质疑时辩护；当理由成立时，说话者获得<strong>资格/授权（Entitlement）</strong>，有权以之作为后续推理的前提。公正的裁决要求双向、可核查地记分。
+          </p>
+        </div>
+        <div class="concept-cell">
+          <div class="concept-index">支柱 03 · 推理主义语义学</div>
+          <h3 class="concept-title">推理角色与实质推理</h3>
+          <p class="concept-desc">
+            概念的意义在于它在推论网络中的位置（前提、推论后果与不相容关系）。艺术隐喻、情感抒发、理论评论与事实陈述各自拥有截然不同的推理角色。此外，法律论证不能仅靠形式套用，而必须依靠基于经验事实与科学规律的<strong>实质推理（Material Inference）</strong>。
+          </p>
+        </div>
+        <div class="concept-cell">
+          <div class="concept-index">支柱 04 · 理性进程</div>
+          <h3 class="concept-title">明确化（Making It Explicit）</h3>
+          <p class="concept-desc">
+            理性的核心使命不是隐藏预设，而是将实践中隐含的规范、前提和偏见通过语言明确表达出来，使其暴露于公共检验与自我修正之中。拒绝说明理由、拒绝回应反驳的裁决，在结构上倒退回了前理性的强权命令。
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-title">图 1：规范性理由博弈与本案单向权力清场的结构对照</div>
+        <div class="figure-standfirst">布兰顿模型要求司法场域保持双向“记分更新”；本案则在关键推理节点以物理强权中止了理由交换。</div>
+        <div class="svg-container" role="img" aria-label="对比正常司法推理博弈与本案权力清场机制的结构图">
+          <svg viewBox="0 0 920 290" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Track: Normative Space of Reasons -->
+            <text x="10" y="24" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--secondary)">轨道 A · 布兰顿规范理想：双向更新的理由空间（Space of Reasons）</text>
+
+            <rect x="10" y="40" width="165" height="64" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="22" y="64" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">1. 公民转发/表达</text>
+            <text x="22" y="85" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">把握思想 ≠ 断言为真</text>
+
+            <line x1="175" y1="72" x2="205" y2="72" stroke="var(--secondary)" stroke-width="1.5"/>
+            <polygon points="205,67 215,72 205,77" fill="var(--secondary)"/>
+
+            <rect x="215" y="40" width="190" height="64" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="227" y="64" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">2. 控方承担举证责任</text>
+            <text x="227" y="85" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">需核实真伪与因果链条</text>
+
+            <line x1="405" y1="72" x2="435" y2="72" stroke="var(--secondary)" stroke-width="1.5"/>
+            <polygon points="435,67 445,72 435,77" fill="var(--secondary)"/>
+
+            <rect x="445" y="40" width="215" height="64" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="457" y="64" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">3. 法庭公开理由博弈</text>
+            <text x="457" y="85" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">倾听科学模型与认知边界</text>
+
+            <line x1="660" y1="72" x2="690" y2="72" stroke="var(--secondary)" stroke-width="1.5"/>
+            <polygon points="690,67 700,72 690,77" fill="var(--secondary)"/>
+
+            <rect x="700" y="40" width="210" height="64" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="712" y="64" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">4. 记分板客观更新</text>
+            <text x="712" y="85" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">排除合理怀疑 · 相互承认</text>
+
+            <!-- Divider -->
+            <line x1="10" y1="136" x2="910" y2="136" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Bottom Track: Actual Judicial Closure -->
+            <text x="10" y="164" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">轨道 B · 本案实然路径：理由空间封闭与单向物理强权（Closure &amp; Fiat）</text>
+
+            <rect x="10" y="180" width="165" height="68" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="22" y="204" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">1. 四类异质转发</text>
+            <text x="22" y="224" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">艺术/情感/评论/历史</text>
+            <text x="22" y="240" font-family="var(--font-label)" font-size="11" fill="var(--primary)">被统一打包“梳理”</text>
+
+            <line x1="175" y1="214" x2="205" y2="214" stroke="var(--primary)" stroke-width="1.5"/>
+            <polygon points="205,209 215,214 205,219" fill="var(--primary)"/>
+
+            <rect x="215" y="180" width="190" height="68" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="227" y="204" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--primary)">2. 拒绝核实与强加承诺</text>
+            <text x="227" y="224" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">“我觉得是谣言就是谣言”</text>
+            <text x="227" y="240" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">以高学历替代故意证明</text>
+
+            <line x1="405" y1="214" x2="435" y2="214" stroke="var(--primary)" stroke-width="1.5"/>
+            <polygon points="435,209 445,214 435,219" fill="var(--primary)"/>
+
+            <rect x="445" y="180" width="215" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="457" y="204" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary-container)">3. 物理命令中止博弈</text>
+            <text x="457" y="224" font-family="var(--font-label)" font-size="11.5" fill="var(--on-primary-container)">不公开开庭 · 喝令“闭嘴”</text>
+            <text x="457" y="240" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">剥夺“理由给予者”资格</text>
+
+            <line x1="660" y1="214" x2="690" y2="214" stroke="var(--primary)" stroke-width="1.5"/>
+            <polygon points="690,209 700,214 690,219" fill="var(--primary)"/>
+
+            <rect x="700" y="180" width="210" height="68" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="712" y="204" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary)">4. 记分锁死与监禁</text>
+            <text x="712" y="224" font-family="var(--font-label)" font-size="11.5" fill="var(--surface-container-low)">二审书面维持 · 拒转血书</text>
+            <text x="712" y="240" font-family="var(--font-label)" font-size="11" fill="var(--primary-container)">权力物理空间殖民逻辑空间</text>
+          </svg>
+        </div>
+        <div class="figure-source">综合自案卷程序实录、证据审查报告及《使之清晰》规范语用学框架。</div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CLOSURE OF THE SPACE OF REASONS -->
+    <section id="sec-2" class="section-open reveal-block">
+      <div class="section-label">第二章 · 理由博弈的中止 <span class="en-kicker">/ CLOSURE OF REASON-GIVING</span></div>
+      <h2>当法庭喝令“闭嘴”：司法如何清场理由的逻辑空间</h2>
+
+      <div class="prose-flow">
+        <p>
+          按照布兰顿的规范语用学，司法程序本应是社会中最严格、最制度化的“给出理由和索取理由的游戏”。在这个游戏中，公诉方提出“被告人明知虚假并造成公共秩序严重混乱”的主张，就等于向公共理性账本提交了一项高强度的推论承诺，必须承受来自辩方的实质性质询；而被告人则享有作为“理由给予者”（Reason-giver）的平等资格，有权呈递反证、拆解控方前提并修正推论。
+        </p>
+        <p>
+          然而，梳理2022年9月至2024年5月本案侦查、起诉、一审、二审乃至服刑申诉的全流程文书可以发现，陈京元博士始终在试图依照理学博士的学术规范进入“理由空间”，而办案机关则在每一个关键节点拒绝交出理由，最终动用程序和物理强制关闭了这场博弈。
+        </p>
+      </div>
+
+      <!-- INTERACTIVE MODULE 1: PROCEDURAL DISCOURSE EXPLORER -->
+      <div class="control-bar" role="tablist" aria-label="诉讼各阶段理由博弈解剖">
+        <button type="button" class="btn-tab active" role="tab" aria-selected="true" onclick="selectStage(0)" id="stage-btn-0">01 侦查定性：《情况说明》</button>
+        <button type="button" class="btn-tab" role="tab" aria-selected="false" onclick="selectStage(1)" id="stage-btn-1">02 一审交锋：拒绝核实与禁止辩护</button>
+        <button type="button" class="btn-tab" role="tab" aria-selected="false" onclick="selectStage(2)" id="stage-btn-2">03 判决逻辑：高学历倒推“明知”</button>
+        <button type="button" class="btn-tab" role="tab" aria-selected="false" onclick="selectStage(3)" id="stage-btn-3">04 二审与《血书》：纠错回路切断</button>
+      </div>
+
+      <div class="stage-panel" id="stage-display" role="tabpanel" aria-live="polite">
+        <div class="stage-header">
+          <h3 class="stage-title" id="stage-title">阶段 01 · 侦查定性：以主观“梳理”替代客观取证</h3>
+          <span class="stage-tag" id="stage-tag">规范违背：以断言代替理由（Assertion without Justification）</span>
+        </div>
+        <div class="stage-columns">
+          <div class="stage-col-left">
+            <div class="stage-col-label claret">本案实然行为（权力的封闭独白）</div>
+            <p id="stage-actual">
+              侦查机关出具《网络聊天平台梳理情况说明》，将陈京元2019年7月至2022年4月在境外平台转发、浏览的内容笼统打包认定为“虚假信息”；全案未提供传播链条追踪、舆情监测报告、群众举报记录或电子数据哈希校验完整性说明，未区分“浏览/缓存/转发”。
+            </p>
+          </div>
+          <div>
+            <div class="stage-col-label">布兰顿规范要求（理性的公开博弈）</div>
+            <p id="stage-normative">
+              依推理主义语义学与《刑诉法解释》第101条，侦查机关的“情况说明”只是单方意见，不具备客观证言的推论授权（Entitlement）。控方若断言信息“虚假”且“造成混乱”，必须给出可公开核验的前提：每条信息的经验对照物与现实社会秩序受损的实测数据。
+            </p>
+          </div>
+        </div>
+        <div class="stage-diagnosis" id="stage-diagnosis">
+          <strong>布兰顿哲学诊断：</strong>公权力将未经过公共检验的内部“梳理”直接锚定为推理起点，相当于在理由游戏开局前便单方面锁定了裁判结果，使“证据裁判原则”沦为程序文书的自我循环。
+        </div>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>
+          “当司法不再允许公民给理由、要理由与修正理由时，它就不再是在进行裁判，而是在强行重新定义谁才有资格作为人类说话。”
+        </blockquote>
+        <cite>—— 基于布兰顿规范语用学对本案庭审交锋的核心诊断</cite>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DEONTIC SCOREKEEPING -->
+    <section id="sec-3" class="section-open reveal-block">
+      <div class="section-label">第三章 · 道义记分板 <span class="en-kicker">/ DEONTIC SCOREKEEPING</span></div>
+      <h2>单向篡改的记分板：未承诺的罪责与被剥夺的资格</h2>
+
+      <div class="prose-flow">
+        <p>
+          “道义记分”（Deontic Scorekeeping）是布兰顿用以刻画语言规范性运作的核心模型。在他看来，理性的交流就像一场透明的计分比赛：裁判者和对话者共同记录每个主体身上附着的两种规范地位——<strong>承诺（Commitments）</strong>与<strong>授权/资格（Entitlements）</strong>。
+        </p>
+        <p>
+          如果甲仅仅转述或收藏乙的言论，在正常记分板上，甲只承担“曾传递该文本”的事实记录，并不当然继承“断言该命题为真”的承诺；反之，如果甲受过严格科学训练并提交了数学模型，他便拥有以该模型作为反驳前提的认知资格。而在本案中，司法文书对陈京元的道义记分板实施了双向的逆向篡改：<strong>一方面强加其从未作出的政治与认知承诺，另一方面剥夺其本应享有的专业与程序资格。</strong>
+        </p>
+      </div>
+
+      <!-- INTERACTIVE MODULE 2: DEONTIC SCOREBOARD -->
+      <div class="control-bar" aria-label="道义记分板视角切换">
+        <button type="button" class="btn-toggle active" id="mode-btn-norm" onclick="setScoreMode('normative')">视角 A：布兰顿标准规范记分（理想理性共同体）</button>
+        <button type="button" class="btn-toggle" id="mode-btn-court" onclick="setScoreMode('judicial')">视角 B：本案司法判决记分（权力篡改模式）</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table" aria-label="陈京元案四项核心行为的道义记分对照表">
+          <thead>
+            <tr>
+              <th style="width: 22%;">涉案行为 / 事实要素</th>
+              <th style="width: 28%;">归属承诺（Commitment）</th>
+              <th style="width: 28%;">授予资格（Entitlement）</th>
+              <th style="width: 22%;">不相容性与记分后果</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="figure-source" id="scoreboard-caption">当前展示：布兰顿标准规范记分——区分“接触/传递思想”与“断言为真”，严格由主张者承担证明义务。</div>
+    </section>
+
+    <!-- SECTION 04: INFERENTIAL VIOLENCE & MATERIAL INFERENCE -->
+    <section id="sec-4" class="section-open reveal-block">
+      <div class="section-label">第四章 · 推理暴力与实质断裂 <span class="en-kicker">/ INFERENTIAL VIOLENCE</span></div>
+      <h2>把漫画与学术压进“谣言”模具：推理角色的毁灭</h2>
+
+      <div class="prose-flow">
+        <p>
+          在布兰顿的推理主义语义学中，一个表达式之所以具有特定意义，取决于它所处的推论网络——即“什么可以推出它”以及“它能推出什么”。这就决定了一个极其关键的哲学边界：<strong>不同言语行为具有不可通约的推理角色</strong>。把不具备真值条件的艺术表达或价值判断，强行放入“真/假事实陈述”的槽位中去推理，正是布兰顿所警示的<strong>“推理暴力”（Inferential Violence）</strong>。
+        </p>
+        <p>
+          本案指控所涉及的内容横跨四个截然不同的话语域，但公诉书与一审判决书未作任何范畴切分，统统将其“梳理”为“虚假信息”。点击下方筛选按钮，可逐一检验每一类话语在规范推理网络中的合法角色与本案的错置点。
+        </p>
+      </div>
+
+      <!-- INTERACTIVE MODULE 3: HETEROGENEOUS DISCOURSE TAXONOMY -->
+      <div class="control-bar" aria-label="四类异质话语推理角色筛选">
+        <button type="button" class="btn-tab active" onclick="filterTaxonomy('all', this)">显示全部四类话语</button>
+        <button type="button" class="btn-tab" onclick="filterTaxonomy('art', this)">01 艺术作品</button>
+        <button type="button" class="btn-tab" onclick="filterTaxonomy('emotion', this)">02 情感表达</button>
+        <button type="button" class="btn-tab" onclick="filterTaxonomy('theory', this)">03 理性评论</button>
+        <button type="button" class="btn-tab" onclick="filterTaxonomy('history', this)">04 历史考据</button>
+      </div>
+
+      <div class="taxonomy-grid" id="taxonomy-grid">
+        <div class="taxonomy-card" data-cat="art">
+          <div class="taxonomy-meta">
+            <span class="section-label">01 · 象征与审美域</span>
+            <span class="tag">无真假值</span>
+          </div>
+          <h3 class="concept-title">艺术作品与政治讽刺漫画</h3>
+          <p class="taxonomy-example">案卷所涉：如“撑伞女孩”等视觉漫画作品。</p>
+          <div class="taxonomy-row"><strong>规范推理角色：</strong>通过隐喻、夸张与象征唤起审美共鸣或社会反思，不承担经验事实的真值断言。</div>
+          <div class="taxonomy-row"><strong>本案推理暴力：</strong>将美学象征强行降格为“虚构客观事实”，属于严重的语义范畴错置（Category Mistake）。</div>
+        </div>
+
+        <div class="taxonomy-card" data-cat="emotion">
+          <div class="taxonomy-meta">
+            <span class="section-label">02 · 主观体验域</span>
+            <span class="tag">真诚性判准</span>
+          </div>
+          <h3 class="concept-title">主观情感抒发与纪念表达</h3>
+          <p class="taxonomy-example">案卷所涉：如烛光纪念图片、个人情绪表达。</p>
+          <div class="taxonomy-row"><strong>规范推理角色：</strong>表达悲悯、怀念或个人主观心理感受，只接受“是否真诚”的伦理理解，不受“客观真假”检验。</div>
+          <div class="taxonomy-row"><strong>本案推理暴力：</strong>把记忆与情感的流露强行编码为“散布虚假信息”，用治安秩序概念覆盖个体心理生命。</div>
+        </div>
+
+        <div class="taxonomy-card" data-cat="theory">
+          <div class="taxonomy-meta">
+            <span class="section-label">03 · 公共论辩域</span>
+            <span class="tag">价值与立场争鸣</span>
+          </div>
+          <h3 class="concept-title">时政观点评论与学术探讨</h3>
+          <p class="taxonomy-example">案卷所涉：学者时政文章、外国政要公开演讲、使领馆推文。</p>
+          <div class="taxonomy-row"><strong>规范推理角色：</strong>提出可争议的价值判断与政治理论假说，其正当回应机制是反驳、商谈与理论检视，而非刑罚定罪。</div>
+          <div class="taxonomy-row"><strong>本案推理暴力：</strong>将“批判性/异议立场”偷换为“信息虚假”，把政治忠诚度审查伪装成事实真伪裁决。</div>
+        </div>
+
+        <div class="taxonomy-card" data-cat="history">
+          <div class="taxonomy-meta">
+            <span class="section-label">04 · 经验考据域</span>
+            <span class="tag">可经史料核实</span>
+          </div>
+          <h3 class="concept-title">历史资料梳理与文献考证</h3>
+          <p class="taxonomy-example">案卷所涉：如《毛选》编辑史及相关公开历史材料。</p>
+          <div class="taxonomy-row"><strong>规范推理角色：</strong>涉及可考证的历史文献记录，其真伪必须通过档案比对与史学方法予以证实或证伪，且官媒亦曾刊载部分内容。</div>
+          <div class="taxonomy-row"><strong>本案推理暴力：</strong>控方未作任何史料证伪即断言“虚假”，事后涉案贴文仍公开可查，证伪了“非法谣言”的预设。</div>
+        </div>
+      </div>
+
+      <h3>实质推理的彻底断裂：从“边缘微扰”到“严重混乱”的不可推演性</h3>
+      <div class="editorial-split">
+        <div class="prose-flow">
+          <p>
+            布兰顿严格区分<strong>形式推理</strong>与<strong>实质推理（Material Inference）</strong>。日常与法律世界中的绝大多数合法推论都是实质推理——例如“闪电之后必有雷声”或“高热度谣言引发线下恐慌聚集”，它们的可靠性建立在物理法则与经验因果之上。
+          </p>
+          <p>
+            本案核心的罪名要件是《刑法》第293条及《两高网络解释》要求的“造成公共秩序严重混乱”。控方试图建立一条实质推理链：<em>“陈京元转发推文 → 造成现实社会秩序严重混乱”</em>。然而陈京元博士以其专业所长，引入无标度网络（Cohen渗流阈值）、涨落-耗散定理（FDT）及分支过程（Galton-Watson）灭绝定理，在物理与统计层面彻底切断了这一推论的经验前提：一个粉丝不足百人、互动近零的边缘节点，其信号完全淹没在平台每日 10³–10⁵ 量级的本底噪声之下（信噪比 SNR ≪ 1），在 1–2 代传播内即指数衰减归零。
+          </p>
+          <p>
+            控方没有任何舆情热度峰值、线下聚集或跨平台共振数据，却借“蝴蝶效应”式的文学联想宣告“严重混乱”成立——这在布兰顿看来，是以空洞的政治断言代替了刑法必须坚守的实质推理。
+          </p>
+        </div>
+
+        <div class="figure-block" style="margin-top: 0;">
+          <div class="figure-title">图 2：边缘节点信号强度与平台本底噪声尺度落差</div>
+          <div class="figure-standfirst">依据复杂系统物理评估与卷宗参数：微观涨落无法跨越亚临界耗散阈值。</div>
+          <div class="svg-container" role="img" aria-label="对数尺度对比陈京元账号影响力与社交平台日活噪声阈值">
+            <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+              <!-- Horizontal gridlines only (Broadsheet rule) -->
+              <line x1="55" y1="35" x2="400" y2="35" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="55" y1="80" x2="400" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="55" y1="125" x2="400" y2="125" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="55" y1="170" x2="400" y2="170" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Baseline at zero -->
+              <line x1="55" y1="215" x2="400" y2="215" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+              <!-- Y-axis scale labels (Log10 order of magnitude) -->
+              <text x="48" y="39" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10⁵</text>
+              <text x="48" y="84" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10⁴</text>
+              <text x="48" y="129" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10³</text>
+              <text x="48" y="174" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10²</text>
+              <text x="48" y="219" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10⁰</text>
+
+              <!-- Square flat bars -->
+              <!-- Bar 1: Interaction ≈ 0-1 (10^0) -->
+              <rect x="85" y="205" width="44" height="10" fill="var(--data-1)"/>
+              <text x="107" y="197" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">≈ 0–1</text>
+              <text x="107" y="234" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">单帖互动量</text>
+
+              <!-- Bar 2: Followers < 100 (10^2 ceiling) -->
+              <rect x="175" y="172" width="44" height="43" fill="var(--data-2)"/>
+              <text x="197" y="164" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">&lt; 100</text>
+              <text x="197" y="234" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">账号粉丝上限</text>
+
+              <!-- Bar 3: Daily Noise Threshold 10^3 - 10^5 -->
+              <rect x="275" y="35" width="52" height="180" fill="var(--data-context)"/>
+              <rect x="275" y="125" width="52" height="90" fill="var(--on-surface-variant)"/>
+              <text x="301" y="26" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">10³–10⁵</text>
+              <text x="301" y="234" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">日活噪声阈值</text>
+
+              <!-- Direct annotation on the gap -->
+              <line x1="129" y1="200" x2="270" y2="105" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="145" y="115" font-family="var(--font-body)" font-size="11.5" font-style="italic" fill="var(--primary)">SNR ≪ 1（信号不可分辨）</text>
+              <text x="145" y="132" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">控方未提供任何超临界态实测参数</text>
+            </svg>
+          </div>
+          <div class="figure-source">数据来源：案卷物理动力学与熵测度分析（对数量级示意，SNR=信号/本底噪声）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: COLONIZATION & THE FUTURE LEDGER -->
+    <section id="sec-5" class="section-open reveal-block">
+      <div class="section-label">第五章 · 时空升维与抵抗 <span class="en-kicker">/ MAKING IT EXPLICIT &amp; DEONTIC DEPOSIT</span></div>
+      <h2>物理空间的殖民，与写给未来的“道义存单”</h2>
+
+      <div class="editorial-split-wide">
+        <div class="prose-flow">
+          <p>
+            当司法机关在“理由的逻辑空间”内部无法在科学、逻辑与证据层面驳倒陈京元的抗辩时，系统便切换了运作媒介：退出推理游戏，直接动用“权力的物理空间”（强行破门、秘密审判、禁止自辩、拒转控告材料、二十个月实刑监禁）来宣告辩论结束。正如布兰顿学派在分析本案时所指出的核心判词：<strong>“司法机关并非在理由博弈中赢得了胜利，而是在用权力强行结束这场博弈。”</strong>
+          </p>
+          <p>
+            然而，布兰顿哲学的另一面——<strong>“明确化”（Making It Explicit）</strong>——揭示了陈京元在狱中写下近三万字《狱中自辩暨控告血书》的深层哲学意义。布兰顿认为，理性的进步依赖于把实践中隐含的错误推论与权力预设明确化，使其在公共视野中无所遁形。陈博士拒绝认罪、拒绝内化强加的罪犯标签，就是拒绝承认一张被暴力篡改的道义记分板。
+          </p>
+          <p>
+            当下的法庭虽然被物理锁闭，但《血书》通过严密的科学模型（无标度网络鲁棒性、CAP定理、灭绝定理）、法律教义学与逻辑拆解，将控方的“推理暴力”和程序的“行政确认化”逐条明确化并封存下来。在布兰顿的语用学视域中，这份《血书》成为一份寄往时间深处的<strong>“道义存单”（Deontic Deposit）</strong>——它绕过了当下失灵的记分裁判，将完备的推论承诺留存给未来的理性共同体，等待在跨时空的对话中重新激活“给出理由与索取理由”的平等博弈与相互承认。
+          </p>
+        </div>
+
+        <div>
+          <div class="stage-panel" style="margin-top: 0;">
+            <div class="stage-header">
+              <h3 class="stage-title">相邻哲学谱系中的布兰顿“手术刀”</h3>
+              <span class="stage-tag">跨学派互文定位</span>
+            </div>
+            <p style="margin-top: 0; font-size: 0.96875rem;">
+              本案档案汇集了多重现代语言与法哲学视角。相较于宏观合法性批判，布兰顿的独特贡献在于对司法推理链条进行精密的“语义与规范手术”：
+            </p>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table class="ledger-table" aria-label="布兰顿与相邻哲学视角的对比">
+                <thead>
+                  <tr>
+                    <th style="width: 28%;">哲学视角</th>
+                    <th style="width: 34%;">核心诊断工具</th>
+                    <th style="width: 38%;">对陈京元案的互补洞见</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td><strong>罗伯特·布兰顿</strong><br><span class="cell-status status-claret">规范推理主义</span></td>
+                    <td>理由游戏、道义记分板、推理角色、明确化</td>
+                    <td>精准定位裁判者在哪一步偷换了推论承诺、剥夺了推理资格，并将《血书》界定为未来的道义存单。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>哈贝马斯</strong><br><span class="cell-status status-teal">交往理性</span></td>
+                    <td>理想言说情境、系统对生活世界的殖民</td>
+                    <td>揭示不公开审理与策略性压制如何摧毁司法的公共商谈伦理与社会合法性根基。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>弗雷格</strong><br><span class="cell-status status-ink">概念文字逻辑</span></td>
+                    <td>“把握思想” vs. 断言杠（⊢）、反心理主义</td>
+                    <td>证明“转发信息”不等于“断言为真”；以博士学历推导心理意图属典型的心理主义谬误。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>吉尔伯特·赖尔</strong><br><span class="cell-status status-ink">日常语言分析</span></td>
+                    <td>范畴错误（Category Mistake）、倾向性澄清</td>
+                    <td>揭露法院将“学术/艺术表达”与“物理暴力骚乱”混同为同一行为类别的语义虚空。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="editorial-note">
+        <summary>
+          <span>延伸读注：为何“保持沉默”与“拒绝认罪”在布兰顿语用学中不是逃避，而是规范性抵抗？</span>
+          <span>展开 / 收起说明</span>
+        </summary>
+        <div class="details-body prose-flow">
+          <p>
+            在布兰顿的框架下，说话与认诺就是承担道义责任（“说话就是承担责任”）。一旦被告人为了换取减刑或息事宁人而违心签署认罪认罚具结书，就等于亲自在公共记分板上确认了控方强加的虚假承诺——承认“艺术隐喻是谣言”、承认“边缘转发造成了严重混乱”。
+          </p>
+          <p>
+            陈京元博士在面对系统性沉默与程序剥夺时选择拒不认罪、仅以理性书面对话，在布兰顿视角下是对语用权利被剥夺后的最高形式抵抗：他宁可承受物理自由的丧失，也要保全自身作为“理性承诺者”的规范完整性（Normative Integrity），不让荒谬的推论规则通过自己的嘴获得合法性背书。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 06: INSTITUTIONAL RECONSTRUCTION -->
+    <section id="sec-6" class="section-open reveal-block">
+      <div class="section-label">第六章 · 规范重构 <span class="en-kicker">/ REOPENING THE SPACE</span></div>
+      <h2>重启理由空间：从“权力独白”回归“相互承认”的制度路径</h2>
+
+      <div class="prose-flow">
+        <p>
+          布兰顿的哲学并非虚无的解构，而是指向理性共同体的重建。结合案卷中的程序法与证据法结论，要修复本案所暴露的规范性崩塌，司法制度必须把被物理强权驱逐出去的“给出与索取理由的游戏”重新请回法庭中央：
+        </p>
+      </div>
+
+      <div class="prescription-list">
+        <div class="prescription-item">
+          <div class="concept-index">路径 01 · 恢复对话场域</div>
+          <h3 class="concept-title">公开再审与实质开庭</h3>
+          <p class="concept-desc">
+            依《刑事诉讼法》第238条与第253条，纠偏一审违法不公开审理与二审书面维持的缺陷。让控辩双方的理由主张重新在阳光下交锋，使“相互承认”成为判决合法性的前提，而非权力宣告的遮羞布。
+          </p>
+        </div>
+        <div class="prescription-item">
+          <div class="concept-index">路径 02 · 恢复专业资格</div>
+          <h3 class="concept-title">引入专家辅助人机制</h3>
+          <p class="concept-desc">
+            启动《刑事诉讼法》第192条，允许专家辅助人就“复杂网络传播动力学与信噪比量化评估”出庭作证。将自然科学界的推理资格正式接入司法记分板，终结司法人员以直觉代替科学因果的专断。
+          </p>
+        </div>
+        <div class="prescription-item">
+          <div class="concept-index">路径 03 · 重校准记分规则</div>
+          <h3 class="concept-title">严守举证责任与罪刑法定</h3>
+          <p class="concept-desc">
+            落实《刑事诉讼法》第51条与第55条，废除“情况说明单独定案”及“高学历推定明知”的非法记分规则；严格区分客观事实陈述与艺术/情感/观点表达，禁止将《刑法》第293条“寻衅滋事罪”作为压制异质推理角色的口袋工具。
+          </p>
+        </div>
+        <div class="prescription-item">
+          <div class="concept-index">路径 04 · 接通纠错回路</div>
+          <h3 class="concept-title">打通检察监督与控告转递</h3>
+          <p class="concept-desc">
+            向省级人民检察院申请检察监督，并对侦查取证规范与狱中拒转控告材料等程序违法情形启动监察核查。正如布兰顿所强调的“明确化”使命，只有当系统能够记录并修正自身的规范错误时，法治才真正拥有理性生命。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON & SOURCES -->
+    <footer class="colophon" aria-label="文献出处与分析口径说明">
+      <div class="colophon-grid">
+        <div>
+          <div class="section-label" style="margin-bottom: var(--space-xs);">资料来源与互证基础</div>
+          <p style="margin: 0;">
+            本专题分析严格基于项目卷宗档案整理撰写：包括案件事实概要、一二审文书程序与证据规则审查报告（<em>0.case.docx</em>、<em>1.forensic.docx</em>），无标度网络、涨落-耗散定理与熵测度科学辩护评估（<em>2.physic.docx</em>），以及罗伯特·布兰顿规范语用学、哈贝马斯交往理性、弗雷格概念文字与赖尔范畴错误比较研究文本（<em>3.english.docx</em>）。所有时间节点、程序细节与量化参数均忠实取自卷宗原文，未作任何虚构增补。
+          </p>
+        </div>
+        <div>
+          <div class="section-label" style="margin-bottom: var(--space-xs);">理论署名与分析界限</div>
+          <p style="margin: 0;">
+            本页呈现的是法哲学与语言哲学层面的规范性结构评估，旨在揭示“理由空间封闭”与“道义记分扭曲”的深层机制。在实务救济层面，科学论证与哲学批判的功能在于精确指向《刑事诉讼法》“排除合理怀疑”标准之未达成，进而支撑再审申诉、专家辅助人出庭与检察监督的法定程序启动。
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const stageData = [
+      {
+        title: `阶段 01 · 侦查定性：以主观“梳理”替代客观取证`,
+        tag: `规范违背：以断言代替理由（Assertion without Justification）`,
+        actual: `侦查机关出具《网络聊天平台梳理情况说明》，将陈京元2019年7月至2022年4月在境外平台转发、浏览的内容笼统打包认定为“虚假信息”；全案未提供传播链条追踪、舆情监测报告、群众举报记录或电子数据哈希校验完整性说明，未区分“浏览/缓存/转发”。`,
+        normative: `依推理主义语义学与《刑诉法解释》第101条，侦查机关的“情况说明”只是单方意见，不具备客观证言的推论授权（Entitlement）。控方若断言信息“虚假”且“造成混乱”，必须给出可公开核验的前提：每条信息的经验对照物与现实社会秩序受损的实测数据。`,
+        diagnosis: `<strong>布兰顿哲学诊断：</strong>公权力将未经过公共检验的内部“梳理”直接锚定为推理起点，相当于在理由游戏开局前便单方面锁定了裁判结果，使“证据裁判原则”沦为程序文书的自我循环。`
+      },
+      {
+        title: `阶段 02 · 一审交锋：拒绝核实与禁止辩护`,
+        tag: `规范违背：暴力清场“给出与索取理由”的博弈`,
+        actual: `2023年4月3日昆明市西山区法院不公开开庭一审（无法定不公开理由）。面对辩方质询，公诉人葛斌称“我觉得是谣言就是谣言，不打算核实”；审判长普会竣喝令被告人“闭嘴，回答是或不是”，阻止其展开复杂系统科学与概念边界辩护；一审判决“经审理查明”几乎全文照抄起诉书。`,
+        normative: `在布兰顿看来，“索取理由”与“给出理由”是互惠的规范义务。公诉人拒绝核实即放弃了为其断言辩护的承诺（Commitment）；法官喝令“闭嘴”则直接剥夺了陈京元作为“理由给予者”（Reason-giver）的规范资格，使庭审失去相互承认的主体间性。`,
+        diagnosis: `<strong>布兰顿哲学诊断：</strong>这不是控方在理由博弈中胜出，而是裁判者与控方联手关闭了理由空间本身。当语言质询被“是或不是”的命令压制，司法程序便退化为单向的行政权力宣告。`
+      },
+      {
+        title: `阶段 03 · 判决逻辑：以“博士学历”倒推“主观明知”`,
+        tag: `规范违背：推理跳跃与身份归罪（Non Sequitur）`,
+        actual: `一审判决书在无任何聊天记录、笔记或辟谣告知证据的情况下，断言陈京元“作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外软件过程中应辨别是非”，进而直接推导出其“明知是虚假信息”而故意转发犯罪。`,
+        normative: `布兰顿区分“应当具备的认知期待”与“实际承担的断言承诺”。高学历赋予学者的，是审慎存疑、多方比对的认识论素养（包括怀疑主义态度），而非“必然知晓特定网络帖文真伪”的事实前提。从“聪明/高学历”推不出“明知虚假”，且被告对官方认证账号及官媒曾刊内容本享有合理信赖。`,
+        diagnosis: `<strong>布兰顿哲学诊断：</strong>这是典型的推理暴力与道义记分倒置——将学者用以审慎求真的科学素养，反向改写为“必有主观恶意”的罪责前提，在实质推理链条上存在不可逾越的逻辑鸿沟。`
+      },
+      {
+        title: `阶段 04 · 二审与《血书》：书面驳回与纠错回路切断`,
+        tag: `规范违背：拒绝“明确化”修正机制（Foreclosing Self-Correction）`,
+        actual: `2023年5月12日昆明中院不开庭书面裁定维持原判，以辩方“未提交新证据”为由驳回五点系统性抗辩；服刑期间陈京元撰写《狱中自辩暨控告血书》，控告相关人员程序违法，却被狱警拒绝转达；2024年5月6日刑满后证实涉案贴文至今仍可公开检索，零社会波澜。`,
+        normative: `二审审查的核心本应是检验一审推理链条是否合法，以“未提交新证据”拒绝审查实质错误，是将证明责任非法倒置给被告。而阻断《血书》转递，则是强行切断理性系统“明确化”错误并自我修正的反馈回路。`,
+        diagnosis: `<strong>布兰顿哲学诊断：</strong>当一切制度内部的理由通道被封锁后，《血书》并没有消失在虚无中——它把未被回应的科学论证与程序记录封存为一份写给未来共同体的“道义存单”，静待重开记分板之日。`
+      }
+    ];
+
+    const scoreboardData = {
+      normative: {
+        caption: `当前展示：布兰顿标准规范记分——区分“接触/传递思想”与“断言为真”，严格由主张者承担证明义务。`,
+        rows: [
+          {
+            item: `转发/浏览境外平台4类帖文`,
+            commitment: `<span class="cell-status status-teal">有限事实承诺</span><br>仅承诺“发生过浏览、收藏或一键传递该文本的行为”，并不自动承担“断言其内容为真”或“煽动颠覆秩序”的推论承诺。`,
+            entitlement: `<span class="cell-status status-teal">保有表达与探究资格</span><br>依据宪法言论自由与学术探索规范，享有接触多元信息、留存历史与观点样本以供研究讨论的正当资格。`,
+            consequence: `未构成“虚假信息断言”；与“寻衅滋事”犯罪前提不相容，不产生刑事归责。`,
+            highlight: false
+          },
+          {
+            item: `持有“理学博士”学历与专业背景`,
+            commitment: `<span class="cell-status status-teal">理性审慎承诺</span><br>承诺受过严格科学训练，遵循哥德尔不完备性与波普尔可证伪性原则，对复杂信息保持存疑而非盲从。`,
+            entitlement: `<span class="cell-status status-teal">领域专业推理资格</span><br>拥有运用复杂系统拓扑学、涨落-耗散定理评估“边缘节点传播后果”的高阶认知授权。`,
+            consequence: `支持“不明知虚假”且“深知微弱转发不会引发混乱”的无罪推论。`,
+            highlight: false
+          },
+          {
+            item: `自辩陈述“我无法确定其真假”`,
+            commitment: `<span class="cell-status status-teal">认识论诚实承诺</span><br>明确界定自身知识的边界，拒绝在缺乏实证核验的情况下对他人观点或未经考证的信息作出真值担保。`,
+            entitlement: `<span class="cell-status status-teal">免于主观故意推定</span><br>合法阻却“明知是虚假信息”这一故意犯罪的心理要件认定。`,
+            consequence: `记分板维持“无罪推定”初始状态；举证责任完全保留在控方。`,
+            highlight: false
+          },
+          {
+            item: `提交CAP定理与亚临界雪崩反证模型`,
+            commitment: `<span class="cell-status status-teal">可证伪科学命题承诺</span><br>提出精确可检验的科学主张：粉丝&lt;100、SNR ≪ 1 的节点无法触发系统宏观相变。`,
+            entitlement: `<span class="cell-status status-teal">法庭质询授权</span><br>有权要求控方出示舆情峰值、跨平台共振或现实混乱数据来证伪该模型。`,
+            consequence: `控方零实测数据回应，排除合理怀疑标准未达标，应宣告无罪。`,
+            highlight: false
+          }
+        ]
+      },
+      judicial: {
+        caption: `当前展示：本案司法强权记分——单向强加未曾作出的罪责承诺，系统性剥夺被告推理资格（红色高亮为关键断裂点）。`,
+        rows: [
+          {
+            item: `转发/浏览境外平台4类帖文`,
+            commitment: `<span class="cell-status status-claret">强加未承诺的罪责</span><br>经公安单方“梳理”，将其跨类别转发统一强行记录为“明知虚假并攻击体制”的政治承诺。`,
+            entitlement: `<span class="cell-status status-claret">剥夺范畴区分资格</span><br>拒绝承认艺术隐喻、情感纪念与观点争鸣的非真值属性，剥夺正常文化与学术参与资格。`,
+            consequence: `语义范畴被暴力压缩，一键转发等同于“编造并散布谣言”。`,
+            highlight: true
+          },
+          {
+            item: `持有“理学博士”学历与专业背景`,
+            commitment: `<span class="cell-status status-claret">身份倒推“必然明知”</span><br>将“高学历应辨别是非”的道德期待，偷换为“在具体帖文上已明知虚假”的刑事故意承诺。`,
+            entitlement: `<span class="cell-status status-claret">否定科学抗辩授权</span><br>当博士用系统科学证明无害时，法庭对其专业推论不予采纳，形成“知识越多越有罪”的悖论。`,
+            consequence: `学术身份沦为有罪推定的工具，违反罪刑法定与无罪推定。`,
+            highlight: true
+          },
+          {
+            item: `自辩陈述“我无法确定其真假”`,
+            commitment: `<span class="cell-status status-claret">污名为“狡辩与态度恶劣”</span><br>拒绝在理由层面核实其认知状态，反而将不承认“明知虚假”记为拒不认罪的负面表现。`,
+            entitlement: `<span class="cell-status status-claret">禁止发声（“闭嘴！”）</span><br>庭审喝令只答“是或不是”，直接注销被告在法庭上解释自身认知限度的说话资格。`,
+            consequence: `举证责任非法倒置，迫使被告自证“为何不知”。`,
+            highlight: true
+          },
+          {
+            item: `提交CAP定理与亚临界雪崩反证模型`,
+            commitment: `<span class="cell-status status-ink">被判定为“无关/空洞辩解”</span><br>控方与法院拒绝回应分支系数、耗散率等科学参数，不承担反驳模型的推理义务。`,
+            entitlement: `<span class="cell-status status-claret">二审不开庭·《血书》拒转</span><br>以“未提交新证据”书面驳回上诉，狱中控告被拒转，彻底封锁记分板修正通道。`,
+            consequence: `物理强权终结逻辑博弈，判处一年八个月实刑。`,
+            highlight: true
+          }
+        ]
+      }
+    };
+
+    function selectStage(index) {
+      const data = stageData[index];
+      if (!data) return;
+
+      for (let i = 0; i < stageData.length; i++) {
+        const btn = document.getElementById('stage-btn-' + i);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+      }
+
+      const titleEl = document.getElementById('stage-title');
+      const tagEl = document.getElementById('stage-tag');
+      const actualEl = document.getElementById('stage-actual');
+      const normEl = document.getElementById('stage-normative');
+      const diagEl = document.getElementById('stage-diagnosis');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (actualEl) actualEl.textContent = data.actual;
+      if (normEl) normEl.textContent = data.normative;
+      if (diagEl) diagEl.innerHTML = data.diagnosis;
+    }
+
+    function setScoreMode(mode) {
+      const config = scoreboardData[mode];
+      if (!config) return;
+
+      const normBtn = document.getElementById('mode-btn-norm');
+      const courtBtn = document.getElementById('mode-btn-court');
+
+      if (normBtn && courtBtn) {
+        if (mode === 'normative') {
+          normBtn.className = 'btn-toggle active';
+          courtBtn.className = 'btn-toggle';
+        } else {
+          normBtn.className = 'btn-toggle';
+          courtBtn.className = 'btn-toggle active-claret';
+        }
+      }
+
+      const tbody = document.getElementById('scoreboard-body');
+      const caption = document.getElementById('scoreboard-caption');
+      if (caption) caption.textContent = config.caption;
+
+      if (tbody) {
+        tbody.innerHTML = config.rows.map(function (row) {
+          const rowClass = row.highlight ? 'row-highlight' : '';
+          return '<tr class="' + rowClass + '">' +
+            '<td><strong>' + row.item + '</strong></td>' +
+            '<td>' + row.commitment + '</td>' +
+            '<td>' + row.entitlement + '</td>' +
+            '<td>' + row.consequence + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+    }
+
+    function filterTaxonomy(category, clickedBtn) {
+      const container = document.getElementById('taxonomy-grid');
+      if (!container) return;
+
+      const buttons = clickedBtn && clickedBtn.parentElement ? clickedBtn.parentElement.querySelectorAll('.btn-tab') : [];
+      buttons.forEach(function (btn) {
+        btn.classList.remove('active');
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+      }
+
+      const cards = container.querySelectorAll('.taxonomy-card');
+      cards.forEach(function (card) {
+        const cat = card.getAttribute('data-cat');
+        card.classList.remove('dimmed', 'focused');
+        if (category !== 'all') {
+          if (cat === category) {
+            card.classList.add('focused');
+          } else {
+            card.classList.add('dimmed');
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectStage(0);
+      setScoreMode('normative');
+
+      if ('IntersectionObserver' in window) {
+        const blocks = document.querySelectorAll('.reveal-block');
+        const observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('pending');
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        blocks.forEach(function (block) {
+          const rect = block.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            block.classList.add('pending');
+          }
+          observer.observe(block);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

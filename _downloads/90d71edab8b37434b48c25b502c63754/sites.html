@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>被语言迷惑的司法：吉尔伯特·赖尔哲学视角下的陈京元案系统剖析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,400;1,700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet Palette & Surface Tokens */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin Chinese families listed first) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet square geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+    }
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Navigation Strip on Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Masthead Title Block */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.08rem, 1.02rem + 0.3vw, 1.24rem);
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Key Figures Strip (Rule-separated columns, no card fills) */
+    .figures-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .figure-col {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .figure-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value.accent {
+      color: var(--primary);
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+    .figure-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+
+    /* Editorial Sections */
+    .editorial-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.32;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-size: 1.06rem;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Prose Columns */
+    .prose-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 65ch) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-body p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-body p:last-child {
+      margin-bottom: 0;
+    }
+    .prose-single {
+      max-width: 65ch;
+    }
+    .prose-single p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Broadsheet Marginalia / Ruled Aside */
+    .marginalia {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .marginalia-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .marginalia p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .marginalia p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .pull-quote blockquote {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Bare Teal Tag (Only on --background) */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .tag-claret {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Ruled Columns (4-Pillar Ryle Toolkit) */
+    .columns-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-lg);
+    }
+    .columns-4 > .col-item {
+      border-left: var(--rule-column);
+      padding: var(--space-md) var(--space-md);
+      background: transparent;
+    }
+    .columns-4 > .col-item:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-4 > .col-item:last-child {
+      padding-right: 0;
+    }
+    .col-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .col-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .col-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .col-body {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .col-analogy {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Tables (Broadsheet Style: top/bottom ink rules, horizontal hairlines, no vertical rules, no zebra) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    .broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .broadsheet-table tr.is-highlighted td {
+      background-color: var(--primary-container);
+    }
+    .num-cell {
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Workspace Panels (Rare Filled Panel in Broadsheet) */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .panel-desc {
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons (Square, 44px touch target minimum) */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .bs-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .bs-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .bs-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .bs-btn.is-active:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    /* Interactive 1: 4-Stage Judicial Chain & Inspector */
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .chain-step-btn {
+      min-height: 44px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-top-color var(--dur-micro) var(--ease-out);
+    }
+    .chain-step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .chain-step-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-top: 3px solid var(--primary);
+    }
+    .step-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-name {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .step-verdict-tag {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+    }
+    .inspector-col {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .inspector-col:first-child {
+      border-left: 0;
+    }
+    .inspector-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .inspector-col.diagnosis .inspector-label {
+      color: var(--on-surface);
+    }
+    .inspector-col.rephrase .inspector-label {
+      color: var(--secondary);
+    }
+    .inspector-text {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-sub {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Interactive 2: Category Mistake Lab */
+    .cat-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .cat-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .cat-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .cat-card.court-mode {
+      border-top-color: var(--primary);
+    }
+    .cat-card.ryle-mode {
+      border-top-color: var(--secondary);
+    }
+    .cat-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .cat-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .cat-examples {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.55;
+    }
+    .cat-verdict-box {
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-size: 0.9rem;
+      line-height: 1.58;
+    }
+    .cat-card.court-mode .cat-verdict-box {
+      border-left-color: var(--primary);
+    }
+    .cat-card.ryle-mode .cat-verdict-box {
+      border-left-color: var(--secondary);
+    }
+
+    /* Interactive 3: Ghost vs Disposition Dual Lens */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .fact-selector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .fact-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+    .fact-btn:hover {
+      background: var(--surface-container);
+    }
+    .fact-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+      font-weight: 600;
+    }
+    .lens-output {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .lens-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .lens-side h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .lens-side.ghost h4 {
+      color: var(--primary);
+    }
+    .lens-side.ryle h4 {
+      color: var(--secondary);
+    }
+    .lens-side p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Collapsible Details (for Secondary Documentary Evidence) */
+    details.broadsheet-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+      max-width: 65ch;
+    }
+    details.broadsheet-details summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.broadsheet-details summary::after {
+      content: '展开文书原文核验 +';
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    details.broadsheet-details[open] summary::after {
+      content: '收起文书原文 −';
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+    }
+
+    /* LLM Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Colophon / Footer */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-3xl);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    .colophon-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Scroll Reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .figures-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .figure-col:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .columns-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns-4 > .col-item:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .columns-4 > .col-item:nth-child(3),
+      .columns-4 > .col-item:nth-child(4) {
+        border-top: var(--rule-column);
+      }
+      .prose-grid,
+      .chain-steps,
+      .inspector-grid,
+      .cat-cards,
+      .lens-grid,
+      .lens-compare {
+        grid-template-columns: 1fr;
+      }
+      .inspector-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .inspector-col:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .figures-strip,
+      .columns-4 {
+        grid-template-columns: 1fr;
+      }
+      .figure-col,
+      .columns-4 > .col-item {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+        padding-bottom: var(--space-md);
+      }
+      .figure-col:first-child,
+      .columns-4 > .col-item:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead Top Rule & Section Index -->
+    <div class="masthead-line">
+      <div class="masthead-meta">
+        <span>分析哲学与司法说理专刊</span>
+        <span>·</span>
+        <span>案号：（2023）云0112刑初57号 / （2023）云01刑终310号</span>
+      </div>
+      <nav class="masthead-nav" aria-label="章节导航">
+        <a href="#sec-facts" class="is-current">一、案情与文书</a>
+        <a href="#sec-ryle">二、赖尔工具箱</a>
+        <a href="#sec-geography">三、逻辑地理学</a>
+        <a href="#sec-category">四、表达范畴错置</a>
+        <a href="#sec-ghost">五、驱逐意图幽灵</a>
+        <a href="#sec-complexity">六、系统科学共鸣</a>
+        <a href="#sec-models">七、多模型审视</a>
+      </nav>
+    </div>
+
+    <!-- Opening Masthead -->
+    <header class="masthead">
+      <p class="kicker">Gilbert Ryle 《心的概念》司法病理学剖析</p>
+      <h1>被语言迷惑的司法：基于吉尔伯特·赖尔核心哲学思想的陈京元案系统分析</h1>
+      <p class="lede">
+        当刑事判决将“高学历”直接等同于“明知是虚假信息”，并将零星转发学术讨论与艺术漫画打包认定为“造成公共秩序严重混乱”时，司法推理便陷入了日常语言哲学所警示的系统性概念混乱。本文运用牛津分析哲学家吉尔伯特·赖尔（Gilbert Ryle）的“范畴错误”、“机器中的幽灵”、“处置倾向”与“逻辑地理学”方法，逐层解剖该案的法理断裂。
+      </p>
+      <div class="byline-row">
+        <span>涉案罪名：《中华人民共和国刑法》第二百九十三条第一款（寻衅滋事罪）</span>
+        <span>·</span>
+        <span>司法依据：《两高网络诽谤司法解释》（2013）第五条第二款</span>
+        <span>·</span>
+        <span>审级状态：二审不开庭维持原判（已刑满释放）</span>
+      </div>
+    </header>
+
+    <!-- Key Figures Strip -->
+    <section class="figures-strip" aria-label="案件核心事实指标">
+      <div class="figure-col">
+        <div class="figure-label">最终刑事判罚</div>
+        <div class="figure-value accent">1年8个月</div>
+        <div class="figure-delta">2022年9月7日羁押至2024年5月6日刑满</div>
+      </div>
+      <div class="figure-col">
+        <div class="figure-label">涉案账号传播体量</div>
+        <div class="figure-value">&lt; 100</div>
+        <div class="figure-delta">粉丝不足百人且多为僵尸粉；二十年总转发不过百次</div>
+      </div>
+      <div class="figure-col">
+        <div class="figure-label">裁判推理逻辑跳变</div>
+        <div class="figure-value">4 步断裂</div>
+        <div class="figure-delta neutral">转发 → 虚假信息 → 身份推定明知 → 严重混乱</div>
+      </div>
+      <div class="figure-col">
+        <div class="figure-label">赖尔哲学核心诊断</div>
+        <div class="figure-value">4 重范畴错误</div>
+        <div class="figure-delta">能力作事实 · 怀疑作恶意 · 态度作真假 · 言辞作物理后果</div>
+      </div>
+    </section>
+
+    <!-- Section I: Case Context & Documents -->
+    <section id="sec-facts" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第一部分 · 客观案情与文书坐标</p>
+        <h2>一位非线性复杂系统理学博士的“口袋罪”标本</h2>
+        <p class="section-standfirst">要评估司法语言是否发生“范畴错位”，必须先将案件还原为可核验的时间轴、人物身份与法律文书文本。</p>
+      </div>
+
+      <div class="prose-grid">
+        <div class="prose-body">
+          <p>
+            陈京元，1976年6月生于云南省保山市农村家庭，2005年6月获得理学博士学位，主修物理学（非线性复杂系统理论）。毕业后十余年间，他先后在国内多家科研机构与企事业单位担任研究员、系统架构师及资深专家，研究涉足强激光与高功率微波、自适应光学、大脑认知科学、人工智能及社会经济复杂系统，发表核心期刊论文数十篇。2019年起，他放弃外地职务返乡照料双亲，以“独立学者”身份继续从事跨学科理论阅读与研究。
+          </p>
+          <p>
+            2022年9月6日，陈京元在昆明暂住处被前卫派出所便衣民警入户抓获，手机、电脑及多年前拆下的废弃硬盘均被扣押。经过二十四小时审讯并被迫交出社交账号密码后，警方从其近二十年来的海外社交平台（主要是 Twitter）零星转发、点赞记录及一台旧手机网页缓存图片中提取材料，最终以“重大刑事案件”立案。
+          </p>
+          <p>
+            从昆明市西山区人民检察院起诉书（西检刑诉【2023】Z1号）到西山区人民法院一审判决书（（2023）云0112刑初57号），再到昆明市中级人民法院二审裁定书（（2023）云01刑终310号），司法机关呈现出一个高度压缩的指控结构：在未举证任何“公共秩序严重混乱”具体现实事件、未核实部分转帖曾见诸新浪网或央视及《光明日报》等国内官方媒体的情况下，法庭直接以被告人“具有很高的学历和知识水平，应辨别是非”为桥梁，完成有罪闭环。
+          </p>
+
+          <details class="broadsheet-details">
+            <summary>查验一审与二审裁判文书核心定罪原文</summary>
+            <div class="details-body">
+              <p><strong>西山区检察院起诉书（2023年1月12日）：</strong>事实部分表述为“2019年7月至2022年4月期间，被告人陈京元通过翻墙软件使用聊天工具在信息网络上散布虚假言论，扰乱社会秩序”；至“本院认为”部分则跃升为“明知是虚假信息而在信息网络上散布、传播，造成公共秩序严重混乱”。</p>
+              <p><strong>西山区法院一审判决书（2023年4月3日）：</strong>“被告陈京元作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非，被告陈京元在使用软件的过程中，对明知是侮辱、攻击国家领导核心以及我国现行政治体制的图片和文章进行转发，转发的内容经梳理均属于虚假信息，造成公共秩序严重混乱，故其行为已构成寻衅滋事罪。”</p>
+              <p><strong>昆明中院二审裁定书（2023年5月12日）：</strong>经阅卷决定不开庭审理，“在案证据已形成锁链，足以证实上诉人的犯罪事实，上诉人上诉意见与查明事实和法律规定不符，本院不予采纳”，裁定驳回上诉、维持原判。</p>
+            </div>
+          </details>
+        </div>
+
+        <aside class="marginalia">
+          <p class="marginalia-title">文书程序与实证反差</p>
+          <p>一审不公开开庭审理，二审决定不开庭书面裁定维持。被告人在《上诉书》中以柏拉图“洞穴囚徒”说明认知有限性，并以 Shannon 信息熵与网络传播动力学论证其转发未产生有效传播。</p>
+          <p>刑满释放后，陈京元对其社交账号进行实证复核：涉案账号与全部转发贴文依然公开存续，既未被官方辟谣，亦未引发任何关注或社会事件。</p>
+          <p class="tag">证据链核心缺口：零传播量统计 · 零现实危害事件</p>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="案件程序时间轴与文书节点">
+          <thead>
+            <tr>
+              <th>时间节点</th>
+              <th>司法文书 / 程序事件</th>
+              <th>核心内容与文书表述</th>
+              <th>法理与逻辑观察</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-cell">2022-09-06</td>
+              <td>抓获与强制措施</td>
+              <td>前卫派出所民警入户控制并扣押电脑、手机、旧硬盘；次日刑拘，10月14日批准逮捕。</td>
+              <td>零证据启动；后从强制登录的账号与旧手机缓存中回溯取证。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023-01-12</td>
+              <td>西检刑诉【2023】Z1号起诉书</td>
+              <td>事实部分写“扰乱社会秩序”，认为部分定性为“明知虚假信息……造成公共秩序严重混乱”。</td>
+              <td>“扰乱”到“严重混乱”在文书内部无事实增量即发生定性跃迁。</td>
+            </tr>
+            <tr class="is-highlighted">
+              <td class="num-cell">2023-04-03</td>
+              <td>（2023）云0112刑初57号判决</td>
+              <td>不公开审理；以“高学历应辨别是非”推定“明知”，判处有期徒刑一年八个月。</td>
+              <td>全案逻辑核心症结：将认知能力与身份直接偷换为刑事故意事实。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023-04-10</td>
+              <td>看守所《上诉书申请书》</td>
+              <td>以认识论有限性、传播动力学量化指标及同案异罚（选择性执法）提出上诉。</td>
+              <td>以科学实证与逻辑反证法直指“明知”与“严重混乱”双要件落空。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023-05-12</td>
+              <td>（2023）云01刑终310号裁定</td>
+              <td>不开庭审理，确认“证据已形成锁链”，驳回上诉、维持原判。</td>
+              <td>对上诉人关于非事实陈述与无传播后果的反驳未作实质性回应。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">2023-07 后</td>
+              <td>《狱中自辩暨控告血书》及释后复核</td>
+              <td>狱中撰文未获转达；刑满后实证检查发现原帖仍在且转评量趋近于零。</td>
+              <td>现实世界的“零波澜”与判决书“严重混乱”形成直接经验悖论。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section II: Ryle's Philosophical Toolkit -->
+    <section id="sec-ryle" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第二部分 · 理论坐标</p>
+        <h2>吉尔伯特·赖尔的手术刀：为什么“心智误读”会酿成司法谬误？</h2>
+        <p class="section-standfirst">
+          在1949年出版的里程碑著作《心的概念》（The Concept of Mind）中，牛津日常语言哲学学派核心人物吉尔伯特·赖尔发动了一场针对传统哲学与心理语言的“语言学治疗”。他的分析工具并非用于玄思，而是专门用于拆解日常与制度语言中的逻辑假象。
+        </p>
+      </div>
+
+      <div class="columns-4">
+        <article class="col-item">
+          <div class="col-num">01 / CATEGORY MISTAKE</div>
+          <h3 class="col-title">范畴错误（类别错误）</h3>
+          <p class="col-subtitle">错置逻辑属类</p>
+          <p class="col-body">
+            将本属于某一逻辑范畴的概念、事件或表达，错误地归入另一个截然不同的逻辑范畴，从而制造出语法看似合法、实则荒谬的伪命题。
+          </p>
+          <div class="col-analogy">
+            <strong>经典隐喻：</strong>访客看遍牛津大学的图书馆、实验室、学院与运动场后追问“大学在哪里？”。<strong>司法对应：</strong>将艺术漫画、情绪与理论观点强行归入“可证伪的事实陈述”。
+          </div>
+        </article>
+
+        <article class="col-item">
+          <div class="col-num">02 / GHOST IN MACHINE</div>
+          <h3 class="col-title">驱逐“机器中的幽灵”</h3>
+          <p class="col-subtitle">反笛卡尔二元论</p>
+          <p class="col-body">
+            批判“官方学说”将身体视为机械装置、将心灵视为藏匿于私密剧场内操控肉体的无形幽灵。心理词并非指称头脑中的秘密实体。
+          </p>
+          <div class="col-analogy">
+            <strong>核心批判：</strong>心智展现于公开、可观察的智能活动，而非脑内暗箱。<strong>司法对应：</strong>在无客观证据时，凭“博士”标签在被告脑中虚构“恶意意图幽灵”。
+          </div>
+        </article>
+
+        <article class="col-item">
+          <div class="col-num">03 / DISPOSITION VS EPISODE</div>
+          <h3 class="col-title">处置倾向 vs. 具体事件</h3>
+          <p class="col-subtitle">逻辑行为主义重构</p>
+          <p class="col-body">
+            能力、性格与认知水平属于长期的“处置倾向”（在条件 X 下倾向于做 Y），不能与特定时刻实际发生的心理事件（Episode）混为一谈。
+          </p>
+          <div class="col-analogy">
+            <strong>经典隐喻：</strong>说玻璃“易碎”（Disposition）不等于它此刻正在碎裂（Episode）。<strong>司法对应：</strong>“有能力辨别是非”绝不等于“转发瞬间实际明知为假”。
+          </div>
+        </article>
+
+        <article class="col-item">
+          <div class="col-num">04 / KNOWING-HOW</div>
+          <h3 class="col-title">技艺之知 vs. 命题之知</h3>
+          <p class="col-subtitle">反“智力学说”</p>
+          <p class="col-body">
+            实践探究能力（Knowing-How，如何批判思考与检验）具有独立且优先的逻辑地位，无需先在脑内检索静态规则命题（Knowing-That）。
+          </p>
+          <div class="col-analogy">
+            <strong>经典隐喻：</strong>棋手精于对弈不必先背诵规则条文。<strong>司法对应：</strong>把学者“如何多源比对”的探究习惯，倒置为“知道红线却故意违抗”。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section III: Logical Geography & Interactive Dissector -->
+    <section id="sec-geography" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第三部分 · 逻辑地理学解剖</p>
+        <h2>绘制“概念地图”：司法链条中的四步范畴跨界与逻辑断裂</h2>
+        <p class="section-standfirst">
+          赖尔将哲学的方法论比作“逻辑地理学”（Logical Geography）——精确测绘每个概念所属的疆界，并通过“逻辑重述”（Logical Rephrasing）剥离“系统性误导表达”的伪装。对照标准刑法归责要件，陈京元案判决书在四个关键节点上均发生了跨范畴的非法跳变。
+        </p>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">裁判逻辑断裂诊断器与“逻辑重述”对照台</h3>
+            <p class="panel-desc">点击下方司法推理的任意环节，审视判决书如何跨界偷换概念，以及赖尔式语言重述如何还原其真实语义。</p>
+          </div>
+          <span class="tag-claret">点击节点切换诊断</span>
+        </div>
+
+        <!-- SVG Schematic: Normal Legal Causality vs Court's Category Jump -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 880 185" width="100%" height="auto" role="img" aria-label="刑法严密归责链条与本案裁判文书断裂跳跃对比示意图">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"/>
+              </marker>
+              <marker id="arrow-claret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+              </marker>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+              </marker>
+            </defs>
+
+            <!-- Track 1: Statutory Criminal Law Requirement -->
+            <text x="12" y="24" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">法定刑法严密归责路径（需逐层举证）</text>
+            <rect x="12" y="36" width="178" height="44" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="101" y="55" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">1. 可证伪的虚假事实</text>
+            <text x="101" y="71" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">排除艺术、观点与情绪</text>
+
+            <line x1="190" y1="58" x2="232" y2="58" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+            <rect x="236" y="36" width="178" height="44" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="325" y="55" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">2. 客观证据证明“明知”</text>
+            <text x="325" y="71" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">《刑诉法》55条禁止推定</text>
+
+            <line x1="414" y1="58" x2="456" y2="58" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+            <rect x="460" y="36" width="188" height="44" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="554" y="55" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">3. 传播链条与量度阈值</text>
+            <text x="554" y="71" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">转评量/受众/因果关联</text>
+
+            <line x1="648" y1="58" x2="690" y2="58" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+            <rect x="694" y="36" width="174" height="44" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="781" y="55" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">4. 具体现实混乱后果</text>
+            <text x="781" y="71" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">聚集、恐慌或秩序瘫痪</text>
+
+            <!-- Divider -->
+            <line x1="12" y1="98" x2="868" y2="98" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Track 2: Verdict's Compressed & Broken Path -->
+            <text x="12" y="118" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">（2023）云0112刑初57号判决书实际推理路径（范畴错位与中间环节省略）</text>
+
+            <rect x="12" y="128" width="178" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="101" y="147" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">① 零星转帖与缓存图</text>
+            <text x="101" y="163" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-primary-container)">经“梳理”打包为虚假信息</text>
+
+            <line x1="190" y1="150" x2="232" y2="150" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arrow-claret)"/>
+
+            <rect x="236" y="128" width="178" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="325" y="147" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">② 博士/高学历标签</text>
+            <text x="325" y="163" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-primary-container)">直接推定脑内“明知故犯”</text>
+
+            <line x1="414" y1="150" x2="456" y2="150" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-claret)"/>
+
+            <rect x="460" y="128" width="188" height="44" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="554" y="147" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">③ [中间因果链缺失]</text>
+            <text x="554" y="163" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">无传播数据 · 拒绝核实</text>
+
+            <line x1="648" y1="150" x2="690" y2="150" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-claret)"/>
+
+            <rect x="694" y="128" width="174" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="781" y="147" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">④ 宣告“严重混乱”</text>
+            <text x="781" y="163" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-primary-container)">“言—意—果”三层压扁</text>
+          </svg>
+          <p class="diagram-caption">图 1：正常刑法归责逻辑（上行）与本案文书推理路径（下行）对照。文书在“转发”与“严重混乱”之间省略了全部传播动力学与社会实害举证环节。</p>
+        </div>
+
+        <div class="chain-steps" role="tablist" aria-label="推理环节选择">
+          <button type="button" class="chain-step-btn is-active" onclick="selectChainStep(0)" id="step-btn-0" role="tab" aria-selected="true">
+            <span class="step-kicker">环节 I · 客观行为定性</span>
+            <span class="step-name">非命题表达 → “虚假信息”</span>
+            <span class="step-verdict-tag">范畴错误：混淆事实与价值/审美</span>
+          </button>
+          <button type="button" class="chain-step-btn" onclick="selectChainStep(1)" id="step-btn-1" role="tab" aria-selected="false">
+            <span class="step-kicker">环节 II · 主观明知推定</span>
+            <span class="step-name">高学历 → “明知故犯”</span>
+            <span class="step-verdict-tag">幽灵神话：能力倾向冒充心理事实</span>
+          </button>
+          <button type="button" class="chain-step-btn" onclick="selectChainStep(2)" id="step-btn-2" role="tab" aria-selected="false">
+            <span class="step-kicker">环节 III · 学术动机曲解</span>
+            <span class="step-name">批判探究 → “攻击侮辱”</span>
+            <span class="step-verdict-tag">认知倒置：Knowing-how 视作恶意</span>
+          </button>
+          <button type="button" class="chain-step-btn" onclick="selectChainStep(3)" id="step-btn-3" role="tab" aria-selected="false">
+            <span class="step-kicker">环节 IV · 危害后果跃迁</span>
+            <span class="step-name">“扰乱” → “严重混乱”</span>
+            <span class="step-verdict-tag">地理越界：压扁“言—意—果”三层</span>
+          </button>
+        </div>
+
+        <div class="inspector-grid" id="chain-inspector" aria-live="polite">
+          <div class="inspector-col">
+            <p class="inspector-label">裁判文书原貌 / 检法逻辑</p>
+            <p class="inspector-text" id="ins-court"></p>
+            <p class="inspector-sub" id="ins-court-meta"></p>
+          </div>
+          <div class="inspector-col diagnosis">
+            <p class="inspector-label">赖尔哲学病理诊断</p>
+            <p class="inspector-text" id="ins-ryle"></p>
+            <p class="inspector-sub" id="ins-ryle-meta"></p>
+          </div>
+          <div class="inspector-col rephrase">
+            <p class="inspector-label">逻辑重述（剥离伪装后）</p>
+            <p class="inspector-text" id="ins-rephrase"></p>
+            <p class="inspector-sub" id="ins-rephrase-meta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section IV: Category Mistake in Expression -->
+    <section id="sec-category" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第四部分 · 表达属性的“范畴错误”</p>
+        <h2>事实陈述与非命题表达的混淆：漫画与学术观点何以成为“谣言”？</h2>
+        <p class="section-standfirst">
+          依《刑法》及2013年《两高解释》，构成信息网络型寻衅滋事罪的“虚假信息”，在逻辑属性上严格限于“具备可证伪性的客观事实陈述”。然而，陈京元案警方“梳理”出的涉案材料横跨四个完全异质的精神与文本领域。
+        </p>
+      </div>
+
+      <div class="prose-single">
+        <p>
+          在赖尔看来，语言并非只有“描述事实”这一种单一功能。艺术创作依靠象征与夸张，情感抒发传达主体体验，理论文章探讨价值光谱与制度利弊，历史资料则记录过往事件。将不具备“真/假”二值判断结构的艺术隐喻或学术怀疑，直接送入“事实真伪审查”的逻辑机器中，就如同问“星期二是什么颜色”或“三角形有几磅重”——这正是赖尔在《心的概念》中所界定的<strong>范畴错误（Category Mistake）</strong>。
+        </p>
+        <p>
+          更尖锐的事实悖论在于：即便是第四类涉及历史与现实描述的转帖，辩护律师当庭提交了多篇贴文曾正式刊载于新浪网甚至央视、《光明日报》等官方媒体的明确证据；公诉检察官葛斌却回应称“没有核实过，也不打算核实，因为觉得这些帖子是谣言”。这说明“虚假信息”在此已从客观事实范畴滑落为纯粹的主观政治敏感标签。
+        </p>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="cat-controls">
+          <div>
+            <span class="control-label">切换审查视角（观察同一批涉案文本如何被归类）</span>
+            <div class="btn-group" role="group" aria-label="视角切换">
+              <button type="button" class="bs-btn is-active" id="btn-mode-ryle" onclick="setCategoryMode('ryle')">赖尔“逻辑地理学”精确划界</button>
+              <button type="button" class="bs-btn" id="btn-mode-court" onclick="setCategoryMode('court')">一审/二审法院“单一打包”模式</button>
+            </div>
+          </div>
+          <div id="category-mode-summary" class="panel-desc" style="max-width: 36ch;">
+            当前视图：依据语义功能与可证伪性划分四类文本的逻辑疆界。
+          </div>
+        </div>
+
+        <div class="cat-cards" id="category-cards">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section V: Ghost in the Machine & Dispositions -->
+    <section id="sec-ghost" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第五部分 · 驱逐“机器中的幽灵”</p>
+        <h2>解构“高学历应明辨是非”：能力倾向不能替代刑事“明知”</h2>
+        <p class="section-standfirst">
+          本案一审判决书最具代表性的一句推理是：“被告陈京元作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非……对明知是侮辱、攻击……的图片和文章进行转发。”这句判词浓缩了“司法笛卡尔主义”的全部谬误。
+        </p>
+      </div>
+
+      <div class="prose-grid">
+        <div class="prose-body">
+          <h3>一、凭空构造脑内的“意图幽灵”</h3>
+          <p>
+            《刑法》第十四条要求行为人“明知”自己的行为会发生危害社会的结果，《刑事诉讼法》第五十五条亦要求主观故意必须由客观证据印证而禁止推定。在既没有同案串供、聊天预谋，也没有收到官方辟谣通知仍执意散播的证据时，法院放弃了对公开行为语境的审查，转而在被告人脑海中构想出一个隐秘的“恶意控制中心”——即赖尔所嘲讽的<strong>“机器中的幽灵”</strong>，断定其高学历背后必藏着一个“明知虚假且蓄意对抗”的心理实体。
+          </p>
+
+          <h3>二、把“玻璃的易碎性”当成“玻璃正在碎裂”</h3>
+          <p>
+            赖尔通过“玻璃易碎”的经典分析指出：学历、学术训练与智识水平属于长期积累的<strong>通用处置倾向（Disposition）</strong>；而刑法所追究的“明知”，必须是行为人在转发那一特定瞬间针对某一特定信息真伪的<strong>具体心理事实（Episode）</strong>。以“一般认知能力高”直接推导出“具体瞬间必然知假且恶意”，是将可能性倾向强行等同于已然发生的具体事件。
+          </p>
+
+          <h3>三、不可化解的“反证法”逻辑自毁</h3>
+          <p>
+            陈京元在《狱中自辩》中运用中学生“反证法”戳破了判决书的内在矛盾：普会峻审判长一方面高度认可被告“具有很高学历和知识水平，应能明辨是非”，以此为“明知故犯”背书；另一方面又将被告认为可以讨论或存疑的内容统统判为“非”并投入监狱——这在逻辑上恰恰宣判了被告“没有明辨是非的能力”。如果连如此高学历的学者都分辨不出“谣言”，其“明知”前提便瞬间坍塌；如果法院坚称其有辨别力，则无从证明法院的认知比学者更可靠。
+          </p>
+
+          <h3>四、Knowing-How 与 Knowing-That 的根本倒置</h3>
+          <p>
+            对复杂系统科学家而言，高学历赋予的不是对权力红线的机械背诵（Knowing-That，命题之知），而是对未定论信息保持怀疑、多源比对与批判探究的能力（Knowing-How，技艺之知）。陈京元在《上诉书》中自陈“正如柏拉图所言，我也只是洞穴中的一个囚徒……对各种信息或观点都应该保持批判和开放的态度而不应该断然否定或一概接受”。法院却将学者审慎求真的探究习惯，歪曲为“知道禁令却故意挑战”的主观恶性。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <p class="marginalia-title">核心概念替换清单</p>
+          <p><strong>司法偷换链条：</strong></p>
+          <p>1. 长期研究能力（Disposition）→ 瞬间恶意心理（Episode）</p>
+          <p>2. 公民道德注意期待（应知）→ 刑法构成要件事实（已明知）</p>
+          <p>3. 批判与存疑探究（Knowing-How）→ 顺从特定政治命题失败（Knowing-That）</p>
+          <p>4. 外部博士学位标签 → 脑内“恶意幽灵”实体</p>
+        </aside>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>“你们不是证明了他的心里有什么，而是暴露了你们在语言上搞错了事情。”</blockquote>
+        <cite>—— 基于吉尔伯特·赖尔日常语言哲学对本案推理的判语重构（chat2llms 专题分析）</cite>
+      </div>
+
+      <!-- Interactive 3: Ghost vs Disposition Lens -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">双重视角实验台：“幽灵探查” vs. “行为倾向审查”</h3>
+            <p class="panel-desc">选择案件中同一项客观事实，对照“笛卡尔式司法推定”与“赖尔式公开行为分析”如何给出截然相反的归因。</p>
+          </div>
+          <span class="tag-claret">选择左侧事实节点</span>
+        </div>
+
+        <div class="lens-grid">
+          <div class="fact-selector" role="listbox" aria-label="案件客观事实列表">
+            <button type="button" class="fact-btn is-active" id="fact-btn-0" onclick="selectFactLens(0)">
+              事实 A：陈京元获理学博士学位，长期从事科研工作
+            </button>
+            <button type="button" class="fact-btn" id="fact-btn-1" onclick="selectFactLens(1)">
+              事实 B：二十年间跨平台零星“一键转发”政治/经济/哲学评论，多无个人评注
+            </button>
+            <button type="button" class="fact-btn" id="fact-btn-2" onclick="selectFactLens(2)">
+              事实 C：在微信私人朋友圈（仅十余亲友可见）及旧 QQ 说说发表感叹
+            </button>
+            <button type="button" class="fact-btn" id="fact-btn-3" onclick="selectFactLens(3)">
+              事实 D：自称“只能感知冰山一角”，对真伪持存疑态度并曾作谦卑自我检讨
+            </button>
+          </div>
+
+          <div class="lens-output" id="lens-output" aria-live="polite">
+            <div class="figure-label" id="lens-fact-kicker">事实节点 A 的归因分岔</div>
+            <h3 class="col-title" id="lens-fact-title" style="margin-top: 0;"></h3>
+            <div class="lens-compare">
+              <div class="lens-side ghost">
+                <h4>笛卡尔式司法“幽灵探查”模型</h4>
+                <p id="lens-ghost-text"></p>
+              </div>
+              <div class="lens-side ryle">
+                <h4>赖尔式“处置倾向与公开语境”模型</h4>
+                <p id="lens-ryle-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section VI: Flattening Speech-Intent-Consequence & Complex Systems -->
+    <section id="sec-complexity" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第六部分 · 跨学科共鸣</p>
+        <h2>压扁“言—意—果”与亚临界灭绝：哲学与复杂系统科学的双重清算</h2>
+        <p class="section-standfirst">
+          陈京元本人在《上诉书》与《狱中自辩》中，运用其专长的非线性复杂系统理论、网络拓扑学与统计物理对“造成公共秩序严重混乱”进行了量化反驳。惊人的是，这一自然科学论证与赖尔的日常语言哲学在底层逻辑上完全同构。
+        </p>
+      </div>
+
+      <div class="prose-single">
+        <p>
+          在赖尔的“逻辑地理学”视野下，<strong>言语行为（转发）</strong>、<strong>主观心理倾向（明知）</strong>与<strong>社会物理后果（公共秩序严重混乱）</strong>分属三个互不隶属的逻辑范畴。判决书粗暴地将三者压扁为同一事件，默认“转发即混同于破坏”。事实上，依《两高解释》第五条第二款，网络“严重混乱”有明确的传播量与危害后果门槛；而司法机关在全案中未展示任何阅读量、转发链条或现实聚集恐慌事件，仅以“语言断言”替代“因果证明”。
+        </p>
+        <p>
+          从复杂系统科学来看，社会舆论网络具有无标度（Scale-free）长尾特征，且受 CAP 定理与热力学涨落约束，局部微扰本就是系统的内禀常态。陈京元粉丝不足百人且多为僵尸粉，处于网络拓扑的<strong>长尾边缘节点</strong>，其平均分支传播数 <em>R</em> 远小于 1（处于<strong>深度亚临界区</strong>）。根据 <strong>Galton-Watson 分支过程灭绝定理</strong>，该节点发出的任何微小扰动在数学上必然走向瞬时耗散与灭绝（灭绝概率趋近于 1），物理上绝无可能触发系统级的级联相变或“雪崩”。
+        </p>
+      </div>
+
+      <!-- SVG Schematic: Sub-critical Extinction vs Phase Transition -->
+      <div class="diagram-box" style="margin-top: var(--space-lg);">
+        <svg viewBox="0 0 880 230" width="100%" height="auto" role="img" aria-label="复杂网络亚临界灭绝与超级节点级联对比及哲学范畴映射图">
+          <!-- Left Panel: Edge Node (Sub-critical R < 1) -->
+          <rect x="12" y="12" width="415" height="206" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="28" y="36" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="var(--secondary)">长尾边缘节点（本案实证：R &lt; 1 深度亚临界区）</text>
+          <text x="28" y="54" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">粉丝 &lt; 100（多僵尸粉） · 二十年总转发 ≤ 100 · 本底耗散吸收</text>
+
+          <!-- Network Decay Visualization -->
+          <circle cx="70" cy="122" r="14" fill="var(--primary)"/>
+          <text x="70" y="126" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">转发</text>
+
+          <line x1="84" y1="118" x2="155" y2="95" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+          <line x1="84" y1="126" x2="155" y2="148" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+          <circle cx="164" cy="94" r="7" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="164" cy="150" r="7" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1"/>
+
+          <line x1="171" y1="94" x2="230" y2="94" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="171" y1="150" x2="230" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="240" y="98" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">注意力衰减 → 归零</text>
+          <text x="240" y="154" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">灭绝概率 P → 1</text>
+
+          <text x="28" y="196" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">赖尔映射：微弱言语事件 ≠ 宏观秩序崩溃（拒绝压扁范畴）</text>
+
+          <!-- Right Panel: Super-critical Cascade (R > 1) -->
+          <rect x="453" y="12" width="415" height="206" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="469" y="36" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">司法想象中的“蝴蝶效应”雪崩（R &gt; 1 超临界相变）</text>
+          <text x="469" y="54" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">需超级节点推动或高转发阈值（本案完全缺失实证支撑）</text>
+
+          <circle cx="505" cy="122" r="14" fill="var(--primary)"/>
+          <text x="505" y="126" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">节点</text>
+
+          <line x1="519" y1="115" x2="570" y2="85" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="519" y1="122" x2="570" y2="122" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="519" y1="129" x2="570" y2="159" stroke="var(--primary)" stroke-width="1.5"/>
+
+          <circle cx="578" cy="85" r="8" fill="var(--primary)"/>
+          <circle cx="578" cy="122" r="8" fill="var(--primary)"/>
+          <circle cx="578" cy="159" r="8" fill="var(--primary)"/>
+
+          <line x1="586" y1="85" x2="635" y2="73" stroke="var(--primary)" stroke-width="1.2"/>
+          <line x1="586" y1="85" x2="635" y2="96" stroke="var(--primary)" stroke-width="1.2"/>
+          <line x1="586" y1="122" x2="635" y2="115" stroke="var(--primary)" stroke-width="1.2"/>
+          <line x1="586" y1="122" x2="635" y2="134" stroke="var(--primary)" stroke-width="1.2"/>
+          <line x1="586" y1="159" x2="635" y2="152" stroke="var(--primary)" stroke-width="1.2"/>
+          <line x1="586" y1="159" x2="635" y2="174" stroke="var(--primary)" stroke-width="1.2"/>
+
+          <circle cx="642" cy="73" r="5" fill="var(--primary)"/>
+          <circle cx="642" cy="96" r="5" fill="var(--primary)"/>
+          <circle cx="642" cy="115" r="5" fill="var(--primary)"/>
+          <circle cx="642" cy="134" r="5" fill="var(--primary)"/>
+          <circle cx="642" cy="152" r="5" fill="var(--primary)"/>
+          <circle cx="642" cy="174" r="5" fill="var(--primary)"/>
+
+          <text x="662" y="118" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">级联扩散 → 相变发生</text>
+          <text x="662" y="136" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">（仅见于判决书修辞，</text>
+          <text x="662" y="152" font-family="Noto Sans SC, sans-serif" font-size="11" fill="var(--on-surface-variant)">　从未在现实发生）</text>
+
+          <text x="469" y="196" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">赖尔映射：以假想“幽灵因果”取代现实社会后果核验</text>
+        </svg>
+        <p class="diagram-caption">图 2：复杂系统传播动力学（亚临界灭绝 vs. 超临界级联）与赖尔哲学范畴划界的同构对照。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="复杂系统科学与赖尔哲学跨学科同构对照表">
+          <thead>
+            <tr>
+              <th>跨学科维度</th>
+              <th>复杂系统科学论证（陈京元自辩）</th>
+              <th>吉尔伯特·赖尔哲学对应</th>
+              <th>对控方指控的清算效力</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>宏观结构 vs. 微观节点</strong></td>
+              <td>无标度网络对边缘节点具备极端鲁棒性（Cohen 临界阈值公式）；系统无序属于 CAP 定理与热力学内禀属性。</td>
+              <td><strong>范畴错误（Category Mistake）：</strong>将分布式系统的整体内禀属性，错误归因为单一节点个体的物理责任。</td>
+              <td>切断“边缘转帖”与“秩序混乱”之间的结构性归因错误。</td>
+            </tr>
+            <tr>
+              <td><strong>传播阻尼 vs. 幽灵假设</strong></td>
+              <td>涨落-耗散定理与 Galton-Watson 定理证明亚临界态（<em>R</em> &lt; 1）微扰必然瞬时归零，否定“蝴蝶效应”幻想。</td>
+              <td><strong>驱逐“机器中的幽灵”：</strong>拒绝不可检验的隐秘传播幻想，回归可观察、可测量的公开经验行为。</td>
+              <td>证伪“虽当下无影响但未来可能引发混乱”的推测性定罪。</td>
+            </tr>
+            <tr>
+              <td><strong>专业预判 vs. 刑满实证</strong></td>
+              <td>作为复杂系统学者预先计算出行为无害；刑满释放后观测原账号贴文仍在且至今无人关注。</td>
+              <td><strong>技艺之知（Knowing-How）与处置验证：</strong>专业判断体现于公开实践能力，实证结果印证其主观无恶意。</td>
+              <td>以《刑法》第16条“不可预见/无害认识”阻却主观故意。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section VII: Multi-Model Analytical Perspectives & Verdict -->
+    <section id="sec-models" class="editorial-section reveal-block">
+      <div class="section-header">
+        <p class="section-label">第七部分 · 多重法理审视与结语</p>
+        <h2>跨模型赖尔式批判图谱：一条“语言误用 → 心理虚构 → 法律定罪”的锁链</h2>
+        <p class="section-standfirst">
+          来自不同分析维度的赖尔哲学专题评估（chat2llms 文档汇集了 ChatGPT、Deepseek、Gemini、Copilot 与 Grok 基于《心的概念》对本案的独立评述）高度一致地指向同一个结构性病灶——司法系统因陷入语言与范畴混淆，而用足球规则去裁判一场国际象棋比赛。
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按哲学概念筛选模型视角">
+        <span class="control-label" style="margin: 0 var(--space-sm) 0 0;">按核心哲学议题聚焦：</span>
+        <button type="button" class="bs-btn is-active" id="filter-all" onclick="filterModels('all')">全部模型全景</button>
+        <button type="button" class="bs-btn" id="filter-category" onclick="filterModels('category')">范畴错误与语言误用</button>
+        <button type="button" class="bs-btn" id="filter-ghost" onclick="filterModels('ghost')">幽灵神话与倾向错置</button>
+        <button type="button" class="bs-btn" id="filter-knowing" onclick="filterModels('knowing')">Knowing-how 与能力惩罚</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" id="models-table" aria-label="五大分析视角下的赖尔式法理评述对比">
+          <thead>
+            <tr>
+              <th>分析视角</th>
+              <th>核心切入概念</th>
+              <th>对判决书核心谬误的精准定位</th>
+              <th>标志性法理判语</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-single" style="margin-top: var(--space-xl);">
+        <h3>总结：回归公开行为与逻辑清晰的法治底线</h3>
+        <p>
+          从吉尔伯特·赖尔的日常语言哲学立场审视，陈京元案根本不是一场关于客观事实“真或假”的司法审查，而是一场<strong>「语言误用 → 心理虚构 → 法律定罪」</strong>的连锁反应。当法庭拒绝在公开开庭中核实贴文出处、拒绝统计传播链条与现实损害事件，转而推测被告大脑内部隐藏着一个“明知虚假且蓄意攻击的幽灵”，并将学者的批判能力当成犯罪意愿时，法律便偏离了以行为与因果为基石的理性裁判，滑入了赖尔所警告的危险境地——<strong>“被语言迷惑的司法”</strong>。
+        </p>
+        <p>
+          正如赖尔《心的概念》所揭示的：澄清哲学与司法的迷雾，不在于去大脑内部搜寻神秘幽灵，而在于严格守住每一种语言表达与行为实践的逻辑疆界——让艺术归于审美，让观点归于讨论，让倾向归于能力，让刑罚严格受制于可验证的事实与因果。
+        </p>
+      </div>
+    </section>
+
+    <!-- Colophon / Sources -->
+    <footer class="colophon">
+      <p class="colophon-title">档案来源与说明</p>
+      <p style="margin: 0;">
+        本报告所有案情事实、文书文号、时间节点及当事人自辩内容，均整理自案件基础档案汇编（BASE.pdf，含《昆明市西山区人民检察院起诉书》西检刑诉【2023】Z1号、《云南省昆明市西山区人民法院刑事判决书》（2023）云0112刑初57号、《上诉书申请书》、《云南省昆明市中级人民法院刑事裁定书》（2023）云01刑终310号及《狱中自辩暨控告血书》）；哲学概念框架与多模型专题对照材料整理自 chat2llms 文档库中“吉尔伯特·赖尔（Gilbert Ryle）”专题分析及系列问答笔记。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Data: 4-Stage Chain Dissector
+    const chainData = [
+      {
+        court: `将涉案的政治漫画（如“撑伞女孩”、旧手机缓存图片）、情感悼念与感叹（朋友圈“看来华为要被打回原形了”）、学术时政讨论及历史资料等异质网帖，统一“梳理”并打包认定为“虚假信息”。`,
+        courtMeta: `文书依据：一审判决书“转发的内容经梳理均属于虚假信息”`,
+        ryle: `典型的“范畴错误（Category Mistake）”与事实—价值混淆。只有可证伪的客观事实陈述才具有“真/假”二值属性；艺术象征、情绪宣泄与理论探讨分属审美与观点范畴，根本不存在“真假”可言。`,
+        ryleMeta: `赖尔核心武器：逻辑类型划界（类比“把大学建筑当成大学本身”）`,
+        rephrase: `剥离“虚假信息”伪装后，该句在逻辑上真正陈述的是：“被告转发了若干令办案机关感到政治或道德敏感的非事实性表达及未核实的网络文本。”`,
+        rephraseMeta: `逻辑重述结果：敏感性 ≠ 事实虚假性，不满足《两高解释》前提`
+      },
+      {
+        court: `在无聊天预谋记录、无辟谣告知书、无客观知情证据的情况下，推论“被告具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非，对明知是……进行转发”。`,
+        courtMeta: `文书依据：一审判决书“本院认为”核心三段论`,
+        ryle: `双重谬误：其一，犯了“机器中的幽灵”神话，在被告脑内凭空虚构“恶意控制中心”；其二，混淆了长期通用“处置倾向（Disposition）”与特定时刻心理事件（Episode），把道德“应知”偷换为刑法“已明知”。`,
+        ryleMeta: `赖尔核心武器：驱逐幽灵 + “玻璃易碎性”倾向分析`,
+        rephrase: `剥离伪心理词汇后，判决书真正表达的是：“因为被告拥有博士学位，我们认为他理应服从我们的判断标准；既然他没有，我们就推定他脑内存在恶意。”`,
+        rephraseMeta: `逻辑重述结果：暴露出“以身份推定有罪”的逻辑断裂`
+      },
+      {
+        court: `将跨学科研究者收藏、比对、转发政治光谱分析、哈耶克/波普尔式思想争论或美国政府公开报告的行为，以及仅浏览而未转发的视频记录，定性为“侮辱、攻击”的寻衅滋事故意。`,
+        courtMeta: `文书依据：起诉书及侦查提取的“主要犯罪铁证”`,
+        ryle: `倒置了“Knowing-How（实践与探究之知）”与“Knowing-That（命题顺从之知）”。科学家的批判性思考与多源验证是一种公开的探究习惯（Knowing-How），而非脑内对某条红线命题（Knowing-That）的蓄意违抗。`,
+        ryleMeta: `赖尔核心武器：反“智力学说”（Knowing-How 优先性）`,
+        rephrase: `还原行为语境后，客观事实是：“一位复杂系统学者习惯于通过收藏和转发争议文本来保存研究素材，并未在语境中表现出任何针对特定个人的辱骂或恐吓倾向。”`,
+        rephraseMeta: `逻辑重述结果：学术探究倾向恰恰是“无寻衅恶意”的反证`
+      },
+      {
+        court: `起诉书事实部分仅称“扰乱社会秩序”，认为部分突变为“造成公共秩序严重混乱”；法院在全无转发量统计与现实事件证据时，直接宣告“已形成证据锁链，造成严重混乱”。`,
+        courtMeta: `文书依据：起诉书前后跃迁及一二审裁判结论`,
+        ryle: `以“宣告性断言”替代“经验因果证明”，在逻辑地理学上粗暴压扁了“言语（转发）—意图（心理）—结果（物理秩序）”三个互异的逻辑范畴，把低影响力边缘发声当成社会冲突本身。`,
+        ryleMeta: `赖尔核心武器：逻辑地理学（划清言辞行动与物理后果边界）`,
+        rephrase: `在经验世界中，实际发生的仅是：“一个粉丝不足百人的边缘账号转发了若干贴文，未产生有效传播级联，亦未引发任何可观察到的公共秩序失范事件。”`,
+        rephraseMeta: `逻辑重述结果：刑满后账号仍在且零关注，从经验上彻底证伪该指控`
+      }
+    ];
+
+    // Data: 4 Categories of Posts
+    const categoryPosts = [
+      {
+        title: `第一类：艺术与漫画作品`,
+        examples: `例如香港“雨伞”运动相关“撑伞女孩”漫画、从旧手机网页缓存中提取且无法确认是否转发过的政治人物题材绘画作品。`,
+        ryleTag: `审美与象征表达（非命题）`,
+        ryleAnalysis: `艺术通过夸张、比喻与象征传达审美或讽刺体验，不具备自然科学或法律意义上的“可证伪性”（如“白发三千丈”不能被判为造谣）。将其审理为“真假谣言”属于典型的范畴错误。`,
+        courtTag: `司法打包：“明知侮辱攻击的虚假信息”`,
+        courtAnalysis: `法院不区分“网页缓存痕迹”与“主动传播行为”，亦不区分“艺术虚构”与“事实谎言”，直接将主观审美不适转化为刑事定罪铁证。`
+      },
+      {
+        title: `第二类：个人主观情感与情绪表达`,
+        examples: `例如六月四日转发的烛光纪念图片、关注学者新闻动态，以及弃置多年的微信私人朋友圈感叹（“看来华为要被打回原形了”）、旧 QQ 说说议论等。`,
+        ryleTag: `主观心理与态度表达（非事实断言）`,
+        ryleAnalysis: `此类表达属于“态度词”与情绪抒发，既非面向公共广场的事实欺诈（其中朋友圈仅十余亲友可见，部分回帖转发量为零），亦不满足“明知虚假”的认知结构。`,
+        courtTag: `司法打包：“散布虚假言论扰乱秩序”`,
+        courtAnalysis: `将私人空间的情绪抒发与社会公共秩序混淆，把主观态度的表达误当作客观事实陈述进行追责，类似赖尔批判的“把态度词当作事实词”。`
+      },
+      {
+        title: `第三类：学术理论与时政评论文章`,
+        examples: `例如“政治光谱分类”推文、波普尔与哈耶克式思想批判讨论、外媒及政要公开演讲（如川普演讲、美国政府公开国情报告），以及学者理论分析文章。`,
+        ryleTag: `理性思辨与价值探讨（探究之知）`,
+        ryleAnalysis: `思想争鸣与政治光谱分类不存在单一“标准答案”，属于哲学与社会科学讨论范畴。作为跨学科学者转发留存以供比对，是 Knowing-How 探究倾向的正常体现。`,
+        courtTag: `司法打包：“攻击现行政治体制的虚假信息”`,
+        courtAnalysis: `将思想探讨与政策争论视为对制度的“虚假诽谤”，剥夺了学术与公共讨论“容错与存疑”的逻辑空间，以意识形态合规性取代事实真伪审查。`
+      },
+      {
+        title: `第四类：历史资料与现实描述类转帖`,
+        examples: `例如《毛泽东选集》编辑修订历史资料、反映养老金分配的“离休老干部工资单”、以及曾见诸新浪网、央视或《光明日报》并至今可检索的文章转帖。`,
+        ryleTag: `可证伪事实陈述（控方负举证责任）`,
+        ryleAnalysis: `唯独此类文本原则上具备“可证伪性”（Falsifiability）。但控方放弃了查证核实的举证责任（检察官直言“没核实也不打算核实”）；且即便有误，普通转发者亦是受骗者而非造谣主体。`,
+        courtTag: `司法打包：“无需核实即认定为谣言”`,
+        courtAnalysis: `法院在面对律师提交的党媒及门户网站原始出处证据时，既不采信也不予查证，直接以“觉得应该是谣言”完成有罪认定，颠倒了举证责任。`
+      }
+    ];
+
+    // Data: Ghost vs Disposition Dual Lens
+    const factLensData = [
+      {
+        title: `事实 A：陈京元获理学博士学位，长期从事科研工作`,
+        ghost: `把“博士/高学历”当成探测脑内私密状态的 X 光机，推导：“高学历 → 必定具备绝对辨别力 → 必定在脑中已经明知某条信息为假 → 仍转发即证明内心有恶性幽灵。”`,
+        ryle: `高学历代表的是长期训练形成的“处置倾向（Disposition）”与批判探究习惯（Knowing-How），而非脑内自动识破一切真伪的雷达。恰恰因为受过严格科研训练，学者更倾向于对未定论信息“存疑留存”，而非轻率断言其真或假。`
+      },
+      {
+        title: `事实 B：二十年间跨平台零星“一键转发”，多无个人评注`,
+        ghost: `无视转发行为的低频、零散与无评注语境，孤立提取其中几条，在背后脑补出一个“流窜作案、蓄意串联、企图制造社会混乱”的隐秘意图实体。`,
+        ryle: `“一键转发”只是最微弱的公开动作，没有配套的煽动评论、群组组织或辟谣对抗记录，根本无法构成“恶意散布”的倾向性行为模式（Tendency）。脱离行为整体语境去臆测动机，正是“机器中的幽灵”幻觉。`
+      },
+      {
+        title: `事实 C：在微信私人朋友圈（仅十余亲友可见）及旧 QQ 说说发表感叹`,
+        ghost: `将一切带有政治或社会讽刺意味的情绪性言辞，一概视为内心“反社会恶意幽灵”向外喷射的毒液，不区分私人交流、即时情绪与公共造谣。`,
+        ryle: `赖尔指出，日常语言中的感叹、讽刺与抱怨是在特定受众与语境下进行的公开表达实践。将其从“私人情绪表达”的语言游戏中抽离，硬塞入“破坏全国公共秩序”的刑事范畴，是赤裸裸的语用暴力与范畴误置。`
+      },
+      {
+        title: `事实 D：自称“只能感知冰山一角”，对真伪持存疑态度并曾作谦卑自我检讨`,
+        ghost: `把被告人陈述自己“对信息真伪无力确定”视为狡辩，或将其在《上诉书》中出于学者谦卑承认个人局限的措辞，歪曲为“认罪服罚”的供述。`,
+        ryle: `承认认知有限性（洞穴隐喻与哥德尔式谦逊）与“存疑”态度，在语言逻辑上直接排除了“明知为假”的心理事实。把“科学怀疑态度”曲解为“恶意心理”，说明裁判者分不清“不知道真假”与“明知是假”的语义鸿沟。`
+      }
+    ];
+
+    // Data: Multi-LLM Ryle Synthesis
+    const modelData = [
+      {
+        model: `ChatGPT`,
+        focus: `语言误用与四大伪心理概念`,
+        tag: `category`,
+        diagnosis: `总结本案四大核心谬误：把能力描述当心理事实、把学术怀疑当恶意心理、把态度词当事实词、用伪心理解释替代行为证据，形成“语言误用 → 心理虚构 → 法律定罪”锁链。`,
+        quote: `“你们不是证明了他的心里有什么，而是暴露了你们在语言上搞错了事情。”`
+      },
+      {
+        model: `Deepseek`,
+        focus: `机器中的幽灵与 Knowing-How`,
+        tag: `ghost`,
+        diagnosis: `指出司法机关在脑内虚构了“邪恶司机（幽灵）”，并严重混淆“知道如何探究（Knowing-How）”与“知道并服从权力红线（Knowing-That）”，如同用足球规则去裁判国际象棋比赛。`,
+        quote: `“一个逻辑上清醒的人，在试图向陷入范畴混乱的系统指明最基本的错误。”`
+      },
+      {
+        model: `Gemini`,
+        focus: `逻辑地理学与技艺之知还原`,
+        tag: `knowing`,
+        diagnosis: `通过逻辑地理学重新划定“事实、观点、艺术与情感”的疆界；指出法律真正惩罚的并非被告脑内虚构的恶意命题，而是他“如何运用其公共批判能力（Knowing-How）”的方式。`,
+        quote: `“清除语言的垃圾，剥离司法文书中未经检验的伪心理命题。”`
+      },
+      {
+        model: `Copilot`,
+        focus: `心灵神话与表达行为非机械性`,
+        tag: `category`,
+        diagnosis: `批判制度将言语表达实践归入暴力或秩序破坏行为的范畴错误，强调表达是主体的能力展现而非机械因果链条上的破坏零件，反对“心灵神话”驱动的动机虚构。`,
+        quote: `“将言语行为误解为暴力或秩序破坏行为，从而在逻辑上犯下类别混淆。”`
+      },
+      {
+        model: `Grok`,
+        focus: `处置倾向异化与实体化幻觉`,
+        tag: `ghost`,
+        diagnosis: `从处置倾向（Dispositions）与具体发生状态（Episodes）的分裂切入，揭示司法将“意图”从日常网络分享语境中强行孤立为独立实体，制造出实践异化与日常语言误区。`,
+        quote: `“将团队与探究实践误为抽象恶魔实体，违背日常概念的逻辑。”`
+      }
+    ];
+
+    let currentCategoryMode = 'ryle';
+
+    function selectChainStep(idx) {
+      const item = chainData[idx];
+      if (!item) return;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (!btn) continue;
+        if (i === idx) {
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      const courtEl = document.getElementById('ins-court');
+      const courtMetaEl = document.getElementById('ins-court-meta');
+      const ryleEl = document.getElementById('ins-ryle');
+      const ryleMetaEl = document.getElementById('ins-ryle-meta');
+      const repEl = document.getElementById('ins-rephrase');
+      const repMetaEl = document.getElementById('ins-rephrase-meta');
+
+      if (courtEl) courtEl.textContent = item.court;
+      if (courtMetaEl) courtMetaEl.textContent = item.courtMeta;
+      if (ryleEl) ryleEl.textContent = item.ryle;
+      if (ryleMetaEl) ryleMetaEl.textContent = item.ryleMeta;
+      if (repEl) repEl.textContent = item.rephrase;
+      if (repMetaEl) repMetaEl.textContent = item.rephraseMeta;
+    }
+
+    function setCategoryMode(mode) {
+      currentCategoryMode = mode;
+      const btnRyle = document.getElementById('btn-mode-ryle');
+      const btnCourt = document.getElementById('btn-mode-court');
+      const summary = document.getElementById('category-mode-summary');
+
+      if (btnRyle && btnCourt) {
+        if (mode === 'ryle') {
+          btnRyle.classList.add('is-active');
+          btnCourt.classList.remove('is-active');
+        } else {
+          btnCourt.classList.add('is-active');
+          btnRyle.classList.remove('is-active');
+        }
+      }
+      if (summary) {
+        summary.textContent = mode === 'ryle'
+          ? `当前视图：依据语义功能与可证伪性划分四类文本的逻辑疆界（前三类根本不具备“真假”属性）。`
+          : `当前视图：裁判文书将四类完全异质的文本全部压入同一个“虚假信息”口袋中。`;
+      }
+      renderCategoryCards();
+    }
+
+    function renderCategoryCards() {
+      const container = document.getElementById('category-cards');
+      if (!container) return;
+
+      const isRyle = currentCategoryMode === 'ryle';
+      let html = '';
+      for (let i = 0; i < categoryPosts.length; i++) {
+        const p = categoryPosts[i];
+        const modeClass = isRyle ? 'ryle-mode' : 'court-mode';
+        const tagClass = isRyle ? 'tag' : 'tag-claret';
+        const badgeText = isRyle ? p.ryleTag : p.courtTag;
+        const bodyText = isRyle ? p.ryleAnalysis : p.courtAnalysis;
+
+        html += `
+          <article class="cat-card ${modeClass}">
+            <div class="cat-card-head">
+              <h4 class="cat-card-title">${p.title}</h4>
+              <span class="${tagClass}">${badgeText}</span>
+            </div>
+            <p class="cat-examples"><strong>涉案文本示例：</strong>${p.examples}</p>
+            <div class="cat-verdict-box">${bodyText}</div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectFactLens(idx) {
+      const data = factLensData[idx];
+      if (!data) return;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`fact-btn-${i}`);
+        if (!btn) continue;
+        if (i === idx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      }
+
+      const kicker = document.getElementById('lens-fact-kicker');
+      const title = document.getElementById('lens-fact-title');
+      const ghost = document.getElementById('lens-ghost-text');
+      const ryle = document.getElementById('lens-ryle-text');
+
+      if (kicker) kicker.textContent = `事实节点 ${labels[idx]} 的归因分岔`;
+      if (title) title.textContent = data.title;
+      if (ghost) ghost.textContent = data.ghost;
+      if (ryle) ryle.textContent = data.ryle;
+    }
+
+    function filterModels(filterKey) {
+      const keys = ['all', 'category', 'ghost', 'knowing'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`filter-${k}`);
+        if (!btn) continue;
+        if (k === filterKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      }
+      renderModelTable(filterKey);
+    }
+
+    function renderModelTable(filterKey) {
+      const tbody = document.getElementById('models-tbody');
+      if (!tbody) return;
+
+      let html = '';
+      for (let i = 0; i < modelData.length; i++) {
+        const m = modelData[i];
+        if (filterKey !== 'all' && m.tag !== filterKey) continue;
+        html += `
+          <tr>
+            <td><strong>${m.model}</strong></td>
+            <td><span class="tag">${m.focus}</span></td>
+            <td>${m.diagnosis}</td>
+            <td><em>${m.quote}</em></td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    // Initialize interactive sections & scroll reveal
+    document.addEventListener('DOMContentLoaded', function() {
+      selectChainStep(0);
+      setCategoryMode('ryle');
+      selectFactLens(0);
+      filterModels('all');
+
+      const blocks = document.querySelectorAll('.reveal-block');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries, obs) {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (let i = 0; i < blocks.length; i++) {
+          observer.observe(blocks[i]);
+        }
+      } else {
+        for (let i = 0; i < blocks.length; i++) {
+          blocks[i].classList.add('is-visible');
+        }
+      }
+
+      // Update active masthead nav link on click
+      const navLinks = document.querySelectorAll('.masthead-nav a');
+      for (let i = 0; i < navLinks.length; i++) {
+        navLinks[i].addEventListener('click', function() {
+          for (let j = 0; j < navLinks.length; j++) {
+            navLinks[j].classList.remove('is-current');
+          }
+          this.classList.add('is-current');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -185,4 +185,7 @@ Video Overview
 - `title <https>`_ 
 - `一位学者，一位哲学家，以及一场牢狱之灾 <https://youtu.be/2hnz5fgNwpI>`_ 
 - `The Philosopher & the Tweet <https://youtu.be/R6oCwgHUIKs>`_ 
+- `Two Raised Hands and a Verdict <https://youtu.be/yMI-SJCs8x8>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
 - `title <https>`_ 
