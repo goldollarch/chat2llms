@@ -3,7 +3,11 @@ Gilbert Ryle
 
 基于吉尔伯特·赖尔（Gilbert Ryle）哲学核心思想对陈京元博士案件进行评价。
 
-----------------
+------------------------------------
+
+:download:`被语言迷惑的司法：吉尔伯特·赖尔哲学视角下的陈京元案系统剖析 </chats/outlaw/analyse/foreign/branch/langu/ryle/sites.html>`
+
+---------------------------------
 
 吉尔伯特·赖尔是20世纪牛津日常语言哲学学派的核心人物，他的哲学思想以其 **清晰、锐利的分析风格和对传统哲学谬误的彻底批判** 而著称。其核心贡献可以概括为：**通过语言分析的方法，揭露并摧毁了笛卡尔开创的“心物二元论”这一根深蒂固的哲学教条，并在此基础上，提出了一种将心理概念归结为行为倾向的“逻辑行为主义”立场。**
 
@@ -112,5 +116,5 @@ Video Overview
 - `Scholar vs. State <https://youtu.be/PJz2_nLOnRI>`_ 
 - `一位受审的学者：陈京元博士案 <https://youtu.be/Vb1BAuMV1qE>`_ 
 - `The Scholar vs. The State <https://youtu.be/laquFKxi1Cc>`_ 
-- `title <https>`_ 
+- `Gilbert Ryle and the Kunming Conviction <https://youtu.be/MahtRE-U9M8>`_ 
 - `title <https>`_ 

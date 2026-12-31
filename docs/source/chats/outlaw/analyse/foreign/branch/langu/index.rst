@@ -167,6 +167,11 @@
  .. toctree::
     :maxdepth: 1
 
+    moore/index
+
+ .. toctree::
+    :maxdepth: 1
+
     wittgstein/index
 
  .. toctree::
@@ -177,7 +182,7 @@
  .. toctree::
     :maxdepth: 1
 
-    moore/index
+    grice/index
 
  .. toctree::
     :maxdepth: 1
@@ -218,11 +223,6 @@
     :maxdepth: 1
 
     brandom/index
-
- .. toctree::
-    :maxdepth: 1
-
-    grice/index
 
  .. toctree::
     :maxdepth: 1
