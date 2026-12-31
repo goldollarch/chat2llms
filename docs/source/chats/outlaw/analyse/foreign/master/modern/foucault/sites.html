@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>权力的微观物理学与“真理”的司法生产——米歇尔·福柯视域下的陈京元案系统剖析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Broadsheet: Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin listed first per design foundation) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape: strict square broadsheet */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Broadsheet rules */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6b47;
+      --warning: #9a6312;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.5vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Container (uses overflow-x: clip so sticky figure never breaks) */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.14;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.28;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Broadsheet Treatments */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .masthead-line .latin-meta {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.26rem);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Key Figures Hairline Row */
+    .figures-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-lg);
+      padding: var(--space-md) 0;
+    }
+    .figure-cell {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .figure-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Opening */
+    .section-block {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .latin-tag {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Two-column hairline layout */
+    .ruled-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+    }
+    .ruled-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .ruled-col + .ruled-col {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 52ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling ════════════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+    }
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+    }
+    /* ══ end PIN CORE ════════════════════════════════════════════════════════ */
+
+    .step-card {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-column);
+      padding: var(--space-lg) 0;
+      opacity: 0.42;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .step-card h3 {
+      margin-bottom: var(--space-sm);
+    }
+    .step-evidence {
+      margin-top: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Graphic Apparatus Container */
+    .apparatus-frame {
+      width: 100%;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      background: var(--background);
+    }
+    .apparatus-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .apparatus-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .apparatus-step-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .apparatus-svg-box {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .apparatus-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .apparatus-caption {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .apparatus-controls {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .beat-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .beat-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .beat-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Diagram Semantic Transitions */
+    .svg-layer {
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-layer.is-dim {
+      opacity: 0.22;
+    }
+    .svg-layer.is-active {
+      opacity: 1;
+    }
+    .svg-node-text {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .svg-sub-text {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    /* Interactive Archive Dissector */
+    .dissector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .dissector-list {
+      display: flex;
+      flex-direction: column;
+      border-right: var(--rule-column);
+    }
+    .dissector-item {
+      text-align: left;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .dissector-item:last-child {
+      border-bottom: 0;
+    }
+    .dissector-item:hover {
+      background: var(--surface-container-low);
+      padding-left: var(--space-sm);
+    }
+    .dissector-item[aria-selected="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-left: var(--space-md);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .dissector-item-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .dissector-item[aria-selected="true"] .dissector-item-code {
+      color: var(--on-primary-container);
+    }
+    .dissector-item-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .dissector-detail {
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .detail-block {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .detail-block:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-kicker.is-signal {
+      color: var(--primary);
+    }
+    .detail-kicker.is-teal {
+      color: var(--secondary);
+    }
+    .quote-verbatim {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--on-surface);
+    }
+
+    /* Broadsheet Tables */
+    .broadsheet-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table td.num,
+    table.broadsheet-table th.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Philosophy Comparator Tabs (Component-level switcher, not page-level navigation) */
+    .lens-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .lens-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lens-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .lens-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Paradox & Production Matrix */
+    .matrix-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      border-bottom: var(--rule-ink);
+      border-top: var(--rule-column);
+    }
+    .matrix-cell {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .matrix-cell + .matrix-cell {
+      border-left: var(--rule-column);
+      padding: var(--space-lg);
+    }
+    .matrix-cell:last-child {
+      padding-right: 0;
+    }
+
+    /* Counter-discourse Matrix */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .counter-card {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      border-bottom: var(--rule-column);
+    }
+    .counter-card:nth-child(even) {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+    .counter-card:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    /* Collapsible Paradox Note */
+    details.broadsheet-aside {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    details.broadsheet-aside summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      list-style: none;
+    }
+    details.broadsheet-aside summary::-webkit-details-marker {
+      display: none;
+    }
+    .summary-cue {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .aside-body {
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      margin-top: var(--space-sm);
+    }
+
+    /* Causal Rupture Visual Comparison */
+    .rupture-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .rupture-item {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .rupture-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .rupture-track {
+      height: 10px;
+      background: var(--surface-container);
+      position: relative;
+      width: 100%;
+    }
+    .rupture-fill-expected {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--data-context);
+    }
+    .rupture-fill-actual {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--data-1);
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      border-top: var(--rule-section);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-xl);
+    }
+
+    /* Reveal animation for in-flow sections */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 400px;
+        position: sticky;
+        top: 0;
+        background: var(--background);
+        z-index: 2;
+        border-bottom: var(--rule-ink);
+      }
+      .steps {
+        padding: 4vh 0 12vh;
+      }
+      .step {
+        min-height: 52vh;
+      }
+      .dissector-grid {
+        grid-template-columns: 1fr;
+      }
+      .dissector-list {
+        border-right: 0;
+        border-bottom: var(--rule-ink);
+      }
+      .dissector-detail {
+        padding: var(--space-lg) 0;
+      }
+      .matrix-row {
+        grid-template-columns: 1fr;
+      }
+      .matrix-cell, .matrix-cell + .matrix-cell {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .matrix-cell:first-child {
+        border-top: 0;
+      }
+      .colophon-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figures-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .figure-cell:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .ruled-columns,
+      .counter-grid {
+        grid-template-columns: 1fr;
+      }
+      .ruled-col,
+      .ruled-col + .ruled-col,
+      .counter-card,
+      .counter-card:nth-child(even) {
+        border-left: 0;
+        padding: var(--space-md) 0;
+      }
+      .counter-card:nth-last-child(-n+2) {
+        border-bottom: var(--rule-column);
+      }
+      .counter-card:last-child {
+        border-bottom: 0;
+      }
+      .apparatus-svg-box {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header aria-label="档案刊头">
+      <div class="masthead-line">
+        <span>哲学批判档案专刊 · <span class="latin-meta">NO. (2023) YUN 0112 XING CHU 57</span></span>
+        <nav class="masthead-nav" aria-label="章节跳转">
+          <a href="#paradigm">分析范式</a>
+          <a href="#apparatus">规训五重奏</a>
+          <a href="#dissector">司法文书解剖</a>
+          <a href="#production">权力生产性与跨流派坐标</a>
+          <a href="#resistance">《血书》与反话语</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <h1>权力的微观物理学与“真理”的司法生产</h1>
+        <p class="standfirst">
+          基于米歇尔·福柯（Michel Foucault）核心哲学思想对陈京元案的系统分析：本案揭示的不仅是法条适用或程序瑕疵，而是一套现代“权力—知识”装置如何通过模糊罪名、档案化检查与隐蔽规训，将一个边缘学术节点生产为“罪犯”并向社会辐射自我审查效应。
+        </p>
+
+        <div class="figures-strip" aria-label="核心卷宗事实尺度">
+          <div class="figure-cell">
+            <div class="figure-kicker">涉案账号拓扑地位</div>
+            <div class="figure-val">&lt; 100 粉丝</div>
+            <div class="figure-delta">边缘节点 · 互动趋近于零</div>
+          </div>
+          <div class="figure-cell">
+            <div class="figure-kicker">生命时空剥夺尺度</div>
+            <div class="figure-val">1 年 8 个月</div>
+            <div class="figure-delta">2022.09—2024.05 实刑规训</div>
+          </div>
+          <div class="figure-cell">
+            <div class="figure-kicker">现实“严重混乱”证据</div>
+            <div class="figure-val">0 份</div>
+            <div class="figure-delta">无舆情报告 · 帖文至今可检索</div>
+          </div>
+          <div class="figure-cell">
+            <div class="figure-kicker">福柯剖析核心维度</div>
+            <div class="figure-val">5 重机制</div>
+            <div class="figure-delta">真理体制 · 规训 · 全景 · 生命 · 反话语</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PRE-TRAINING / PARADIGM SHIFT -->
+    <section class="section-block reveal-section" id="paradigm">
+      <div class="section-header">
+        <div>
+          <span class="section-label">一、方法论坐标转换</span>
+          <h2>从“法条是否误用”转向“罪犯是如何被生产出来的”</h2>
+        </div>
+        <span class="tag latin-tag">ARCHAEOLOGY &amp; GENEALOGY</span>
+      </div>
+
+      <p>
+        在传统法理学与形式正义框架下，人们审视陈京元博士案（2019年至2022年间在境外平台转发艺术漫画、情感表达、时政评论及历史资料，后被昆明市西山区法院以“寻衅滋事罪”判处有期徒刑一年八个月），通常会问：“他是否真的有罪？法律条文是否被错误适用？”
+      </p>
+      <p>
+        然而，米歇尔·福柯在《知识考古学》《规训与惩罚》与《性史》中提出了一套完全不同的解剖工具。福柯拒绝将现代司法视为凌驾于社会之上的中立裁决者，而是将其视为<strong>权力运作的制度化装置（Dispositif）</strong>与<strong>“真理生产机器”</strong>。在进入卷宗细节之前，必须先完成这一观察坐标的转换：
+      </p>
+
+      <div class="ruled-columns">
+        <div class="ruled-col">
+          <span class="section-label">传统法权视角（Juridical Model）</span>
+          <h3>将法律视为外在于权力的准绳</h3>
+          <p>假定“真实”与“虚假”先验存在，假定司法机关的职责是中立地“发现事实”、纠正违法行为、惩罚已发生的社会危害，将本案界定为“证据不足的冤假错案”或“法条扩张适用”。</p>
+        </div>
+        <div class="ruled-col">
+          <span class="section-label">福柯微观物理学视角（Power/Knowledge）</span>
+          <h3>追问司法如何生产“真理”与“顺从主体”</h3>
+          <p>不问个体是否违背了抽象正义，而追问：<strong>是何种权力—知识机制，将一位理学博士的日常求知与收藏行为，成功建构为“寻衅滋事罪犯”？这一过程又如何在全社会制造出普遍的自我审查？</strong></p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “权力制造知识……权力和知识是直接相互连带的；不相应地建构一种知识领域就不可能有权力关系，不预设和建构权力关系就不会有任何知识。”
+        <cite>—— 米歇尔·福柯，《规训与惩罚》（1975）</cite>
+      </blockquote>
+    </section>
+
+    <!-- SECTION 2: STICKY SCROLLYTELLING APPARATUS -->
+    <section class="section-block" id="apparatus">
+      <div class="section-header">
+        <div>
+          <span class="section-label">二、权力—知识装置的五阶段运作图谱</span>
+          <h2>从“边缘节点”到“可治理罪犯”：规训机制的逐层闭合</h2>
+        </div>
+        <span class="tag">向下滚动或点击步骤编号以推进装置演进</span>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="apparatus-frame" id="apparatus-frame">
+            <div class="apparatus-head">
+              <div class="apparatus-title" id="viz-title">层级监视与边缘节点的捕获</div>
+              <div class="apparatus-step-badge" id="viz-badge">01 / 05</div>
+            </div>
+
+            <div class="apparatus-svg-box">
+              <svg id="foucault-svg" viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="福柯权力—知识—规训机制拓扑图">
+                <!-- Background editorial gridlines -->
+                <line x1="20" y1="75" x2="540" y2="75" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="20" y1="195" x2="540" y2="195" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="20" y1="315" x2="540" y2="315" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+                <!-- LAYER 4: Panoptic Wave (Step 4) -->
+                <g id="layer-panopticon" class="svg-layer is-dim">
+                  <circle cx="280" cy="195" r="165" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4" />
+                  <circle cx="280" cy="195" r="130" fill="none" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="3 3" />
+                  <text x="280" y="22" text-anchor="middle" fill="var(--secondary)" class="svg-node-text">全景敞视辐射：个案惩戒 → 社会大众内化监视目光 → 自我审查（Self-Censorship）</text>
+                  <rect x="405" y="40" width="135" height="44" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+                  <text x="472" y="59" text-anchor="middle" fill="var(--on-surface)" class="svg-node-text">公众心理警戒</text>
+                  <text x="472" y="75" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">杀鸡儆猴 · 主动噤声</text>
+                </g>
+
+                <!-- LAYER 1: Marginal Node & Digital Surveillance (Step 1) -->
+                <g id="layer-surveillance" class="svg-layer is-active">
+                  <rect x="20" y="140" width="132" height="110" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                  <text x="86" y="164" text-anchor="middle" fill="var(--on-surface)" class="svg-node-text">陈京元（边缘节点）</text>
+                  <text x="86" y="184" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">理学博士 · 独立学者</text>
+                  <text x="86" y="203" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">X 平台粉丝 &lt; 100</text>
+                  <text x="86" y="221" text-anchor="middle" fill="var(--secondary)" class="svg-sub-text">转发量极低 · 互动 ≈ 0</text>
+                  <text x="86" y="239" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">艺术 / 情感 / 理论 / 历史</text>
+
+                  <!-- Surveillance eye / beam -->
+                  <path d="M 152 195 L 204 195" stroke="var(--outline)" stroke-width="1.5" />
+                  <polygon points="204,191 212,195 204,199" fill="var(--outline)" />
+                  <text x="182" y="183" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">匿名监视</text>
+                  <text x="182" y="212" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">数据提取</text>
+                </g>
+
+                <!-- LAYER 2: Power/Knowledge Truth Machine (Step 2) -->
+                <g id="layer-truth" class="svg-layer is-dim">
+                  <rect x="212" y="120" width="144" height="150" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+                  <text x="284" y="144" text-anchor="middle" fill="var(--primary)" class="svg-node-text">真理生产机器</text>
+                  <text x="284" y="162" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">Regime of Truth</text>
+                  <line x1="226" y1="173" x2="342" y2="173" stroke="var(--outline-variant)" stroke-width="1" />
+                  <text x="284" y="191" text-anchor="middle" fill="var(--on-surface)" class="svg-sub-text">1. 打包“梳理”替代证伪</text>
+                  <text x="284" y="209" text-anchor="middle" fill="var(--on-surface)" class="svg-sub-text">2. 高学历 → 必然“明知”</text>
+                  <text x="284" y="227" text-anchor="middle" fill="var(--primary)" class="svg-sub-text">（知识资本倒转为罪证）</text>
+                  <text x="284" y="245" text-anchor="middle" fill="var(--on-surface)" class="svg-sub-text">3. 无混乱证据 → 宣告混乱</text>
+                  <text x="284" y="261" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">“寻衅滋事”弹性捕获</text>
+                </g>
+
+                <!-- LAYER 3: Disciplinary Archive & Closed Circuit (Step 3) -->
+                <g id="layer-archive" class="svg-layer is-dim">
+                  <path d="M 356 195 L 398 195" stroke="var(--outline)" stroke-width="1.5" />
+                  <polygon points="398,191 406,195 398,199" fill="var(--outline)" />
+                  <rect x="406" y="128" width="134" height="134" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                  <text x="473" y="152" text-anchor="middle" fill="var(--on-surface)" class="svg-node-text">档案化罪犯主体</text>
+                  <text x="473" y="170" text-anchor="middle" fill="var(--primary)" class="svg-sub-text">案例编号：刑初 57 号</text>
+                  <line x1="418" y1="180" x2="528" y2="180" stroke="var(--outline-variant)" stroke-width="1" />
+                  <text x="473" y="198" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">一审不公开 · 禁旁听</text>
+                  <text x="473" y="216" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">庭审喝斥“闭嘴”</text>
+                  <text x="473" y="234" text-anchor="middle" fill="var(--on-surface-variant)" class="svg-sub-text">二审书面维持原判</text>
+                  <text x="473" y="251" text-anchor="middle" fill="var(--on-surface)" class="svg-sub-text">个体 → 可治理案例</text>
+                </g>
+
+                <!-- LAYER 5: Biopower & Counter-Discourse Parrhesia (Step 5) -->
+                <g id="layer-resistance" class="svg-layer is-dim">
+                  <rect x="20" y="302" width="520" height="72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                  <text x="280" y="324" text-anchor="middle" fill="var(--on-primary-container)" class="svg-node-text">生命权力囚禁（20个月时空切割） ⇄ “自我技术”与《血书》反话语（Parrhesia）</text>
+                  <text x="280" y="344" text-anchor="middle" fill="var(--on-primary-container)" class="svg-sub-text">以身体之血重构主体命名 · 援引无标度网络 / 渗流阈值 / SOC / 香农熵解构司法“真理”虚构性</text>
+                  <text x="280" y="362" text-anchor="middle" fill="var(--primary)" class="svg-sub-text">控告信被拒转 → 权力封堵监督回路，但无法消除反证文本的“痕迹”</text>
+                  <!-- Return arrow piercing the Truth Machine -->
+                  <path d="M 284 302 L 284 276" stroke="var(--primary)" stroke-width="2.5" />
+                  <polygon points="279,278 284,268 289,278" fill="var(--primary)" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="apparatus-caption">
+              <span id="viz-concept">核心概念：层级监视与数字痕迹档案化</span>
+              <span id="viz-status">节点状态：网络边缘微扰（互动 ≈ 0）</span>
+            </div>
+
+            <div class="apparatus-controls" role="group" aria-label="手动切换规训演进阶段">
+              <button type="button" class="beat-btn" onclick="jumpToBeat(0)" aria-pressed="true">01 监视捕获</button>
+              <button type="button" class="beat-btn" onclick="jumpToBeat(1)" aria-pressed="false">02 真理生产</button>
+              <button type="button" class="beat-btn" onclick="jumpToBeat(2)" aria-pressed="false">03 档案规训</button>
+              <button type="button" class="beat-btn" onclick="jumpToBeat(3)" aria-pressed="false">04 全景敞视</button>
+              <button type="button" class="beat-btn" onclick="jumpToBeat(4)" aria-pressed="false">05 血书反抗</button>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE DISCOURSE & ARCHIVE DISSECTOR -->
+    <section class="section-block reveal-section" id="dissector">
+      <div class="section-header">
+        <div>
+          <span class="section-label">三、司法文书语用与权力解剖台</span>
+          <h2>穿透“依法裁判”的表层修辞：五条核心卷宗陈述的福柯式拆解</h2>
+        </div>
+        <span class="tag">点击左侧任意卷宗陈述，查看权力机制与证据反证对照</span>
+      </div>
+
+      <div class="dissector-grid">
+        <div class="dissector-list" role="tablist" aria-label="司法文书陈述条目">
+          <button type="button" class="dissector-item" role="tab" aria-selected="true" onclick="selectDissector(0)">
+            <span class="dissector-item-code">陈述 01 · 事实认定替代</span>
+            <span class="dissector-item-title">“转发的内容经梳理均属于虚假信息”</span>
+          </button>
+          <button type="button" class="dissector-item" role="tab" aria-selected="false" onclick="selectDissector(1)">
+            <span class="dissector-item-code">陈述 02 · 主观要件推定</span>
+            <span class="dissector-item-title">“具有很高学历和知识水平，应辨别是非”</span>
+          </button>
+          <button type="button" class="dissector-item" role="tab" aria-selected="false" onclick="selectDissector(2)">
+            <span class="dissector-item-code">陈述 03 · 庭审话语截断</span>
+            <span class="dissector-item-title">“闭嘴！回答是或不是！”（庭审喝斥）</span>
+          </button>
+          <button type="button" class="dissector-item" role="tab" aria-selected="false" onclick="selectDissector(3)">
+            <span class="dissector-item-code">陈述 04 · 程序封闭与举证倒置</span>
+            <span class="dissector-item-title">不公开一审与“未提交新证据”二审驳回</span>
+          </button>
+          <button type="button" class="dissector-item" role="tab" aria-selected="false" onclick="selectDissector(4)">
+            <span class="dissector-item-code">陈述 05 · 因果断言与选择性执法</span>
+            <span class="dissector-item-title">边缘节点被控“造成公共秩序严重混乱”</span>
+          </button>
+        </div>
+
+        <div class="dissector-detail" id="dissector-detail" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically on load and click -->
+        </div>
+      </div>
+
+      <!-- Quantitative & Evidentiary Rupture Table -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="margin-bottom: var(--space-sm);">控方断言与卷宗实测数据的结构性裂隙</h3>
+        <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          根据《刑事诉讼法》第55条与《两高网络解释》第5条第2款，网络型寻衅滋事罪须同时具备客观“虚假性”、主观“明知”与实质“严重混乱”后果。下表对照了司法文书的“真理宣告”与卷宗客观状态：
+        </p>
+
+        <div class="rupture-bars" aria-label="控方指控要件与实证支撑对照">
+          <div class="rupture-item">
+            <div class="rupture-head">
+              <span>1. 客观“虚假信息”核实记录（要求对事实陈述逐条证伪）</span>
+              <span style="color: var(--primary);">实测核实：0 条（公诉方称“不打算去核实”）</span>
+            </div>
+            <div class="rupture-track" aria-hidden="true">
+              <div class="rupture-fill-expected" style="width: 100%;"></div>
+              <div class="rupture-fill-actual" style="width: 2%;"></div>
+            </div>
+          </div>
+          <div class="rupture-item">
+            <div class="rupture-head">
+              <span>2. “公共秩序严重混乱”现实损害证据（舆情报告 / 警情 / 群体事件）</span>
+              <span style="color: var(--primary);">实测证据：0 份（帖文至今公开存在，无人讨论）</span>
+            </div>
+            <div class="rupture-track" aria-hidden="true">
+              <div class="rupture-fill-expected" style="width: 100%;"></div>
+              <div class="rupture-fill-actual" style="width: 2%;"></div>
+            </div>
+          </div>
+          <div class="rupture-item">
+            <div class="rupture-head">
+              <span>3. 网络拓扑传播影响力（粉丝规模与级联扩散阈值）</span>
+              <span style="color: var(--secondary);">实测规模：粉丝 &lt; 100 人，互动 ≈ 0（亚临界微扰）</span>
+            </div>
+            <div class="rupture-track" aria-hidden="true">
+              <div class="rupture-fill-expected" style="width: 100%;"></div>
+              <div class="rupture-fill-actual" style="width: 3%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRODUCTIVE POWER, PANOPTIC PARADOX & PHILOSOPHICAL MATRIX -->
+    <section class="section-block reveal-section" id="production">
+      <div class="section-header">
+        <div>
+          <span class="section-label">四、权力的“生产性”与哲学坐标对比</span>
+          <h2>权力不只是说“不”：它生产现实、身份与自我审查</h2>
+        </div>
+        <span class="tag latin-tag">PRODUCTIVE POWER &amp; COMPARATIVE LENS</span>
+      </div>
+
+      <p>
+        福柯权力哲学的最大洞见之一，在于打破了“权力仅仅是压制、禁止与剥夺”的传统幻觉。在本案中，司法装置高度积极地“生产”了五个相互咬合的现实层：
+      </p>
+
+      <div class="broadsheet-table-wrap" aria-label="福柯权力的五重生产性">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">生产维度</th>
+              <th style="width: 34%;">福柯理论命题</th>
+              <th style="width: 44%;">本案司法装置的具体生产运作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="section-label" style="margin-bottom: 0;">01 · 生产“司法真理”</span></td>
+              <td>真理不是被客观发现的，而是在权力关系下被制度化生产并宣告的“真理体制”。</td>
+              <td>无需科学核查或事实证伪（公诉方表示“不打算去核实”），凭一份《梳理情况说明》直接生产出“全部内容均为虚假信息”的司法真理。</td>
+            </tr>
+            <tr>
+              <td><span class="section-label" style="margin-bottom: 0;">02 · 生产“罪犯”主体</span></td>
+              <td>司法通过档案与检查技术“生产”特定身份标签，而非发现先验存在的犯罪者。</td>
+              <td>将独立学者一步步建构为“寻衅滋事罪犯”；倒转其理学博士知识资本，推导出“高学历理应明知”的定罪逻辑，驯服批判主体。</td>
+            </tr>
+            <tr>
+              <td><span class="section-label" style="margin-bottom: 0;">03 · 生产“正常性”边界</span></td>
+              <td>规训权力通过惩戒偏离者，划定“正常/异常”与“合规/危险”的话语规范。</td>
+              <td>借助极度弹性的“寻衅滋事”口袋罪，把艺术漫画、情感寄托与学术观点病理化，重新划定公共表达的服从边界。</td>
+            </tr>
+            <tr>
+              <td><span class="section-label" style="margin-bottom: 0;">04 · 生产社会“自我审查”</span></td>
+              <td>全景敞视效应使个体将外部监视目光内化，在无权力者到场时自动规训。</td>
+              <td>对粉丝不足百人、互动趋近于零的边缘账号施以20个月实刑，向全社会发出威慑信号，生产普遍的自我审查与寒蝉效应。</td>
+            </tr>
+            <tr>
+              <td><span class="section-label" style="margin-bottom: 0;">05 · 生产“合法性外衣”</span></td>
+              <td>庭审仪式与文书档案将权力意志包装为“理性、正当、依法”的司法外观。</td>
+              <td>通过侦查提取、一审宣判、二审维持的完整程序形式，为缺乏实体证据支持的惩戒披上“合法判决”的制度外衣。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Collapsible Paradox Explanation -->
+      <details class="broadsheet-aside">
+        <summary>
+          <span>思想深究：既然规训意在震慑社会，为何一审不公开、二审不开庭？（暗箱操作的福柯式逻辑）</span>
+          <span class="summary-cue">展开 / 收起辨析</span>
+        </summary>
+        <div class="aside-body">
+          <p>
+            初读福柯常有一个误解：若惩罚要发挥社会威慑，岂不应像古代广场公开斩首那样大张旗鼓？为何本案反而采取“不公开审理、禁止旁听、二审书面裁定”的暗箱运行？
+          </p>
+          <p>
+            在福柯《规训与惩罚》的视角下，<strong>这非但不违背权力目标，反而是“从公开酷刑转向隐蔽规训”的典型特征</strong>：
+          </p>
+          <ul>
+            <li><strong>消除司法剧场的不可控性</strong>：古代公开行刑常因民众同情受刑者而演变为秩序反抗；现代规训机制通过不公开审理与书面化流程，彻底屏蔽了抗辩的公共回响。</li>
+            <li><strong>“检查”的纯洁化</strong>：诉讼在此不再是控辩双方平等交锋的公共空间，而是权力机器内部冷静、封闭的“检查与档案归档”技术——只需要最终向社会交付一个具有震慑力的“定罪结果”与“刑期信号”。</li>
+            <li><strong>德勒兹与阿甘本的叠加形态</strong>：公权力借由网络数据提取（德勒兹“控制社会”的数字连续监控）配合封闭监狱囚禁（福柯“规训社会”的物理隔离），并在不宣布紧急状态的情况下，以弹性“寻衅滋事罪”实质悬置宪法第35条（阿甘本“例外状态”常态化）。</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Multi-School Philosophical Lens Switcher -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="margin-bottom: var(--space-sm);">跨哲学谱系对照：福柯与其他批判思想坐标的张力与互补</h3>
+        <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          将福柯放入更广阔的哲学图谱中，可以更清晰地识别本案中“文本语义”、“公共沟通”与“微观权力”的交织结构：
+        </p>
+
+        <div class="lens-controls" role="group" aria-label="选择哲学对比视角">
+          <button type="button" class="lens-btn" aria-pressed="true" onclick="selectLens('habermas')">福柯 vs. 哈贝马斯（交往理性）</button>
+          <button type="button" class="lens-btn" aria-pressed="false" onclick="selectLens('derrida')">福柯 vs. 德里达（解构主义）</button>
+          <button type="button" class="lens-btn" aria-pressed="false" onclick="selectLens('legalism')">福柯 vs. 中国古代法家（治理术）</button>
+          <button type="button" class="lens-btn" aria-pressed="false" onclick="selectLens('deleuze_agamben')">福柯的当代延伸（德勒兹 / 阿甘本）</button>
+        </div>
+
+        <div id="lens-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RESISTANCE, TECHNOLOGIES OF THE SELF & PARRHESIA -->
+    <section class="section-block reveal-section" id="resistance">
+      <div class="section-header">
+        <div>
+          <span class="section-label">五、生命权力下的微观抵抗</span>
+          <h2>《血书》、复杂系统科学与“直言的勇气”（Parrhesia）</h2>
+        </div>
+        <span class="tag latin-tag">TECHNOLOGIES OF THE SELF</span>
+      </div>
+
+      <p>
+        福柯绝非宿命论者。在晚年关于“自我技术”与古希腊“直言（Parrhesia，说真话的勇气）”的讲演中，他提出了一个著名的命题：<strong>“哪里有权力，哪里就有抵抗。”</strong>当现代司法通过1年8个月的监禁占有陈京元的物理时间，并试图将其塑造为“认罪伏法的顺从主体”时，陈京元在狱中撰写的《狱中自辩暨控告血书》，完成了一次教科书式的福柯式微观抗争：
+      </p>
+
+      <div class="counter-grid">
+        <div class="counter-card">
+          <span class="section-label">反抗维度 01 · 身体物质性抵抗</span>
+          <h3>以生命之血对抗“非人化档案”</h3>
+          <p>判决书与卷宗是权力的档案技术，试图将活生生的学者简化为编号化的“罪犯”。陈京元以自己的血作为书写媒介（即使控告信被狱警拒转），是以身体最原始的物质性，反抗权力对其“客观身体”与生命权力的彻底征用。</p>
+        </div>
+        <div class="counter-card">
+          <span class="section-label">反抗维度 02 · 夺回主体命名权</span>
+          <h3>以“反话语”反转“真理体制”</h3>
+          <p>他拒绝内化“罪犯”标签，在自辩中拒绝屈服于“认罪换取宽大”的规训诱饵，反而将无视证据与程序的裁判文本界定为违法者的“呈堂供词”，在话语短兵相接的现场夺回了定义自身存在的命名权。</p>
+        </div>
+        <div class="counter-card">
+          <span class="section-label">反抗维度 03 · 科学作为“直言”手术刀</span>
+          <h3>用复杂系统科学刺破因果虚构</h3>
+          <p>他援引无标度网络（幂律分布）、Cohen渗流临界阈值公式、涨落-耗散定理、自组织临界性（SOC）与香农信息熵，证明边缘节点微扰无法引发宏观相变——以硬科学的客观可检验性，剥去司法“真理”的任意性外衣。</p>
+        </div>
+        <div class="counter-card">
+          <span class="section-label">反抗维度 04 · 自我技术与主体重塑</span>
+          <h3>“学习是我生命的本质”</h3>
+          <p>在极端孤立的监禁环境中，他没有陷入恐慌或人格解体，而是通过持续的跨学科写作、逻辑推演与自我书写，践行福柯所说的“生存美学”与“自我技术”——将牢房转化为坚持批判性理性的思想道场。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “真正的危险，不是有人说了什么，而是权力决定什么不能说。自由不是静态的状态，而是持续质疑‘谁在定义真理’的批判性实践。”
+        <cite>—— 基于福柯晚期“直言”（Parrhesia）与自我技术思想对本案的总结性命题</cite>
+      </blockquote>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <div class="colophon-grid">
+        <div>
+          <span class="section-label">档案与文献来源说明</span>
+          <p>
+            本交互式深度评析严格依据案件卷宗及跨学科研究汇编文献构建，包括司法文书与事实评估材料（一审刑事判决书 (2023)云0112刑初57号、二审刑事裁定书、案件程序与证据链审查报告）、物理学与复杂系统反证模型汇编（无标度网络、渗流阈值、SOC与熵测度分析），以及欧陆哲学与政治法理学专项分析文本（福柯、德里达、哈贝马斯、德勒兹与阿甘本比较研究）。
+          </p>
+        </div>
+        <div>
+          <span class="section-label">分析方法论声明</span>
+          <p>
+            文中涉及的米歇尔·福柯哲学概念（权力/知识、规训与惩罚、全景敞视主义、生命权力、反话语与直言）均属理论批判与法哲学剖析范畴，旨在揭示现代司法运作的制度结构与话语逻辑，不取代具体法律程序的证据认定。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ═══ DATA: Scrollytelling Beats ═══════════════════════════════════════════
+    const STEPS = [
+      {
+        code: `阶段 01 / 05`,
+        tag: `层级监视 · 数字控制`,
+        title: `层级监视与边缘节点的捕获`,
+        body: `在网络拓扑结构中，陈京元博士的 X（Twitter）账号粉丝不足百人、互动量趋近于零，属于典型“长尾边缘节点”。转发内容涵盖艺术漫画、情感图片、理论演讲与历史资料，且多可溯源至官方媒体或公开外交账号。然而，在福柯所描述的“匿名而持续的监视网络”下，日常浏览、缓存与一键转发被统一提取，开启了从私人学术空间向“嫌疑人档案”的转化。`,
+        evidence: `卷宗对照：电子数据提取未说明哈希校验及完整性保护，未区分“浏览 / 缓存 / 转发”的行为性质差异，直接将个人数字痕迹收编为侦查对象。`,
+        concept: `核心概念：层级监视（Surveillance）与控制社会的数字轨迹捕获`,
+        status: `节点状态：粉丝 &lt; 100，物理影响力趋近于零`
+      },
+      {
+        code: `阶段 02 / 05`,
+        tag: `权力/知识 · 真理体制`,
+        title: `“真理生产机器”与知识资本的倒转`,
+        body: `福柯指出，“真理”并非脱离权力而被客观发现，而是在权力关系中被制度化生产的。控方与法院无需对帖文真伪展开实证核查（材料记载公诉方曾表示“不打算去核实”），便依据一份主观性质的《网络聊天平台梳理情况说明》，宣告全部内容均属“虚假信息”。更典型的是，法院将其理学博士身份从求真的知识资本，倒转为“高学历理应明辨是非，故必然明知故犯”的有罪推定杠杆。`,
+        evidence: `卷宗对照：司法推理将“认知能力期待（应知）”偷换为“刑事故意事实（明知）”，用“梳理”替代调查，完成权力的真理宣告。`,
+        concept: `核心概念：权力/知识（Power/Knowledge）与真理体制（Regimes of Truth）`,
+        status: `机制运行：知识身份被权力捕获并倒转为定罪依据`
+      },
+      {
+        code: `阶段 03 / 05`,
+        tag: `规训三技术 · 档案化`,
+        title: `“检查”与档案化：从独立学者到“犯罪案例”`,
+        body: `破门抓捕、封闭审讯、一审不公开开庭（未给出法定理由、禁止家属旁听）、庭审中喝斥“闭嘴！回答是或不是！”、二审不开庭书面裁定——这一整套程序构成了一场完整的福柯式“检查（Examination）”。司法文书作为“档案技术”，剔除了原初语境与辩方的系统反证，将一个多维的独立学者压缩并固定为易于治理的编号化“寻衅滋事罪犯（Delinquent）”。`,
+        evidence: `卷宗对照：一审判决“经审理查明”段几乎全文复制起诉书；二审以“未提交新证据”驳回上诉，将审理程序彻底封闭化。`,
+        concept: `核心概念：规范化裁决（Normalizing Judgment）与行政档案技术`,
+        status: `程序闭合：对话通道切断 · 个体简化为编号“案例”`
+      },
+      {
+        code: `阶段 04 / 05`,
+        tag: `全景敞视 · 生产性效应`,
+        title: `全景敞视效应与全社会的“自我审查”`,
+        body: `为什么对一个从未引发现实混乱、甚至在刑满后仍无人讨论的边缘账号施以20个月实刑？在福柯《全景敞视主义》的视角下，现代权力的重心不在于纠正已发生的物理危害，而在于向社会大众投射“无处不在的潜在凝视”。惩罚低影响力个案制造出强烈的治理信号，迫使潜在思考者将外部监视内化为自觉的“自我审查（Self-censorship）”，从而以最低成本生产群体的顺从。`,
+        evidence: `卷宗对照：全案零舆情监测报告、零群众举报、零群体性事件；刑满释放后核实，涉案帖文至今仍可检索且无人转发讨论。`,
+        concept: `核心概念：全景敞视主义（Panopticism）与内化的自我规训`,
+        status: `治理外溢：个案惩戒转化为公共领域的寒蝉信号`
+      },
+      {
+        code: `阶段 05 / 05`,
+        tag: `生命权力 · 直言反抗`,
+        title: `生命时空的囚禁与《血书》的“反话语”突围`,
+        body: `一年八个月的实刑是对身体自由与生命时空的精确切割，旨在通过隔离与“思想改造”驯服其独立灵魂（生命权力）。然而，“哪里有权力，哪里就有抵抗”。陈京元在狱中拒绝认罪，以自身之血书写《自辩暨控告血书》，并运用无标度网络、渗流阈值、自组织临界性（SOC）与香农熵构建科学反证体系。这正是福柯晚年推崇的“自我技术”与“直言（Parrhesia）”——以存在为担保说真话，在权力档案的缝隙中刺破“真理体制”的虚构性。`,
+        evidence: `卷宗对照：控告血书虽被狱警拒绝转达，监督回路暂时受阻，但其严密逻辑与科学反证构成无法被法律档案彻底吸收的“反话语痕迹”。`,
+        concept: `核心概念：生命权力（Biopower）、自我技术与直言（Parrhesia）`,
+        status: `抵抗生成：以身体物质性与硬科学逻辑夺回主体尊严`
+      }
+    ];
+
+    // ═══ DATA: Discourse Dissector ════════════════════════════════════════════
+    const DISSECTOR_ITEMS = [
+      {
+        quote: `“被告人陈京元……通过推特转发大量信息，经梳理均属于虚假信息。”`,
+        source: `来源：西山区检察院起诉书及西山区法院 (2023)云0112刑初57号一审判决书`,
+        rhetoric: `将公安机关出具的主观归类材料《网络聊天平台梳理情况说明》直接等价于客观事实认定，以看似中立的行政动词“梳理”掩盖了真伪核查的彻底缺席。`,
+        foucaultConcept: `真理体制（Regime of Truth）与语义暴力`,
+        foucaultAnalysis: `在福柯看来，谁掌握了“定义真假”的装置，谁就生产了真理。司法机关并未对艺术漫画、情感寄托、学术评论与外交公开报道进行可证伪的真值检验，而是直接行使制度特权，将“非官方或具有批评性的异质话语”整体划入“虚假”范畴——这正是权力通过话语生产现实、将异见病理化的核心操作。`,
+        counterEvidence: `依据《刑诉法解释》第101条，侦查机关的“情况说明”不得单独作为定案依据；材料显示涉案内容多系官方媒体曾刊登内容及美国使馆公开推文，至今可公开检索，公诉方亦未逐条证伪。`
+      },
+      {
+        quote: `“被告人作为完全刑事行为能力人，且具有很高的学历和知识水平，应辨别是非……”`,
+        source: `来源：一审刑事判决书核心主观要件推论段`,
+        rhetoric: `以“社会期待”包装“刑事归责”，似乎高学历者天然负有高于常人的政治审查与辨识义务，进而从“应当能够辨别（应知）”无缝跳跃至“实际上已经明确知道虚假（明知）”。`,
+        foucaultConcept: `权力—知识的倒转捕获（Power/Knowledge Inversion）`,
+        foucaultAnalysis: `福柯揭示了权力不仅压制知识，更擅长捕获并扭曲个体的知识资本。理学博士的学术训练与理性怀疑精神，本是独立思考者的主体资本；但在本案中，司法装置将其倒转为加重惩罚与有罪推定的工具——正是因为你“受过高级训练”，所以你的求知探索被编码为“明知故犯的恶意”。`,
+        counterEvidence: `法理上“应知”属于过失层面，“明知”属于故意层面，二者不可偷换；且陈京元恰恰是运用系统动力学专业知识，推导出边缘节点转发不会引起混乱，判决推理陷入典型的诉诸身份谬误。`
+      },
+      {
+        quote: `“闭嘴！回答是或不是！”`,
+        source: `来源：案件庭审过程记录（法官普会峻打断被告人系统性自我辩护）`,
+        rhetoric: `以庭审秩序管理与效率为名，强迫被告人放弃背景陈述、逻辑推演与范畴区分，只允许在法庭预设的二元框架内作“是/否”表态。`,
+        foucaultConcept: `规范化裁决（Normalizing Judgment）与主体消音`,
+        foucaultAnalysis: `这是福柯所剖析的“规范化裁决”最赤裸的现场呈现。法庭在此拒绝进入平等的“理由空间”，而是单方面设定了一套绝对的答案网格。一切超出网格的复杂性（如区分事实陈述与艺术隐喻、区分转发与编造）都被视为对司法权威的冒犯，必须被强制消音，以完成对“顺从主体”的即时规训。`,
+        counterEvidence: `违反《刑事诉讼法》保障被告人充分行使辩护权的规定；一审判决随后照抄起诉书，未对辩方五点系统性抗辩作出实质回应，仅以“不予采纳”一笔带过。`
+      },
+      {
+        quote: `一审不公开开庭审理；二审不开庭书面裁定，“上诉人未提交新证据，驳回上诉，维持原判。”`,
+        source: `来源：2023年4月3日一审及2023年5月12日昆明中院二审裁定过程`,
+        rhetoric: `通过形式完备的文书流转展现“程序依法走完”的合法性外观，并将二审维持原判的责任归咎于辩方“未能提出新证据”。`,
+        foucaultConcept: `隐蔽规训（Secret Discipline）与档案闭合技术`,
+        foucaultAnalysis: `现代规训社会偏爱封闭、安静、低摩擦的“检查室”。不公开审理与不开庭终审剥离了社会公共监督，把诉讼变成权力档案的内部自我复制（一审抄起诉书，二审维持一审）。这种封闭程序只对上层指令负责，不对请求者回应，使“档案的政治”在形式合法的外衣下实现绝对闭环。`,
+        counterEvidence: `一审不公开审理缺乏法定涉密或隐私理由；二审在事实与法律适用存在重大争议时应当开庭；要求被告人“提交新证据自证无罪”构成严重的举证责任倒置，违背《刑诉法》第51条与第238条。`
+      },
+      {
+        quote: `粉丝不足百人、互动趋近于零，却被认定“造成公共秩序严重混乱”并判刑一年八个月。`,
+        source: `来源：涉案账号实测数据与刑事判决结果对照`,
+        rhetoric: `将抽象的政治稳定性焦虑直接映射为具体的刑事损害结果，宣称个体在境外平台的转发行为已经对公共秩序构成了“严重”破坏。`,
+        foucaultConcept: `全景敞视示范（Panoptic Exemplification）与生命权力`,
+        foucaultAnalysis: `福柯指出，当惩罚的力度与实际物理危害极度不成比例时，说明惩罚的真正靶心并非“已发生的危害”，而是“尚未服从的人群”。通过对毫无传播力的边缘节点施加20个月肉体囚禁，国家权力向整个知识界与网络空间发出了全景敞视式的警告，借由个体身体的规训来治理整体人口的言说行为。`,
+        counterEvidence: `从复杂系统科学看，边缘节点微扰会被网络背景耗散瞬间吸收（香农熵增量与互信息趋近于零），不可能触发社会相变；刑满后所有涉案帖文仍在线且无人问津，构成对“严重混乱”推定的自然对照证伪。`
+      }
+    ];
+
+    // ═══ DATA: Philosophy Lenses ══════════════════════════════════════════════
+    const LENS_DATA = {
+      habermas: {
+        title: `福柯（权力—知识网络） vs. 哈贝马斯（交往理性与系统殖民）`,
+        summary: `两位思想家均揭示了现代司法对公共讨论的扭曲，但在“理性本身是否可救赎”上存在根本分歧：`,
+        rows: [
+          { dim: `权力本体论`, left: `福柯：权力是弥散于社会毛细血管中的“关系网络”，法律本身就是微观权力技术与真理生产装置。`, right: `哈贝马斯：区分以权力/金钱运转的“系统”与以语言理解运转的“生活世界”，批判系统对生活世界的殖民。` },
+          { dim: `对本案庭审的诊断`, left: `福柯：庭审喝斥与二审不开庭是“规范化裁决”与档案闭合，证明司法“真理”本就是权力的产物。`, right: `哈贝马斯：学者转发属于公共领域的“交往行动”，而司法强行终止对话（“闭嘴！”）标志理想言说情境与沟通理性的死亡。` },
+          { dim: `解放与修正路径`, left: `福柯：不存在无权力的乌托邦，只能在微观节点展开“反话语”与“自我技术”的持续抵抗。`, right: `哈贝马斯：重建开放的公共领域与民主商谈程序，用“更佳论证的力量”重新驯化行政与司法权力。` }
+        ]
+      },
+      derrida: {
+        title: `福柯（机构规训与档案装置） vs. 德里达（解构主义与“法之力”）`,
+        summary: `福柯是“机构与权力的社会考古学家”，德里达则是“语言与逻辑的精细解剖师”——二者的融合彻底拆解了本案文本与机构的双重暴力：`,
+        rows: [
+          { dim: `切入焦点`, left: `福柯：聚焦监狱、审讯、电子取证与卷宗档案等社会技术，追踪活生生的个体如何被制造为“案例”。`, right: `德里达：聚焦文本语义与逻辑悖谬（Aporia），揭示“寻衅滋事”“虚假信息”作为不稳定能指的任意滑动。` },
+          { dim: `对暴力的识别`, left: `福柯：微观规训与全景敞视使人内化监视目光，实现低成本的社会自我审查。`, right: `德里达：严格区分可计算的“法律（Law）”与不可计算的“正义（Justice）”；庭审切断质证正是赤裸的“法之力”述行暴力。` },
+          { dim: `如何看待《血书》`, left: `福柯：作为在规训末梢夺回主体性的“反话语”与身体抗争实践。`, right: `德里达：作为无法被官方法律文本彻底吸收的异质“痕迹（Trace）”，不断撕开权威文本内部的自我矛盾。` }
+        ]
+      },
+      legalism: {
+        title: `福柯（现代微观规训批判） vs. 中国古代法家（法、术、势治理术）`,
+        summary: `跨越两千年与东西方的对比揭示了一个惊人现象：二者都高度关注对个体行为细节的精细掌控，但站在完全相反的政治伦理立场上：`,
+        rows: [
+          { dim: `理论立场`, left: `福柯（批判者/解构者）：剖析权力如何隐蔽地捕获身体与思想，旨在为个体自由与抵抗提供智性武器。`, right: `法家（统治者/建构者）：致力于巩固绝对君主主权，通过“法（律令）、术（御臣）、势（权威）”强化国家机器。` },
+          { dim: `控制与考核机制`, left: `福柯：层级监视、规范化裁决、检查与档案化——制造“温顺的身体与可治理的主体”。`, right: `法家：形名参验、重刑峻法、户籍连坐——将民众统一驯化为绝对服从指令的“农战主体”。` },
+          { dim: `对待异见与学术`, left: `福柯：肯定“反话语”与“说真话的勇气（Parrhesia）”，警惕权力垄断“谁能定义真理”。`, right: `法家：主张“禁私学”“统一思想”，将任何独立学术探讨与异质声音视为瓦解秩序的危险私议而予以严惩。` }
+        ]
+      },
+      deleuze_agamben: {
+        title: `福柯的当代理论延伸：德勒兹“控制社会”与阿甘本“例外状态”`,
+        summary: `源材料指出，陈京元案展现了“规训社会”、“控制社会”与“例外状态”三种现代治理形态在数字时代的叠加与杂交：`,
+        rows: [
+          { dim: `福柯：规训社会`, left: `核心场所为封闭空间（审讯室、不公开法庭、监狱），通过20个月监禁分割身体时空，矫正灵魂。`, right: `本案体现：破门拘留、看守所与监狱羁押、强迫认罪教育与隔离外部旁听。` },
+          { dim: `德勒兹：控制社会`, left: `权力越出封闭围墙，通过数据、代码、网络轨迹实施连续、无形、实时的监控与身份评估。`, right: `本案体现：境外平台浏览、缓存、转发记录被全量提取，线上数字身份与线下物理监禁瞬间无缝咬合。` },
+          { dim: `阿甘本：例外状态`, left: `主权者通过悬置常规法律保护，将个体置于“被法律纳入惩罚、却被排除出权利保障”的“裸命”境地。`, right: `本案体现：无需宣布紧急状态，仅凭极度弹性的“寻衅滋事罪”口袋条款，便实质悬置了宪法第35条言论自由与程序抗辩权。` }
+        ]
+      }
+    };
+
+    // ═══ SVG & SCROLLYTELLING RENDERER ════════════════════════════════════════
+    let currentBeat = 0;
+
+    function buildGraphic() {
+      // Static SVG layers already exist in DOM; initial state set by renderGraphic(0)
+    }
+
+    function renderGraphic(i) {
+      if (i < 0 || i >= STEPS.length) return;
+      currentBeat = i;
+      const step = STEPS[i];
+
+      const vizTitle = document.getElementById('viz-title');
+      const vizBadge = document.getElementById('viz-badge');
+      const vizConcept = document.getElementById('viz-concept');
+      const vizStatus = document.getElementById('viz-status');
+
+      if (vizTitle) vizTitle.textContent = step.title;
+      if (vizBadge) vizBadge.textContent = `0${i + 1} / 05`;
+      if (vizConcept) vizConcept.textContent = step.concept;
+      if (vizStatus) vizStatus.innerHTML = step.status;
+
+      // Update SVG layer emphasis progressively
+      const layers = [
+        { id: 'layer-surveillance', minBeat: 0 },
+        { id: 'layer-truth', minBeat: 1 },
+        { id: 'layer-archive', minBeat: 2 },
+        { id: 'layer-panopticon', minBeat: 3 },
+        { id: 'layer-resistance', minBeat: 4 }
+      ];
+
+      layers.forEach((layer) => {
+        const el = document.getElementById(layer.id);
+        if (!el) return;
+        if (i >= layer.minBeat) {
+          el.classList.remove('is-dim');
+          el.classList.add('is-active');
+        } else {
+          el.classList.remove('is-active');
+          el.classList.add('is-dim');
+        }
+      });
+
+      // Update beat buttons
+      const btns = document.querySelectorAll('.beat-btn');
+      btns.forEach((btn, idx) => {
+        btn.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+      });
+    }
+
+    // ═══ ENGINE — Scrollytelling ══════════════════════════════════════════════
+    const stepsEl = document.getElementById('steps');
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML(
+          'beforeend',
+          `<div class="step" data-step="${i}">` +
+            `<div class="step-card">` +
+              `<div class="step-meta">` +
+                `<span class="step-idx">${s.code}</span>` +
+                `<span class="tag">${s.tag}</span>` +
+              `</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+              `<div class="step-evidence">${s.evidence}</div>` +
+            `</div>` +
+          `</div>`
+        );
+      });
+    }
+
+    buildGraphic();
+    renderGraphic(0);
+
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    function activate(i) {
+      if (!stepNodes.length || i < 0 || i >= stepNodes.length) return;
+      stepNodes.forEach((n) => n.classList.remove('is-active'));
+      stepNodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    // Activate step 0 visually on load
+    if (stepNodes.length) {
+      stepNodes[0].classList.add('is-active');
+    }
+
+    function initScrolly() {
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.52 })
+          .onStepEnter(({ index }) => activate(index));
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                const idx = Number(e.target.dataset.step);
+                if (!Number.isNaN(idx)) activate(idx);
+              }
+            });
+          },
+          { rootMargin: '-42% 0px -42% 0px', threshold: 0 }
+        );
+        stepNodes.forEach((n) => io.observe(n));
+      }
+    }
+
+    // Wait for defer scrollama if present, else fallback immediately
+    window.addEventListener('DOMContentLoaded', initScrolly);
+
+    // Manual button jump for accessibility and touch convenience
+    function jumpToBeat(i) {
+      activate(i);
+      const targetStep = stepNodes[i];
+      if (targetStep) {
+        targetStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ═══ DISSECTOR HANDLER ════════════════════════════════════════════════════
+    function selectDissector(index) {
+      const item = DISSECTOR_ITEMS[index];
+      const detailEl = document.getElementById('dissector-detail');
+      if (!item || !detailEl) return;
+
+      const tabs = document.querySelectorAll('.dissector-item');
+      tabs.forEach((tab, idx) => {
+        tab.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+      });
+
+      detailEl.innerHTML =
+        `<div class="detail-block">` +
+          `<div class="detail-kicker">${item.source}</div>` +
+          `<div class="quote-verbatim">${item.quote}</div>` +
+        `</div>` +
+        `<div class="detail-block">` +
+          `<div class="detail-kicker">司法话语的表面修辞</div>` +
+          `<p>${item.rhetoric}</p>` +
+        `</div>` +
+        `<div class="detail-block">` +
+          `<div class="detail-kicker is-signal">福柯式剖析：${item.foucaultConcept}</div>` +
+          `<p>${item.foucaultAnalysis}</p>` +
+        `</div>` +
+        `<div class="detail-block">` +
+          `<div class="detail-kicker is-teal">卷宗事实与程序反证</div>` +
+          `<p>${item.counterEvidence}</p>` +
+        `</div>`;
+    }
+
+    // ═══ PHILOSOPHY LENS COMPARATOR ═══════════════════════════════════════════
+    function selectLens(key) {
+      const data = LENS_DATA[key];
+      const outEl = document.getElementById('lens-output');
+      if (!data || !outEl) return;
+
+      const btns = document.querySelectorAll('.lens-btn');
+      const keys = ['habermas', 'derrida', 'legalism', 'deleuze_agamben'];
+      btns.forEach((btn, idx) => {
+        btn.setAttribute('aria-pressed', keys[idx] === key ? 'true' : 'false');
+      });
+
+      let rowsHtml = '';
+      data.rows.forEach((r) => {
+        rowsHtml +=
+          `<tr>` +
+            `<td style="font-family: var(--font-label); font-weight: 700; width: 18%;">${r.dim}</td>` +
+            `<td style="width: 41%;">${r.left}</td>` +
+            `<td style="width: 41%;">${r.right}</td>` +
+          `</tr>`;
+      });
+
+      outEl.innerHTML =
+        `<div style="margin-bottom: var(--space-md);">` +
+          `<h4 style="font-size: 1.15rem; margin-bottom: var(--space-xs);">${data.title}</h4>` +
+          `<p style="color: var(--on-surface-variant);">${data.summary}</p>` +
+        `</div>` +
+        `<div class="broadsheet-table-wrap">` +
+          `<table class="broadsheet-table">` +
+            `<thead>` +
+              `<tr>` +
+                `<th>比较维度</th>` +
+                `<th>米歇尔·福柯视角</th>` +
+                `<th>对照哲学坐标与本案映射</th>` +
+              `</tr>` +
+            `</thead>` +
+            `<tbody>${rowsHtml}</tbody>` +
+          `</table>` +
+        `</div>`;
+    }
+
+    // ═══ IN-FLOW SECTION REVEALS ══════════════════════════════════════════════
+    const revealEls = document.querySelectorAll('.reveal-section');
+    if (revealEls.length && 'IntersectionObserver' in window) {
+      const revealIO = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-visible');
+            obs.unobserve(e.target);
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => revealIO.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Initialize interactive panels cleanly
+    selectDissector(0);
+    selectLens('habermas');
+  </script>
+</body>
+</html>
