@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>法律的暴力缝合与在法律之外等待的正义——基于雅克·德里达哲学对陈京元案的系统分析</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b48;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Chinese families listed first for CJK integrity) */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+
+      /* Shape: Broadsheet square geometry */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .masthead-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .masthead-edition {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+    .latin-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Hairline Columns for Key Facts */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .fact-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .fact-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .fact-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .fact-delta.is-claret {
+      color: var(--primary);
+    }
+
+    /* Section Architecture */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      max-width: 68ch;
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .latin-tag {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose-col {
+      max-width: 66ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+    .run-in {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Broadsheet Two-Column Editorial Split */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Broadsheet Panel (rare filled object) */
+    .newsprint-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .panel-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons (Square Broadsheet style) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+    .btn:active {
+      background-color: var(--surface-container-high);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    /* Chapter 1 Interactive Lens Switcher */
+    .center-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .center-col {
+      padding: var(--space-md);
+    }
+    .center-col + .center-col {
+      border-left: var(--rule-column);
+    }
+    .center-col.is-highlighted {
+      background-color: var(--primary-container);
+    }
+    .step-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-sm);
+      font-size: 0.95rem;
+    }
+    .step-item strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .step-item.is-break {
+      border-left-color: var(--primary);
+    }
+
+    /* Chapter 2 Iterability & Closure Lab */
+    .lab-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .control-group-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      background-color: var(--background);
+    }
+    .lab-pane {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .lab-pane + .lab-pane {
+      border-left: var(--rule-column);
+    }
+    .lab-pane.is-judicial {
+      background-color: var(--surface-container-low);
+    }
+    .pane-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .pane-tag.is-open { color: var(--secondary); }
+    .pane-tag.is-closed { color: var(--primary); }
+    .meaning-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0;
+    }
+    .meaning-node {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    .meaning-node.is-frozen {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .lab-verdict-note {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter 3 Binary Opposition Deconstructor */
+    .binary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+    }
+    .binary-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface-variant);
+    }
+    .binary-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    .binary-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .binary-pair {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .binary-pair .suppressed {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .deconstruct-panel {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      border-left: 2px solid var(--primary);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .deconstruct-panel.is-visible {
+      display: block;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    /* Chapter 4 Visualization & Timeline */
+    .viz-frame {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .viz-header {
+      margin-bottom: var(--space-md);
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .viz-standfirst {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .svg-container {
+      width: 100%;
+      min-height: 290px;
+      overflow: hidden;
+    }
+    .svg-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .tl-node {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-sm);
+    }
+    .tl-node:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .tl-event {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .tl-gloss {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter 5 Trace & Counter-Text Comparison */
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .trace-card {
+      padding: var(--space-md);
+      border-left: var(--rule-column);
+    }
+    .trace-card:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .trace-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Collapsible Glossary */
+    .glossary-list {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+    }
+    .glossary-item {
+      border-bottom: var(--rule-column);
+    }
+    .glossary-item:last-child {
+      border-bottom: 0;
+    }
+    .glossary-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .glossary-trigger:hover .glossary-term {
+      color: var(--primary);
+    }
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+    .glossary-french {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .glossary-body {
+      display: none;
+      padding: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+    .glossary-body.is-open {
+      display: block;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Container Queries for Lab Panels */
+    @container (max-width: 620px) {
+      .lab-controls {
+        grid-template-columns: 1fr;
+      }
+      .lab-stage {
+        grid-template-columns: 1fr;
+      }
+      .lab-pane + .lab-pane {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .center-grid {
+        grid-template-columns: 1fr;
+      }
+      .center-col + .center-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+    }
+
+    /* Mobile Page Breakpoints */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .split-aside {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .timeline-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .timeline-strip .tl-node:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .trace-grid {
+        grid-template-columns: 1fr;
+      }
+      .trace-card {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+      }
+      .trace-card:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .timeline-strip {
+        grid-template-columns: 1fr;
+      }
+      .timeline-strip .tl-node {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .timeline-strip .tl-node:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead & Dossier Opening -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <div class="masthead-meta-group">
+          <span class="masthead-edition">法哲学专题档案 · 解构主义司法批判</span>
+          <span class="latin-tag">JACQUES DERRIDA · CASE ANALYSIS</span>
+        </div>
+        <nav aria-label="章节导航">
+          <ul class="masthead-nav">
+            <li><a href="#sec-logocentrism">一、逻各斯中心</a></li>
+            <li><a href="#sec-differance">二、延异与能指</a></li>
+            <li><a href="#sec-binaries">三、二元解构</a></li>
+            <li><a href="#sec-force-of-law">四、法之力与正义</a></li>
+            <li><a href="#sec-counter-text">五、血书与踪迹</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div style="padding-top: var(--space-lg);">
+        <span class="latin-kicker">DECONSTRUCTION · DIFFÉRANCE · FORCE OF LAW · COUNTER-TEXT</span>
+        <h1>法律的暴力缝合与在法律之外等待的正义：基于雅克·德里达哲学对陈京元案的系统分析</h1>
+        <p class="standfirst">
+          如果以雅克·德里达（Jacques Derrida）的解构主义视角审视陈京元博士因转发网络帖文被判“寻衅滋事罪”一案，该案的核心并非简单的法律条文误用，而是一场“以确定性之名抹杀延异”的话语暴政：当可计算的法律依靠述行暴力封闭语义流动时，不可解构的正义便只能作为无法被驯服的“踪迹”，留存在判决书的逻辑裂缝与《狱中血书》的反向书写之中。
+        </p>
+
+        <div class="columns" aria-label="案件关键事实摘要">
+          <div>
+            <div class="fact-label">涉案网络节点</div>
+            <div class="fact-value">粉丝 &lt; 100</div>
+            <div class="fact-delta">多僵尸粉，互动量趋零；边缘节点微扰</div>
+          </div>
+          <div>
+            <div class="fact-label">刑事判决刑期</div>
+            <div class="fact-value">有期徒刑 20 个月</div>
+            <div class="fact-delta is-claret">一审不公开审理；二审未开庭书面维持</div>
+          </div>
+          <div>
+            <div class="fact-label">核心要件实证</div>
+            <div class="fact-value">严重混乱 零证据</div>
+            <div class="fact-delta">贴文至今仍可公开检索，零群体舆情</div>
+          </div>
+          <div>
+            <div class="fact-label">德里达核心命题</div>
+            <div class="fact-value">法律 ≠ 正义</div>
+            <div class="fact-delta">法律永远可被解构；正义不可解构</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter 1: Logocentrism -->
+    <section id="sec-logocentrism" class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>第一部分 · 逻各斯中心主义批判</span>
+          <span class="latin-tag">LOGOCENTRISM</span>
+        </div>
+        <h2>当“博士学历”被锚定为罪责中心：虚假的在场与认知谦逊的被定罪</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            <span class="run-in">中心化的形而上学暴力。</span>德里达在《论文字学》等著作中系统批判西方形而上学的“逻各斯中心主义”（Logocentrism）——即预设一个绝对在场、稳固自足、不容置疑的终极“中心”（如上帝、绝对理性或唯一真理），并以此中心去裁剪、等级化一切边缘差异。在本案的司法文本中，一套双重的“中心神学”被迅速建构起来。
+          </p>
+          <p>
+            首先是<span class="run-in">政治神学化的绝对中心</span>：一审判决宣称被告人“明知是侮辱、攻击国家领导核心”，检察官葛斌则在办案中斥责其“吃党饭砸党锅”。任何带有政治隐喻或象征色彩的图像（如“撑伞女孩”或政治讽刺漫画），都被自动解读为对不可解构之“中心”的冒犯。其次是<span class="run-in">“高学历=全知全能”的理性中心幻象</span>：在毫无客观证据（如辟谣通知、聊天记录或笔记）证明被告人主观“明知”的情况下，法院断言“被告人具有很高学历和知识水平，应辨别是非”，从而强行推导出“必然明知是虚假信息”。
+          </p>
+          <p>
+            <span class="run-in">自反性坍塌（Aporia）。</span>德里达指出，一切逻各斯中心都隐藏着无法掩盖的内在矛盾。法院一方面把陈京元的“理学（系统动力学）博士”身份设定为全知全能的认知中心，以推定其“主观恶意”；另一方面，当陈博士在法庭及自辩中正是运用该学科的核心工具——哥德尔不完备性定理、复杂系统动力学与科学怀疑论——论证人类认知的有限性以及边缘节点不可能引发“严重混乱”时，法庭却剥夺其陈述权，拒绝采纳其专业分析。这种“只采用身份标签、却拒斥身份所对应的理性论证”的操作，正是逻各斯中心主义自我瓦解的铁证。
+          </p>
+        </div>
+
+        <aside class="newsprint-panel split-aside">
+          <div class="panel-header">
+            <h3 class="panel-title">中心逻辑的对撞：推定中心 vs 反逻各斯解构</h3>
+            <span class="panel-subtitle">点击切换两种认知框架</span>
+          </div>
+
+          <div class="btn-row" role="tablist" aria-label="认知中心框架对比" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" id="btn-center-both" onclick="setCenterMode('both')">并置对照</button>
+            <button type="button" class="btn" id="btn-center-court" onclick="setCenterMode('court')">聚焦司法中心假象</button>
+            <button type="button" class="btn" id="btn-center-chen" onclick="setCenterMode('chen')">聚焦陈博士反中心解构</button>
+          </div>
+
+          <div class="center-grid">
+            <div class="center-col" id="col-court">
+              <span class="pane-tag is-closed">司法文本：逻各斯中心预设</span>
+              <ul class="step-list">
+                <li class="step-item">
+                  <strong>预设 01 · 唯一真理在场</strong>
+                  设定官方叙事与“领导核心”为不可延异的绝对在场，偏离即属“虚假”。
+                </li>
+                <li class="step-item">
+                  <strong>预设 02 · 博士即全知中心</strong>
+                  将高学历符号强行重构为“必然看穿谣言”，用“应知”偷换刑事“明知”。
+                </li>
+                <li class="step-item is-break">
+                  <strong>内部悖论 · 选择性失明</strong>
+                  承认其博士智识足以“明知虚假”，却当庭压制其以系统动力学做出的无害性证明。
+                </li>
+              </ul>
+            </div>
+
+            <div class="center-col" id="col-chen">
+              <span class="pane-tag is-open">陈京元自辩：反逻各斯姿态</span>
+              <ul class="step-list">
+                <li class="step-item">
+                  <strong>路径 01 · 哥德尔式谦逊</strong>
+                  援引哥德尔不完备性定理与科学怀疑论，揭示任何知识体系皆存在结构性局限。
+                </li>
+                <li class="step-item">
+                  <strong>路径 02 · 信任的常识界限</strong>
+                  转发内容含美国驻华使领馆等官方认证账号信息，普通公民无“超自然核实义务”。
+                </li>
+                <li class="step-item">
+                  <strong>解构效应 · 中心消解</strong>
+                  “我无法确定真假”不是狡辩，而是对权力机构垄断“真理中心”的直接祛魅。
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Différance, Iterability, and Signifier Slippage -->
+    <section id="sec-differance" class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>第二部分 · 延异、可重复性与能指滑动</span>
+          <span class="latin-tag">DIFFÉRANCE &amp; ITERABILITY</span>
+        </div>
+        <h2>一道冻结河流的闸门：司法“梳理”如何切断符号延异并扩充“寻衅滋事”</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          <span class="run-in">空间差异与时间延迟。</span>“延异”（Différance）是德里达哲学的中枢。它同时包含空间上的“差异”（Difference，任何符号的意义都依赖与其他符号的区别）与时间上的“延迟/延搁”（Deferral，终极意义永远在推迟与重写中，从未静止在场）。法律术语若如一条流动的河流，德里达的延异便揭示了河水永恒的流动性；然而本案的定罪逻辑，却在河道中强行插入了一道权力闸门，截下一段死水并宣称这块“冰”是语言唯一真实的形状。
+        </p>
+        <p>
+          <span class="run-in">“转发”作为可重复性与语境移植。</span>在《有限有限公司》（<em>Limited Inc</em>）与约翰·塞尔的著名论战中，德里达提出了“可重复性”（Iterability）与“语境移植”（Grafting）：一切符号之所以能被书写和传递，正是因为它可以脱离原初作者的单一意图和“饱满语境”，被剪切、引用并移植到新的语境中生成新意。陈京元博士在 Twitter 上的“一键转发”正是典型的符号移植——他并未原创，而是将已存在的异质文本移植至个人时间线，其行为意图天然是开放与延异的：既可能是学术存证、审美欣赏，也可能是反思与对比。
+        </p>
+        <p>
+          <span class="run-in">空洞能指的暴力缝合。</span>与“转发”的开放性相反，本案司法机关把《刑法》第293条“寻衅滋事罪”当作一个“漂浮的、空洞的能指”（Empty Signifier）：该罪名本指物理空间中的起哄闹事与治安骚乱，却被司法语言一路滑动、扩容至虚拟数字空间的思想表达；同时，公安机关一纸主观意见性质的《网络聊天平台梳理情况说明》，在未做事实证伪的情况下，强行把四类完全不同的文本统一缝合进“虚假信息”这一单一标签之中，制造了严重的“语义范畴错误”。
+        </p>
+      </div>
+
+      <!-- Interactive Lab 1: Iterability & Violence of Closure -->
+      <div class="newsprint-panel" id="iterability-lab">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">交互解剖台：涉案文本的“延异流动”与司法“暴力缝合”</h3>
+            <p class="panel-subtitle">选择卷宗中的不同涉案文本类型，对比符号在“开放延异”与“司法封闭”两种机制下的意义命运</p>
+          </div>
+          <span class="latin-tag">INTERACTIVE LAB 01</span>
+        </div>
+
+        <div class="lab-controls">
+          <div>
+            <span class="control-group-label">第一步：选择涉案转发文本类别（源自《狱中自辩》四分法）</span>
+            <div class="btn-row" role="group" aria-label="涉案文本类别">
+              <button type="button" class="btn is-active" id="sample-btn-art" onclick="selectSample('art')">01. 艺术讽刺漫画</button>
+              <button type="button" class="btn" id="sample-btn-emotion" onclick="selectSample('emotion')">02. 情感与历史悼念</button>
+              <button type="button" class="btn" id="sample-btn-theory" onclick="selectSample('theory')">03. 政治与学术评述</button>
+              <button type="button" class="btn" id="sample-btn-fact" onclick="selectSample('fact')">04. 公开史料与外交推文</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="control-group-label">第二步：切换审查视角</span>
+            <div class="btn-row" role="group" aria-label="审查视角模式">
+              <button type="button" class="btn btn-secondary is-active" id="lens-btn-split" onclick="setLabLens('split')">双栏对勘</button>
+              <button type="button" class="btn btn-secondary" id="lens-btn-freeze" onclick="setLabLens('freeze')">仅看司法冻结</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-stage" id="lab-stage">
+          <div class="lab-pane" id="pane-open">
+            <span class="pane-tag is-open">开放域 · 德里达“延异与可重复性”状态</span>
+            <h4 id="open-title" style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.15rem;">艺术符号的多义性与审美悬置</h4>
+            <p id="open-desc" style="margin: 0 0 var(--space-sm) 0; font-size: 0.95rem;">
+              卷宗样本如“撑伞女孩”或政治讽刺漫画。此类图像在语义逻辑上属于非命题性的审美表达与隐喻符号，根本不具备可证伪的“真/假”二值条件。
+            </p>
+            <div class="control-group-label" style="margin-top: var(--space-sm);">符号移植后的多重潜在所指（未封闭）：</div>
+            <div class="meaning-chain" id="open-nodes"></div>
+            <div class="lab-verdict-note" id="open-note"></div>
+          </div>
+
+          <div class="lab-pane is-judicial" id="pane-closed">
+            <span class="pane-tag is-closed">封闭域 · 司法“梳理与述行暴力”缝合</span>
+            <h4 id="closed-title" style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.15rem;">强行锚定为“侮辱核心的虚假信息”</h4>
+            <p id="closed-desc" style="margin: 0 0 var(--space-sm) 0; font-size: 0.95rem;">
+              公安机关通过“梳理”切断艺术图像的多义延异，法官则直接将“讽刺/批评倾向”等同于刑法意义上的“客观事实虚假”。
+            </p>
+            <div class="control-group-label" style="margin-top: var(--space-sm);">被权力决断强制锁定的单向罪名链：</div>
+            <div class="meaning-chain" id="closed-nodes"></div>
+            <div class="lab-verdict-note" id="closed-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Deconstructing Binary Oppositions -->
+    <section id="sec-binaries" class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>第三部分 · 二元对立的解构</span>
+          <span class="latin-tag">BINARY DECONSTRUCTION</span>
+        </div>
+        <h2>压制次位项以制造确定性：拆解判决书依赖的四组暴力二元结构</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          <span class="run-in">等级制的隐蔽暴政。</span>德里达指出，一切结构化文本都建立在二元对立之上，但二元对立从不是平等共存的，而是一种暴力等级制——其中一项居于支配中心，另一项则被贬低为危险的“替补”（Supplement）。一审判决书之所以能够在没有任何现实危害证据的情况下得出有罪结论，正是依赖四组僵化的二元对立，把复杂的学术与言论现实压缩为非此即彼的道德阵营。
+        </p>
+      </div>
+
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="control-group-label" style="margin: 0;">点击任意行右侧按钮，逐层撕开判决文本的二元等级结构（也可一键全部展开）：</span>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-all-binaries" onclick="toggleAllBinaries()">全部展开解构</button>
+        </div>
+
+        <table class="binary-table" aria-label="判决书二元对立解构矩阵">
+          <thead>
+            <tr>
+              <th style="width: 24%;">二元对立项（支配 / 被压制）</th>
+              <th style="width: 34%;">司法文本的等级建构</th>
+              <th style="width: 42%;">解构切入点与文本裂缝</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="binary-pair">秩序 / <span class="suppressed">混乱</span></div>
+                <span class="latin-tag">ORDER / DISORDER</span>
+              </td>
+              <td>
+                宣称官方叙事下的静态一致为“秩序”，将零星转发行为直接判定为“造成公共秩序严重混乱”。
+              </td>
+              <td>
+                <button type="button" class="btn" id="bin-btn-0" onclick="toggleBinary(0)" aria-expanded="false">展开解构 · 查验裂缝</button>
+                <div class="deconstruct-panel" id="bin-panel-0">
+                  <strong>替补暴露与幻象破产：</strong>卷宗无任何舆情报告、群体事件或报警记录；刑满后涉案贴文仍在网上且无人问津。德里达式的解构揭示：“秩序”神话恰恰依赖虚构“混乱”这一敌人来维系自身的紧迫性；在本案中，“严重混乱”并非事实，而是权力文本生产出的拟像。
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="binary-pair">真实 / <span class="suppressed">虚假</span></div>
+                <span class="latin-tag">TRUTH / FALSEHOOD</span>
+              </td>
+              <td>
+                隐含“官方认可即真实，批评、异议或非官方内容即虚假信息（谣言）”的循环定义。
+              </td>
+              <td>
+                <button type="button" class="btn" id="bin-btn-1" onclick="toggleBinary(1)" aria-expanded="false">展开解构 · 查验裂缝</button>
+                <div class="deconstruct-panel" id="bin-panel-1">
+                  <strong>无证伪的拟制：</strong>公诉人当庭承认对内容“没有核实过，也不打算去核实”。更致命的是，陈博士转发的漫画与观点本无真值条件，而部分史料内容甚至见诸官方公开文献。司法文本用“可罚性”代替了“可证伪性”，使“真实”完全沦为权力的修辞附属物。
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="binary-pair">理性 / <span class="suppressed">狡辩</span></div>
+                <span class="latin-tag">REASON / SOPHISTRY</span>
+              </td>
+              <td>
+                法官将自由心证与身份推定包装为“司法理性”，将陈博士五点系统性抗辩一律驳斥为“不予采纳”的狡辩。
+              </td>
+              <td>
+                <button type="button" class="btn" id="bin-btn-2" onclick="toggleBinary(2)" aria-expanded="false">展开解构 · 查验裂缝</button>
+                <div class="deconstruct-panel" id="bin-panel-2">
+                  <strong>理性标准的自我否定：</strong>陈博士运用无标度网络渗流阈值（Cohen 公式）、涨落—耗散定理（FDT）与分支过程灭绝定理证明微观涨落必然指数衰减，其信噪比远低于平台日活噪声阈值；反观法院，既无量化反证，又以“未提交新证据”驳回二审上诉，实为以“非理性决断”压制“科学理性”。
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="binary-pair">中心 / <span class="suppressed">他者</span></div>
+                <span class="latin-tag">CENTER / OTHER</span>
+              </td>
+              <td>
+                将“体制共同体”建构为纯洁的内部中心，将无党无派、阅读境外内容的独立学者编码为危险“他者”。
+              </td>
+              <td>
+                <button type="button" class="btn" id="bin-btn-3" onclick="toggleBinary(3)" aria-expanded="false">展开解构 · 查验裂缝</button>
+                <div class="deconstruct-panel" id="bin-panel-3">
+                  <strong>同质化净化失效：</strong>《友爱的政治学》指出，共同体常通过划定“敌/友”来维持自我同一。然而“外部/境外”早已内在于全球信息流之中，同类内容亦在诸多公开媒体出现；选择性追诉边缘个体，暴露的不是中心之稳固，而是话语共同体对自身脆弱性的深层焦虑。
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Force of Law vs Justice -->
+    <section id="sec-force-of-law" class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>第四部分 · 《法律的力量》与程序暴力</span>
+          <span class="latin-tag">FORCE OF LAW</span>
+        </div>
+        <h2>“闭嘴！回答是或不是！”——可计算的法律机器与不可解构的正义之缺席</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          <span class="run-in">法律的神秘根基。</span>在1990年的名作《法律的力量：权威的“神秘基础”》（<em>Force of Law</em>）中，德里达做出了其政治法哲学中最具穿透力的区分：<span class="run-in">法律（Law / Droit）</span>是一套历史建构的、可被形式化计算的规则与暴力执行机器，其最初的立法与最终的裁决，往往依赖一种没有更深层理由支持的、近乎神秘的“述行暴力”（Performative Force）；而<span class="run-in">正义（Justice）</span>则是不可计算的、超越任何既定条文的、对他者与未知未来所负有的无限责任。因此，德里达宣称：“法律不是正义。法律永远是可以被解构的，而正义本身——如果存在的话——是不可解构的。”
+        </p>
+        <p>
+          <span class="run-in">述行暴力的赤裸展演。</span>在本案庭审中，当法官呵斥被告人“闭嘴！回答是或不是！”，当公诉人宣称对涉案帖文真伪“没有核实过，也不打算去核实”，以及当二审法院在不公开、不开庭的前提下仅凭书面审查就以“未提交新证据”驳回上诉时，我们看到的不再是证据裁判，而是赤裸的“法之力”：一种凭借权力位置强行中止对话、宣布“罪名即刻成立”的语言述行暴力。
+        </p>
+        <p>
+          <span class="run-in">满负荷的程序闭环与零实证的构成要件。</span>如果对照《刑法》第293条与《两高网络解释》第5条第2款的实体要求，本案呈现出一个惊人的结构性反差：司法机关的逮捕、起诉、一审、二审程序机器以100%的行政效率闭环运转，但支撑定罪的四项核心实体要件（虚假信息、起哄闹事、造成严重混乱结果、主观明知）却在卷宗中呈现出系统性的断裂与真空。
+        </p>
+      </div>
+
+      <!-- Visual Anchor: Structural Contrast Chart + Timeline -->
+      <div class="viz-frame">
+        <div class="viz-header">
+          <h3 class="viz-title">图解：形式程序的“行政闭环”与法定构成要件的“证据真空”对勘</h3>
+          <p class="viz-standfirst">横向标尺对比本案司法流程推进度（程序机器闭环）与《刑法》第293条网络寻衅滋事四要件在卷宗中的客观实证支撑状况</p>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 920 325" role="img" aria-labelledby="svg-force-title svg-force-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="svg-force-title">形式程序闭环与实体构成要件证据支撑对比图</title>
+            <desc id="svg-force-desc">对比司法机器从刑拘到二审维持的100%程序推进与四项法定定罪要件在卷宗中的证据缺失</desc>
+
+            <!-- Background horizontal gridlines -->
+            <line x1="250" y1="36" x2="900" y2="36" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="250" y1="92" x2="900" y2="92" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="250" y1="148" x2="900" y2="148" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="250" y1="204" x2="900" y2="204" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="250" y1="260" x2="900" y2="260" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="250" y1="316" x2="900" y2="316" stroke="var(--outline)" stroke-width="1" />
+
+            <!-- Vertical axis baseline -->
+            <line x1="250" y1="24" x2="250" y2="316" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Row 1: Procedural Machine -->
+            <text x="8" y="60" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">程序机器运转（可计算的法律）</text>
+            <text x="8" y="78" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">刑拘 → 批捕 → 起诉 → 一审 → 二审书面维持</text>
+            <rect x="250" y="48" width="520" height="24" fill="var(--data-2)" />
+            <text x="780" y="65" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--secondary)">闭环完成 (100%)</text>
+
+            <!-- Row 2: Behavior Object (False Info) -->
+            <text x="8" y="116" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">要件一：编造/散布虚假信息</text>
+            <text x="8" y="134" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">转发非原创 + 艺术/观点不可证伪 + 仅凭梳理</text>
+            <rect x="250" y="106" width="520" height="20" fill="none" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <rect x="250" y="106" width="22" height="20" fill="var(--data-1)" />
+            <text x="282" y="121" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">断裂：无客观证伪依据（公诉人自认“未核实”）</text>
+
+            <!-- Row 3: Act Manner -->
+            <text x="8" y="172" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">要件二：起哄闹事之行为方式</text>
+            <text x="8" y="190" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">未区分“浏览 / 缓存 / 转发”，哈希校验缺失</text>
+            <rect x="250" y="162" width="520" height="20" fill="none" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <rect x="250" y="162" width="16" height="20" fill="var(--data-1)" />
+            <text x="276" y="177" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">断裂：电子取证违背技术规范，能指暴力扩容</text>
+
+            <!-- Row 4: Result (Serious Disorder) -->
+            <text x="8" y="228" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">要件三：造成公共秩序严重混乱</text>
+            <text x="8" y="246" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">粉丝 &lt; 100；贴文至今可搜且零传播、零舆情</text>
+            <rect x="250" y="218" width="520" height="20" fill="none" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <rect x="250" y="218" width="4" height="20" fill="var(--data-1)" />
+            <text x="264" y="233" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">完全真空：零舆情数据、零线下事件（虚置要件）</text>
+
+            <!-- Row 5: Mens Rea (Knowing) -->
+            <text x="8" y="284" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">要件四：主观“明知”虚假故意</text>
+            <text x="8" y="302" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">无聊天/辟谣直接证据，仅以“博士学历”推定</text>
+            <rect x="250" y="274" width="520" height="20" fill="none" stroke="var(--data-context)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <rect x="250" y="274" width="10" height="20" fill="var(--data-1)" />
+            <text x="270" y="289" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">断裂：诉诸身份与心理主义谬误（举证倒置）</text>
+
+            <!-- Top annotation -->
+            <text x="250" y="20" font-family="var(--font-mono)" font-size="11" fill="var(--on-surface-variant)">0%（证据缺失区）</text>
+            <text x="690" y="20" font-family="var(--font-mono)" font-size="11" fill="var(--on-surface-variant)">100%（程序/实证完备）</text>
+          </svg>
+        </div>
+
+        <div class="timeline-strip" aria-label="案件程序推进与正义缺席时间轴">
+          <div class="tl-node">
+            <span class="tl-date">2019.07–2022.04</span>
+            <div class="tl-event">边缘节点的符号移植</div>
+            <div class="tl-gloss">转发境外帖文，粉丝不足百人，未引发任何讨论波澜。</div>
+          </div>
+          <div class="tl-node">
+            <span class="tl-date">2022.09.06 / 10.14</span>
+            <div class="tl-event">刑拘与逮捕启动</div>
+            <div class="tl-gloss">西山分局以“寻衅滋事”抓捕，将思想探索纳入治安囚笼。</div>
+          </div>
+          <div class="tl-node">
+            <span class="tl-date">2023.01.12</span>
+            <div class="tl-event">结论先行的起诉书</div>
+            <div class="tl-gloss">仅列证据门类而无摘要；公诉人后承认未核实内容真伪。</div>
+          </div>
+          <div class="tl-node">
+            <span class="tl-date">2023.04.03</span>
+            <div class="tl-event">不公开一审与述行暴力</div>
+            <div class="tl-gloss">判决抄录起诉书；当庭呵斥“闭嘴”，判处一年八个月。</div>
+          </div>
+          <div class="tl-node">
+            <span class="tl-date">2023.05.12</span>
+            <div class="tl-event">二审书面裁定维持</div>
+            <div class="tl-gloss">应当开庭而未开庭，以“未提交新证据”实行举证倒置。</div>
+          </div>
+          <div class="tl-node">
+            <span class="tl-date">2024.05.06 后</span>
+            <div class="tl-event">自然对照实验证伪</div>
+            <div class="tl-gloss">刑满确认贴文仍在网且零波澜，但狱中控告信早已被拒转。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Politics of Friendship, Trace, and Counter-Text -->
+    <section id="sec-counter-text" class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>第五部分 · 他者、踪迹与反向书写</span>
+          <span class="latin-tag">TRACE &amp; COUNTER-TEXT</span>
+        </div>
+        <h2>“文本之外，别无他物”：在《狱中血书》与《致未来读者序言》中等待的无限责任</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            <span class="run-in">被共同体排斥的“他者”。</span>在《友爱的政治学》（<em>Politiques de l'amitié</em>）中，德里达剖析了传统政治共同体如何通过“敌友划分”来建构自身：任何同质化的共同体都必须不断识别并放逐“非友”（他者），才能确认自己的边界。陈京元博士作为无党无派、跨越中美文化视野、秉持怀疑精神的独立学者，在体制话语共同体中被识别为一个不可控的“异质他者”——他的学术探索被重编码为“吃党饭砸党锅”的背叛，他的沉默与不认罪则成为对共同体神话的冒犯。
+          </p>
+          <p>
+            <span class="run-in">无法擦除的“踪迹”（Trace）。</span>德里达说“文本之外，别无他物”（<em>Il n'y a pas de hors-texte</em>），意思是没有任何脱离文本之网的“纯粹事实”；一审判决书试图用纸面权威筑起一座封闭自证的“文本囚笼”，把活生生的个体钉死在罪名之中。然而解构告诉我们，任何权力文本都无法彻底抹除自身的“踪迹”——那恰恰是它在强行缝合时留下的针脚与破绽。
+          </p>
+          <p>
+            <span class="run-in">《血书》作为寄生性的反向书写。</span>当狱警拒绝转达陈京元在狱中撰写的《狱中自辩暨控告血书》时，体制试图在物理与程序通道上彻底封杀他的声音。然而，这份写有《致未来读者序言》的异质文本，恰恰完成了德里达意义上最震撼的“反向书写”（Counter-writing）：它以身体最极致的物质性（血与肉身囚禁）去对抗抽象冷酷的法律能指，以科学模型和哲学分类寄生在官方判决的裂缝之上；并且，通过符号天然具备的“跨时空可重复性”，将审理权从当下封闭的法庭，直接移交给尚未到来的“未来的读者”。
+          </p>
+        </div>
+
+        <aside class="split-aside">
+          <blockquote class="pull-quote">
+            “法律不是正义。法律永远是可以被解构的；而正义——如果这样的事物存在的话——是不可解构的。解构就是正义。”
+            <cite>—— 雅克·德里达《法律的力量》（Force of Law）核心命题在本案中的回响</cite>
+          </blockquote>
+          <p style="font-size: 0.96rem; color: var(--on-surface-variant); margin: 0;">
+            陈博士的《致未来读者序言》清醒地意识到当下裁决者不会采纳科学反证，因此他将文本托付给未来——这并非放弃法理抗争，而是将“正义在法律之外等待”化为一种穿越时间的伦理召唤：权力可以封闭当下的卷宗，却无法封杀文本在未来被重新阅读与审判的可能。
+          </p>
+        </aside>
+      </div>
+
+      <!-- Three Traces Grid -->
+      <div class="trace-grid" aria-label="判决文本自我暴露的三重踪迹">
+        <div class="trace-card">
+          <span class="trace-num">TRACE 01 · 文本拷贝的踪迹</span>
+          <h3>照抄起诉书的“经审理查明”</h3>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            一审判决书事实段几乎逐字复制起诉书，未增加任何具体帖文内容、传播范围或因果分析。这一“复写痕迹”直接暴露了司法审查独立性的缺失——法庭并未进行事实发现，只是在仪式性地重复控方文本。
+          </p>
+        </div>
+        <div class="trace-card">
+          <span class="trace-num">TRACE 02 · 缺席证伪的踪迹</span>
+          <h3>仍可检索的贴文与零传播现实</h3>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            卷宗声称已造成“严重混乱”，却没有任何舆情或报警记录；且涉案帖文在当事人刑满出狱后依然完整留存于网络，零讨论、零波澜。现实中的“零后果”构成了悬置于判决书之上的永恒讽刺踪迹。
+          </p>
+        </div>
+        <div class="trace-card">
+          <span class="trace-num">TRACE 03 · 通道截断的踪迹</span>
+          <h3>被拒转的《狱中自辩暨控告血书》</h3>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+            法律声称自己有能力容纳一切程序救济，却由狱警拒绝转递被告人的控告与申诉材料。对“异质文本”的恐惧性拦截，反过来留下了权力心虚与程序失范最无可辩驳的物质性残余（Residue）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Synthesis & Interactive Derrida Glossary -->
+    <section class="section-open reveal">
+      <div class="section-header">
+        <div class="section-label">
+          <span>结语与概念词典 · 文本的启示录</span>
+          <span class="latin-tag">SYNTHESIS &amp; GLOSSARY</span>
+        </div>
+        <h2>解构不是毁灭法律，而是倾听那被沉默的他者之声</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          从雅克·德里达的哲学高度回望，陈京元案的深层价值早已溢出单一司法错案的边界：它如同一座活体标本，暴露出当政治话语权垄断“真理”解释权、并以确定性之名暴力终结语义延异时，法律如何异化为一台生产“罪名”的文本机器。然而，德里达从未主张法律虚无主义；解构的目的不是摧毁法律体系，而是<span class="run-in">打开封闭的体系，让被压抑的意义重新流动</span>。只要还有人坚持在文本的裂缝中以理性言说、以科学证伪、以“踪迹”向未来发问，霸权文本便永远无法完成它的最后闭环。
+        </p>
+      </div>
+
+      <div>
+        <div style="margin-bottom: var(--space-sm);">
+          <span class="control-group-label" style="margin: 0;">德里达核心哲学概念在本案中的映射词典（点击展开条目释义）：</span>
+        </div>
+        <div class="glossary-list" id="glossary-list">
+          <div class="glossary-item">
+            <button type="button" class="glossary-trigger" onclick="toggleGlossary(0)" aria-expanded="false" id="gl-btn-0">
+              <span class="glossary-term">1. 延异（Différance）</span>
+              <span class="glossary-french">DIFFÉRANCE · 《论文字学》</span>
+            </button>
+            <div class="glossary-body" id="gl-body-0">
+              德里达融合“差异”（Difference）与“延迟”（Deferral）自创的核心概念，指意义永远在符号链条的彼此区别与时间推迟中动态生成，永无静止不变的终极在场。在本案中，转发艺术漫画、历史资料与理论评述天然处于开放的延异流动中，而司法“梳理”则以权力强行冻结了意义的流动。
+            </div>
+          </div>
+
+          <div class="glossary-item">
+            <button type="button" class="glossary-trigger" onclick="toggleGlossary(1)" aria-expanded="false" id="gl-btn-1">
+              <span class="glossary-term">2. 逻各斯中心主义（Logocentrism）</span>
+              <span class="glossary-french">LOGOCENTRISME</span>
+            </button>
+            <div class="glossary-body" id="gl-body-1">
+              对某种绝对在场、自我充实、不可置疑的“终极中心”（真理、道、神圣权威或全知理性）的迷信。在本案中表现为双重幻象：将“领导核心/官方叙事”神圣化为不可批评的绝对在场，同时将“博士高学历”机械设定为“必然明知是非”的理性中心，从而把学者的认知谦逊歪曲为主观恶意。
+            </div>
+          </div>
+
+          <div class="glossary-item">
+            <button type="button" class="glossary-trigger" onclick="toggleGlossary(2)" aria-expanded="false" id="gl-btn-2">
+              <span class="glossary-term">3. 可重复性与语境移植（Iterability &amp; Grafting）</span>
+              <span class="glossary-french">ITÉRABILITÉ · 《LIMITED INC》</span>
+            </button>
+            <div class="glossary-body" id="gl-body-2">
+              符号之所以成其为符号，在于它能够脱离原初发话者的心理意图与原初语境，被不断引用、复制并移植至新语境中。社交媒体的“一键转发”正是典型的符号移植实践；司法机关跳过意图核查而强行赋予其单一“恶意传播谣言”意图，正是对符号可重复性的暴力专断。
+            </div>
+          </div>
+
+          <div class="glossary-item">
+            <button type="button" class="glossary-trigger" onclick="toggleGlossary(3)" aria-expanded="false" id="gl-btn-3">
+              <span class="glossary-term">4. 述行暴力与《法律的力量》（Performative Force）</span>
+              <span class="glossary-french">FORCE DE LOI · 1990</span>
+            </button>
+            <div class="glossary-body" id="gl-body-3">
+              法律本身是一套可计算的规则和执行强力，其根基建立在没有更深层合法性支撑的“暴力决断”（述行行为）之上；与之相对，正义是不可计算的、面向他者与未来的无限责任。法庭上“闭嘴！”的呵斥与“未核实也不打算核实”的宣告，正是法律以述行暴力替代正义的典型显影。
+            </div>
+          </div>
+
+          <div class="glossary-item">
+            <button type="button" class="glossary-trigger" onclick="toggleGlossary(4)" aria-expanded="false" id="gl-btn-4">
+              <span class="glossary-term">5. 踪迹与反向文本（Trace &amp; Counter-text）</span>
+              <span class="glossary-french">TRACE · 剩余 RESIDUE</span>
+            </button>
+            <div class="glossary-body" id="gl-body-4">
+              任何封闭自指的霸权文本都无法完全消除自身掩盖真相的“踪迹”（如照抄的判决段、零混乱的实证空白、拒转的信件）。陈京元博士的《狱中自辩暨控告血书》与《致未来读者序言》，则是寄生于官方判决裂缝之上的反向异质文本，在法律文本之外留下了无法被彻底驯服的正义余响。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Methodology Attribution -->
+    <footer class="sources-footer">
+      <strong>资料来源与分析说明：</strong>本专题页面严格依据案件卷宗事实与程序记录（昆明市西山区公安分局拘留/逮捕记录、西山区检察院起诉书、西山区法院（2023）云0112刑初57号一审判决书、昆明市中院二审裁定书、被告人《狱中自辩暨控告血书》及刑满后帖文留存状态实证），结合法学程序与证据评估、复杂系统动力学自辩论证（无标度网络、自组织临界性 SOC、涨落—耗散定理 FDT、哥德尔不完备性定理），以及雅克·德里达《论文字学》《有限有限公司》《法律的力量》《友爱的政治学》等核心哲学框架整理撰写。
+    </footer>
+
+  </div>
+
+  <script>
+    const SAMPLE_DATA = {
+      art: {
+        openTitle: `艺术符号的多义性与审美悬置（如“撑伞女孩”等漫画）`,
+        openDesc: `卷宗样本包含政治讽刺漫画与艺术创作图像。从语言逻辑与符号学来看，图像与艺术作品的功能在于象征、隐喻或审美表达，根本不具备“可证伪的客观事实陈述”属性。`,
+        openNodes: [`抗议象征`, `当代政治讽刺艺术`, `美学表达存证`, `公共记忆隐喻`, `语境开放流动`],
+        openNote: `德里达视角：艺术图像是典型的开放文本（Open Text），其意义随观者、历史与语境不断“延异”，绝不可能存在单一、固化的“标准真值”。`,
+        closedTitle: `强行锚定为“侮辱国家领导核心的虚假信息”`,
+        closedDesc: `公安机关以一纸主观《梳理情况说明》跳过审美与隐喻维度，将多义艺术作品强行锁定为单一政治敌对意图；法院直接把“态度倾向”等同于“客观事实虚假”。`,
+        closedNodes: [`艺术漫画`, `警方“梳理”定性`, `单向解读为“攻击”`, `拟制为“虚假信息”`, `寻衅滋事罪`],
+        closedNote: `解构诊断：司法机器以“语义范畴错误”强行切断延异，暴露出权力对意义多元性的深层恐惧。`
+      },
+      emotion: {
+        openTitle: `主观情感抒发与历史记忆共鸣（如烛光纪念图片）`,
+        openDesc: `此类帖文表达的是个体在特定历史节点下的哀悼、怀念、感叹等主观心理活动与情感共鸣，属于《宪法》第35条保障的内心表达与情绪抒发范畴。`,
+        openNodes: [`个体情感寄托`, `历史记忆仪式`, `主观心理流露`, `非事实性断言`, `零煽动企图`],
+        openNote: `德里达视角：借用《概念文字》与《有限有限公司》的区分，传递或转发一种情绪镜像，绝不等于向公共舆论场发表一条“我断言某事实为真”的命题。`,
+        closedTitle: `将主观情绪打包重编码为“危害公共秩序”`,
+        closedDesc: `司法文书无视情感表达与事实造谣的根本界限，在无任何线下聚集或报警记录的情况下，把私人情感纪念异化为“挑衅秩序”。`,
+        closedNodes: [`烛光/情绪贴文`, `脱离原语境剪切`, `贴上“敏感”标签`, `推定“扰乱秩序”`, `寻衅滋事罪`],
+        closedNote: `解构诊断：通过“重复强制”把异质性的情感差异碾平为同一的“罪名模板”，实现了对个体心灵表达的司法阉割。`
+      },
+      theory: {
+        openTitle: `跨文化理论争鸣与时政评论（如哈耶克批判、川普演讲、许章润文章）`,
+        openDesc: `此类文本属于思想理论探讨、比较政治学材料与公共政策评论。学者对其进行转发、批注或留存，是学术探索与理性反思的常规实践。`,
+        openNodes: [`学术比较研究`, `思想史脉络对照`, `辩证反思`, `怀疑主义检验`, `跨文明对话`],
+        openNote: `德里达视角：在“可重复性”（Iterability）机制下，引用或转发他者理论观点，恰恰说明主体处于“理由与质询”的开放讨论之中，而非“造谣”。`,
+        closedTitle: `“政治不忠”取代“真理检验”`,
+        closedDesc: `公诉人庭审中斥责“吃党饭砸党锅”并自认“没有核实过，也不打算去核实”；法院则以“博士高学历”直接推定其“明知虚假”。`,
+        closedNodes: [`转发政论/学术`, `贴上“境外/不忠”标签`, `以高学历推定“明知”`, `拒听科学反证`, `寻衅滋事罪`],
+        closedNote: `解构诊断：这是典型的“逻各斯中心主义”暴力——将官方叙事置为唯一真理，将一切理论探索贬斥为非法越界。`
+      },
+      fact: {
+        openTitle: `公开历史文献与官方认证信息（如《毛选》修改史、美国驻华使领馆推文）`,
+        openDesc: `部分被指控帖文实为历史文献版本演变考据，或直接源自外国驻华使领馆等官方认证账号公开发布的外交声明，甚至同类内容曾见诸国内公开出版物。`,
+        openNodes: [`公开外交信息源`, `史料版本考据`, `合理信赖原则`, `普通公民无核实义务`, `信息流自然存证`],
+        openNote: `德里达视角：即便是可检验的事实陈述，其真伪判断也依赖实证检视；要求普通读者在转发权威机构公开账号前履行“超人类核实义务”，是对常识的背叛。`,
+        closedTitle: `未经任何证伪即被拟制为“谣言”`,
+        closedDesc: `侦查机关既未向信息源核查，也未举证说明何处失实，仅凭“境外平台”与“梳理意见”便将其与虚构谣言混为一谈，且对同等转发者未作追责。`,
+        closedNodes: [`公开史料/使馆文`, `“境外软件”污名化`, `跳过事实核查`, `选择性执法追诉`, `寻衅滋事罪`],
+        closedNote: `解构诊断：当“真”与“假”的界限不再取决于经验核查，而取决于谁掌握话语权时，法律便沦为制造“敌友边界”的工具。`
+      }
+    };
+
+    const BINARY_COUNT = 4;
+    const GLOSSARY_COUNT = 5;
+    let allBinariesOpen = false;
+
+    function setCenterMode(mode) {
+      const btnBoth = document.getElementById('btn-center-both');
+      const btnCourt = document.getElementById('btn-center-court');
+      const btnChen = document.getElementById('btn-center-chen');
+      const colCourt = document.getElementById('col-court');
+      const colChen = document.getElementById('col-chen');
+
+      if (!btnBoth || !btnCourt || !btnChen || !colCourt || !colChen) return;
+
+      btnBoth.classList.toggle('is-active', mode === 'both');
+      btnCourt.classList.toggle('is-active', mode === 'court');
+      btnChen.classList.toggle('is-active', mode === 'chen');
+
+      colCourt.classList.toggle('is-highlighted', mode === 'court');
+      colChen.classList.toggle('is-highlighted', mode === 'chen');
+
+      colCourt.style.opacity = mode === 'chen' ? '0.45' : '1';
+      colChen.style.opacity = mode === 'court' ? '0.45' : '1';
+    }
+
+    function selectSample(key) {
+      const data = SAMPLE_DATA[key];
+      if (!data) return;
+
+      const keys = ['art', 'emotion', 'theory', 'fact'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`sample-btn-${keys[i]}`);
+        if (btn) {
+          btn.classList.toggle('is-active', keys[i] === key);
+        }
+      }
+
+      const openTitle = document.getElementById('open-title');
+      const openDesc = document.getElementById('open-desc');
+      const openNodes = document.getElementById('open-nodes');
+      const openNote = document.getElementById('open-note');
+
+      const closedTitle = document.getElementById('closed-title');
+      const closedDesc = document.getElementById('closed-desc');
+      const closedNodes = document.getElementById('closed-nodes');
+      const closedNote = document.getElementById('closed-note');
+
+      if (openTitle) openTitle.textContent = data.openTitle;
+      if (openDesc) openDesc.textContent = data.openDesc;
+      if (openNote) openNote.textContent = data.openNote;
+
+      if (closedTitle) closedTitle.textContent = data.closedTitle;
+      if (closedDesc) closedDesc.textContent = data.closedDesc;
+      if (closedNote) closedNote.textContent = data.closedNote;
+
+      if (openNodes) {
+        openNodes.innerHTML = '';
+        for (let i = 0; i < data.openNodes.length; i++) {
+          const span = document.createElement('span');
+          span.className = 'meaning-node';
+          span.textContent = data.openNodes[i];
+          openNodes.appendChild(span);
+        }
+      }
+
+      if (closedNodes) {
+        closedNodes.innerHTML = '';
+        for (let i = 0; i < data.closedNodes.length; i++) {
+          const span = document.createElement('span');
+          span.className = 'meaning-node is-frozen';
+          span.textContent = i < data.closedNodes.length - 1 ? `${data.closedNodes[i]} →` : data.closedNodes[i];
+          closedNodes.appendChild(span);
+        }
+      }
+    }
+
+    function setLabLens(mode) {
+      const btnSplit = document.getElementById('lens-btn-split');
+      const btnFreeze = document.getElementById('lens-btn-freeze');
+      const paneOpen = document.getElementById('pane-open');
+      const labStage = document.getElementById('lab-stage');
+
+      if (!btnSplit || !btnFreeze || !paneOpen || !labStage) return;
+
+      const isFreeze = mode === 'freeze';
+      btnSplit.classList.toggle('is-active', !isFreeze);
+      btnFreeze.classList.toggle('is-active', isFreeze);
+
+      paneOpen.style.display = isFreeze ? 'none' : 'block';
+      labStage.style.gridTemplateColumns = isFreeze ? 'minmax(0, 1fr)' : '';
+    }
+
+    function toggleBinary(index) {
+      const panel = document.getElementById(`bin-panel-${index}`);
+      const btn = document.getElementById(`bin-btn-${index}`);
+      if (!panel || !btn) return;
+
+      const isOpen = panel.classList.contains('is-visible');
+      panel.classList.toggle('is-visible', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.classList.toggle('is-active', !isOpen);
+      btn.textContent = !isOpen ? '收起解构' : '展开解构 · 查验裂缝';
+    }
+
+    function toggleAllBinaries() {
+      allBinariesOpen = !allBinariesOpen;
+      const masterBtn = document.getElementById('btn-toggle-all-binaries');
+      if (masterBtn) {
+        masterBtn.textContent = allBinariesOpen ? '全部收起' : '全部展开解构';
+        masterBtn.classList.toggle('is-active', allBinariesOpen);
+      }
+
+      for (let i = 0; i < BINARY_COUNT; i++) {
+        const panel = document.getElementById(`bin-panel-${i}`);
+        const btn = document.getElementById(`bin-btn-${i}`);
+        if (panel && btn) {
+          panel.classList.toggle('is-visible', allBinariesOpen);
+          btn.setAttribute('aria-expanded', String(allBinariesOpen));
+          btn.classList.toggle('is-active', allBinariesOpen);
+          btn.textContent = allBinariesOpen ? '收起解构' : '展开解构 · 查验裂缝';
+        }
+      }
+    }
+
+    function toggleGlossary(index) {
+      const body = document.getElementById(`gl-body-${index}`);
+      const btn = document.getElementById(`gl-btn-${index}`);
+      if (!body || !btn) return;
+
+      const willOpen = !body.classList.contains('is-open');
+      for (let i = 0; i < GLOSSARY_COUNT; i++) {
+        const b = document.getElementById(`gl-body-${i}`);
+        const t = document.getElementById(`gl-btn-${i}`);
+        if (b && t) {
+          b.classList.remove('is-open');
+          t.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (willOpen) {
+        body.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectSample('art');
+      toggleGlossary(0);
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-revealed');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (let i = 0; i < revealEls.length; i++) {
+          observer.observe(revealEls[i]);
+        }
+      } else {
+        for (let i = 0; i < revealEls.length; i++) {
+          revealEls[i].classList.add('is-revealed');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
