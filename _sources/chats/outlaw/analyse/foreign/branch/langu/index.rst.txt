@@ -187,17 +187,17 @@
  .. toctree::
     :maxdepth: 1
 
-    davidson/index
-
- .. toctree::
-    :maxdepth: 1
-
     kripke/index
 
  .. toctree::
     :maxdepth: 1
 
     quine/index
+
+ .. toctree::
+    :maxdepth: 1
+
+    davidson/index
 
  .. toctree::
     :maxdepth: 1
