@@ -1,11 +1,11 @@
 Donald Davidson
 ===================
 
-唐纳德·戴维森（Donald Davidson）分析哲学核心思想
+唐纳德·戴维森（Donald Davidson）分析哲学核心思想。
 
 ------------------------------------
 
-:download:`title </chats/outlaw/analyse/foreign/branch/langu/davidson/sites.html>`
+:download:`当“解释”沦为“指控”：唐纳德·戴维森哲学视野下的陈京元案系统解构 </chats/outlaw/analyse/foreign/branch/langu/davidson/sites.html>`
 
 ---------------------------------
 
@@ -144,7 +144,7 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `title <https>`_ 
+- `When Power Replaces Understanding <https://youtu.be/cG_qnxNqwDk>`_ 
 - `言论的审判：一桩转发引出的案件 <https://youtu.be/SZrVyvLlZGY>`_ 
 - `The Case of a Single Repost <https://youtu.be/y9zmP6ZasDc>`_ 
 - `title <https>`_ 

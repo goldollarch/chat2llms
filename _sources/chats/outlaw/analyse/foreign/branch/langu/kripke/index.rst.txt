@@ -1,9 +1,13 @@
 Saul Kripke
-======
+================
 
-基于索尔·克里普克（Saul Kripke）的分析哲学核心思想。
+索尔·克里普克（Saul Kripke）的分析哲学核心思想。
 
-----------------
+------------------------------------
+
+:download:`title </chats/outlaw/analyse/foreign/branch/langu/kripke/sites.html>`
+
+---------------------------------
 
 索尔·克里普克是20世纪下半叶最具革命性和影响力的分析哲学家之一。他的思想以其 **惊人的原创性和逻辑上的强大力量**，深刻地改变了分析哲学在 **语言哲学、形而上学和心灵哲学** 中的讨论范式。
 
@@ -121,4 +125,18 @@ Saul Kripke
     chatgpt
     deepseek
     qwen
+    QA/index
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `Jailed for a Retweet <https://youtu.be/vdYumF8Q5jM>`_ 
+- `推文、科学家与审判 <https://youtu.be/BEe2x_vqsT4>`_ 
+- `title <https>`_ 
+- `title <https>`_ 
+
 
