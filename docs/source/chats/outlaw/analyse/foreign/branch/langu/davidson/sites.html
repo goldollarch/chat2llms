@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="broadsheet">
+<title>当“解释”沦为“指控”：唐纳德·戴维森哲学视野下的陈京元案系统解构</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Broadsheet Palette & Effects */
+  --background: #f7f3eb;
+  --surface-container-low: #efe8da;
+  --surface-container: #e6ddcc;
+  --surface-container-high: #ddd2be;
+
+  --on-surface: #1a1817;
+  --on-surface-variant: #4d4845;
+
+  --outline: #33302e;
+  --outline-variant: #cdc3b2;
+
+  --primary: #990f3d;
+  --on-primary: #ffffff;
+  --primary-container: #f4dce2;
+  --on-primary-container: #6b0a2a;
+  --secondary: #0d7680;
+  --tertiary: #0f5499;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #990f3d;
+  --data-2: #0d7680;
+  --data-3: #0f5499;
+  --data-4: #9a6312;
+  --data-context: #bfb5a4;
+
+  /* Fonts (CJK families listed first, paired with Broadsheet Latin voices) */
+  --font-headline: 'Noto Serif SC', 'Bitter', serif;
+  --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+  --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+  --font-latin-num: 'Bitter', 'Noto Serif SC', serif;
+
+  /* Shape (Square broadsheet geometry) */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style Effects */
+  --rule-masthead: 3px double var(--on-surface);
+  --rule-ink: 1px solid var(--on-surface);
+  --rule-section: 2px solid var(--outline);
+  --rule-column: 1px solid var(--outline-variant);
+  --rule-active: 2px solid var(--primary);
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #0d7680;
+  --warning: #9a6312;
+  --focus: #990f3d;
+
+  /* Type Scale (Narrative) */
+  --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+  --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Page Grid & Layout */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead */
+.masthead-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-lg);
+  border-bottom: var(--rule-masthead);
+  padding-bottom: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.masthead-meta {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.masthead {
+  border-bottom: var(--rule-ink);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+.masthead-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+h1 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+.lede {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  line-height: 1.58;
+  color: var(--on-surface-variant);
+  max-width: 64ch;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+/* Masthead Section Index Nav */
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  border-top: var(--rule-column);
+  padding-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+.masthead-nav a {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.masthead-nav a:hover,
+.masthead-nav a:focus-visible {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Key Figures Column Strip */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: var(--rule-column);
+  padding-bottom: var(--space-lg);
+}
+.columns > * {
+  border-left: var(--rule-column);
+  padding: var(--space-xs) var(--space-lg);
+  background: transparent;
+}
+.columns > :first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.metric-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.metric-value {
+  font-family: var(--font-latin-num);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.metric-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* Section Headers */
+.section-block {
+  border-top: var(--rule-section);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-md);
+}
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.section-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+}
+.tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: transparent;
+  padding: 0;
+}
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+
+/* Prose & Measure */
+.prose {
+  max-width: 66ch;
+}
+.prose p {
+  margin: 0 0 var(--space-md) 0;
+}
+.lead-in {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+/* Pull Quote */
+.pull-quote {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-md) 0;
+  margin: var(--space-lg) 0;
+  max-width: 62ch;
+}
+.pull-quote blockquote {
+  margin: 0 0 var(--space-xs) 0;
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--on-surface);
+}
+.pull-quote cite {
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Two-Column Editorial Split */
+.editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-md);
+}
+.editorial-split-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-md);
+}
+
+/* Ruled Aside / Filled Newsprint Panel (used selectively) */
+.newsprint-panel {
+  background-color: var(--surface-container-low);
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-lg);
+}
+.panel-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+/* Buttons (Square Broadsheet Controls) */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.btn-tab {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-ink);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  text-align: left;
+}
+.btn-tab:hover {
+  background-color: var(--surface-container-low);
+}
+.btn-tab[aria-pressed="true"],
+.btn-tab.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-secondary {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-container-high);
+}
+.btn-secondary[aria-pressed="true"] {
+  background-color: var(--on-surface);
+  color: var(--background);
+}
+
+/* Interactive SVG Schematic */
+.schematic-wrap {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-md) 0;
+}
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.node-group {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.node-group:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.node-box {
+  fill: var(--background);
+  stroke: var(--outline);
+  stroke-width: 1.5;
+  transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+}
+.node-group.is-selected .node-box {
+  fill: var(--primary-container);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+.node-group.is-fractured .node-box {
+  stroke: var(--primary);
+  stroke-dasharray: 5 3;
+}
+.node-title {
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--on-surface);
+}
+.node-sub {
+  font-family: var(--font-label);
+  font-size: 11px;
+  fill: var(--on-surface-variant);
+}
+.edge-path {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 2;
+  transition: stroke var(--dur-short) var(--ease-out), stroke-dasharray var(--dur-short) var(--ease-out);
+}
+.edge-path.is-fractured {
+  stroke: var(--primary);
+  stroke-dasharray: 6 4;
+}
+.edge-label {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--secondary);
+}
+.edge-label.is-fractured {
+  fill: var(--primary);
+}
+
+/* Comparison Table (Broadsheet rules only) */
+.broadsheet-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+}
+table.broadsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-section);
+}
+table.broadsheet-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--rule-ink);
+  color: var(--on-surface);
+  vertical-align: bottom;
+}
+table.broadsheet-table td {
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--rule-column);
+  vertical-align: top;
+  color: var(--on-surface);
+}
+table.broadsheet-table tr:last-child td {
+  border-bottom: 0;
+}
+.td-num {
+  font-family: var(--font-latin-num);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-fail {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+}
+.status-pass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+/* Step-by-Step Paradox Matrix */
+.paradox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  margin: var(--space-md) 0;
+}
+.paradox-col {
+  padding: var(--space-md) var(--space-lg);
+}
+.paradox-col:first-child {
+  padding-left: 0;
+  border-right: var(--rule-column);
+}
+.paradox-col:last-child {
+  padding-right: 0;
+}
+
+/* Container Query Card Wrapper for Evidence Matrix */
+.evidence-container {
+  container-type: inline-size;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+@container (min-width: 640px) {
+  .evidence-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Slider & Controls (Aligned Row) */
+.control-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  padding: var(--space-md) 0;
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.range-input {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  min-height: 44px;
+}
+.num-input {
+  width: 96px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline);
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-latin-num);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  border-radius: var(--rounded);
+}
+.num-input:focus {
+  border-color: var(--primary);
+}
+
+/* Chart Container */
+.chart-box {
+  position: relative;
+  min-height: 340px;
+  width: 100%;
+  margin: var(--space-sm) 0;
+}
+.chart-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Collapsible Details */
+details.dossier-detail {
+  border-top: var(--rule-column);
+  padding: var(--space-sm) 0;
+}
+details.dossier-detail:last-of-type {
+  border-bottom: var(--rule-column);
+}
+details.dossier-detail summary {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary);
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+details.dossier-detail summary::-webkit-details-marker { display: none; }
+details.dossier-detail summary::after {
+  content: '+ 展开卷宗对照';
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+details.dossier-detail[open] summary::after {
+  content: '− 收起';
+  color: var(--primary);
+}
+.detail-body {
+  padding: var(--space-sm) 0 var(--space-md) var(--space-md);
+  border-left: var(--rule-active);
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+}
+
+/* Highlight Strip */
+.verdict-row {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--primary);
+  margin: var(--space-sm) 0;
+  font-size: 0.95rem;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer / Sources */
+.sources-footer {
+  border-top: var(--rule-section);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-xl);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 780px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md) 0;
+  }
+  .columns > :nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .editorial-split,
+  .editorial-split-wide,
+  .paradox-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+  .paradox-col:first-child {
+    border-right: 0;
+    border-bottom: var(--rule-column);
+    padding: 0 0 var(--space-md) 0;
+  }
+  .paradox-col:last-child {
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns > * {
+    border-left: 0;
+    border-top: var(--rule-column);
+    padding: var(--space-sm) 0;
+  }
+  .columns > :first-child {
+    border-top: 0;
+  }
+  .control-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- MASTHEAD (Single instance of 3px double rule) -->
+  <header class="masthead">
+    <div class="masthead-line">
+      <span>法哲学专题评析 · 唐纳德·戴维森（Donald Davidson）分析哲学视域</span>
+      <span class="masthead-meta">卷宗档案号：（2023）云 0112 刑初 57 号 / 云 01 刑终 310 号</span>
+    </div>
+
+    <div style="margin-top: var(--space-lg);">
+      <p class="masthead-kicker">核心论断：当司法拒绝承认公民作为“理性说话者”被理解的权利</p>
+      <h1>当“解释”沦为“指控”：戴维森哲学视野下的陈京元案系统解构</h1>
+      <p class="lede">
+        2023 年，物理学博士陈京元因二十余年间在境外社交平台零星转发他人贴文与艺术漫画，被昆明市西山区人民法院以“寻衅滋事罪”判处有期徒刑一年八个月。若将此案置于 20 世纪分析哲学家唐纳德·戴维森的哲学大厦中审视，它不仅是一场证据法上的争议，更是一次语义真理条件、慈悲原则、三角测量与行动理由链条的系统性崩塌。
+      </p>
+    </div>
+
+    <nav class="masthead-nav" aria-label="章节索引">
+      <a href="#sec-loop">01 哲学闭环与断裂总图</a>
+      <a href="#sec-truth">02 真理条件与范畴错误</a>
+      <a href="#sec-charity">03 慈悲原则与身份悖论</a>
+      <a href="#sec-triangulation">04 三角测量与亚临界实证</a>
+      <a href="#sec-monism">05 异常一元论与机械归罪</a>
+      <a href="#sec-dossier">06 卷宗时间线与文书对照</a>
+    </nav>
+  </header>
+
+  <!-- KEY FIGURES STRIP (Rule-separated columns, no boxes) -->
+  <section aria-label="案件关键事实与哲学诊断指标">
+    <div class="columns">
+      <div>
+        <div class="metric-label">一审与二审定罪量刑</div>
+        <div class="metric-value">20 个月</div>
+        <div class="metric-delta">西山法院不公开审理 · 昆明中院不开庭维持</div>
+      </div>
+      <div>
+        <div class="metric-label">社交账号传播结构</div>
+        <div class="metric-value">&lt; 100 粉丝</div>
+        <div class="metric-delta">20年转评总量不过百次 · 亚临界边缘节点</div>
+      </div>
+      <div>
+        <div class="metric-label">《两高解释》量化门槛</div>
+        <div class="metric-value">500 / 5,000 次</div>
+        <div class="metric-delta">涉案贴文远未达标 · 控方称条文“不靠谱”</div>
+      </div>
+      <div>
+        <div class="metric-label">戴维森诊断核心危机</div>
+        <div class="metric-value">4 重断裂</div>
+        <div class="metric-delta">真理条件 · 慈悲原则 · 三角测量 · 理由因果</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: DAVIDSON'S UNIFIED SYSTEM -->
+  <section id="sec-loop" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">01 · 体系全景：戴维森哲学闭环的同步失效</span>
+      <span class="tag">真理条件 × 慈悲原则 × 三角测量 × 异常一元论</span>
+    </div>
+    <h2>一套以“真”与“理性”互锁的解释体系，如何在司法文本中全线崩解</h2>
+
+    <div class="prose">
+      <p>
+        唐纳德·戴维森哲学的核心雄心，是以“真”（Truth）与“理性”（Rationality）为枢纽，将<strong>语言哲学、认识论、心灵哲学与行动理论</strong>编织成一个无法割裂的闭环，消解“心与物”、“主观与客观”的二元对立。理解一个人说了什么、信什么、为何而行动，必须同时满足四项相互咬合的条件：语言必须锚定在可检验的客观<strong>真理条件</strong>上；解释者必须先验地遵循<strong>慈悲原则</strong>预设对方理性；客观性必须由说话者、听者与共享世界的<strong>三角测量</strong>确立；而人的意向行动则由“信念—欲望”构成的<strong>理由</strong>引发（<strong>异常一元论</strong>）。
+      </p>
+      <p>
+        点击下方闭环图谱中的任意节点，或切换“正常理性闭环”与“陈案司法断裂”状态，可直观检视判决文书如何令这四个环节同时失灵。
+      </p>
+    </div>
+
+    <div class="editorial-split-wide">
+      <div>
+        <div class="btn-group" role="group" aria-label="切换图谱状态">
+          <button type="button" id="mode-normal" class="btn-secondary" aria-pressed="false" onclick="setLoopMode('normal')">正常理性解释闭环</button>
+          <button type="button" id="mode-fracture" class="btn-secondary" aria-pressed="true" onclick="setLoopMode('fracture')">陈案司法断裂模式</button>
+        </div>
+
+        <div class="schematic-wrap">
+          <svg class="schematic-svg" viewBox="0 0 560 400" role="img" aria-label="戴维森哲学闭环与陈京元案断裂交互图">
+            <defs>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color: var(--secondary);"></path>
+              </marker>
+              <marker id="arrow-claret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color: var(--primary);"></path>
+              </marker>
+            </defs>
+
+            <!-- Connectors -->
+            <path id="edge-1" class="edge-path is-fractured" d="M 280 92 L 430 165" marker-end="url(#arrow-claret)"></path>
+            <path id="edge-2" class="edge-path is-fractured" d="M 430 235 L 280 308" marker-end="url(#arrow-claret)"></path>
+            <path id="edge-3" class="edge-path is-fractured" d="M 230 308 L 125 235" marker-end="url(#arrow-claret)"></path>
+            <path id="edge-4" class="edge-path is-fractured" d="M 125 165 L 230 92" marker-end="url(#arrow-claret)"></path>
+
+            <text id="elabel-1" x="368" y="120" class="edge-label is-fractured">三角测量锚定</text>
+            <text id="elabel-2" x="370" y="285" class="edge-label is-fractured">彻底解释 + 慈悲原则</text>
+            <text id="elabel-3" x="95" y="285" class="edge-label is-fractured">整体理性规范</text>
+            <text id="elabel-4" x="85" y="120" class="edge-label is-fractured">作用于物理世界</text>
+
+            <!-- Node 1: Top -->
+            <g id="node-world" class="node-group is-selected is-fractured" tabindex="0" role="button" aria-label="共享物理现实（第三角）" onclick="selectLoopNode('world')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLoopNode('world');}">
+              <rect class="node-box" x="165" y="22" width="230" height="70"></rect>
+              <text class="node-title" x="280" y="50" text-anchor="middle">01. 共享物理现实（第三角）</text>
+              <text id="nsub-world" class="node-sub" x="280" y="72" text-anchor="middle">陈案：客观影响被悬置虚构</text>
+            </g>
+
+            <!-- Node 2: Right -->
+            <g id="node-truth" class="node-group is-fractured" tabindex="0" role="button" aria-label="真理条件语义学" onclick="selectLoopNode('truth')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLoopNode('truth');}">
+              <rect class="node-box" x="330" y="165" width="215" height="70"></rect>
+              <text class="node-title" x="437" y="193" text-anchor="middle">02. 真理条件语义学</text>
+              <text id="nsub-truth" class="node-sub" x="437" y="215" text-anchor="middle">陈案：政治定性剥夺真值条件</text>
+            </g>
+
+            <!-- Node 3: Bottom -->
+            <g id="node-charity" class="node-group is-fractured" tabindex="0" role="button" aria-label="慈悲原则与信念网络" onclick="selectLoopNode('charity')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLoopNode('charity');}">
+              <rect class="node-box" x="155" y="308" width="250" height="70"></rect>
+              <text class="node-title" x="280" y="336" text-anchor="middle">03. 慈悲原则与信念网络</text>
+              <text id="nsub-charity" class="node-sub" x="280" y="358" text-anchor="middle">陈案：恶意预设与高学历归罪</text>
+            </g>
+
+            <!-- Node 4: Left -->
+            <g id="node-monism" class="node-group is-fractured" tabindex="0" role="button" aria-label="异常一元论与理由即原因" onclick="selectLoopNode('monism')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectLoopNode('monism');}">
+              <rect class="node-box" x="15" y="165" width="215" height="70"></rect>
+              <text class="node-title" x="122" y="193" text-anchor="middle">04. 异常一元论与行动</text>
+              <text id="nsub-monism" class="node-sub" x="122" y="215" text-anchor="middle">陈案：粗暴还原为机械因果</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="newsprint-panel" aria-live="polite">
+        <p id="loop-detail-kicker" class="panel-kicker">环节 01 · 三角测量第三角</p>
+        <h3 id="loop-detail-title" style="margin-top: 0;">共享物理现实（第三角）：客观锚点的断裂</h3>
+        <p id="loop-detail-theory"><strong>戴维森理论要求：</strong>孤立主体无法区分“我觉得对”与“客观上对”。只有说话者与听者共同面对同一个外部物理世界（第三角），语言的公共意义与事实真伪才得以确立。</p>
+        <div id="loop-detail-case" class="verdict-row">
+          <strong>陈京元案断裂表现：</strong>起诉书与判决书未提供任何现实社会混乱、群体事件或传播数据的实证核查；同时在法庭与二审中阻断被告提交复杂网络传播证据的对话渠道，使判决脱离经验世界而悬空。
+        </div>
+        <p id="loop-detail-result" style="margin-bottom: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+          <strong>哲学后果：</strong>“真相”不再诞生于主体间对客观事实的交叉验证，而退化为权力单方面的宣告。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 02: TRUTH-CONDITIONAL SEMANTICS & CATEGORY MISTAKE -->
+  <section id="sec-truth" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">02 · 语义学维度：真理条件语义学（Truth-Conditional Semantics）</span>
+      <span class="tag">指称缺失 × 范畴错误 × 惩罚性语用</span>
+    </div>
+    <h2>“梳理”代替核实：涉案四类贴文如何被剥夺真理条件</h2>
+
+    <div class="prose">
+      <p>
+        戴维森改造了塔斯基（Tarski）的真理论，主张<strong>懂得一个句子的含义，本质上就是懂得使其为真的客观真理条件（Truth-Conditions）</strong>。在法律语境下，只有可被经验事实证实或证伪的命题，才具备成为刑法意义上“虚假信息”或“谣言”的逻辑资格。
+      </p>
+      <p>
+        然而在西山区法院的判决逻辑中，司法机关并未对涉案贴文进行真理条件检验，而是将性质迥异的四类网络内容统一“梳理”打包为“虚假信息”。这种做法同时犯下了<strong>范畴错误（Category Mistake）</strong>与<strong>指称缺失（Reference Failure）</strong>，使言语从客观求真退化为单向度的“惩罚性语用学”。
+      </p>
+    </div>
+
+    <div class="evidence-container">
+      <div class="btn-group" role="group" aria-label="选择涉案贴文类别进行真值条件检验">
+        <button type="button" class="btn-tab active" aria-pressed="true" onclick="selectEvidenceCat('art', this)">第一类：艺术与漫画作品</button>
+        <button type="button" class="btn-tab" aria-pressed="false" onclick="selectEvidenceCat('emotion', this)">第二类：主观情感与思绪表达</button>
+        <button type="button" class="btn-tab" aria-pressed="false" onclick="selectEvidenceCat('commentary', this)">第三类：学术理论与时政评论</button>
+        <button type="button" class="btn-tab" aria-pressed="false" onclick="selectEvidenceCat('history', this)">第四类：历史资料与事实描述</button>
+      </div>
+
+      <div class="evidence-grid">
+        <div style="border-top: var(--rule-ink); padding-top: var(--space-md);">
+          <div class="metric-label">卷宗原始语料样本</div>
+          <h3 id="ev-sample-title" style="margin-top: var(--space-xs);">艺术创作与手机缓存图像</h3>
+          <p id="ev-sample-desc">
+            包括在香港“雨伞”运动中被大量转发的“撑伞女孩”漫画，以及警方从陈京元多年前弃用的旧手机缓存中提取的、以国家领导人为题材的讽刺绘画图片（警方无法证明其曾转发，且相关网络账号早已注销）。
+          </p>
+          <p id="ev-sample-defense" style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: 0;">
+            <strong>陈博士自辩指出：</strong>艺术创作运用夸张、象征、比喻表达审美或政治隐喻。若将虚构艺术一律视为“谣言”，则李白“白发三千丈”与电影《流浪地球》皆成犯罪。
+          </p>
+        </div>
+
+        <div class="newsprint-panel">
+          <p class="panel-kicker">戴维森真理条件语义学诊断</p>
+          <h3 id="ev-diag-title" style="margin-top: 0;">范畴错误：审美隐喻不具备“真/假”二值结构</h3>
+          <p id="ev-diag-body">
+            依据戴维森真理条件语义学，美学隐喻与讽刺漫画并非陈述客观物理事实的命题，不存在可证伪的“真理条件”。强行对其适用“虚假信息”标签，是将审美/象征范畴错置为经验事实陈述范畴。
+          </p>
+          <div id="ev-diag-verdict" class="verdict-row" style="margin-bottom: 0;">
+            <strong>司法语用变异：</strong>法庭未询问“作品想隐喻什么”，而是将其作为“侮辱攻击”的直接罪证，彻底剥夺了图像的解释语境。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: RADICAL INTERPRETATION & PRINCIPLE OF CHARITY -->
+  <section id="sec-charity" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">03 · 认识论枢纽：彻底解释与慈悲原则（Principle of Charity）</span>
+      <span class="tag">奎因 vs 戴维森 × 高学历归罪悖论</span>
+    </div>
+    <h2>“宽容不是仁慈，而是理解的条件”：身份如何取代了证据</h2>
+
+    <div class="editorial-split">
+      <div class="prose">
+        <p>
+          戴维森承袭并改造了导师奎因（W.V.O. Quine）的“彻底翻译”思想实验，提出<strong>彻底解释（Radical Interpretation）</strong>：面对陌生说话者时，我们同时面对“语言含义”与“内心信念”的双重未知。要打破这一互为前提的死循环，解释者必须先验地遵守<strong>慈悲原则</strong>——预设对方总体上是理性的、说真话的，且其大部分信念符合客观世界。
+        </p>
+        <p>
+          一旦司法机关抛弃慈悲原则，转而预设被告“非理性”或“心怀恶意”，解释就无法发生，剩下的只有强行定罪。
+        </p>
+
+        <div class="pull-quote">
+          <blockquote>“宽容不是仁慈，而是理解的条件。当司法拒绝承认被告的理性与可理解性，它便否定了法治本身的理性基础。”</blockquote>
+          <cite>—— 基于戴维森分析哲学框架对陈京元案的语言哲学诊断</cite>
+        </div>
+      </div>
+
+      <div>
+        <div class="broadsheet-table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>奎因“彻底翻译”</th>
+                <th>戴维森“彻底解释”</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>宽容原则定位</strong></td>
+                <td>实用主义的经验启发策略（避免译出荒谬句子）</td>
+                <td><strong>先验构成性条件</strong>（不预设理性则根本无法构成语言理解）</td>
+              </tr>
+              <tr>
+                <td><strong>信念网络锚点</strong></td>
+                <td>感官刺激与观察句（Web of Belief）</td>
+                <td><strong>三角测量与共享世界</strong>（主客体三方互动网络）</td>
+              </tr>
+              <tr>
+                <td><strong>理论归宿</strong></td>
+                <td>翻译的不确定性</td>
+                <td>真理条件语义学与客观真理的守护</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>逻辑悖论解剖：司法机关如何四步背离慈悲原则</h3>
+    <div class="paradox-grid">
+      <div class="paradox-col">
+        <p class="panel-kicker">司法推定的“反慈悲”闭环</p>
+        <div class="btn-group" role="group" aria-label="选择背离慈悲原则的环节">
+          <button type="button" class="btn-tab active" aria-pressed="true" onclick="selectCharityStep(0, this)">① 恶意预设</button>
+          <button type="button" class="btn-tab" aria-pressed="false" onclick="selectCharityStep(1, this)">② 脱离信念网络</button>
+          <button type="button" class="btn-tab" aria-pressed="false" onclick="selectCharityStep(2, this)">③ 高学历悖论</button>
+          <button type="button" class="btn-tab" aria-pressed="false" onclick="selectCharityStep(3, this)">④ 解释暴力</button>
+        </div>
+        <h3 id="ch-step-title" style="margin-top: var(--space-sm);">① 以“恶意推定”取代“理性预设”</h3>
+        <p id="ch-step-court" style="margin-bottom: 0;">
+          <strong>司法文书逻辑：</strong>无视被告二十余年无前科、潜心复杂系统研究的背景，直接预设其“无视国法”“明知虚假而恶意散布”，甚至出现检察官将非中共党员的陈京元按“党员违纪”训斥、声称“觉得是谣言就应该是谣言”的情况。
+        </p>
+      </div>
+
+      <div class="paradox-col">
+        <p class="panel-kicker" style="color: var(--secondary);">戴维森与陈京元的哲学反证</p>
+        <h3 id="ch-step-phil-title" style="margin-top: var(--space-sm);">背叛理解的最低前提，制造“不可理解的他者”</h3>
+        <p id="ch-step-phil-body">
+          戴维森指出，理解必须把说话者置于善意的理性信念网络中。当裁判者预先把对方定义为“恶意煽动者”，彻底解释便被政治指控取代，语言交际沦为<strong>语义惩罚（Semantic Punishment）</strong>。
+        </p>
+        <div id="ch-step-paradox" class="verdict-row" style="margin-bottom: 0;">
+          <strong>对应法理冲突：</strong>违背《刑法》第 14 条“实际明知”要件与《刑诉法》第 55 条禁止主观推定的原则。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: TRIANGULATION & EMPIRICAL SUBCRITICAL MODEL -->
+  <section id="sec-triangulation" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">04 · 客观性危机：三角测量坍塌与“第三角”实证证伪</span>
+      <span class="tag">第一角（陈京元） × 第二角（司法） × 第三角（物理传播事实）</span>
+    </div>
+    <h2>悬置的“第三角”：用分支过程与亚临界阈值检验“严重混乱”</h2>
+
+    <div class="editorial-split">
+      <div class="prose">
+        <p>
+          在戴维森的<strong>三角测量（Triangulation）</strong>模型中，思想的客观性与公共语义并非从天而降，而是由三个顶点相互咬合而成：<strong>第一角（说话者）</strong>、<strong>第二角（听者/解释者）</strong>与<strong>第三角（共享外部客观世界）</strong>。
+        </p>
+        <p>
+          在陈京元案中，三角结构遭到双向摧毁：一方面，一审不公开、打断辩护（“闭嘴，回答是或不是”）、二审不开庭，切断了第一角与第二角的双向对话；另一方面，控辩双方本可共同核查的<strong>“第三角”客观物理事实</strong>——即“是否造成公共秩序严重混乱”——被完全悬置。起诉书在事实部分仅写“扰乱社会秩序”，到结论段却凭空跃迁为“严重混乱”（陈博士称之为从物理学“涨落”到“相变”的非法偷换）。
+        </p>
+        <p>
+          在狱中自辩里，陈京元博士直接援引其专长的复杂系统与无标度网络理论（Cohen 等人的临界阈值与 <strong>Galton-Watson 分支过程灭绝定理</strong>）在“第三角”层面证伪控方指控：由于其账号粉丝不足百人且多为僵尸粉、二十年转发总量不足百次，平均分支数 <em>R</em>₀ 远小于 1，处于<strong>深度亚临界区</strong>，级联灭绝概率趋近于 100%，在数学和物理上不可能触发所谓“蝴蝶效应”或社会雪崩。
+        </p>
+      </div>
+
+      <div class="newsprint-panel">
+        <p class="panel-kicker">交互检验：Galton-Watson 级联传播与法定门槛对比</p>
+        <div class="btn-group" role="group" aria-label="选择网络节点预设场景">
+          <button type="button" class="btn-secondary" aria-pressed="true" onclick="applyR0Preset(0.08, this)">陈京元边缘节点 (R₀ = 0.08)</button>
+          <button type="button" class="btn-secondary" aria-pressed="false" onclick="applyR0Preset(1.00, this)">临界相变阈值 (R₀ = 1.00)</button>
+          <button type="button" class="btn-secondary" aria-pressed="false" onclick="applyR0Preset(2.40, this)">官方/媒体超级节点 (R₀ = 2.40)</button>
+        </div>
+
+        <div class="control-bar">
+          <div class="field-group">
+            <label for="r0-slider" class="field-label">调节单次转发平均分支数 R₀（每次转发平均引发的新转发数）</label>
+            <input type="range" id="r0-slider" class="range-input" min="0.02" max="3.00" step="0.02" value="0.08" oninput="syncR0FromSlider(this.value)">
+          </div>
+          <div class="field-group">
+            <label for="r0-number" class="field-label">R₀ 数值</label>
+            <input type="number" id="r0-number" class="num-input" min="0.02" max="3.00" step="0.02" value="0.08" oninput="syncR0FromNumber(this.value)">
+          </div>
+        </div>
+
+        <div class="columns" style="grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: var(--rule-column); padding-bottom: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div>
+            <div class="metric-label">系统动力学状态</div>
+            <div id="sim-regime" class="metric-value" style="font-size: 1.15rem;">深度亚临界区</div>
+          </div>
+          <div>
+            <div class="metric-label">理论级联灭绝概率</div>
+            <div id="sim-extinction" class="metric-value" style="font-size: 1.15rem;">100.0%</div>
+          </div>
+          <div>
+            <div class="metric-label">6代累计理论转发量</div>
+            <div id="sim-cumulative" class="metric-value" style="font-size: 1.15rem;">1.09 次</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="cascadeChart" aria-label="Galton-Watson分支过程各代传播规模与500次法定门槛对比图"></canvas>
+        </div>
+        <p class="chart-caption">
+          说明：图表依据分支过程期望公式 E[Zₙ] = R₀ⁿ（起始 1 次转发，推演 6 代）构建，用以具象化陈京元博士自辩中“亚临界灭绝”与《两高解释》“转发 500 次”门槛的数量级鸿沟；实证复核亦显示陈案贴文刑满后转发与互动量仍趋近于零。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: ANOMALOUS MONISM & REASONS AS CAUSES -->
+  <section id="sec-monism" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">05 · 本体论归宿：异常一元论（Anomalous Monism）与理由因果论</span>
+      <span class="tag">信念—欲望结构 × 反对机械因果还原</span>
+    </div>
+    <h2>为何不能用“转发 → 混乱”的机械公式抹杀学者的意向理由</h2>
+
+    <div class="prose">
+      <p>
+        在心灵哲学与行动理论中，戴维森提出了著名的<strong>异常一元论</strong>与<strong>理由因果论（Reasons as Causes）</strong>。他主张，人类的每一个具体意向行动，在物理本体上固然是一个物理事件（一元论），但对其加以理解的唯一方式，是将其置入由<strong>“信念（Belief）—欲望（Desire）”</strong>构成的主要理由网络中；而心理层面与物理层面之间并不存在机械的、严格可还原的决定论定律（异常性）。
+      </p>
+      <p>
+        陈京元的转发行为是一个典型的学者认知行动：其<strong>信念</strong>在于通过对比多元视角（包括对共产主义、自由主义及中美关系的批判性材料）理解复杂的社会政治现实；其<strong>欲望（原态度）</strong>在于作为独立学者留存文献以备日后研读，并非为了“煽动”或“破坏公共秩序”。司法机关将复杂的理性探讨强行剥离出“信念—欲望”语境，还原为“高学历 → 应明知 → 转发即犯罪”的机械物理因果，既违背了人类理性的规范性，也与客观世界的因果链条毫无交集。
+      </p>
+    </div>
+
+    <div class="broadsheet-table-wrap">
+      <table class="broadsheet-table">
+        <thead>
+          <tr>
+            <th>解释维度</th>
+            <th>戴维森“异常一元论 / 理由因果论”</th>
+            <th>昆明司法文书的“机械归罪逻辑”</th>
+            <th>哲学与法理后果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>行动的真正原因</strong></td>
+            <td>学者的求知欲与存疑信念（“信念—欲望”主要理由）</td>
+            <td>直接推定为“侮辱、攻击、散布谣言”的主观恶意</td>
+            <td class="status-fail">割裂理由与行动的融贯链条</td>
+          </tr>
+          <tr>
+            <td><strong>跨层面关系</strong></td>
+            <td>心物之间无严格定律，不能机械还原</td>
+            <td>将“言（浏览/转发）—意（恶意）—果（混乱）”强制等同</td>
+            <td class="status-fail">犯下严重的本体论范畴错误</td>
+          </tr>
+          <tr>
+            <td><strong>认知谦逊的地位</strong></td>
+            <td>洞穴隐喻与可证伪性下的正常理性怀疑</td>
+            <td>被忽略或曲解为“高学历却不明辨是非”的罪证</td>
+            <td class="status-fail">将《刑法》第16条无罪事由架空</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 06: CASE TIMELINE & PRIMARY DOCUMENTS -->
+  <section id="sec-dossier" class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">06 · 卷宗对照档案：程序演进与语义断点实录</span>
+      <span class="tag">2022–2024 案件全流程核查</span>
+    </div>
+    <h2>从“零证据启动”到“终审不开庭”：司法文本中的语义扭曲轨迹</h2>
+
+    <div class="broadsheet-table-wrap">
+      <table class="broadsheet-table">
+        <thead>
+          <tr>
+            <th>日期 / 阶段</th>
+            <th>办案机关与文书案号</th>
+            <th>核心程序与行为</th>
+            <th>戴维森哲学视角下的关键断点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-num">2022-09-06 / 07</td>
+            <td>昆明市公安局西山分局前卫派出所</td>
+            <td>十余名便衣破门抓捕并刑拘；卷走电子设备并迫使交出账号密码；从旧手机缓存提取图像。</td>
+            <td class="status-fail">“零证据启动”，先行剥夺主体对话资格，脱离第三角客观核查。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2022-10-14</td>
+            <td>西山区人民检察院批捕 / 公安执行</td>
+            <td>以涉嫌寻衅滋事罪正式执行逮捕，作为“重大刑事案件”移送审查起诉。</td>
+            <td class="status-fail">将孤立、去语境化的网络收藏与转发强行归入犯罪叙事。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2023-01-12</td>
+            <td>西检刑诉【2023】Z1 号起诉书（葛斌）</td>
+            <td>事实段称“扰乱社会秩序”，结论段突然拔高为“造成公共秩序严重混乱”；庭审称未核实帖子，“觉得是谣言”。</td>
+            <td class="status-fail">构造“无真理条件”的失真命题，主观感受取代客观真值检验。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2023-04-03</td>
+            <td>（2023）云 0112 刑初 57 号（普会峻）</td>
+            <td>不公开开庭审理，打断被告自我辩护；以“学历高应辨是非”推定明知，判刑 1 年 8 个月。</td>
+            <td class="status-fail">全面背叛慈悲原则：理性能力被异化为有罪证据，切断主体间互动。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2023-04-10</td>
+            <td>《上诉申请书》（陈京元）</td>
+            <td>援引柏拉图洞穴隐喻与 Shannon 信息熵等定量指标，反驳“明知”与“严重混乱”要件。</td>
+            <td class="status-pass">尝试重建“三角测量”：将客观科学与理性信念重新引入法庭对话。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2023-05-12</td>
+            <td>（2023）云 01 刑终 310 号（李湘云）</td>
+            <td>决定不开庭审理，认定“已形成证据锁链”，驳回上诉、维持原判。</td>
+            <td class="status-fail">三角测量彻底坍塌，法律说理封闭为权力单向独白。</td>
+          </tr>
+          <tr>
+            <td class="td-num">2023-07 至 刑满后</td>
+            <td>昆明监狱服刑及刑满实证复核</td>
+            <td>撰《狱中自辩暨控告血书》（被拒转达）；刑满回家后复核原贴，绝大多数仍存在且转发为零。</td>
+            <td class="status-pass">“第三角”终局实证验证：社会混乱从未发生，控方命题被经验世界彻底证伪。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: var(--space-lg);">
+      <details class="dossier-detail">
+        <summary>对照一：起诉书“扰乱社会秩序”到“严重混乱”的语义跃迁</summary>
+        <div class="detail-body">
+          <p style="margin-top: 0;">
+            <strong>【起诉书事实部分】：</strong>“2019 年 7 月至 2022 年 4 月期间，被告人陈京元通过翻墙软件使用聊天工具在信息网络上散布虚假言论，<strong>扰乱社会秩序</strong>。”<br>
+            <strong>【起诉书本院认为】：</strong>“被告人陈京元无视国法，明知是虚假信息而在信息网络上散布、传播，<strong>造成公共秩序严重混乱</strong>……”
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>分析：</strong>在未增加任何新证据的前提下，文书在同一页内完成了从一般“扰乱”到刑法入罪门槛“严重混乱”的定性跃迁。正如陈博士所言，这等同于未经测量便把热力学“微涨落”宣判为系统“相变”。
+          </p>
+        </div>
+      </details>
+
+      <details class="dossier-detail">
+        <summary>对照二：一审判决书“高学历”悖论与“梳理”一词的语用功能</summary>
+        <div class="detail-body">
+          <p style="margin-top: 0;">
+            <strong>【判决书原文】：</strong>“被告陈京元作为完全刑事能力人，且具有很高的学历和知识水平，在使用境外聊天软件过程中应辨别是非……对明知是侮辱、攻击国家领导核心以及我国现行政治体制的图片和文章进行转发，转发的内容经梳理均属于虚假信息……”
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>分析：</strong>“梳理”在此替代了法定的真伪举证程序，而“应辨别是非”则偷换了“实际明知”的刑法主观要件。按照反证法，若被告确有高超的明辨是非能力，判决书又凭何断言其所认同并转发的学术文献悉数为“非”？
+          </p>
+        </div>
+      </details>
+
+      <details class="dossier-detail">
+        <summary>对照三：陈京元“以子之矛攻子之盾”的寻衅滋事逻辑平移</summary>
+        <div class="detail-body">
+          <p style="margin-top: 0;">
+            在《狱中自辩暨控告血书》第五部分，陈博士指出：若剥离办案人员的身份外衣，将“编造虚假信息、造成公共秩序严重混乱”的要件进行逻辑平移，反而是掌握公共权力的“超级节点”在无实证依据下捏造定性、制造冤错案件的行为，才真正构成了对社会主义法治与公共秩序的系统性破坏。
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONCLUSION & SOURCES -->
+  <section class="section-block reveal">
+    <div class="section-header-row">
+      <span class="section-label">结语 · 公共语言与法治的底线</span>
+      <span class="tag">意义的公共性</span>
+    </div>
+    <h2>法律不应是解释的终结者，而应是宽容理解的制度化表达</h2>
+    <div class="prose">
+      <p>
+        陈京元案在唐纳德·戴维森的哲学坐标中呈现出一种高度清晰的悲剧结构：司法机关先是在语义层剥夺了贴文的真理条件，继而在认识论层背叛了作为理解前提的慈悲原则，随后在程序与实证层切断了连接客观现实的三角测量，最终在行动理论层以机械因果取代了学者的理性信念网络。
+      </p>
+      <p>
+        正如戴维森所警示的，当国家权力以单向度的裁断替代公共语言的交互解释，社会便失去了“共享的意义世界”（Semantic Rupture）。陈京元的二十个月刑期，不仅关乎一个独立学者的个人自由，更是一份关于“理性如何在强权语言中捍卫客观边界”的哲学证词。
+      </p>
+    </div>
+
+    <footer class="sources-footer">
+      <strong>资料来源说明：</strong>本页面事实、法律文书引文、科学自辩模型及哲学分析均严格依据以下原始与评析资料整理编撰——（1）《BASE.pdf》所载《昆明市西山区人民检察院起诉书》（西检刑诉【2023】Z1 号）、《云南省昆明市西山区人民法院刑事判决书》（（2023）云 0112 刑初 57 号）、《上诉书申请书》、《云南省昆明市中级人民法院刑事裁定书》（（2023）云 01 刑终 310 号）及陈京元博士《狱中自辩暨控告血书》；（2）chat2llms 文献库中关于唐纳德·戴维森（Donald Davidson）“彻底解释与慈悲原则”、“真理条件语义学”、“三角测量模型”、“信念网络”及“异常一元论”的系统评析与问答文本。
+    </footer>
+  </section>
+
+</div>
+
+<script>
+// Loop Schematic Data (Backtick template literals only, no trailing commas)
+const LOOP_DATA = {
+  normal: {
+    world: {
+      kicker: `环节 01 · 正常理性闭环`,
+      title: `共享物理现实（第三角）：客观真理的经验锚点`,
+      theory: `<strong>戴维森理论要求：</strong>意义与客观性并非孤立产生于私人头脑，而是通过说话者与听者共同观察外部共享物理世界（第三角）而锚定。`,
+      caseText: `<strong>正常司法标准：</strong>“是否造成严重混乱”必须接受公共世界的数据检验（如转发量是否达到 500/5000 次、是否引发真实秩序事件）。`,
+      result: `<strong>哲学效果：</strong>法律命题具备可证伪的物理根基，司法裁判可被公共理性核查。`
+    },
+    truth: {
+      kicker: `环节 02 · 正常理性闭环`,
+      title: `真理条件语义学：区分事实陈述与审美/观点表达`,
+      theory: `<strong>戴维森理论要求：</strong>懂得句子的含义就是懂得使其为真的客观真理条件；只有可检验真伪的事实命题才适用真假判断。`,
+      caseText: `<strong>正常司法标准：</strong>严格区分艺术漫画（象征隐喻）、主观情绪、学术探讨与可证伪的客观事实陈述，由控方承担举证责任。`,
+      result: `<strong>哲学效果：</strong>法律术语保有公共可解释性，不会沦为随意套用的政治标签。`
+    },
+    charity: {
+      kicker: `环节 03 · 正常理性闭环`,
+      title: `慈悲原则与信念网络：善意理解作为解释先决条件`,
+      theory: `<strong>戴维森理论要求：</strong>解释者必须先验预设说话者总体上是理性的，并将其语句放在完整的“信念网络”上下文中理解。`,
+      caseText: `<strong>正常司法标准：</strong>理解博士学者的学术批判与文献收藏语境，不以“高学历”反向推定主观恶意，坚守疑罪从无。`,
+      result: `<strong>哲学效果：</strong>被告作为理性主体的沟通权利得到尊重，解释而非指控主导法庭。`
+    },
+    monism: {
+      kicker: `环节 04 · 正常理性闭环`,
+      title: `异常一元论与行动：承认“信念—欲望”作为行动理由`,
+      theory: `<strong>戴维森理论要求：</strong>意向性行动由“信念—欲望”构成的主要理由驱动，心理层面具有不可机械还原的规范性。`,
+      caseText: `<strong>正常司法标准：</strong>承认公民基于求知欲与公共关怀而进行转发的合法理由，拒绝将轻微网络点击机械等同于物理破坏。`,
+      result: `<strong>哲学效果：</strong>维护了物理因果与人类理性自由之间的尊严边界。`
+    }
+  },
+  fracture: {
+    world: {
+      kicker: `环节 01 · 陈案司法断裂`,
+      title: `共享物理现实（第三角）：客观锚点的悬置与虚构`,
+      theory: `<strong>戴维森理论要求：</strong>孤立主体无法区分“我觉得对”与“客观上对”。只有说话者与听者共同面对同一个外部物理世界（第三角），语言的公共意义与事实真伪才得以确立。`,
+      caseText: `<strong>陈京元案断裂表现：</strong>起诉书与判决书未提供任何现实社会混乱、群体事件或传播数据的实证核查；同时在法庭与二审中阻断被告提交复杂网络传播证据的对话渠道，使判决脱离经验世界而悬空。`,
+      result: `<strong>哲学后果：</strong>“真相”不再诞生于主体间对客观事实的交叉验证，而退化为权力单方面的宣告。`
+    },
+    truth: {
+      kicker: `环节 02 · 陈案司法断裂`,
+      title: `真理条件语义学：政治定性取代真值检验`,
+      theory: `<strong>戴维森理论要求：</strong>懂得一个句子的含义在于了解使其为真的客观真理条件。法律上的“虚假信息”必须对应可证伪的客观事实陈述。`,
+      caseText: `<strong>陈京元案断裂表现：</strong>司法文书将艺术漫画、主观感叹与学术文章强行“梳理”打包为虚假信息；检察官当庭表示“未核实也不打算核实，觉得是谣言就是谣言”。`,
+      result: `<strong>哲学后果：</strong>判决构造了缺乏经验指称的“失真命题”，言语的真理条件被剥夺，只剩下惩罚性语用。`
+    },
+    charity: {
+      kicker: `环节 03 · 陈案司法断裂`,
+      title: `慈悲原则与信念网络：身份归罪与去语境化`,
+      theory: `<strong>戴维森理论要求：</strong>“宽容不是仁慈，而是理解的条件。”解释者必须先验预设对方理性，并在整体信念网络中把握语意。`,
+      caseText: `<strong>陈京元案断裂表现：</strong>法院一面承认被告“学历高、能明辨是非”，一面将其判为“明知故犯”，在逻辑上构成自我矛盾；同时强行剥离其“独立学者”的研读语境。`,
+      result: `<strong>哲学后果：</strong>理性能力被异化为定罪工具，被告被塑造成“不可理解的他者”。`
+    },
+    monism: {
+      kicker: `环节 04 · 陈案司法断裂`,
+      title: `异常一元论与行动：粗暴的机械因果归罪`,
+      theory: `<strong>戴维森理论要求：</strong>异常一元论警示心灵规范不能被还原为机械物理定律，理解行动必须尊重行动者的“信念—欲望”理由网格。`,
+      caseText: `<strong>陈京元案断裂表现：</strong>判决剥离了陈博士收集资料、批判探讨的理性动机，粗暴套用“翻墙转发 → 严重混乱”的机械物理因果公式进行归罪。`,
+      result: `<strong>哲学后果：</strong>人类高级认知探讨被直接物化为刑事罪行，法治异化为规训思想的枷锁。`
+    }
+  }
+};
+
+const EVIDENCE_DATA = {
+  art: {
+    title: `艺术创作与手机缓存图像`,
+    desc: `包括在香港“雨伞”运动中被大量转发的“撑伞女孩”漫画，以及警方从陈京元多年前弃用的旧手机缓存中提取的、以国家领导人为题材的讽刺绘画图片（警方无法证明其曾转发，且相关网络账号早已注销）。`,
+    defense: `<strong>陈博士自辩指出：</strong>艺术创作运用夸张、象征、比喻表达审美或政治隐喻。若将虚构艺术一律视为“谣言”，则李白“白发三千丈”与电影《流浪地球》皆成犯罪。`,
+    diagTitle: `范畴错误：审美隐喻不具备“真/假”二值结构`,
+    diagBody: `依据戴维森真理条件语义学，美学隐喻与讽刺漫画并非陈述客观物理事实的命题，不存在可证伪的“真理条件”。强行对其适用“虚假信息”标签，是将审美/象征范畴错置为经验事实陈述范畴。`,
+    verdict: `<strong>司法语用变异：</strong>法庭未询问“作品想隐喻什么”，而是将其作为“侮辱攻击”的直接罪证，彻底剥夺了图像的解释语境。`
+  },
+  emotion: {
+    title: `朋友圈、QQ说说与私人情绪留痕`,
+    desc: `警方搜寻二十余年全部账号，仅找到寥寥几条私人感怀：例如在仅十余亲友可见的废弃微信朋友圈对华为断供感叹“看来华为要被打回原形了”；十余年前 QQ 说说对俾斯麦与民族主义的历史议论；以及“六四”烛光图片的纯转发。`,
+    defense: `<strong>陈博士自辩指出：</strong>这类内容纯粹属于人类正常的“情绪”或“主观心理体验”表达，且转发与评论量几乎为零。将主观情感体验判为“谣言”，比弗洛伊德笔下“因梦中弑君获刑”更为荒谬。`,
+    diagTitle: `心理体验混淆：情感表达无所谓客观真伪`,
+    diagBody: `情感流露与主观感叹属于表达性言语行为（expressives），而非断言性事实命题（assertives）。在戴维森框架中，解释此类语句需诉诸说话者的态度与心境，而非强加外部真值条件。`,
+    verdict: `<strong>司法语用变异：</strong>将极其私密、零传播影响的个人感叹纳入“公共秩序严重混乱”罪状，意味着内心情绪本身被刑事化。`
+  },
+  commentary: {
+    title: `智库报告、政治光谱与学界理论争鸣`,
+    desc: `涉案大量所谓“犯罪证据”实为他人撰写的评论与公开演讲，包括政治光谱分类学术推文、清华大学许章润教授理论文章、美国总统川普批判共产主义的公开演讲、前国务卿彭佩奥演讲及美国政府国情咨文。`,
+    defense: `<strong>陈博士自辩指出：</strong>作为跨学科复杂系统学者，跟踪不同意识形态与学术争论（如同波普尔批判马克思主义、哈耶克论战凯恩斯）是基本研究方法；随手转发仅作个人文献收藏之用。`,
+    diagTitle: `价值判断与客观事实的混同`,
+    diagBody: `哲学争论、政治演讲与学术评估属于“可争议、可修正、无标准答案”的规范性或观点性陈述。将公共领域早有定论的公开演讲视频定性为“虚假信息”，说明司法连“观点”与“事实”的语义边界都已丧失。`,
+    verdict: `<strong>司法语用变异：</strong>连仅在 YouTube 账户留下“观看记录而未转发评论”的视频也被警方列为罪证，彻底取消了思想探索的合法空间。`
+  },
+  history: {
+    title: `史料文献与国内外公开媒体报道`,
+    desc: `包括《毛泽东选集》编辑修订历史资料、离休老干部工资单、1986年《深圳青年报》旧文《我赞成小平同志退休》、新浪网中乌军事合作文章，以及美国驻华使领馆官方账号于 2020 年 7 月 25 日发布的贴文。多篇内容曾在央视、光明日报及新浪网公开刊登且至今可检索。`,
+    defense: `<strong>陈博士自辩指出：</strong>此类陈述虽具备波普尔意义上的“可证伪性”，但警方和检方完全放弃了法定的核查与“举证责任”，既不辟谣也不追责原创超级节点，却对普通转发者施以重刑。`,
+    diagTitle: `指称缺失与举证责任的全面弃守`,
+    diagBody: `按照真理条件语义学，既然这类陈述原则上可被经验核实，司法机关就必须给出“使其为假”的客观事实依据。但公诉人葛斌当庭宣称“没核实过，也不打算去核实”，直接令判决命题失去经验指称。`,
+    verdict: `<strong>司法语用变异：</strong>“虚假”不再取决于外部客观世界，而取决于办案人员的“我觉得”与政治意志。`
+  }
+};
+
+const CHARITY_STEPS = [
+  {
+    title: `① 以“恶意推定”取代“理性预设”`,
+    court: `<strong>司法文书逻辑：</strong>无视被告二十余年无前科、潜心复杂系统研究的背景，直接预设其“无视国法”“明知虚假而恶意散布”，甚至出现检察官将非中共党员的陈京元按“党员违纪”训斥、声称“觉得是谣言就应该是谣言”的情况。`,
+    philTitle: `背叛理解的最低前提，制造“不可理解的他者”`,
+    philBody: `戴维森指出，理解必须把说话者置于善意的理性信念网络中。当裁判者预先把对方定义为“恶意煽动者”，彻底解释便被政治指控取代，语言交际沦为<strong>语义惩罚（Semantic Punishment）</strong>。`,
+    paradox: `<strong>对应法理冲突：</strong>违背《刑法》第 14 条“实际明知”要件与《刑诉法》第 55 条禁止主观推定的原则。`
+  },
+  {
+    title: `② 脱离“信念网络”的强行去语境化`,
+    court: `<strong>司法文书逻辑：</strong>将陈博士二十余年间在不同平台上的零星转发、收藏与感叹，从其“独立学者”的认知结构与文献留存语境中连根拔起，打包剪辑成“长期流窜作案”的犯罪拼图。`,
+    philTitle: `摧毁信念整体论（Holism）的语义支撑`,
+    philBody: `戴维森强调，没有任何语句或信念能孤立存在，含义依赖于整个互相关联的“信念网络”。剥离了学者的整体认知背景与批判存疑态度，任何学术收藏都可以被断章取义地重构为犯罪意图。`,
+    paradox: `<strong>对应法理冲突：</strong>忽视“收藏/研读”与“恶意煽动”之间的实质语境鸿沟，违背客观全面审查证据原则。`
+  },
+  {
+    title: `③ 将“理性认知能力”异化为“有罪证据”`,
+    court: `<strong>司法文书逻辑：</strong>判决书重点强调被告“具有很高的学历和知识水平，应能明辨是非”，据此直接推导出其“明知是虚假信息而转发”，从而构成犯罪故意。`,
+    philTitle: `逻辑反证法下的自相矛盾悖论`,
+    philBody: `在戴维森框架下，高知识水平应引导出对其“理性行动”的善意预期。法院一方面承认其“能明辨是非”，另一方面又把他的判断判为“非”并投入监狱——这在逻辑上陷入了“既然能明辨何以辨不出、若不能明辨又何谈明知”的死结。`,
+    paradox: `<strong>对应法理冲突：</strong>将道德意义上的“应知”偷换为刑法上的“明知”，形成基于身份标签的有罪推定。`
+  },
+  {
+    title: `④ 拒绝对话与单向度的“解释暴力”`,
+    court: `<strong>司法文书逻辑：</strong>审讯室连续 24 小时剥夺基本生理需求迫使交出密码；一审不公开且粗暴打断陈博士自我辩护（“闭嘴，回答是或不是”）；二审则直接不开庭审理维持原判。`,
+    philTitle: `彻底取消了主体间沟通的可能性`,
+    philBody: `戴维森的“彻底解释”要求解释者通过与说话者的持续互动不断修正解释假设。当法庭剥夺被告解释自己“信念与欲望”的发言权时，法律便放弃了说理，退化为赤裸的解释暴力。`,
+    paradox: `<strong>对应法理冲突：</strong>严重侵害《宪法》与《刑诉法》保障的公开审判权、有效辩护权与表达自由。`
+  }
+];
+
+let currentLoopMode = 'fracture';
+let currentLoopNode = 'world';
+let cascadeChartInstance = null;
+
+function getThemeColor(varName) {
+  return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+}
+
+function setLoopMode(mode) {
+  currentLoopMode = mode;
+  const btnNorm = document.getElementById('mode-normal');
+  const btnFrac = document.getElementById('mode-fracture');
+  if (btnNorm) btnNorm.setAttribute('aria-pressed', mode === 'normal' ? 'true' : 'false');
+  if (btnFrac) btnFrac.setAttribute('aria-pressed', mode === 'fracture' ? 'true' : 'false');
+
+  const isFrac = mode === 'fracture';
+  const markerUrl = isFrac ? 'url(#arrow-claret)' : 'url(#arrow-teal)';
+  const edgeIds = ['edge-1', 'edge-2', 'edge-3', 'edge-4'];
+  const elabelIds = ['elabel-1', 'elabel-2', 'elabel-3', 'elabel-4'];
+  const nodeIds = ['node-world', 'node-truth', 'node-charity', 'node-monism'];
+
+  edgeIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle('is-fractured', isFrac);
+      el.setAttribute('marker-end', markerUrl);
+    }
+  });
+  elabelIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('is-fractured', isFrac);
+  });
+  nodeIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('is-fractured', isFrac);
+  });
+
+  const subLabels = isFrac ? {
+    world: `陈案：客观影响被悬置虚构`,
+    truth: `陈案：政治定性剥夺真值条件`,
+    charity: `陈案：恶意预设与高学历归罪`,
+    monism: `陈案：粗暴还原为机械因果`
+  } : {
+    world: `常态：物理经验数据交叉验证`,
+    truth: `常态：可证伪事实与观点严分`,
+    charity: `常态：先验善意预设理性主体`,
+    monism: `常态：尊重“信念—欲望”理由`
+  };
+
+  Object.keys(subLabels).forEach(function(key) {
+    const subEl = document.getElementById('nsub-' + key);
+    if (subEl) subEl.textContent = subLabels[key];
+  });
+
+  selectLoopNode(currentLoopNode);
+}
+
+function selectLoopNode(nodeKey) {
+  currentLoopNode = nodeKey;
+  const nodeKeys = ['world', 'truth', 'charity', 'monism'];
+  nodeKeys.forEach(function(k) {
+    const g = document.getElementById('node-' + k);
+    if (g) g.classList.toggle('is-selected', k === nodeKey);
+  });
+
+  const data = LOOP_DATA[currentLoopMode][nodeKey];
+  if (!data) return;
+
+  const kickerEl = document.getElementById('loop-detail-kicker');
+  const titleEl = document.getElementById('loop-detail-title');
+  const theoryEl = document.getElementById('loop-detail-theory');
+  const caseEl = document.getElementById('loop-detail-case');
+  const resultEl = document.getElementById('loop-detail-result');
+
+  if (kickerEl) kickerEl.textContent = data.kicker;
+  if (titleEl) titleEl.textContent = data.title;
+  if (theoryEl) theoryEl.innerHTML = data.theory;
+  if (caseEl) caseEl.innerHTML = data.caseText;
+  if (resultEl) resultEl.innerHTML = data.result;
+}
+
+function selectEvidenceCat(catKey, btnEl) {
+  const container = btnEl ? btnEl.closest('.evidence-container') : null;
+  if (container) {
+    const buttons = container.querySelectorAll('.btn-tab');
+    buttons.forEach(function(b) {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+  if (btnEl) {
+    btnEl.classList.add('active');
+    btnEl.setAttribute('aria-pressed', 'true');
+  }
+
+  const item = EVIDENCE_DATA[catKey];
+  if (!item) return;
+
+  const t = document.getElementById('ev-sample-title');
+  const d = document.getElementById('ev-sample-desc');
+  const df = document.getElementById('ev-sample-defense');
+  const dt = document.getElementById('ev-diag-title');
+  const db = document.getElementById('ev-diag-body');
+  const dv = document.getElementById('ev-diag-verdict');
+
+  if (t) t.textContent = item.title;
+  if (d) d.textContent = item.desc;
+  if (df) df.innerHTML = item.defense;
+  if (dt) dt.textContent = item.diagTitle;
+  if (db) db.textContent = item.diagBody;
+  if (dv) dv.innerHTML = item.verdict;
+}
+
+function selectCharityStep(index, btnEl) {
+  const parent = btnEl ? btnEl.parentElement : null;
+  if (parent) {
+    const buttons = parent.querySelectorAll('.btn-tab');
+    buttons.forEach(function(b) {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+  if (btnEl) {
+    btnEl.classList.add('active');
+    btnEl.setAttribute('aria-pressed', 'true');
+  }
+
+  const step = CHARITY_STEPS[index];
+  if (!step) return;
+
+  const t = document.getElementById('ch-step-title');
+  const c = document.getElementById('ch-step-court');
+  const pt = document.getElementById('ch-step-phil-title');
+  const pb = document.getElementById('ch-step-phil-body');
+  const px = document.getElementById('ch-step-paradox');
+
+  if (t) t.textContent = step.title;
+  if (c) c.innerHTML = step.court;
+  if (pt) pt.textContent = step.philTitle;
+  if (pb) pb.innerHTML = step.philBody;
+  if (px) px.innerHTML = step.paradox;
+}
+
+// Galton-Watson Branching Process Simulator (R0 = average branching factor)
+function computePoissonExtinction(r0) {
+  if (r0 <= 1.0) return 1.0;
+  // Solve q = exp(r0 * (q - 1)) numerically via fixed-point iteration
+  let q = 0.2;
+  for (let i = 0; i < 60; i++) {
+    q = Math.exp(r0 * (q - 1));
+  }
+  return Math.min(1.0, Math.max(0.0, q));
+}
+
+function updateCascadeModel(rawR0) {
+  let r0 = parseFloat(rawR0);
+  if (isNaN(r0)) r0 = 0.08;
+  r0 = Math.max(0.02, Math.min(3.0, r0));
+
+  const generations = [0, 1, 2, 3, 4, 5, 6];
+  const expectedPerGen = generations.map(function(g) {
+    return Number(Math.pow(r0, g).toFixed(3));
+  });
+  const cumulative = expectedPerGen.reduce(function(acc, v) { return acc + v; }, 0);
+  const extProb = computePoissonExtinction(r0) * 100;
+
+  const regimeEl = document.getElementById('sim-regime');
+  const extEl = document.getElementById('sim-extinction');
+  const cumEl = document.getElementById('sim-cumulative');
+
+  if (regimeEl) {
+    if (r0 < 0.95) {
+      regimeEl.textContent = `深度亚临界区`;
+      regimeEl.style.color = `var(--tertiary)`;
+    } else if (r0 <= 1.05) {
+      regimeEl.textContent = `临界相变边界`;
+      regimeEl.style.color = `var(--on-surface)`;
+    } else {
+      regimeEl.textContent = `超临界雪崩区`;
+      regimeEl.style.color = `var(--primary)`;
+    }
+  }
+  if (extEl) extEl.textContent = extProb.toFixed(1) + `%`;
+  if (cumEl) cumEl.textContent = (cumulative >= 100 ? cumulative.toFixed(0) : cumulative.toFixed(2)) + ` 次`;
+
+  if (cascadeChartInstance) {
+    const thresholdLine = generations.map(function() { return 500; });
+    const barColor = r0 > 1.0 ? getThemeColor('--data-1') : getThemeColor('--data-2');
+    cascadeChartInstance.data.datasets[0].data = expectedPerGen;
+    cascadeChartInstance.data.datasets[0].backgroundColor = barColor;
+    cascadeChartInstance.data.datasets[1].data = thresholdLine;
+    cascadeChartInstance.update();
+  }
+}
+
+function syncR0FromSlider(val) {
+  const numInput = document.getElementById('r0-number');
+  if (numInput) numInput.value = Number(val).toFixed(2);
+  clearPresetButtons();
+  updateCascadeModel(val);
+}
+
+function syncR0FromNumber(val) {
+  const slider = document.getElementById('r0-slider');
+  const parsed = parseFloat(val);
+  if (!isNaN(parsed) && slider) {
+    slider.value = Math.max(0.02, Math.min(3.0, parsed));
+  }
+  clearPresetButtons();
+  updateCascadeModel(val);
+}
+
+function clearPresetButtons() {
+  const btns = document.querySelectorAll('#sec-triangulation .btn-secondary');
+  btns.forEach(function(b) {
+    b.setAttribute('aria-pressed', 'false');
+  });
+}
+
+function applyR0Preset(val, btnEl) {
+  clearPresetButtons();
+  if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+  const slider = document.getElementById('r0-slider');
+  const numInput = document.getElementById('r0-number');
+  if (slider) slider.value = val;
+  if (numInput) numInput.value = Number(val).toFixed(2);
+  updateCascadeModel(val);
+}
+
+function initCascadeChart() {
+  const canvas = document.getElementById('cascadeChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const labels = [`初始(第0代)`, `第1代`, `第2代`, `第3代`, `第4代`, `第5代`, `第6代`];
+  const colorTeal = getThemeColor('--data-2');
+  const colorClaret = getThemeColor('--data-1');
+  const colorGrid = getThemeColor('--outline-variant');
+  const colorInk = getThemeColor('--on-surface');
+  const colorMuted = getThemeColor('--on-surface-variant');
+
+  cascadeChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: `单代期望传播量 E[Zₙ] = R₀ⁿ`,
+          data: [1, 0.08, 0.006, 0.001, 0, 0, 0],
+          backgroundColor: colorTeal,
+          borderRadius: 0,
+          barPercentage: 0.6
+        },
+        {
+          type: 'line',
+          label: `《两高解释》法定入罪阈值（500次）`,
+          data: [500, 500, 500, 500, 500, 500, 500],
+          borderColor: colorClaret,
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 0,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 220 },
+      plugins: {
+        legend: {
+          position: 'top',
+          align: 'start',
+          labels: {
+            color: colorInk,
+            boxWidth: 14,
+            font: { size: 12, weight: '700' }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + `: ` + context.parsed.y;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: colorInk },
+          ticks: { color: colorMuted, font: { size: 11 } }
+        },
+        y: {
+          beginAtZero: true,
+          suggestedMax: 550,
+          grid: { color: colorGrid },
+          border: { display: false },
+          ticks: { color: colorMuted, font: { size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+function initReveals() {
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach(function(el) { el.classList.add('is-visible'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  reveals.forEach(function(el) {
+    observer.observe(el);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  initCascadeChart();
+  updateCascadeModel(0.08);
+  initReveals();
+});
+</script>
+</body>
+</html>
