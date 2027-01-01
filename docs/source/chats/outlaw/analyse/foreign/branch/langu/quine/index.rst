@@ -1,11 +1,11 @@
 Willard Quine
 ===============
 
-基于威拉德·范·奥曼·奎因（Willard Van Orman Quine）分析哲学核心思想对陈京元博士案件进行评价。
+威拉德·范·奥曼·奎因（Willard Van Orman Quine）分析哲学核心思想。
 
 ------------------------------------
 
-:download:`系统分析 </chats/outlaw/analyse/foreign/branch/langu/quine/sites.html>`
+:download:`信念之网的断裂：威拉德·奎因哲学视角下的“陈京元案”系统剖析 </chats/outlaw/analyse/foreign/branch/langu/quine/sites.html>`
 
 ---------------------------------
 
@@ -140,7 +140,7 @@ Video Overview
 -------------------
 
 - `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
-- `title <https>`_ 
+- `The Anatomy of a Verdict <https://youtu.be/p2VEUovRsnk>`_ 
+- `一份判决的剖析：语言如何塑造一场审判 <https://youtu.be/6H7G0rbRQbY>`_ 
+- `Quine, Physics, and a Closed Verdict <https://youtu.be/AaFs_g92rjM>`_ 
 - `title <https>`_ 

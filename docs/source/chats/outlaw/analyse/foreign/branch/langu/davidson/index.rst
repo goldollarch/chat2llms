@@ -1,9 +1,13 @@
 Donald Davidson
-=========
+===================
 
-基于唐纳德·戴维森（Donald Davidson）分析哲学核心思想对陈京元博士案件进行评价。
+唐纳德·戴维森（Donald Davidson）分析哲学核心思想
 
-----------------
+------------------------------------
+
+:download:`title </chats/outlaw/analyse/foreign/branch/langu/davidson/sites.html>`
+
+---------------------------------
 
 唐纳德·戴维森是20世纪下半叶最具原创性和影响力的分析哲学家之一。他的思想体系宏大而精密，其核心特征在于 **将语言哲学、心灵哲学和行动理论融为一体，并试图以“真”这个概念作为统一的核心，来解决关于意义、心灵与行动的根本问题。**
 
@@ -131,4 +135,17 @@ Donald Davidson
     chatgpt
     deepseek
     qwen
+    QA/index
+
+---------------------------
+
+Video Overview
+
+-------------------
+
+- `title <https>`_ 
+- `title <https>`_ 
+- `言论的审判：一桩转发引出的案件 <https://youtu.be/SZrVyvLlZGY>`_ 
+- `The Case of a Single Repost <https://youtu.be/y9zmP6ZasDc>`_ 
+- `title <https>`_ 
 
