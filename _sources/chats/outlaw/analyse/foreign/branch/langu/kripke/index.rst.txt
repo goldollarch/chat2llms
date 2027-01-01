@@ -5,7 +5,7 @@ Saul Kripke
 
 ------------------------------------
 
-:download:`title </chats/outlaw/analyse/foreign/branch/langu/kripke/sites.html>`
+:download:`当指称失去刚性：以索尔·克里普克分析哲学系统解构“陈京元寻衅滋事案” </chats/outlaw/analyse/foreign/branch/langu/kripke/sites.html>`
 
 ---------------------------------
 
